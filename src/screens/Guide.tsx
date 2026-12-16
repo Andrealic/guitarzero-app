@@ -7,7 +7,7 @@ export function Guide() {
   const k = t.guide.keys;
   const keys: [string[], string][] = [
     [[t.spaceKey], k.play], [['←', '→'], k.move], [['B'], k.bar], [['↑', '↓'], k.speed], [['L'], k.loop], [['M'], k.metronome],
-    [['G'], k.guitar], [['V'], k.camera], [['H'], k.legend], [['1', '2'], k.rate], [['Esc'], k.leave],
+    [['G'], k.guitar], [['V'], k.camera], [['H'], k.legend], [['T'], k.tour], [['1', '2'], k.rate], [['Esc'], k.leave],
   ];
   return (
     <div className="content">

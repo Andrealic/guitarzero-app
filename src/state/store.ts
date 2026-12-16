@@ -8,6 +8,8 @@ export interface AppState {
   /** Null = the language of the browser. */
   language: Language | null;
   onboarded: boolean;
+  /** The tour of the practice screen was seen or skipped. */
+  tourDone: boolean;
   level: number;
   goalMinutes: number;
   favorites: string[];
@@ -25,7 +27,7 @@ export interface AppState {
 
 const initial: AppState = {
   language: null,
-  onboarded: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
+  onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
   micId: null, cameraId: null, mirror: true, headphones: false,
 };
 
@@ -60,7 +62,7 @@ export const useStore = (): AppState => useSyncExternalStore(subscribe, () => st
 export const getState = () => state;
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'language' | 'level' | 'goalMinutes' | 'onboarded' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
+  set: (patch: Partial<Pick<AppState, 'language' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
   toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
   completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {

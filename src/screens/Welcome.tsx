@@ -5,6 +5,7 @@ import { actions, useStore } from '@/state/store';
 import { Icon, Pick } from '@/ui/Icon';
 import { Bar, Button, Choice, Chip } from '@/ui/kit';
 import { LanguagePicker } from '@/ui/LanguagePicker';
+import { Strings } from '@/ui/Strings';
 import { DeviceSetup } from './Setup';
 
 /** Minutes a day. */
@@ -24,11 +25,12 @@ export function Welcome() {
       <main className="page" style={{ height: '100%' }}>
         <div className="corner"><LanguagePicker /></div>
         <div className="full" style={{ height: '100%', padding: 32, gap: 22 }}>
-          <svg width={360} height={270} viewBox="0 20 320 250" aria-hidden="true">
+          <div className="welcome-strings"><Strings height={160} /></div>
+          <svg className="emblem" width={360} height={270} viewBox="0 20 320 250" aria-hidden="true">
             <defs><radialGradient id="glow"><stop offset="0" stopColor="var(--accent)" stopOpacity={0.45} /><stop offset="1" stopColor="var(--accent)" stopOpacity={0} /></radialGradient></defs>
             <circle cx={160} cy={150} r={130} fill="url(#glow)" />
-            {[96, 118, 140, 162, 184, 206].map((y) => <line key={y} x1={0} x2={320} y1={y} y2={y} stroke="#E9D8C8" strokeOpacity={0.35} strokeWidth={1.4} />)}
             <ellipse cx={160} cy={150} rx={138} ry={52} fill="none" stroke="var(--accent)" strokeWidth={2} transform="rotate(-22 160 150)" />
+            <ellipse className="comet" cx={160} cy={150} rx={138} ry={52} pathLength={1} fill="none" stroke="#fff1c9" strokeWidth={4} strokeLinecap="round" transform="rotate(-22 160 150)" />
             <path d="M160 232C124 196 101 163 101 134 101 111 127 101 160 101s59 10 59 33c0 29-23 62-59 98z" fill="var(--accent)" />
             <path d="M137 135h46M137 154h46M137 173h46" stroke="var(--ink)" strokeWidth={7} strokeLinecap="round" />
           </svg>
@@ -43,7 +45,7 @@ export function Welcome() {
 
   return (
     <main className="page" style={{ height: '100%' }}>
-      <div className="content narrow">
+      <div className="content narrow" key={step}>
         <div className="row">
           <Button kind="quiet" onClick={() => setStep(step - 1)}>{t.back}</Button>
           <div className="grow"><Bar value={step / 3} /></div>

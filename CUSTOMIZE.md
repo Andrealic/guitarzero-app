@@ -83,7 +83,11 @@ To add a language:
 
 ## Change the look
 
-Colours and fonts are at the top of `src/ui/styles.css`.
+Colours and fonts are at the top of `src/ui/styles.css`. Animations are in `src/ui/motion.css`.
+
+- The intro is `src/ui/Intro.tsx`, with its timings at the top. To switch it off, remove `<Intro …/>` from `src/App.tsx`.
+- The fire of the streak is a small shader in `src/ui/Fireball.tsx`. How strongly it burns is `heat` in `src/state/progress.ts`.
+- The stops of the tutorial are `STOPS` in `src/practice/PracticeTour.tsx`. Their words are under `tour` in the language files.
 
 ## Make recognition stricter or more forgiving
 

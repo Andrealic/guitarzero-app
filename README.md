@@ -19,6 +19,8 @@ Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if
 
 ## Read the score
 
+The first song you open starts with a short tour of the screen. The **Tutorial** button, or **T**, starts it again.
+
 The **Guide** page explains every symbol and key. While you practise, press **H** for the legend: click a sign to see what it means and hear it.
 
 The keys you need most: **Space** plays and stops, **←** and **→** move along the song, **B** goes back one bar, **↑** and **↓** change speed.
@@ -40,7 +42,7 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 - Chord and note recognition, with a short microphone check
 - A six-unit course, a tuner, a metronome and a guide guitar
 - English and Italian: the app follows your browser, and you can change language at the bottom of the menu
-- Stars, daily goal and streak, saved in your browser
+- Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
 
 The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video and sound never leave your Mac.
 

@@ -5,6 +5,7 @@ import { go } from '@/router';
 import { pieceProgress } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Bar, Chip, RoundButton } from '@/ui/kit';
+import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
 
 export function Songs() {
@@ -33,7 +34,7 @@ export function Songs() {
                 <span className="grow" style={{ paddingRight: 40 }}><h3 style={{ fontSize: 18 }}>{say(s.title)}</h3><span className="small">{s.artist} · {t.levels[s.level]}<br />{say(s.summary)}</span></span>
               </button>
               <Bar value={pieceProgress(s, steps)} />
-              <div style={{ position: 'absolute', right: 14, top: 14 }}><RoundButton icon="heart" label={liked ? t.removeFavourite : t.addFavourite} on={liked} fill={liked} onClick={() => actions.toggleFavorite(s.id)} /></div>
+              <div style={{ position: 'absolute', right: 14, top: 14 }}><RoundButton icon="heart" label={liked ? t.removeFavourite : t.addFavourite} on={liked} fill={liked} onClick={(e) => { if (!liked) throwSparks(e.currentTarget, 'ember'); actions.toggleFavorite(s.id); }} /></div>
             </div>
           );
         })}

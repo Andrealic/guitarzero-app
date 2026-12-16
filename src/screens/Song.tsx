@@ -7,6 +7,7 @@ import { nextStep, stepKey } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Icon } from '@/ui/Icon';
 import { Button, Choice, RoundButton, Stars } from '@/ui/kit';
+import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
 import { Missing } from './Missing';
 
@@ -20,19 +21,25 @@ export function Song({ id }: { id: string }) {
   useEffect(() => { if (piece) actions.set({ lastPieceId: piece.id }); }, [piece]);
   if (!piece) return <Missing what="song" back="songs" />;
   const next = nextStep(piece, steps);
+  // The tour opens by itself on the practice screen while it is not marked as seen.
+  const tour = () => {
+    actions.set({ tourDone: false });
+    openStep(piece, next.kind === 'shapes' ? piece.steps.find((s) => s.kind !== 'shapes') ?? next : next);
+  };
   const liked = favorites.includes(piece.id);
 
   return (
     <div className="content">
       <div className="row" style={{ gap: 26 }}>
-        <SongDisc colors={piece.colors} size={140} />
+        <SongDisc colors={piece.colors} size={140} spin />
         <div className="grow stack tight">
           <h1>{say(piece.title)}</h1>
           <p>{piece.artist} · {piece.bpm} BPM</p>
           <p className="small">{say(piece.summary)}</p>
           {piece.capo > 0 && <p className="small accent">{t.song.capoNote(piece.capo)}</p>}
         </div>
-        <RoundButton icon="heart" label={liked ? t.removeFavourite : t.addFavourite} on={liked} fill={liked} onClick={() => actions.toggleFavorite(piece.id)} />
+        <Button kind="outline" icon="course" onClick={tour}>{t.tour.button}</Button>
+        <RoundButton icon="heart" label={liked ? t.removeFavourite : t.addFavourite} on={liked} fill={liked} onClick={(e) => { if (!liked) throwSparks(e.currentTarget, 'ember'); actions.toggleFavorite(piece.id); }} />
       </div>
       <div className="columns">
         <div className="stack">

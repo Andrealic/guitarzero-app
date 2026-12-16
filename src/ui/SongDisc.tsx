@@ -1,11 +1,11 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { Pick } from './Icon';
 
 /** Generated artwork. The app does not use original covers. */
-export function SongDisc({ colors, size = 120 }: { colors: [string, string]; size?: number }) {
+export function SongDisc({ colors, size = 120, spin = false }: { colors: [string, string]; size?: number; spin?: boolean }) {
   const id = useId();
   return (
-    <div className="disc" style={{ width: size, height: size }} aria-hidden="true">
+    <div className={spin ? 'disc spin' : 'disc'} style={{ width: size, height: size, '--shine': colors[0] } as CSSProperties} aria-hidden="true">
       <svg width={size} height={size} viewBox="0 0 120 120">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">

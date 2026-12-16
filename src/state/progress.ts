@@ -80,3 +80,39 @@ export function streak(sessions: SessionLog[], goalMinutes: number, today: Date)
   }
   return count;
 }
+
+export interface Today {
+  /** Days in a row with the goal met. */
+  days: number;
+  /** Seconds played today. */
+  seconds: number;
+  /** Whole minutes missing to the goal, 0 when it is met. */
+  left: number;
+  /** 0 to 1. */
+  share: number;
+  /** The last session is the one that reached the goal. */
+  justMet: boolean;
+}
+
+/** Everything the fireball shows. */
+export function todayStatus(sessions: SessionLog[], goalMinutes: number, today: Date): Today {
+  const goal = goalMinutes * 60;
+  const key = dayKey(today);
+  const seconds = secondsByDay(sessions)[key] ?? 0;
+  const last = sessions[sessions.length - 1];
+  return {
+    days: streak(sessions, goalMinutes, today),
+    seconds,
+    left: Math.max(0, Math.ceil((goal - seconds) / 60)),
+    share: Math.min(1, seconds / goal),
+    justMet: seconds >= goal && last?.day === key && seconds - last.seconds < goal,
+  };
+}
+
+/** How strongly the fireball burns: embers without a streak, then a little more every day for a month. */
+export function heat({ days, share }: Today): number {
+  return days === 0 ? 0.12 + 0.38 * share : Math.min(1, 0.55 + (0.45 * days) / 30);
+}
+
+/** From this many days the fire turns blue. */
+export const BLUE_FIRE_DAYS = 30;

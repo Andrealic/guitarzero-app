@@ -2,10 +2,10 @@ import { useText } from '@/i18n';
 import { findPiece, SONGS } from '@/music/catalog';
 import { speedAt } from '@/music/speeds';
 import { go } from '@/router';
-import { dayKey, pieceProgress, secondsByDay, shiftDay, streak } from '@/state/progress';
+import { BLUE_FIRE_DAYS, dayKey, pieceProgress, secondsByDay, shiftDay } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
-import { Icon } from '@/ui/Icon';
 import { Bar, Button, Chip } from '@/ui/kit';
+import { StreakBall, useToday } from '@/ui/Streak';
 import { GOALS } from './Welcome';
 
 export function Progress() {
@@ -14,8 +14,7 @@ export function Progress() {
   const today = new Date();
   const days = secondsByDay(s.sessions);
   const goal = s.goalMinutes * 60;
-  const count = streak(s.sessions, s.goalMinutes, today);
-  const left = Math.ceil((goal - (days[dayKey(today)] ?? 0)) / 60);
+  const status = useToday();
   const monday = shiftDay(today, -((today.getDay() + 6) % 7));
   const week = Array.from({ length: 7 }, (_, i) => shiftDay(monday, i));
   const weekMinutes = Math.round(week.reduce((sum, d) => sum + (days[dayKey(d)] ?? 0), 0) / 60);
@@ -28,7 +27,7 @@ export function Progress() {
       <div className="columns">
         <div className="stack" style={{ gap: 16 }}>
           <div className="card" style={{ gap: 16 }}>
-            <div className="row"><Icon name="flame" size={34} color="var(--accent)" fill /><div><h2>{t.progress.streak(count)}</h2><p>{t.progress.left(left)}</p></div></div>
+            <div className="row" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight"><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="small">{t.progress.fire(BLUE_FIRE_DAYS)}</span></div></div>
             <div className="row between">
               {week.map((d) => {
                 const met = (days[dayKey(d)] ?? 0) >= goal;

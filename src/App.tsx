@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { previewNotes } from './audio/engine';
 import { useText } from '@/i18n';
+import { OPEN_STRINGS } from '@/music/theory';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { useRoute } from './router';
 import { Course } from './screens/Course';
@@ -15,7 +17,10 @@ import { Tuner } from './screens/Tuner';
 import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
 import { Icon, Pick } from './ui/Icon';
+import { Intro } from './ui/Intro';
 import { LanguagePicker } from './ui/LanguagePicker';
+import { calm } from './ui/motion';
+import { StreakLink } from './ui/Streak';
 
 const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup']] as const;
 /** Screens without their own menu entry light up the one they belong to. */
@@ -36,7 +41,26 @@ function screen([name, a, b]: string[]) {
   }
 }
 
+/** Reloading the page is not opening it: no intro then. */
+const opened = () => (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'reload';
+
 export function App() {
+  const [intro, setIntro] = useState<'playing' | 'leaving' | null>(() => (!calm() && opened() ? 'playing' : null));
+  // The page waits under the intro and comes in when it leaves.
+  return (
+    <div className={intro === 'playing' ? 'app waiting' : 'app'}>
+      <Pages onLogo={() => {
+        if (calm()) return;
+        setIntro('playing');
+        // Together with the pick in the intro.
+        window.setTimeout(() => void previewNotes([...OPEN_STRINGS], 0.06), 600);
+      }} />
+      {intro && <Intro leaving={intro === 'leaving'} onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
+    </div>
+  );
+}
+
+function Pages({ onLogo }: { onLogo: () => void }) {
   const route = useRoute();
   const { onboarded } = useStore();
   const { language, t } = useText();
@@ -55,7 +79,8 @@ export function App() {
   return (
     <div className="shell">
       <nav className="side" aria-label={t.nav.label}>
-        <div className="brand"><Pick lines="var(--ink)" color="var(--accent)" /><span>Plectrum</span></div>
+        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Pick lines="var(--ink)" color="var(--accent)" /><span>Plectrum</span></button>
+        <StreakLink />
         {NAV.map(([id, icon]) => <a key={id} href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} /><span>{t.nav[id]}</span></a>)}
         <LanguagePicker />
       </nav>

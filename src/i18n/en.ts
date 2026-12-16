@@ -32,7 +32,7 @@ export const en = {
   exercise: 'Exercise',
   spaceKey: 'Space',
 
-  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic' },
+  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', intro: 'Play the intro again' },
 
   missing: {
     lesson: 'This lesson does not exist',
@@ -74,6 +74,8 @@ export const en = {
 
   home: {
     title: 'What are we playing today?',
+    hello: (hour: number): string => (hour >= 5 && hour < 12 ? 'Good morning.' : hour >= 12 && hour < 18 ? 'Good afternoon.' : 'Good evening.'),
+    strum: 'Press and strum',
     resume: 'Continue',
     startHere: 'Start here',
     next: (step: string) => `Next: ${step}`,
@@ -138,6 +140,8 @@ export const en = {
     title: 'Progress',
     streak: (days: number) => (days ? `${count(days, 'day')} in a row` : 'No streak yet'),
     left: (minutes: number) => (minutes > 0 ? `${count(minutes, 'more minute')} to reach today's goal` : "Today's goal is done"),
+    goalMet: "Today's goal is done",
+    fire: (days: number) => `The fire grows with every day. At ${days} it turns blue.`,
     day: (day: string, met: boolean) => `${day}: ${met ? 'goal reached' : 'goal not reached'}`,
     week: (minutes: number) => `${count(minutes, 'minute')} played this week`,
     goal: 'Daily goal',
@@ -164,6 +168,7 @@ export const en = {
       guitar: 'Guide guitar on or off',
       camera: 'Camera on or off',
       legend: 'Legend of the symbols',
+      tour: 'Tour of the practice screen',
       rate: 'After a lap: clean, or try again',
       leave: 'Close or leave',
     },
@@ -302,6 +307,28 @@ export const en = {
     legendTitle: 'Legend',
     legendBody: 'Click a sign to see what it means.',
     legendClose: 'Back to practice',
+  },
+
+  tour: {
+    button: 'Tutorial',
+    again: 'Show me around again (T)',
+    skip: 'Skip',
+    close: 'Close',
+    next: 'Next',
+    tried: 'That is it',
+    stops: {
+      hello: { title: 'This is where you play', body: 'A quick look around, less than a minute. You can open it again from the Tutorial button at the top.' },
+      now: { title: 'What to play now', body: 'The big sign is for this moment, the small one at the right comes next. When the app hears you play it, this panel turns green.' },
+      neck: { title: 'Where the fingers go', body: 'The neck as you see it looking down at your hand. Blue dots are fingers to press, orange rings are open strings.' },
+      score: { title: 'The score comes to you', body: 'Play each sign when it reaches the white line. You can move along the song whenever you like.', tryIt: 'Drag the score, or press ← and →' },
+      speed: { title: 'Start slow', body: 'Three speeds. After two clean laps in a row the next one comes by itself.', tryIt: 'Pick a speed, or press ↑ and ↓' },
+      sounds: { title: 'Something to play along with', body: 'The metronome keeps the beat. The guide guitar plays the part for you, when you want to hear how it goes.' },
+      mic: { title: 'The app listens', body: 'It hears which chords and notes you get, and proposes a score for the lap. The sound stays on your Mac.' },
+      camera: { title: 'A mirror for your hands', body: 'The camera takes the place of the neck. Your iPhone works too. Nothing is recorded.' },
+      loop: { title: 'Repeat the hard bars', body: 'Choose which bars to repeat and how many times. This is how a difficult change becomes easy.' },
+      help: { title: 'When you are in doubt', body: 'The question mark explains every sign. The button next to it starts this tour again.' },
+      start: { title: 'Ready?', body: 'Space starts and stops. You hear a few wooden taps first, then it is your turn. If you stop, you go on from the same point.' },
+    } as Record<'hello' | 'now' | 'neck' | 'score' | 'speed' | 'sounds' | 'mic' | 'camera' | 'loop' | 'help' | 'start', { title: string; body: string; tryIt?: string }>,
   },
 
   results: {

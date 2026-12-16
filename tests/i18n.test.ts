@@ -6,6 +6,7 @@ import { DEMO_TEXT } from '../src/coach/demoText';
 import { TEXTS } from '../src/i18n';
 import { LANGUAGE_IDS, pickLanguage } from '../src/i18n/language';
 import { parseSong } from '../src/music/parseSong';
+import { STOPS } from '../src/practice/PracticeTour';
 import { SYMBOLS } from '../src/ui/symbols';
 
 /** Keys and list lengths of a dictionary. The type check covers missing keys, not shorter lists or empty texts. */
@@ -37,6 +38,12 @@ test('every suggested question gets an answer from the demo coach', () => {
 
 test('every explained sign has a drawing', () => {
   assert.deepEqual(SYMBOLS.map((s) => s.id).sort(), Object.keys(TEXTS.en.symbols).sort());
+});
+
+test('every stop of the tour has its words and a place on the practice screen', () => {
+  assert.deepEqual([...STOPS].sort(), Object.keys(TEXTS.en.tour.stops).sort());
+  const screen = readFileSync('src/practice/PracticeScreen.tsx', 'utf8');
+  for (const id of STOPS) if (id !== 'hello') assert.ok(screen.includes(`data-tour="${id}"`), id);
 });
 
 test('song texts: one for all languages, or one each', () => {

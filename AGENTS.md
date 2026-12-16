@@ -10,6 +10,8 @@ A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, 
 - The guide guitar and the microphone are not on together unless the user has headphones: the app would score its own speaker.
 - Anything the coach makes up must be labelled as a demo in the interface. Never show invented numbers as measurements.
 - A new sign on the screen also needs a drawing in `src/ui/symbols.tsx` and its words under `symbols` in the language files. They feed the legend and the Guide page.
+- A new control on the practice screen may need a stop in the tour: add it to `STOPS` in `src/practice/PracticeTour.tsx`, put the same name in `data-tour`, and write its words under `tour`.
+- CSS animations go in `src/ui/motion.css`. Anything that moves from code checks `calm()` first, for people who ask for less movement. Canvases stop drawing when nothing moves.
 - No words in components or in the logic. Interface text goes in `src/i18n/en.ts` and in every other language file; read it with `useText()`. Content (songs, course, exercises) keeps its text next to it as `{ en, it }`, shown with `say()`. A test fails on words written in a component.
 - A sentence with a number or a name is one function in the language file. Do not join pieces of sentences.
 - Text is plain and short, in sentence case. Errors about song files stay in English: they are for whoever edits the files.

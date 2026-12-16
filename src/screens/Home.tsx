@@ -2,33 +2,37 @@ import { useText } from '@/i18n';
 import { findPiece, suggestedSong } from '@/music/catalog';
 import { nextLesson } from '@/music/course';
 import { go } from '@/router';
-import { dayKey, nextStep, pieceProgress, secondsByDay, streak } from '@/state/progress';
+import { nextStep, pieceProgress } from '@/state/progress';
 import { useStore } from '@/state/store';
-import { Icon } from '@/ui/Icon';
 import { Bar, Button } from '@/ui/kit';
 import { SongDisc } from '@/ui/SongDisc';
+import { useToday } from '@/ui/Streak';
+import { Strings } from '@/ui/Strings';
 import { CoachChat } from './CoachChat';
 import { openStep } from './Song';
 
 export function Home() {
   const { language, t, say } = useText();
   const s = useStore();
-  const today = new Date();
-  const minutesToday = (secondsByDay(s.sessions)[dayKey(today)] ?? 0) / 60;
+  const today = useToday();
+  const minutesToday = today.seconds / 60;
   const resume = findPiece(s.lastPieceId) ?? null;
   const song = resume ?? suggestedSong(s.level);
   const lesson = nextLesson(s.lessons);
-  const days = streak(s.sessions, s.goalMinutes, today);
 
   return (
     <div className="content">
-      <h1>{t.home.title}</h1>
+      <header className="hero">
+        <Strings height={150} />
+        <div><p>{t.home.hello(new Date().getHours())}</p><h1>{t.home.title}</h1></div>
+        <span className="small">{t.home.strum}</span>
+      </header>
       <div className="columns">
         <div className="stack" style={{ gap: 16 }}>
           {song && (
             <div className="card warm" style={{ padding: 24, gap: 18 }}>
               <div className="row" style={{ gap: 20 }}>
-                <SongDisc colors={song.colors} size={104} />
+                <SongDisc colors={song.colors} size={104} spin />
                 <div className="grow">
                   <span className="eyebrow accent">{resume ? t.home.resume : t.home.startHere}</span>
                   <h2>{say(song.title)}</h2>
@@ -44,7 +48,7 @@ export function Home() {
               <span className="small">{t.home.today}</span>
               <h2>{t.home.minutesOf(Math.floor(minutesToday), s.goalMinutes)}</h2>
               <Bar value={minutesToday / s.goalMinutes} />
-              <span className="row small" style={{ gap: 6 }}><Icon name="flame" size={17} color="var(--accent)" fill />{t.progress.streak(days)}</span>
+              <span className="small">{t.progress.left(today.left)}</span>
             </button>
             <button type="button" className="card" onClick={() => go(lesson ? `lesson/${lesson.unit.id}/${lesson.lesson.id}` : 'course')}>
               <span className="small">{t.home.nextLesson}</span>

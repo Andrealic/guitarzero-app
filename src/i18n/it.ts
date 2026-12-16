@@ -29,7 +29,7 @@ export const it: Text = {
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
 
-  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic' },
+  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', intro: 'Rivedi l’intro' },
 
   missing: {
     lesson: 'Questa lezione non esiste',
@@ -71,6 +71,8 @@ export const it: Text = {
 
   home: {
     title: 'Che cosa suoniamo oggi?',
+    hello: (hour) => (hour >= 5 && hour < 12 ? 'Buongiorno.' : hour >= 12 && hour < 18 ? 'Buon pomeriggio.' : 'Buonasera.'),
+    strum: 'Premi e pizzica le corde',
     resume: 'Continua',
     startHere: 'Inizia da qui',
     next: (step) => `Prossimo passo: ${step}`,
@@ -135,6 +137,8 @@ export const it: Text = {
     title: 'Progressi',
     streak: (days) => (days ? `${count(days, 'giorno', 'giorni')} di fila` : 'Ancora nessuna serie'),
     left: (minutes) => (minutes > 0 ? `Ancora ${count(minutes, 'minuto', 'minuti')} per l’obiettivo di oggi` : 'Obiettivo di oggi raggiunto'),
+    goalMet: 'Obiettivo di oggi raggiunto',
+    fire: (days) => `Il fuoco cresce ogni giorno. A ${days} diventa blu.`,
     day: (day, met) => `${day}: ${met ? 'obiettivo raggiunto' : 'obiettivo non raggiunto'}`,
     week: (minutes) => `${count(minutes, 'minuto suonato', 'minuti suonati')} questa settimana`,
     goal: 'Obiettivo giornaliero',
@@ -161,6 +165,7 @@ export const it: Text = {
       guitar: 'Accendi o spegni la chitarra guida',
       camera: 'Accendi o spegni la camera',
       legend: 'Legenda dei simboli',
+      tour: 'Tutorial della schermata',
       rate: 'Dopo un giro: pulito, oppure riprova',
       leave: 'Chiudi o esci',
     },
@@ -299,6 +304,28 @@ export const it: Text = {
     legendTitle: 'Legenda',
     legendBody: 'Clicca un simbolo per vedere che cosa significa.',
     legendClose: 'Torna a suonare',
+  },
+
+  tour: {
+    button: 'Tutorial',
+    again: 'Rivedi il tutorial (T)',
+    skip: 'Salta',
+    close: 'Chiudi',
+    next: 'Avanti',
+    tried: 'Proprio così',
+    stops: {
+      hello: { title: 'Qui si suona', body: 'Facciamo un giro veloce, meno di un minuto. Puoi rivederlo quando vuoi con il pulsante Tutorial in alto.' },
+      now: { title: 'Che cosa suonare adesso', body: 'Il segno grande vale per questo momento, quello piccolo a destra viene dopo. Quando l’app sente che lo suoni, il riquadro diventa verde.' },
+      neck: { title: 'Dove vanno le dita', body: 'Il manico come lo vedi guardando la tua mano. I punti blu sono le dita da premere, gli anelli arancioni le corde a vuoto.' },
+      score: { title: 'Lo spartito viene da te', body: 'Suona ogni segno quando arriva alla linea bianca. Puoi spostarti nella canzone quando vuoi.', tryIt: 'Trascina lo spartito, oppure premi ← e →' },
+      speed: { title: 'Parti piano', body: 'Ci sono tre velocità. Dopo due giri puliti di fila si passa in automatico alla successiva.', tryIt: 'Scegli una velocità, oppure premi ↑ e ↓' },
+      sounds: { title: 'Non suoni nel silenzio', body: 'Il metronomo tiene il tempo. La chitarra guida suona la parte al posto tuo, quando vuoi sentire come fa.' },
+      mic: { title: 'L’app ti ascolta', body: 'Riconosce gli accordi e le note che prendi e propone un voto per il giro. Il suono resta sul tuo Mac.' },
+      camera: { title: 'Uno specchio per le mani', body: 'La camera prende il posto del manico. Va bene anche il tuo iPhone. Non si registra niente.' },
+      loop: { title: 'Ripeti le battute difficili', body: 'Scegli quali battute ripetere e quante volte. È così che un cambio difficile diventa facile.' },
+      help: { title: 'Se hai un dubbio', body: 'Il punto interrogativo spiega ogni segno. Il pulsante accanto fa ripartire questo tutorial.' },
+      start: { title: 'Tutto pronto?', body: 'Spazio avvia e ferma. Prima senti qualche colpo di legno, poi tocca a te. Se ti fermi, riparti dallo stesso punto.' },
+    },
   },
 
   results: {
