@@ -95,6 +95,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     ' ': showLoop || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
     ArrowLeft: canMove ? () => p.move(-1) : undefined,
     ArrowRight: canMove ? () => p.move(1) : undefined,
+    b: canMove ? p.previousBar : undefined,
     ArrowUp: onStage ? p.faster : undefined,
     ArrowDown: onStage ? p.slower : undefined,
     m: onStage ? p.toggleMetronome : undefined,
@@ -193,8 +194,9 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         {(waiting || p.phase === 'loading') && (
           <div className="prompt">
             <p role="status" style={{ color: p.error ? 'var(--red-soft)' : undefined }}>
-              {p.phase === 'loading' ? 'Getting ready…' : p.error ?? (p.phase === 'paused' ? 'Stopped. Drag the score or the bar below to move.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}
+              {p.phase === 'loading' ? 'Getting ready…' : p.error ?? (p.phase === 'paused' ? 'Stopped. Drag the score to move.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}
             </p>
+            {p.phase === 'paused' && <Button kind="outline" onClick={p.previousBar}><kbd>B</kbd>Previous bar</Button>}
             {waiting && p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button kind="outline" onClick={p.finish}>Finish</Button>}
             {waiting && <Button icon="play" onClick={() => void p.start()}>{p.phase === 'paused' ? 'Resume' : p.listen ? 'Listen' : 'Start'}</Button>}
           </div>
@@ -203,7 +205,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
 
       <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
-      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>↑</kbd><kbd>↓</kbd>tempo</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
+      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>B</kbd>previous bar</span><span><kbd>↑</kbd><kbd>↓</kbd>tempo</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
     </main>
   );
 }

@@ -225,6 +225,13 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     release();
   }, [beat, release, seek]);
 
+  /** Moves to the first beat of the bar before the current one. */
+  const previousBar = useCallback(() => {
+    const bar = Math.floor((beat.get() + 1e-3) / timeline.beatsPerBar);
+    seek((bar - 1) * timeline.beatsPerBar);
+    release();
+  }, [beat, release, seek, timeline.beatsPerBar]);
+
   /** A pause asked by the player also cancels a restart that is about to happen. */
   const stopPlaying = useCallback(() => {
     window.clearTimeout(resumeTimer.current);
@@ -377,7 +384,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit,
     mic, check,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
-    start, pause: stopPlaying, seek, release, move: moveBy, rate, finish, applySettings,
+    start, pause: stopPlaying, seek, release, move: moveBy, previousBar, rate, finish, applySettings,
     toggleMetronome: () => setMetronome((m) => !m),
     toggleGuide: () => {
       if (!guide && listening && !headphones) stopListening();
