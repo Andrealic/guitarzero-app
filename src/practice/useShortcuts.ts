@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 /**
  * Keyboard shortcuts for a screen. Typing in a field is left alone. A shortcut
@@ -7,7 +7,8 @@ import { useEffect, useRef } from 'react';
  */
 export function useShortcuts(keys: Record<string, (() => void) | undefined>) {
   const current = useRef(keys);
-  useEffect(() => {
+  // Before the screen is drawn: a key pressed as soon as a question appears must work.
+  useLayoutEffect(() => {
     current.current = keys;
   });
   useEffect(() => {
