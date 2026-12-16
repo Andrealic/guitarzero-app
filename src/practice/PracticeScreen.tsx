@@ -18,6 +18,7 @@ import { Missing } from '@/screens/Missing';
 import { LoopPanel } from './LoopPanel';
 import { MicCheckPanel } from './MicCheckPanel';
 import { ReviewPanel } from './ReviewPanel';
+import { Scrubber } from './Scrubber';
 import { usePractice } from './usePractice';
 import { useShortcuts } from './useShortcuts';
 
@@ -30,6 +31,8 @@ export function PracticeScreen({ pieceId, stepId, arrangementId }: { pieceId: st
   const arrangement = step?.arrangement ?? piece.arrangements.find((a) => a.id === arrangementId)?.id ?? piece.arrangements[0].id;
   return <Practice piece={piece} step={step} arrangement={arrangement} />;
 }
+
+const noop = () => {};
 
 /** Keeps the display awake while the practice screen is open. */
 function useWakeLock() {
@@ -85,11 +88,15 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   };
   const nextLap = () => (p.lastLapDone ? p.finish() : void p.start());
   const onStage = !showLoop && !reviewing && !finished && !p.check;
+  // Between laps the next step is the rating, not the position.
+  const canMove = onStage && p.phase !== 'rate';
   useShortcuts({
     Escape: showLoop ? () => setShowLoop(false) : leave,
     ' ': showLoop || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
-    ArrowLeft: onStage ? p.slower : undefined,
-    ArrowRight: onStage ? p.faster : undefined,
+    ArrowLeft: canMove ? () => p.move(-1) : undefined,
+    ArrowRight: canMove ? () => p.move(1) : undefined,
+    ArrowUp: onStage ? p.faster : undefined,
+    ArrowDown: onStage ? p.slower : undefined,
     m: onStage ? p.toggleMetronome : undefined,
     g: onStage ? p.toggleGuide : undefined,
     v: onStage ? () => setCamera((c) => !c) : undefined,
@@ -131,7 +138,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const loopStart = p.settings.startBar * perBar;
   const loopEnd = (p.settings.endBar + 1) * perBar;
   const firstCue = cueIndexAt(p.cues, loopStart);
-  const index = playing ? p.live.cue : firstCue;
+  const index = p.live.cue;
   const cue = p.cues[index];
   const following = p.cues[index + 1];
   const next = following && following.beat < loopEnd ? following : p.cues[firstCue];
@@ -146,9 +153,9 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         <RoundButton icon="close" label="Leave practice (Esc)" onClick={leave} />
         <div className="grow" style={{ paddingLeft: 8 }}><h3>{step?.title ?? 'Free play'}</h3><span className="small">{piece.kind === 'drill' ? 'Exercise' : piece.title}</span></div>
         <div className="tempo">
-          <button type="button" aria-label="Slower" title="Slower (←)" onClick={p.slower}>−</button>
+          <button type="button" aria-label="Slower" title="Slower (↓)" onClick={p.slower}>−</button>
           <div>{p.tempo}%<small>{Math.round((piece.bpm * p.tempo) / 100)} BPM</small></div>
-          <button type="button" aria-label="Faster" title="Faster (→)" onClick={p.faster}>+</button>
+          <button type="button" aria-label="Faster" title="Faster (↑)" onClick={p.faster}>+</button>
         </div>
         <RoundButton icon="metronome" label={`Metronome ${p.metronome ? 'on' : 'off'} (M)`} on={p.metronome} onClick={p.toggleMetronome} />
         {!p.listen && <RoundButton icon="mic" label={`Listening ${p.listening ? 'on' : 'off'}`} on={p.listening} onClick={p.toggleListening} />}
@@ -170,7 +177,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
             </div>
             <div style={{ textAlign: 'right' }}><span className="eyebrow">NEXT</span><div className="next">{next.label}</div></div>
           </div>
-          <div className="beats" aria-hidden="true">{Array.from({ length: perBar }, (_, i) => <i key={i} className={(countingIn ? i < p.live.countBeat : playing && i <= p.live.beatInBar) ? 'on' : undefined} />)}</div>
+          <div className="beats" aria-hidden="true">{Array.from({ length: perBar }, (_, i) => <i key={i} className={(countingIn ? i < p.live.countBeat : i <= p.live.beatInBar) ? 'on' : undefined} />)}</div>
           <div className="diagram">{cue.chord && <ChordDiagram name={cue.chord} width={180} />}</div>
           {piece.view === 'chords' && <div className="strings">{STRING_NAMES.map((n, i) => <span key={i} className={states?.[i]}>{n}{states?.[i] === 'ok' ? ' ✓' : states?.[i] === 'skip' ? ' –' : ''}</span>)}</div>}
         </div>
@@ -184,22 +191,19 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           </div>
         )}
         {(waiting || p.phase === 'loading') && (
-          <div className="overlay">
-            {p.phase === 'loading' ? <p role="status">Getting ready…</p> : (
-              <>
-                <p role="status" style={{ maxWidth: 560, color: p.error ? 'var(--red-soft)' : undefined }}>{p.error ?? (p.phase === 'paused' ? p.listen ? 'Picks up where you stopped.' : 'Picks up where you stopped, after two clicks.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}</p>
-                <div className="row">
-                  {p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button big kind="outline" onClick={p.finish}>Finish</Button>}
-                  <Button big icon="play" onClick={() => void p.start()}>{p.phase === 'paused' ? 'Resume' : p.listen ? 'Listen' : 'Start'}</Button>
-                </div>
-              </>
-            )}
+          <div className="prompt">
+            <p role="status" style={{ color: p.error ? 'var(--red-soft)' : undefined }}>
+              {p.phase === 'loading' ? 'Getting ready…' : p.error ?? (p.phase === 'paused' ? 'Stopped. Drag the score or the bar below to move.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}
+            </p>
+            {waiting && p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button kind="outline" onClick={p.finish}>Finish</Button>}
+            {waiting && <Button icon="play" onClick={() => void p.start()}>{p.phase === 'paused' ? 'Resume' : p.listen ? 'Listen' : 'Start'}</Button>}
           </div>
         )}
       </div>
 
-      <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={playing ? p.live.activeBeat : -1} loop={[loopStart, loopEnd]} />
-      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>tempo</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
+      <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
+      <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
+      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>↑</kbd><kbd>↓</kbd>tempo</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
     </main>
   );
 }

@@ -12,9 +12,10 @@ export function useShortcuts(keys: Record<string, (() => void) | undefined>) {
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Holding an arrow keeps moving; other keys act once.
+      if ((e.repeat && !e.key.startsWith('Arrow')) || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
-      if (target.matches('input:not([type=checkbox]), textarea, select')) return;
+      if (target.matches('input:not([type=checkbox], [type=range]), textarea, select')) return;
       const action = current.current[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!action) return;
       e.preventDefault();

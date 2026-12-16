@@ -36,7 +36,8 @@ const ENDLESS = 999;
 const RESUME_LEAD = 2;
 /** Delay between a string moving and its frame reaching the app, roughly. */
 const MIC_LATENCY = 0.15;
-const IDLE = { phase: 'idle' as 'idle' | 'countIn' | 'play' | 'done', countBeat: 0, beatInBar: 0, cue: 0, activeBeat: -1, bar: 0, lap: 0 };
+/** How long to wait after the last move before the music starts again. */
+const SEEK_SETTLE_MS = 350;
 
 /** Runs one practice session: transport, lap ratings, tempo ramp and coach. */
 export function usePractice(piece: Piece, step: Step | null, arrangement: string) {
@@ -62,7 +63,13 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const matcher = useMemo(() => new CueMatcher(cues, piece.capo), [cues, piece.capo]);
   const score = useRef<LapScore | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
-  const [live, setLive] = useState(IDLE);
+  /** What the screen shows for a song beat: the cue, the beat dots and the sounding note. */
+  const describe = useCallback((songBeat: number, phase: 'idle' | 'countIn' | 'play', countBeat = 0) => {
+    let activeBeat = -1;
+    if (phase !== 'countIn') for (const e of timeline.events) { if (e.beat <= songBeat + 1e-3) activeBeat = e.beat; else break; }
+    return { phase, countBeat, beatInBar: Math.floor(songBeat % timeline.beatsPerBar), cue: cueIndexAt(cues, songBeat), activeBeat };
+  }, [cues, timeline]);
+  const [live, setLive] = useState(() => describe(settings.startBar * timeline.beatsPerBar, 'idle'));
   const [laps, setLaps] = useState<LapLog[]>([]);
   const [pendingLap, setPendingLap] = useState<number | null>(null);
   const [review, setReview] = useState<LapReview | null>(null);
@@ -176,6 +183,54 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
   }, [engine]);
 
+  const startRef = useRef(start);
+  useEffect(() => {
+    startRef.current = start;
+  }, [start]);
+  const resumeTimer = useRef(0);
+  /** The song was playing when the player started to move along it. */
+  const wasPlaying = useRef(false);
+
+  /** Moves to a song beat inside the loop. The music waits until `release`. */
+  const seek = useCallback((songBeat: number) => {
+    window.clearTimeout(resumeTimer.current);
+    if (phase === 'playing' || phase === 'loading') {
+      wasPlaying.current = true;
+      pause();
+    }
+    const first = settings.startBar * timeline.beatsPerBar;
+    const last = (settings.endBar + 1) * timeline.beatsPerBar - 1;
+    const target = Math.max(first, Math.min(last, songBeat));
+    const snapped = Math.round(target);
+    pausedAt.current = snapped === first ? null : snapped;
+    beat.set(target);
+    setLive(describe(snapped, 'idle'));
+  }, [beat, describe, pause, phase, settings.endBar, settings.startBar, timeline.beatsPerBar]);
+
+  /** Ends a move: settles on the beat and plays on if the song was playing. */
+  const release = useCallback(() => {
+    window.clearTimeout(resumeTimer.current);
+    beat.set(pausedAt.current ?? settings.startBar * timeline.beatsPerBar);
+    if (!wasPlaying.current) return;
+    resumeTimer.current = window.setTimeout(() => {
+      wasPlaying.current = false;
+      void startRef.current();
+    }, SEEK_SETTLE_MS);
+  }, [beat, settings.startBar, timeline.beatsPerBar]);
+
+  /** Moves by some beats from the current position, for the keyboard. */
+  const moveBy = useCallback((beats: number) => {
+    seek(Math.floor(beat.get() + 1e-3) + beats);
+    release();
+  }, [beat, release, seek]);
+
+  /** A pause asked by the player also cancels a restart that is about to happen. */
+  const stopPlaying = useCallback(() => {
+    window.clearTimeout(resumeTimer.current);
+    wasPlaying.current = false;
+    pause();
+  }, [pause]);
+
   const openReview = useCallback(async (lap: LapLog, rating: Rating) => {
     engine.stop();
     setPhase('reviewing');
@@ -228,10 +283,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setSettings(next);
     setReview(null);
     setPendingLap(null);
-    setLive(IDLE);
-    beat.set(next.startBar * timeline.beatsPerBar);
+    const first = next.startBar * timeline.beatsPerBar;
+    setLive(describe(first, 'idle'));
+    beat.set(first);
     setPhase('idle');
-  }, [beat, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
+  }, [beat, describe, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
 
   useEffect(() => engine.setMix({ metronome, guide }), [engine, metronome, guide]);
 
@@ -250,20 +306,17 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       if (!at || at.phase === 'done') return;
       beat.set(at.beat);
       const inPlay = at.phase === 'play';
-      const musical = inPlay ? at.beat : settings.startBar * timeline.beatsPerBar;
-      const cue = cueIndexAt(cues, musical);
-      let activeBeat = -1;
-      if (inPlay) for (const e of timeline.events) { if (e.beat <= at.beat + 1e-3) activeBeat = e.beat; else break; }
-      const beatInBar = Math.floor(musical % timeline.beatsPerBar);
-      const nextKey = `${at.phase}|${at.countBeat}|${beatInBar}|${cue}|${activeBeat}|${at.lap}`;
+      // During clicks, show what comes first when the music starts.
+      const next = describe(inPlay ? at.beat : pausedAt.current ?? settings.startBar * timeline.beatsPerBar, at.phase, at.countBeat);
+      const nextKey = Object.values(next).join('|');
       if (nextKey === key) return;
       key = nextKey;
-      setLive({ phase: at.phase, countBeat: at.countBeat, beatInBar, cue, activeBeat, bar: Math.floor(musical / timeline.beatsPerBar), lap: at.lap });
+      setLive(next);
       if (inPlay) settleRating();
     };
     frame = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frame);
-  }, [phase, beat, cues, engine, settings.startBar, settleRating, timeline]);
+  }, [phase, beat, describe, engine, settings.startBar, settleRating, timeline]);
 
   // Compare each microphone frame with the cues that may be sounding.
   useEffect(() => {
@@ -307,6 +360,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     return () => document.removeEventListener('visibilitychange', onHide);
   }, [pause, suspendMic]);
 
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
+
   const saveRef = useRef(save);
   useEffect(() => {
     saveRef.current = save;
@@ -320,7 +375,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit,
     mic, check,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
-    start, pause, rate, finish, applySettings,
+    start, pause: stopPlaying, seek, release, move: moveBy, rate, finish, applySettings,
     toggleMetronome: () => setMetronome((m) => !m),
     toggleGuide: () => {
       if (!guide && listening && !headphones) stopListening();

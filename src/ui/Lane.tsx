@@ -23,8 +23,24 @@ const Strum = memo(function Strum({ e, active, top }: { e: TimelineEvent; active
   );
 });
 
-/** The score scrolls from right to left under a fixed playhead. */
-export function Lane({ timeline, view, beat, activeBeat, loop }: { timeline: Timeline; view: 'tab' | 'chords'; beat: Signal; activeBeat: number; loop: [number, number] }) {
+interface Props {
+  timeline: Timeline;
+  view: 'tab' | 'chords';
+  beat: Signal;
+  activeBeat: number;
+  loop: [number, number];
+  onSeek: (beat: number) => void;
+  onRelease: () => void;
+}
+
+/** The score scrolls from right to left under a fixed playhead. Drag it to move along the song. */
+export function Lane({ timeline, view, beat, activeBeat, loop, onSeek, onRelease }: Props) {
+  const drag = useRef<{ x: number; beat: number } | null>(null);
+  const endDrag = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    onRelease();
+  };
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => beat.subscribe((b) => {
     if (track.current) track.current.style.transform = `translate3d(${PLAYHEAD - b * PPB}px, 0, 0)`;
@@ -37,7 +53,16 @@ export function Lane({ timeline, view, beat, activeBeat, loop }: { timeline: Tim
   const y = STRING_NAMES.map((_, s) => 34 + (5 - s) * gap);
 
   return (
-    <div className="lane" style={{ height }}>
+    <div className="lane" style={{ height }}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, beat: beat.get() };
+      }}
+      onPointerMove={(e) => {
+        if (drag.current && Math.abs(e.clientX - drag.current.x) > 2) onSeek(drag.current.beat - (e.clientX - drag.current.x) / PPB);
+      }}
+      onPointerUp={endDrag} onPointerCancel={endDrag}>
       <div ref={track} className="track" style={{ width: timeline.totalBeats * PPB }}>
         <div className="loop" style={{ left: loop[0] * PPB, width: (loop[1] - loop[0]) * PPB }} />
         {tab && y.map((top) => <div key={top} className="wire" style={{ top }} />)}
