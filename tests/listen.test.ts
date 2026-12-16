@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { rms } from '../src/audio/pitch';
-import { renderPluck } from '../src/audio/pluck';
+import { renderCount, renderPluck } from '../src/audio/pluck';
 import { LOW_MIDI, NoteAnalyser } from '../src/listen/goertzel';
 import { LapScore, suggestRating } from '../src/listen/lapScore';
 import { CueMatcher, cueId } from '../src/listen/matcher';
@@ -92,7 +92,7 @@ test('a different Wonderwall chord is mostly rejected', () => {
   assert.ok(wrong / total < 0.1, `${wrong}/${total}`);
 });
 
-test('silence, noise and a metronome click never count as a chord', () => {
+test('silence, noise, the metronome and the count never count as a chord', () => {
   const next = random(3);
   const cues = buildCues(buildTimeline(wonderwall, 'simple'));
   const matcher = new CueMatcher(cues, 2);
@@ -103,6 +103,9 @@ test('silence, noise and a metronome click never count as a chord', () => {
     assert.equal(matcher.listen(noise, 22050, cue, rms(noise), 0.005).match, false);
     const click = silence.map((_, i) => (i > 500 && i < 1600 ? 0.5 * Math.sin((2 * Math.PI * 1600 * i) / 22050) * Math.exp(-(i - 500) / 245) : 0));
     assert.equal(matcher.listen(click, 22050, cue, rms(click), 0.005).match, false);
+    const count = silence.slice();
+    count.set(renderCount(22050), 500);
+    assert.equal(matcher.listen(count, 22050, cue, rms(count), 0.005).match, false);
   }
 });
 

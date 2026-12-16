@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { previewNotes } from '@/audio/engine';
+import { previewCount, previewNotes } from '@/audio/engine';
 import { Button } from './kit';
 import { SYMBOLS, type SymbolGroup } from './symbols';
 
@@ -7,6 +7,10 @@ import { SYMBOLS, type SymbolGroup } from './symbols';
 export function SymbolGuide({ groups }: { groups: SymbolGroup[] }) {
   const [id, setId] = useState(() => SYMBOLS.find((s) => s.group === groups[0])!.id);
   const current = SYMBOLS.find((s) => s.id === id)!;
+  const hear = () => {
+    if (current.sound === 'count') void previewCount();
+    else if (current.sound) void previewNotes(current.sound.midis, current.sound.gap);
+  };
   return (
     <div className="symbols">
       <div className="stack" style={{ gap: 18 }}>
@@ -26,7 +30,7 @@ export function SymbolGuide({ groups }: { groups: SymbolGroup[] }) {
         <span className="eyebrow accent">{current.group.toUpperCase()}</span>
         <h2>{current.name}</h2>
         <p>{current.text}</p>
-        {current.sound && <div><Button kind="outline" icon="play" onClick={() => void previewNotes(current.sound!.midis, current.sound!.gap)}>Hear it</Button></div>}
+        {current.sound && <div><Button kind="outline" icon="play" onClick={hear}>Hear it</Button></div>}
       </aside>
     </div>
   );

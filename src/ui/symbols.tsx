@@ -13,7 +13,7 @@ export interface SymbolInfo {
   text: string;
   drawing: ReactNode;
   /** Notes for the "Hear it" button, and the pause between them in seconds. */
-  sound?: { midis: number[]; gap?: number };
+  sound?: { midis: number[]; gap?: number } | 'count';
 }
 
 const EM = chordNotes('Em').map((n) => fretToMidi(n));
@@ -63,6 +63,8 @@ export const SYMBOLS: SymbolInfo[] = [
 
   { id: 'playhead', group: 'On the screen', name: 'White line', drawing: <Box><rect x={4} y={10} width={112} height={50} rx={8} fill="#24150e" /><Label x={84} y={40} size={17}>G</Label><line x1={48} x2={48} y1={6} y2={64} stroke="var(--text)" strokeWidth={2.4} /></Box>,
     text: 'Now. Play each sign when it reaches this line. You can drag the score to move along the song.' },
+  { id: 'count', group: 'On the screen', name: 'Number in a circle', drawing: <Box><circle cx={60} cy={35} r={27} fill="var(--bg)" stroke="var(--accent)" strokeWidth={3} /><Label x={60} y={44} size={26}>2</Label></Box>, sound: 'count',
+    text: 'Get ready. The score waits while you hear wooden taps, different from the metronome. Start when they end.' },
   { id: 'loop', group: 'On the screen', name: 'Orange edges', drawing: <Box><rect x={26} y={10} width={68} height={50} fill="#24150e" /><rect x={24} y={10} width={4} height={50} fill="var(--accent)" /><rect x={92} y={10} width={4} height={50} fill="var(--accent)" /><Label x={60} y={40} size={13} color="var(--text-3)">1 – 4</Label></Box>,
     text: 'Start and end of the loop. Small numbers count the bars.' },
   { id: 'beats', group: 'On the screen', name: 'Row of dots', drawing: <Box>{[0, 1, 2, 3].map((i) => <circle key={i} cx={27 + i * 22} cy={35} r={8} fill={i < 3 ? 'var(--accent)' : 'var(--raised-line)'} />)}</Box>,

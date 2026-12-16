@@ -1,7 +1,7 @@
 import { fretToMidi, midiToFreq } from '@/music/theory';
 import { leadClicks, leadStart, locate, locateWithLead, scheduleWindow, type Located, type LoopSpec } from '@/music/transport';
 import type { Timeline, TimelineEvent } from '@/music/types';
-import { renderClick, renderPluck } from './pluck';
+import { renderClick, renderCount, renderPluck } from './pluck';
 
 const LOOKAHEAD = 0.25;
 const TICK_MS = 40;
@@ -10,7 +10,9 @@ const STRUM_GAP = 0.014;
 let context: AudioContext | null = null;
 let master: GainNode | null = null;
 const plucks = new Map<number, AudioBuffer>();
-const clicks = new Map<boolean, AudioBuffer>();
+/** The metronome has two beeps, the count before playing its own sound. */
+type Click = 'beat' | 'accent' | 'count';
+const clicks = new Map<Click, AudioBuffer>();
 
 function audio() {
   if (!context || !master) {
@@ -38,11 +40,11 @@ function pluckBuffer(midi: number): AudioBuffer {
   return buffer;
 }
 
-function clickBuffer(accent: boolean): AudioBuffer {
-  let buffer = clicks.get(accent);
+function clickBuffer(kind: Click): AudioBuffer {
+  let buffer = clicks.get(kind);
   if (!buffer) {
-    buffer = toBuffer(renderClick(audio().ctx.sampleRate, accent));
-    clicks.set(accent, buffer);
+    buffer = toBuffer(kind === 'count' ? renderCount(audio().ctx.sampleRate) : renderClick(audio().ctx.sampleRate, kind === 'accent'));
+    clicks.set(kind, buffer);
   }
   return buffer;
 }
@@ -72,6 +74,13 @@ function playBuffer(buffer: AudioBuffer, when: number, level: number, length?: n
   source.start(when);
   if (length !== undefined) source.stop(when + length + 0.1);
   return source;
+}
+
+/** Plays the count before playing, for the legend. */
+export async function previewCount(): Promise<void> {
+  const { ctx } = audio();
+  await ctx.resume();
+  for (let i = 0; i < 4; i++) playBuffer(clickBuffer('count'), ctx.currentTime + 0.05 + i * 0.6, 1);
 }
 
 /** Plays a chord or a note once, outside the practice transport. */
@@ -178,11 +187,12 @@ export class PracticeEngine {
       // After a long stall, skip what is already in the past instead of piling it up.
       const from = Math.max(this.scheduledTo, now - 0.05);
       const at = (t: number) => Math.max(ctx.currentTime, this.anchorTime + ((t - this.anchorBeat) * 60) / o.bpm);
-      for (const t of leadClicks(from, to, o.fromBeat, o.lead)) this.track(playBuffer(clickBuffer(false), at(t), 0.7));
+      for (const t of leadClicks(from, to, o.fromBeat, o.lead)) this.track(playBuffer(clickBuffer('count'), at(t), 1));
       for (const item of scheduleWindow(Math.max(from, o.fromBeat), to, o.spec, o.timeline.events, o.timeline.beatsPerBar)) {
         const when = at(item.t);
         if (item.type === 'click') {
-          if (item.countIn || o.metronome) this.track(playBuffer(clickBuffer(item.accent), when, 0.7));
+          if (item.countIn) this.track(playBuffer(clickBuffer('count'), when, 1));
+          else if (o.metronome) this.track(playBuffer(clickBuffer(item.accent ? 'accent' : 'beat'), when, 0.7));
         } else if (o.guide) {
           this.playEvent(item.event, when, o);
         }

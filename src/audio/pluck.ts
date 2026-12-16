@@ -72,3 +72,25 @@ export function renderClick(sampleRate: number, accent: boolean): Float32Array<A
   }
   return out;
 }
+
+/**
+ * The count before playing: two sticks tapped together. Dry and noisy, so it
+ * cannot be taken for the metronome, which beeps. Its pitch is above the notes
+ * the app listens for, so it is never mistaken for a chord either.
+ */
+export function renderCount(sampleRate: number): Float32Array<ArrayBuffer> {
+  const out = new Float32Array(Math.floor(sampleRate * 0.1));
+  const rand = random(7);
+  let smooth = 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / sampleRate;
+    const noise = rand() * 2 - 1;
+    smooth += 0.35 * (noise - smooth);
+    const crack = (noise - smooth) * Math.exp(-t * 260);
+    const wood = Math.sin(2 * Math.PI * 830 * t) * Math.exp(-t * 110) + 0.5 * Math.sin(2 * Math.PI * 2210 * t) * Math.exp(-t * 150);
+    out[i] = 0.6 * crack + 0.45 * wood;
+  }
+  const fade = Math.floor(sampleRate * 0.01);
+  for (let i = 0; i < fade; i++) out[out.length - 1 - i] *= i / fade;
+  return out;
+}
