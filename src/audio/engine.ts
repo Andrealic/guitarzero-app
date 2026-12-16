@@ -1,5 +1,5 @@
 import { fretToMidi, midiToFreq } from '@/music/theory';
-import { leadClicks, locate, locateWithLead, scheduleWindow, type Located, type LoopSpec } from '@/music/transport';
+import { leadClicks, leadStart, locate, locateWithLead, scheduleWindow, type Located, type LoopSpec } from '@/music/transport';
 import type { Timeline, TimelineEvent } from '@/music/types';
 import { renderClick, renderPluck } from './pluck';
 
@@ -121,9 +121,10 @@ export class PracticeEngine {
     if (run !== this.run) return false;
     this.options = options;
     this.lap = locate(options.fromBeat, options.spec).lap;
-    this.anchorBeat = options.fromBeat - options.lead;
+    this.anchorBeat = leadStart(options.fromBeat, options.lead);
     this.anchorTime = ctx.currentTime + 0.2;
     this.scheduledTo = this.anchorBeat;
+    this.playHeldEvent(options);
     this.timer = setInterval(() => this.tick(), TICK_MS);
     this.tick();
     return true;
@@ -195,6 +196,14 @@ export class PracticeEngine {
       this.stop();
       o.onDone();
     }
+  }
+
+  /** Starting in the middle of a long note: sound what is left of it, instead of silence. */
+  private playHeldEvent(o: PlayOptions) {
+    const at = locate(o.fromBeat, o.spec);
+    if (!o.guide || at.phase !== 'play') return;
+    const held = o.timeline.events.find((e) => e.beat < at.beat - 1e-6 && e.beat + e.dur >= at.beat + 0.5);
+    if (held) this.playEvent({ ...held, dur: held.beat + held.dur - at.beat }, this.anchorTime + ((o.fromBeat - this.anchorBeat) * 60) / o.bpm, o);
   }
 
   private playEvent(event: TimelineEvent, when: number, o: PlayOptions) {

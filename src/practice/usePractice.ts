@@ -178,8 +178,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const pause = useCallback(() => {
     pauses.current++;
     const at = engine.position();
-    // Stopping during a lead-in keeps the point it was leading to.
-    if (at?.phase === 'play') pausedAt.current = Math.floor(at.beat + 1e-3);
+    // Stopping during the clicks keeps the point they were leading to.
+    if (at?.phase === 'play') pausedAt.current = at.beat;
     engine.stop();
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
   }, [engine]);

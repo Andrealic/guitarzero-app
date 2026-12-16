@@ -9,7 +9,7 @@ import { buildCues, cueIndexAt } from '../src/music/cues';
 import { baseFret, CHORDS } from '../src/music/chords';
 import { speedLabel } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
-import { lapLength, leadClicks, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
+import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
 import { dayKey, nextTempo, shiftDay, starsFor, streak, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
@@ -174,9 +174,15 @@ test('playback picks up at the exact beat, after a short lead-in', () => {
   const spec = loopFromBars(t, 4, 7, 4, 3);
   const start = transportBeat(spec, 1, 25);
   assert.deepEqual(locate(start, spec), { phase: 'play', lap: 1, beat: 25, countBeat: 0 });
-  assert.deepEqual(locateWithLead(start - 2, spec, start, 2), { phase: 'countIn', lap: 1, beat: 23, countBeat: 1 });
+  assert.deepEqual(locateWithLead(start - 2, spec, start, 2), { phase: 'countIn', lap: 1, beat: 25, countBeat: 1 });
   assert.equal(locateWithLead(start - 0.5, spec, start, 2).countBeat, 2);
   assert.deepEqual(locateWithLead(start + 1, spec, start, 2), locate(start + 1, spec));
   assert.deepEqual(leadClicks(0, 100, start, 2), [start - 2, start - 1]);
   assert.equal(locate(transportBeat(spec, 1, null), spec).phase, 'countIn');
+  // The position waits at the loop start during the count-in of every lap.
+  assert.deepEqual([0, 1.5, 3.9].map((t) => locate(t, spec).beat), [16, 16, 16]);
+  // Stopped between two beats: same point, clicks on the beats before it.
+  const between = transportBeat(spec, 0, 25.7);
+  assert.deepEqual(leadClicks(0, 100, between, 2), [Math.floor(between) - 1, Math.floor(between)]);
+  assert.ok(Math.abs(locateWithLead(leadStart(between, 2), spec, between, 2).beat - 25.7) < 1e-6);
 });

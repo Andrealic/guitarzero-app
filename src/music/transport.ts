@@ -39,10 +39,10 @@ export function locate(t: number, spec: LoopSpec): Located {
   const lap = Math.floor(clamped / len + EPS);
   if (lap >= spec.laps) return { phase: 'done', lap: spec.laps, beat: spec.endBeat, countBeat: 0 };
   const inner = Math.max(0, clamped - lap * len);
-  const beat = spec.startBeat + inner - spec.countIn;
+  // The position waits at the start of the loop while the count-in runs.
   return inner < spec.countIn - EPS
-    ? { phase: 'countIn', lap, beat, countBeat: Math.floor(inner + EPS) + 1 }
-    : { phase: 'play', lap, beat, countBeat: 0 };
+    ? { phase: 'countIn', lap, beat: spec.startBeat, countBeat: Math.floor(inner + EPS) + 1 }
+    : { phase: 'play', lap, beat: spec.startBeat + inner - spec.countIn, countBeat: 0 };
 }
 
 /** Everything that must sound in the transport window [from, to). */
@@ -70,14 +70,21 @@ export function scheduleWindow(from: number, to: number, spec: LoopSpec, events:
   return out.sort((a, b) => a.t - b.t);
 }
 
-/** Clicks before playback picks up in the middle of a lap, so the player can get ready. */
+/**
+ * Where the clicks begin when playback picks up in the middle of a lap. They
+ * fall on whole beats even if the song stopped between two of them, so the
+ * count is already in time with the music that follows.
+ */
+export const leadStart = (start: number, lead: number): number => (lead === 0 ? start : Math.ceil(start - EPS) - lead);
+
 export function leadClicks(from: number, to: number, start: number, lead: number): number[] {
-  return Array.from({ length: lead }, (_, i) => start - lead + i).filter((t) => t >= from - EPS && t < to - EPS);
+  const first = leadStart(start, lead);
+  return Array.from({ length: lead }, (_, i) => first + i).filter((t) => t >= from - EPS && t < to - EPS);
 }
 
-/** Like `locate`, but before `start` it reports the lead-in to the point where playback picks up. */
+/** Like `locate`, but during the clicks before `start` the position waits there. */
 export function locateWithLead(t: number, spec: LoopSpec, start: number, lead: number): Located {
   if (t >= start - EPS || lead === 0) return locate(Math.max(t, start), spec);
-  const target = locate(start, spec);
-  return { phase: 'countIn', lap: target.lap, beat: target.beat - (start - t), countBeat: Math.max(1, Math.floor(t - (start - lead) + EPS) + 1) };
+  const { lap, beat } = locate(start, spec);
+  return { phase: 'countIn', lap, beat, countBeat: Math.max(1, Math.floor(t - leadStart(start, lead) + EPS) + 1) };
 }
