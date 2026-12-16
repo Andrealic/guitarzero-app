@@ -6,7 +6,7 @@ const PATHS = {
   book: 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z',
   metronome: 'M8 3h8l4 18H4zM12 15l5-8', loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
   send: 'M5 12h14M13 6l6 6-6 6', camera: 'M3 7h12v10H3zM15 11l6-3v8l-6-3', sound: 'M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6',
-  pause: 'M9 5v14M15 5v14', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', alert: 'M12 7v6M12 17v.01', search: 'M16 16l5 5', setup: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5', headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z', phone: 'M8 3h8v18H8zM11 18h2',
+  pause: 'M9 5v14M15 5v14', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', alert: 'M12 7v6M12 17v.01', search: 'M16 16l5 5', help: 'M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.1-1.5 2.3M12 18.5v.01', setup: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5', headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z', phone: 'M8 3h8v18H8zM11 18h2',
 } as const;
 const FILLED = {
   heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', play: 'M8 5l12 7-12 7z',

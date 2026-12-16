@@ -17,6 +17,12 @@ npm start
 
 Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if you want to see your hands.
 
+## Read the score
+
+The **Guide** page explains every symbol and key. While you practise, press **H** for the legend: click a sign to see what it means and hear it.
+
+The keys you need most: **Space** plays and stops, **←** and **→** move along the song, **B** goes back one bar, **↑** and **↓** change speed.
+
 ## Use your iPhone as camera and microphone
 
 macOS does this by itself with Continuity Camera. There is nothing to install.

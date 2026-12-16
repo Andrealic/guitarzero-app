@@ -75,12 +75,12 @@ function playBuffer(buffer: AudioBuffer, when: number, level: number, length?: n
 }
 
 /** Plays a chord or a note once, outside the practice transport. */
-export async function previewNotes(midis: number[]): Promise<void> {
+export async function previewNotes(midis: number[], gap = 0.03): Promise<void> {
   const { ctx } = audio();
   const buffers = midis.map(pluckBuffer);
   await ctx.resume();
   const at = ctx.currentTime + 0.05;
-  buffers.forEach((b, i) => playBuffer(b, at + i * 0.03, 0.6, 2));
+  buffers.forEach((b, i) => playBuffer(b, at + i * gap, 0.6, 2));
 }
 
 export interface PlayOptions {

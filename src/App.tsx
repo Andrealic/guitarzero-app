@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { useRoute } from './router';
 import { Course } from './screens/Course';
+import { Guide } from './screens/Guide';
 import { Home } from './screens/Home';
 import { Lesson } from './screens/Lesson';
 import { Progress } from './screens/Progress';
@@ -14,7 +15,7 @@ import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
 import { Icon, Pick, type IconName } from './ui/Icon';
 
-const NAV: [string, string, IconName][] = [['home', 'Home', 'home'], ['songs', 'Songs', 'songs'], ['course', 'Course', 'course'], ['tuner', 'Tuner', 'tuner'], ['progress', 'Progress', 'progress'], ['setup', 'Camera & mic', 'setup']];
+const NAV: [string, string, IconName][] = [['home', 'Home', 'home'], ['songs', 'Songs', 'songs'], ['course', 'Course', 'course'], ['tuner', 'Tuner', 'tuner'], ['progress', 'Progress', 'progress'], ['guide', 'Guide', 'help'], ['setup', 'Camera & mic', 'setup']];
 /** Screens without their own menu entry light up the one they belong to. */
 const PARENT: Record<string, string> = { song: 'songs', shapes: 'songs', lesson: 'course' };
 
@@ -27,6 +28,7 @@ function screen([name, a, b]: string[]) {
     case 'lesson': return <Lesson unitId={a} lessonId={b} />;
     case 'tuner': return <Tuner />;
     case 'progress': return <Progress />;
+    case 'guide': return <Guide />;
     case 'setup': return <Setup />;
     default: return <Home />;
   }

@@ -15,6 +15,8 @@ import { Fretboard } from '@/ui/Fretboard';
 import { Icon } from '@/ui/Icon';
 import { Button, RoundButton, Stars } from '@/ui/kit';
 import { Lane } from '@/ui/Lane';
+import { groupsFor } from '@/ui/symbols';
+import { SymbolGuide } from '@/ui/SymbolGuide';
 import { Missing } from '@/screens/Missing';
 import { LoopPanel } from './LoopPanel';
 import { MicCheckPanel } from './MicCheckPanel';
@@ -65,6 +67,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const p = usePractice(piece, step, arrangement);
   const [camera, setCamera] = useState(false);
   const [showLoop, setShowLoop] = useState(false);
+  const [showLegend, setShowLegend] = useState(false);
 
   const leave = () => go(piece.kind === 'drill' ? 'course' : `song/${piece.id}`);
   const perBar = p.timeline.beatsPerBar;
@@ -87,13 +90,18 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     p.pause();
     setShowLoop(true);
   };
+  const openLegend = () => {
+    p.pause();
+    setShowLegend(true);
+  };
   const nextLap = () => (p.lastLapDone ? p.finish() : void p.start());
-  const onStage = !showLoop && !reviewing && !finished && !p.check;
+  const onStage = !showLoop && !showLegend && !reviewing && !finished && !p.check;
   // Between laps the next step is the rating, not the position.
   const canMove = onStage && p.phase !== 'rate';
   useShortcuts({
-    Escape: showLoop ? () => setShowLoop(false) : leave,
-    ' ': showLoop || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
+    Escape: showLegend ? () => setShowLegend(false) : showLoop ? () => setShowLoop(false) : leave,
+    h: showLegend ? () => setShowLegend(false) : onStage && p.phase !== 'rate' ? openLegend : undefined,
+    ' ': showLoop || showLegend || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
     ArrowLeft: canMove ? () => p.move(-1) : undefined,
     ArrowRight: canMove ? () => p.move(1) : undefined,
     b: canMove ? p.previousBar : undefined,
@@ -108,6 +116,16 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   });
 
   if (showLoop) return <main className="practice"><LoopPanel piece={piece} timeline={p.timeline} settings={p.settings} target={p.target} onClose={() => setShowLoop(false)} onApply={(s) => { p.applySettings(s); setShowLoop(false); }} /></main>;
+  if (showLegend) {
+    return (
+      <main className="practice">
+        <div className="card" style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: 26, gap: 20 }}>
+          <div className="row between"><div><h1>Legend</h1><p>Click a sign to see what it means.</p></div><Button onClick={() => setShowLegend(false)}>Back to practice</Button></div>
+          <SymbolGuide groups={groupsFor(piece.view)} />
+        </div>
+      </main>
+    );
+  }
   if (p.check) return <main className="practice"><MicCheckPanel check={p.check} onRetry={p.retryCheck} onContinue={p.closeCheck} onOff={p.playWithoutMic} /></main>;
 
   if (reviewing) {
@@ -161,6 +179,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         {!p.listen && <RoundButton icon="mic" label={`Listening ${p.listening ? 'on' : 'off'}`} on={p.listening} onClick={p.toggleListening} />}
         <RoundButton icon="sound" label={`Guide guitar ${p.guide ? 'on' : 'off'} (G)`} on={p.guide} onClick={p.toggleGuide} />
         <RoundButton icon="camera" label={`Camera ${camera ? 'on' : 'off'} (V)`} on={camera} onClick={() => setCamera(!camera)} />
+        {p.phase !== 'rate' && <RoundButton icon="help" label="Legend (H)" onClick={openLegend} />}
         <button type="button" className="loop-button" aria-label={`Loop settings. ${lapText}`} onClick={openLoop}><Icon name="loop" size={17} />{lapText}</button>
         {playing && <RoundButton icon="pause" label="Pause (Space)" solid onClick={p.pause} />}
       </div>
@@ -204,7 +223,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
 
       <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
-      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>B</kbd>previous bar</span><span><kbd>↑</kbd><kbd>↓</kbd>speed</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
+      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>B</kbd>previous bar</span><span><kbd>↑</kbd><kbd>↓</kbd>speed</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>H</kbd>legend</span><span><kbd>Esc</kbd>leave</span></div>
     </main>
   );
 }

@@ -26,7 +26,7 @@ export function Shapes({ pieceId, stepId }: { pieceId: string; stepId: string })
       <div className="stack tight"><span className="eyebrow accent">{piece.title.toUpperCase()}</span><h1>{step.title}</h1>{piece.capo > 0 && <p>Capo on fret {piece.capo}</p>}</div>
       <div className="row wrap" style={{ gap: 8 }}>{step.shapes.map((c, i) => <Chip key={c} on={i === index} onClick={() => setIndex(i)}>{c}</Chip>)}</div>
       <div className="columns">
-        <div className="card" style={{ alignItems: 'center', padding: 28 }}><ChordDiagram name={name} width={290} /><span className="small">1 index · 2 middle · 3 ring · 4 little finger</span></div>
+        <div className="card" style={{ alignItems: 'center', padding: 28 }}><ChordDiagram name={name} width={290} /><span className="small">1 index · 2 middle · 3 ring · 4 little finger<br />○ open string · × do not play · <a href="#/guide">all symbols</a></span></div>
         <div className="stack" style={{ gap: 20 }}>
           <h1 className="accent" style={{ fontSize: 72 }}>{name}</h1>
           {CHORDS[name].tip && <p style={{ fontSize: 17 }}>{CHORDS[name].tip}</p>}
