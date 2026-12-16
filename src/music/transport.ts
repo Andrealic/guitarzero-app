@@ -27,13 +27,10 @@ export function loopFromBars(t: Timeline, startBar: number, endBar: number, coun
   return { startBeat: startBar * t.beatsPerBar, endBeat: (endBar + 1) * t.beatsPerBar, countIn, laps };
 }
 
-/**
- * Where to restart after a pause: one bar before the bar that was playing, so
- * the player has a lead-in. In the first bar that lead-in is the count-in.
- */
-export function resumeBeat(spec: LoopSpec, lap: number, songBeat: number): number {
-  const barsIn = Math.max(0, Math.floor((songBeat - spec.startBeat) / spec.countIn + EPS));
-  return lap * lapLength(spec) + barsIn * spec.countIn;
+/** Transport beat of a song beat inside a lap. Null = the count-in of that lap. */
+export function transportBeat(spec: LoopSpec, lap: number, songBeat: number | null): number {
+  const lapStart = lap * lapLength(spec);
+  return songBeat === null ? lapStart : lapStart + spec.countIn + songBeat - spec.startBeat;
 }
 
 export function locate(t: number, spec: LoopSpec): Located {
@@ -71,4 +68,16 @@ export function scheduleWindow(from: number, to: number, spec: LoopSpec, events:
     }
   }
   return out.sort((a, b) => a.t - b.t);
+}
+
+/** Clicks before playback picks up in the middle of a lap, so the player can get ready. */
+export function leadClicks(from: number, to: number, start: number, lead: number): number[] {
+  return Array.from({ length: lead }, (_, i) => start - lead + i).filter((t) => t >= from - EPS && t < to - EPS);
+}
+
+/** Like `locate`, but before `start` it reports the lead-in to the point where playback picks up. */
+export function locateWithLead(t: number, spec: LoopSpec, start: number, lead: number): Located {
+  if (t >= start - EPS || lead === 0) return locate(Math.max(t, start), spec);
+  const target = locate(start, spec);
+  return { phase: 'countIn', lap: target.lap, beat: target.beat - (start - t), countBeat: Math.max(1, Math.floor(t - (start - lead) + EPS) + 1) };
 }

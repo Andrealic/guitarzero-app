@@ -1,5 +1,5 @@
 import { fretToMidi, midiToFreq } from '@/music/theory';
-import { locate, scheduleWindow, type Located, type LoopSpec } from '@/music/transport';
+import { leadClicks, locate, locateWithLead, scheduleWindow, type Located, type LoopSpec } from '@/music/transport';
 import type { Timeline, TimelineEvent } from '@/music/types';
 import { renderClick, renderPluck } from './pluck';
 
@@ -90,8 +90,10 @@ export interface PlayOptions {
   bpm: number;
   metronome: boolean;
   guide: boolean;
-  /** Transport beat to start from. See `resumeBeat`. */
+  /** Transport beat to start from. See `transportBeat`. */
   fromBeat: number;
+  /** Clicks before that point. */
+  lead: number;
   onLap: (lap: number) => void;
   onDone: () => void;
 }
@@ -119,7 +121,7 @@ export class PracticeEngine {
     if (run !== this.run) return false;
     this.options = options;
     this.lap = locate(options.fromBeat, options.spec).lap;
-    this.anchorBeat = options.fromBeat;
+    this.anchorBeat = options.fromBeat - options.lead;
     this.anchorTime = ctx.currentTime + 0.2;
     this.scheduledTo = this.anchorBeat;
     this.timer = setInterval(() => this.tick(), TICK_MS);
@@ -148,7 +150,7 @@ export class PracticeEngine {
   }
 
   position(): Located | null {
-    return this.options && this.playing ? locate(this.transport(), this.options.spec) : null;
+    return this.options && this.playing ? locateWithLead(this.transport(), this.options.spec, this.options.fromBeat, this.options.lead) : null;
   }
 
   setBpm(bpm: number) {
@@ -174,8 +176,10 @@ export class PracticeEngine {
     if (to > this.scheduledTo) {
       // After a long stall, skip what is already in the past instead of piling it up.
       const from = Math.max(this.scheduledTo, now - 0.05);
-      for (const item of scheduleWindow(from, to, o.spec, o.timeline.events, o.timeline.beatsPerBar)) {
-        const when = Math.max(ctx.currentTime, this.anchorTime + ((item.t - this.anchorBeat) * 60) / o.bpm);
+      const at = (t: number) => Math.max(ctx.currentTime, this.anchorTime + ((t - this.anchorBeat) * 60) / o.bpm);
+      for (const t of leadClicks(from, to, o.fromBeat, o.lead)) this.track(playBuffer(clickBuffer(false), at(t), 0.7));
+      for (const item of scheduleWindow(Math.max(from, o.fromBeat), to, o.spec, o.timeline.events, o.timeline.beatsPerBar)) {
+        const when = at(item.t);
         if (item.type === 'click') {
           if (item.countIn || o.metronome) this.track(playBuffer(clickBuffer(item.accent), when, 0.7));
         } else if (o.guide) {
@@ -185,7 +189,7 @@ export class PracticeEngine {
       this.scheduledTo = to;
     }
 
-    const lap = locate(now, o.spec).lap;
+    const lap = locate(Math.max(now, o.fromBeat), o.spec).lap;
     while (this.playing && this.lap < lap) o.onLap(this.lap++);
     if (this.playing && this.lap >= o.spec.laps) {
       this.stop();

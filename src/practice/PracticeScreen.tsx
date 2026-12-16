@@ -87,7 +87,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const onStage = !showLoop && !reviewing && !finished && !p.check;
   useShortcuts({
     Escape: showLoop ? () => setShowLoop(false) : leave,
-    ' ': showLoop || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing ? p.pause : waiting ? () => void p.start() : undefined,
+    ' ': showLoop || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
     ArrowLeft: onStage ? p.slower : undefined,
     ArrowRight: onStage ? p.faster : undefined,
     m: onStage ? p.toggleMetronome : undefined,
@@ -187,7 +187,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           <div className="overlay">
             {p.phase === 'loading' ? <p role="status">Getting ready…</p> : (
               <>
-                <p role="status" style={{ maxWidth: 560, color: p.error ? 'var(--red-soft)' : undefined }}>{p.error ?? (p.phase === 'paused' ? 'Picks up one bar before you stopped.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}</p>
+                <p role="status" style={{ maxWidth: 560, color: p.error ? 'var(--red-soft)' : undefined }}>{p.error ?? (p.phase === 'paused' ? p.listen ? 'Picks up where you stopped.' : 'Picks up where you stopped, after two clicks.' : p.listen ? 'Just listen. Follow the score with your eyes.' : `${piece.capo ? `Capo on fret ${piece.capo}. ` : ''}One bar of count-in, then you play.`)}</p>
                 <div className="row">
                   {p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button big kind="outline" onClick={p.finish}>Finish</Button>}
                   <Button big icon="play" onClick={() => void p.start()}>{p.phase === 'paused' ? 'Resume' : p.listen ? 'Listen' : 'Start'}</Button>

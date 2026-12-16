@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Keyboard shortcuts for a screen. Typing in a field is left alone, and so is a
- * button reached with Tab: there, Space and Enter press that button.
+ * Keyboard shortcuts for a screen. Typing in a field is left alone. A shortcut
+ * wins over the focused button: after clicking the metronome, Space must still
+ * stop the song. Enter always presses the focused button.
  */
 export function useShortcuts(keys: Record<string, (() => void) | undefined>) {
   const current = useRef(keys);
@@ -14,7 +15,6 @@ export function useShortcuts(keys: Record<string, (() => void) | undefined>) {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
       if (target.matches('input:not([type=checkbox]), textarea, select')) return;
-      if ((e.key === ' ' || e.key === 'Enter') && target.matches('button:focus-visible, a:focus-visible, input:focus-visible')) return;
       const action = current.current[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!action) return;
       e.preventDefault();

@@ -8,7 +8,7 @@ import { COURSE } from '../src/music/course';
 import { buildCues, cueIndexAt } from '../src/music/cues';
 import { baseFret, CHORDS } from '../src/music/chords';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
-import { lapLength, locate, loopFromBars, resumeBeat, scheduleWindow } from '../src/music/transport';
+import { lapLength, leadClicks, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
 import { dayKey, nextTempo, shiftDay, starsFor, streak, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
@@ -160,10 +160,14 @@ test('chord cues list every string of the chord, even when the change lands on a
   }
 });
 
-test('resuming goes back one bar, or to the count-in from the first bar', () => {
+test('playback picks up at the exact beat, after a short lead-in', () => {
   const t = buildTimeline(smoke, 'single');
   const spec = loopFromBars(t, 4, 7, 4, 3);
-  assert.deepEqual(locate(resumeBeat(spec, 1, 16 + 9.5), spec), { phase: 'play', lap: 1, beat: 20, countBeat: 0 });
-  assert.equal(locate(resumeBeat(spec, 1, 17), spec).phase, 'countIn');
-  assert.equal(resumeBeat(spec, 0, 16), 0);
+  const start = transportBeat(spec, 1, 25);
+  assert.deepEqual(locate(start, spec), { phase: 'play', lap: 1, beat: 25, countBeat: 0 });
+  assert.deepEqual(locateWithLead(start - 2, spec, start, 2), { phase: 'countIn', lap: 1, beat: 23, countBeat: 1 });
+  assert.equal(locateWithLead(start - 0.5, spec, start, 2).countBeat, 2);
+  assert.deepEqual(locateWithLead(start + 1, spec, start, 2), locate(start + 1, spec));
+  assert.deepEqual(leadClicks(0, 100, start, 2), [start - 2, start - 1]);
+  assert.equal(locate(transportBeat(spec, 1, null), spec).phase, 'countIn');
 });

@@ -6,7 +6,7 @@ import { CueMatcher } from '@/listen/matcher';
 import { HOP_SECONDS, useListener } from '@/listen/useListener';
 import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
-import { loopFromBars, resumeBeat } from '@/music/transport';
+import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
 import { clampTempo, dayKey, nextTempo, starsFor, TEMPO_STEP, type Rating } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
@@ -32,6 +32,8 @@ export interface LapLog {
 }
 
 const ENDLESS = 999;
+/** Clicks before the music picks up again after a pause. */
+const RESUME_LEAD = 2;
 /** Delay between a string moving and its frame reaching the app, roughly. */
 const MIC_LATENCY = 0.15;
 const IDLE = { phase: 'idle' as 'idle' | 'countIn' | 'play' | 'done', countBeat: 0, beatInBar: 0, cue: 0, activeBeat: -1, bar: 0, lap: 0 };
@@ -72,8 +74,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const lapsRef = useRef<LapLog[]>([]);
   const seconds = useRef(0);
   const saved = useRef(false);
-  /** Song beat where the player paused, if any. */
+  /** Song beat to pick up from. Null = start of the lap, with its count-in. */
   const pausedAt = useRef<number | null>(null);
+  /** Goes up on every pause, so a start still waiting for the microphone gives up. */
+  const pauses = useRef(0);
 
   const updateLaps = useCallback((next: LapLog[]) => {
     lapsRef.current = next;
@@ -115,8 +119,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     score.current = withMic ? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
     try {
       const started = await engine.start({
-        timeline, spec, capo: piece.capo, bpm: (piece.bpm * tempoRef.current) / 100, metronome, guide, fromBeat: resumeBeat(spec, lapsRef.current.length, pausedAt.current ?? spec.startBeat),
+        timeline, spec, capo: piece.capo, bpm: (piece.bpm * tempoRef.current) / 100, metronome, guide,
+        fromBeat: transportBeat(spec, lapsRef.current.length, pausedAt.current), lead: pausedAt.current === null || listen ? 0 : RESUME_LEAD,
         onLap: (lap) => {
+          pausedAt.current = null;
           updateLaps([...lapsRef.current, { lap, tempo: tempoRef.current, rating: null, heard: score.current?.finish() ?? null }]);
           if (listen) return;
           setPendingLap(lap);
@@ -127,10 +133,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
         },
         onDone: finish,
       });
-      if (started) {
-        pausedAt.current = null;
-        setPhase('playing');
-      }
+      if (started) setPhase('playing');
     } catch (e) {
       console.warn('Playback failed', e);
       setError('Sound could not start. Reload the page and try again.');
@@ -142,7 +145,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const start = useCallback(async () => {
     if (!listening) return play(false);
     setPhase('loading');
-    if (!(await openMic())) {
+    const asked = pauses.current;
+    const ready = await openMic();
+    if (asked !== pauses.current) return;
+    if (!ready) {
       setPhase('idle');
       setListening(false);
       setGuide(true);
@@ -162,8 +168,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   }, [closeMic]);
 
   const pause = useCallback(() => {
+    pauses.current++;
     const at = engine.position();
-    if (at) pausedAt.current = at.phase === 'play' ? at.beat : null;
+    // Stopping during a lead-in keeps the point it was leading to.
+    if (at?.phase === 'play') pausedAt.current = Math.floor(at.beat + 1e-3);
     engine.stop();
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
   }, [engine]);
