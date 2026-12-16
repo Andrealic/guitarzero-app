@@ -1,0 +1,141 @@
+{
+  "id": "smoke-on-the-water",
+  "title": "Smoke on the Water",
+  "artist": "Deep Purple",
+  "summary": "Riff in G minor · 4/4 · no capo",
+  "level": "Beginner",
+  "view": "tab",
+  "bpm": 112,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": ["#7DB2FF", "#1C2A4F"],
+  "arrangements": [{"id": "single", "label": "One string"}, {"id": "full", "label": "Two strings and power chords"}],
+  "sections": [
+    {
+      "id": "riff",
+      "name": "Riff",
+      "bars": {
+        "single": [
+          {"notes": [[0, 1, "G0"], [1, 1, "G3"], [2, 1.5, "G5"], [3.5, 1, "G0"]]},
+          {"notes": [[0.5, 1, "G3"], [1.5, 0.5, "G6"], [2, 2, "G5"]]},
+          {"notes": [[0, 1, "G0"], [1, 1, "G3"], [2, 1.5, "G5"], [3.5, 1, "G3"]]},
+          {"notes": [[0.5, 3, "G0"]]}
+        ],
+        "full": [
+          {"notes": [[0, 1, "D0 G0"], [1, 1, "D3 G3"], [2, 1.5, "D5 G5"], [3.5, 1, "D0 G0"]]},
+          {"notes": [[0.5, 1, "D3 G3"], [1.5, 0.5, "D6 G6"], [2, 2, "D5 G5"]]},
+          {"notes": [[0, 1, "D0 G0"], [1, 1, "D3 G3"], [2, 1.5, "D5 G5"], [3.5, 1, "D3 G3"]]},
+          {"notes": [[0.5, 3, "D0 G0"]]}
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": "Verse",
+      "bars": {
+        "single": [
+          {"pulse": "G5", "notes": "E3", "every": 1},
+          {"pulse": "G5", "notes": "E3", "every": 1},
+          {"pulse": "F5", "notes": "E1", "every": 1},
+          {"pulse": "G5", "notes": "E3", "every": 1}
+        ],
+        "full": [{"pulse": "G5", "every": 0.5}, {"pulse": "G5", "every": 0.5}, {"pulse": "F5", "every": 0.5}, {"pulse": "G5", "every": 0.5}]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "bars": {
+        "single": [
+          {"pulse": "C5", "notes": "A3", "every": 1},
+          {"pulse": "Ab5", "notes": "E4", "every": 1},
+          {"pulse": "G5", "notes": "E3", "every": 1},
+          {"pulse": "G5", "notes": "E3", "every": 1}
+        ],
+        "full": [{"pulse": "C5", "every": 0.5}, {"pulse": "Ab5", "every": 0.5}, {"pulse": "G5", "every": 0.5}, {"pulse": "G5", "every": 0.5}]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": "Listen to the riff",
+      "subtitle": "Four bars, then they repeat",
+      "arrangement": "single",
+      "sections": ["riff"],
+      "tempo": [100, 100]
+    },
+    {
+      "id": "riff-slow",
+      "kind": "loop",
+      "title": "Riff on one string",
+      "subtitle": "G string only · frets 0, 3, 5, 6",
+      "arrangement": "single",
+      "sections": ["riff"],
+      "tempo": [60, 80]
+    },
+    {
+      "id": "riff-tempo",
+      "kind": "loop",
+      "title": "One string, up to speed",
+      "subtitle": "The same notes at the original tempo",
+      "arrangement": "single",
+      "sections": ["riff"],
+      "tempo": [80, 100]
+    },
+    {
+      "id": "riff-double",
+      "kind": "loop",
+      "title": "Riff on two strings",
+      "subtitle": "D and G strings together",
+      "arrangement": "full",
+      "sections": ["riff"],
+      "tempo": [60, 100]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": "Power chords",
+      "subtitle": "G5, F5, C5, Ab5",
+      "arrangement": "full",
+      "sections": ["verse"],
+      "tempo": [60, 100],
+      "shapes": ["G5", "F5", "C5", "Ab5"]
+    },
+    {
+      "id": "verse",
+      "kind": "loop",
+      "title": "Verse and chorus",
+      "subtitle": "One shape that moves along the neck",
+      "arrangement": "full",
+      "sections": ["verse", "chorus"],
+      "tempo": [60, 100]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": "The whole song",
+      "subtitle": "Riff, verse and chorus in one go",
+      "arrangement": "full",
+      "tempo": [80, 100]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "G",
+      "label": "the jump to fret 6",
+      "cause": "the finger leaves the string between frets 3 and 6, so the note starts late",
+      "fix": "keep the index over fret 3 and reach fret 6 with the little finger"
+    },
+    {
+      "bar": 7,
+      "string": "A",
+      "chord": "F5",
+      "label": "the slide from G5 to F5",
+      "cause": "the hand squeezes while it moves, so the A string goes quiet",
+      "fix": "release the pressure, slide two frets, then press again"
+    }
+  ]
+}

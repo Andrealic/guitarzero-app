@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { test } from 'vitest';
+import { buildTimeline } from '../src/music/build';
+import { SONG_ERRORS, SONGS } from '../src/music/catalog';
+import { CHORDS } from '../src/music/chords';
+import { parseNotes, parseSong } from '../src/music/parseSong';
+
+const minimal = () => ({
+  id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
+  arrangements: [{ id: 'main', label: 'Main' }],
+  sections: [{ id: 'a', name: 'A', bars: { main: [{ strum: 'D...D...D...D...', chords: ['Em', 'G'] }, { notes: [[0, 1, 'D0 G0'], [1.5, 2, 'e3']] }] as unknown[] } }],
+  steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'Both bars', arrangement: 'main', tempo: [60, 100] }],
+  hardSpots: [{ bar: 1, string: 'G', label: 'the change', cause: 'slow fingers', fix: 'move earlier' }],
+});
+const errorOf = (change: (s: ReturnType<typeof minimal>) => void): string => {
+  const song = minimal();
+  change(song);
+  try {
+    parseSong(song, 'songs/test.json');
+  } catch (e) {
+    return (e as Error).message;
+  }
+  return 'no error';
+};
+
+test('every file in the songs folder loads', () => {
+  assert.deepEqual(SONG_ERRORS, []);
+  assert.ok(SONGS.length >= 2);
+});
+
+test('a small song file becomes a playable piece', () => {
+  const t = buildTimeline(parseSong(minimal(), 'songs/test.json'), 'main');
+  assert.equal(t.bars.length, 2);
+  assert.deepEqual(t.events.map((e) => e.beat), [0, 1, 2, 3, 4, 5.5]);
+  assert.deepEqual(t.events[5].notes, [{ s: 5, f: 3 }]);
+});
+
+test('notes: E is the low string, e the high one', () => {
+  assert.deepEqual(parseNotes('E3 e0', 'x'), [{ s: 0, f: 3 }, { s: 5, f: 0 }]);
+});
+
+test('mistakes are reported with their place', () => {
+  assert.equal(errorOf((s) => { s.sections[0].bars.main[0] = { strum: 'D...', chords: ['G'] }; }), 'songs/test.json, section 1, main, bar 1, strum: the pattern has 4 characters, it needs 16 (four per beat)');
+  assert.match(errorOf((s) => { s.sections[0].bars.main[0] = { pulse: 'Hm7' }; }), /bar 1, pulse: unknown chord "Hm7"/);
+  assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[0, 1, 'H2']] }; }), /bar 2, note 1: "H2" is not a note/);
+  assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[1, 1, 'G2'], [0, 1, 'G2']] }; }), /must be in order/);
+  assert.match(errorOf((s) => { s.steps[0].arrangement = 'other'; }), /step 1, arrangement: expected one of: main/);
+  assert.match(errorOf((s) => { s.hardSpots[0].bar = 9; }), /hard spot 1, bar: expected a number from 1 to 2/);
+  assert.match(errorOf((s) => { (s as { bpm: unknown }).bpm = 'fast'; }), /bpm: expected a number/);
+});
+
+test('a song can bring its own chord, but not redefine a known one', () => {
+  const song = { ...minimal(), shapes: { Gmaj7: { frets: [3, 2, 0, 0, 0, 2], fingers: [3, 2, 0, 0, 0, 1] } } };
+  song.sections[0].bars.main[0] = { pulse: 'Gmaj7' };
+  parseSong(song, 'songs/test.json');
+  assert.ok(CHORDS.Gmaj7);
+  assert.throws(() => parseSong({ ...minimal(), shapes: { G: { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] } } }, 'songs/test.json'), /shapes, G: chord "G" already exists/);
+});

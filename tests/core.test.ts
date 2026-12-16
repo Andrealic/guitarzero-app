@@ -1,0 +1,169 @@
+import assert from 'node:assert/strict';
+import { test } from 'vitest';
+import { detectPitch } from '../src/audio/pitch';
+import { renderPluck } from '../src/audio/pluck';
+import { barRange, buildTimeline } from '../src/music/build';
+import { DRILLS, findPiece, SONGS } from '../src/music/catalog';
+import { COURSE } from '../src/music/course';
+import { buildCues, cueIndexAt } from '../src/music/cues';
+import { baseFret, CHORDS } from '../src/music/chords';
+import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
+import { lapLength, locate, loopFromBars, resumeBeat, scheduleWindow } from '../src/music/transport';
+import { dayKey, nextTempo, shiftDay, starsFor, streak, type SessionLog } from '../src/state/progress';
+
+const smoke = findPiece('smoke-on-the-water')!;
+const wonderwall = findPiece('wonderwall')!;
+
+const pieces = [...SONGS, ...DRILLS];
+
+test('every piece builds in every arrangement and stays inside its bars', () => {
+  for (const piece of pieces) {
+    for (const { id } of piece.arrangements) {
+      const t = buildTimeline(piece, id);
+      assert.equal(t.totalBeats, t.bars.length * piece.beatsPerBar);
+      assert.ok(t.events.length > 0);
+      for (const e of t.events) {
+        assert.ok(e.at >= 0 && e.at < piece.beatsPerBar, `${piece.id} event at ${e.at}`);
+        assert.ok(e.dur > 0 && e.notes.length > 0);
+      }
+      for (const bar of t.bars) for (const c of bar.chords) if (piece.view === 'chords') assert.ok(CHORDS[c.chord], c.chord);
+    }
+    for (const step of piece.steps) {
+      const t = buildTimeline(piece, step.arrangement);
+      const [a, b] = barRange(t, step.sections);
+      assert.ok(a <= b && Number.isFinite(a));
+      for (const s of step.shapes ?? []) assert.ok(CHORDS[s]);
+    }
+  }
+});
+
+test('Smoke riff is G Bb C, G Bb Db C, G Bb C, Bb G', () => {
+  const t = buildTimeline(smoke, 'single');
+  const riff = t.events.filter((e) => e.bar < 4).map((e) => fretToMidi(e.notes[0]) - 55);
+  assert.deepEqual(riff, [0, 3, 5, 0, 3, 6, 5, 0, 3, 5, 3, 0]);
+});
+
+test('Wonderwall sounds in F# minor with the capo on 2', () => {
+  const w = wonderwall;
+  const first = buildTimeline(w, 'simple').events[0];
+  assert.equal(fretToMidi(first.notes[0], w.capo) % 12, 6);
+});
+
+test('diagrams fit four frets', () => {
+  for (const c of Object.values(CHORDS)) {
+    assert.ok(Math.max(...c.frets) - baseFret(c) < 4, c.name);
+    c.frets.forEach((f, i) => assert.equal(f > 0, c.fingers[i] > 0, `${c.name} string ${i}`));
+  }
+});
+
+test('transport: count-in, laps and end', () => {
+  const t = buildTimeline(smoke, 'single');
+  const spec = loopFromBars(t, 0, 3, 4, 2);
+  assert.equal(lapLength(spec), 20);
+  assert.deepEqual([locate(0, spec).phase, locate(0, spec).countBeat], ['countIn', 1]);
+  assert.equal(locate(3.9, spec).countBeat, 4);
+  assert.deepEqual([locate(4, spec).phase, locate(4, spec).beat], ['play', 0]);
+  assert.deepEqual([locate(20, spec).phase, locate(20, spec).lap], ['countIn', 1]);
+  assert.equal(locate(40, spec).phase, 'done');
+});
+
+test('scheduling in small windows gives each sound exactly once', () => {
+  for (const piece of pieces) {
+    const t = buildTimeline(piece, piece.arrangements[0].id);
+    const spec = loopFromBars(t, 0, t.bars.length - 1, 4, 3);
+    const end = lapLength(spec) * 3;
+    const whole = scheduleWindow(0, end, spec, t.events, 4);
+    const parts = [];
+    let from = 0;
+    while (from < end) {
+      const to = Math.min(end, from + 0.137);
+      parts.push(...scheduleWindow(from, to, spec, t.events, 4));
+      from = to;
+    }
+    assert.equal(parts.length, whole.length, piece.id);
+    assert.equal(whole.filter((x) => x.type === 'event').length, t.events.length * 3);
+  }
+});
+
+test('synth and pitch detection agree within 3 cents on all tunings', () => {
+  for (const tuning of TUNINGS) {
+    tuning.midis.forEach((midi, i) => {
+      const freq = midiToFreq(midi);
+      for (const rate of [22050, 44100, 48000]) {
+        const sound = renderPluck(freq, rate, 0.6).subarray(Math.floor(rate * 0.1), Math.floor(rate * 0.1) + Math.floor(rate * 0.186));
+        const found = detectPitch(sound, rate);
+        assert.ok(found, `${tuning.id} ${midi} @${rate}`);
+        assert.ok(Math.abs(centsBetween(found.freq, freq)) < 3, `${midi}@${rate}: ${centsBetween(found.freq, freq)}`);
+        assert.equal(nearestString(found.freq, tuning), i);
+      }
+    });
+  }
+});
+
+test('pitch detection measures a detuned string and ignores silence and noise', () => {
+  const found = detectPitch(renderPluck(110 * 2 ** (12 / 1200), 22050, 0.4).subarray(2000, 6096), 22050)!;
+  assert.ok(Math.abs(centsBetween(found.freq, 110) - 12) < 2);
+  assert.equal(detectPitch(new Float32Array(4096), 22050), null);
+  let seed = 1;
+  const noise = Float32Array.from({ length: 4096 }, () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1);
+  assert.equal(detectPitch(noise, 22050), null);
+});
+
+test('tempo ramp and stars', () => {
+  assert.equal(nextTempo(60, 'clean', 100), 65);
+  assert.equal(nextTempo(60, 'retry', 100), 60);
+  assert.equal(nextTempo(98, 'clean', 100), 100);
+  assert.equal(nextTempo(110, 'clean', 100), 110);
+  assert.deepEqual([0, 60, 85, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
+});
+
+test('streak counts goal days and survives an unfinished today', () => {
+  const today = new Date(2026, 2, 30, 9);
+  const log = (back: number, minutes: number): SessionLog => ({ day: dayKey(shiftDay(today, -back)), at: 0, pieceId: 'x', stepId: 'y', seconds: minutes * 60, laps: 1, clean: 1, bestTempo: 60 });
+  assert.equal(streak([log(1, 10), log(2, 10), log(4, 10)], 10, today), 2);
+  assert.equal(streak([log(0, 10), log(1, 6), log(1, 4)], 10, today), 2);
+  assert.equal(streak([log(0, 3)], 10, today), 0);
+});
+
+test('cues follow the changes and hard spots sit inside the piece', () => {
+  for (const piece of pieces) {
+    for (const { id } of piece.arrangements) {
+      const t = buildTimeline(piece, id);
+      const cues = buildCues(t);
+      assert.equal(cues[0].beat, 0);
+      cues.forEach((c, i) => {
+        assert.ok(c.notes.length > 0);
+        if (i) assert.ok(c.beat > cues[i - 1].beat);
+        assert.equal(cueIndexAt(cues, c.beat), i);
+      });
+      for (const trouble of piece.troubles) {
+        const bar = t.bars[trouble.bar];
+        assert.ok(bar, piece.id);
+        if (trouble.chord) assert.ok(bar.chords.some((c) => c.chord === trouble.chord), `${piece.id} ${trouble.chord}`);
+      }
+    }
+  }
+});
+
+test('course lessons point to real exercises', () => {
+  for (const unit of COURSE) {
+    for (const l of unit.lessons) if (l.kind === 'drill') assert.ok(findPiece(l.pieceId), l.pieceId);
+    if (unit.leadsTo) assert.ok(findPiece(unit.leadsTo.pieceId));
+  }
+});
+
+test('chord cues list every string of the chord, even when the change lands on an upstroke', () => {
+  const cues = buildCues(buildTimeline(wonderwall, 'full'));
+  for (const cue of cues) {
+    const played = CHORDS[cue.chord!].frets.flatMap((f, s) => (f < 0 ? [] : [s]));
+    assert.deepEqual(cue.notes.map((n) => n.s), played, cue.chord);
+  }
+});
+
+test('resuming goes back one bar, or to the count-in from the first bar', () => {
+  const t = buildTimeline(smoke, 'single');
+  const spec = loopFromBars(t, 4, 7, 4, 3);
+  assert.deepEqual(locate(resumeBeat(spec, 1, 16 + 9.5), spec), { phase: 'play', lap: 1, beat: 20, countBeat: 0 });
+  assert.equal(locate(resumeBeat(spec, 1, 17), spec).phase, 'countIn');
+  assert.equal(resumeBeat(spec, 0, 16), 0);
+});

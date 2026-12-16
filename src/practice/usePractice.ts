@@ -1,0 +1,342 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PracticeEngine } from '@/audio/engine';
+import { coach, type LapReview } from '@/coach';
+import { GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
+import { CueMatcher } from '@/listen/matcher';
+import { HOP_SECONDS, useListener } from '@/listen/useListener';
+import { barRange, buildTimeline } from '@/music/build';
+import { buildCues, cueIndexAt } from '@/music/cues';
+import { loopFromBars, resumeBeat } from '@/music/transport';
+import type { Piece, Step } from '@/music/types';
+import { clampTempo, dayKey, nextTempo, starsFor, TEMPO_STEP, type Rating } from '@/state/progress';
+import { actions, useStore } from '@/state/store';
+import { Signal } from './signal';
+
+export type CoachMode = 'lap' | 'mistake' | 'end';
+export type Phase = 'idle' | 'loading' | 'playing' | 'paused' | 'rate' | 'reviewing' | 'review' | 'finished';
+
+export interface LoopSettings {
+  startBar: number;
+  endBar: number;
+  /** Infinity = until clean at the target tempo. */
+  laps: number;
+  ramp: boolean;
+  coachMode: CoachMode;
+}
+
+export interface LapLog {
+  lap: number;
+  tempo: number;
+  rating: Rating | null;
+  heard: LapHeard | null;
+}
+
+const ENDLESS = 999;
+/** Delay between a string moving and its frame reaching the app, roughly. */
+const MIC_LATENCY = 0.15;
+const IDLE = { phase: 'idle' as 'idle' | 'countIn' | 'play' | 'done', countBeat: 0, beatInBar: 0, cue: 0, activeBeat: -1, bar: 0, lap: 0 };
+
+/** Runs one practice session: transport, lap ratings, tempo ramp and coach. */
+export function usePractice(piece: Piece, step: Step | null, arrangement: string) {
+  const timeline = useMemo(() => buildTimeline(piece, arrangement), [piece, arrangement]);
+  const cues = useMemo(() => buildCues(timeline), [timeline]);
+  const listen = step?.kind === 'listen';
+  const target = step?.targetTempo ?? 100;
+
+  const [settings, setSettings] = useState<LoopSettings>(() => {
+    const [startBar, endBar] = barRange(timeline, step?.sections ?? []);
+    return { startBar, endBar, laps: !step || listen || step.kind === 'full' ? 1 : 5, ramp: !!step && !listen, coachMode: 'mistake' };
+  });
+  const [tempo, setTempoState] = useState(step?.startTempo ?? 100);
+  const [metronome, setMetronome] = useState(!listen);
+  // The guide guitar comes out of the speaker, so the microphone would score it
+  // instead of the player. Without headphones only one of the two is on at a time.
+  const { headphones } = useStore();
+  const [listening, setListening] = useState(!listen);
+  const [guide, setGuide] = useState(listen);
+  const [strings, setStrings] = useState<boolean[] | null>(null);
+  const [cueHit, setCueHit] = useState(false);
+  const { mic, check, start: openMic, stop: closeMic, suspend: suspendMic, runCheck, closeCheck, onFrame, checked: micChecked } = useListener();
+  const matcher = useMemo(() => new CueMatcher(cues, piece.capo), [cues, piece.capo]);
+  const score = useRef<LapScore | null>(null);
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [live, setLive] = useState(IDLE);
+  const [laps, setLaps] = useState<LapLog[]>([]);
+  const [pendingLap, setPendingLap] = useState<number | null>(null);
+  const [review, setReview] = useState<LapReview | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const [beat] = useState(() => new Signal(settings.startBar * timeline.beatsPerBar));
+  const [engine] = useState(() => new PracticeEngine());
+  const tempoRef = useRef(tempo);
+  const lapsRef = useRef<LapLog[]>([]);
+  const seconds = useRef(0);
+  const saved = useRef(false);
+  /** Song beat where the player paused, if any. */
+  const pausedAt = useRef<number | null>(null);
+
+  const updateLaps = useCallback((next: LapLog[]) => {
+    lapsRef.current = next;
+    setLaps(next);
+  }, []);
+
+  const setTempo = useCallback((value: number) => {
+    const next = clampTempo(value);
+    tempoRef.current = next;
+    setTempoState(next);
+    engine.setBpm((piece.bpm * next) / 100);
+  }, [engine, piece.bpm]);
+
+  /** Saves practice time and stars. Safe to call more than once. */
+  const save = useCallback(() => {
+    if (saved.current || (seconds.current < 3 && lapsRef.current.length === 0)) return;
+    saved.current = true;
+    const clean = lapsRef.current.filter((l) => l.rating === 'clean');
+    const bestTempo = Math.max(0, ...clean.map((l) => l.tempo));
+    actions.logSession({ day: dayKey(new Date()), at: Date.now(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(seconds.current), laps: lapsRef.current.length, clean: clean.length, bestTempo });
+    if (step) {
+      const stars = listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
+      if (stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
+    }
+  }, [listen, piece.id, step]);
+
+  const finish = useCallback(() => {
+    engine.stop();
+    save();
+    setPhase('finished');
+  }, [engine, save]);
+
+  const play = useCallback(async (withMic: boolean) => {
+    const spec = loopFromBars(timeline, settings.startBar, settings.endBar, timeline.beatsPerBar, Number.isFinite(settings.laps) ? settings.laps : ENDLESS);
+    setError(null);
+    setReview(null);
+    setPendingLap(null);
+    setPhase('loading');
+    score.current = withMic ? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
+    try {
+      const started = await engine.start({
+        timeline, spec, capo: piece.capo, bpm: (piece.bpm * tempoRef.current) / 100, metronome, guide, fromBeat: resumeBeat(spec, lapsRef.current.length, pausedAt.current ?? spec.startBeat),
+        onLap: (lap) => {
+          updateLaps([...lapsRef.current, { lap, tempo: tempoRef.current, rating: null, heard: score.current?.finish() ?? null }]);
+          if (listen) return;
+          setPendingLap(lap);
+          if (settings.coachMode === 'lap' || lap + 1 >= spec.laps) {
+            engine.stop();
+            setPhase('rate');
+          }
+        },
+        onDone: finish,
+      });
+      if (started) {
+        pausedAt.current = null;
+        setPhase('playing');
+      }
+    } catch (e) {
+      console.warn('Playback failed', e);
+      setError('Sound could not start. Reload the page and try again.');
+      setPhase('idle');
+    }
+  }, [cues, engine, finish, guide, listen, metronome, piece, settings, timeline, updateLaps]);
+
+  /** Opens the microphone first, with a short check the first time. */
+  const start = useCallback(async () => {
+    if (!listening) return play(false);
+    setPhase('loading');
+    if (!(await openMic())) {
+      setPhase('idle');
+      setListening(false);
+      setGuide(true);
+      setError('The microphone is not available, so the guide guitar is on instead. Check the browser permission, then try the microphone button again.');
+      return;
+    }
+    if (micChecked()) return play(true);
+    setPhase('idle');
+    runCheck();
+  }, [listening, micChecked, openMic, play, runCheck]);
+
+  const stopListening = useCallback(() => {
+    closeMic();
+    score.current = null;
+    setListening(false);
+    setStrings(null);
+  }, [closeMic]);
+
+  const pause = useCallback(() => {
+    const at = engine.position();
+    if (at) pausedAt.current = at.phase === 'play' ? at.beat : null;
+    engine.stop();
+    setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
+  }, [engine]);
+
+  const openReview = useCallback(async (lap: LapLog, rating: Rating) => {
+    engine.stop();
+    setPhase('reviewing');
+    const result = await coach.reviewLap({ piece, startBar: settings.startBar, endBar: settings.endBar, lap: lap.lap + 1, tempo: lap.tempo, rating, heard: lap.heard });
+    setReview(result);
+    setPhase((p) => (p === 'reviewing' ? 'review' : p));
+  }, [engine, piece, settings.endBar, settings.startBar]);
+
+  const rate = useCallback((rating: Rating) => {
+    if (pendingLap === null) return;
+    const next = lapsRef.current.map((l) => (l.lap === pendingLap ? { ...l, rating } : l));
+    updateLaps(next);
+    setPendingLap(null);
+    const lap = next[pendingLap];
+    const reachedTarget = rating === 'clean' && lap.tempo >= target;
+    const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
+    if (settings.ramp && !last) setTempo(nextTempo(tempoRef.current, rating, target));
+    const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
+    if (wantsReview) void openReview(lap, rating);
+    else if (last) finish();
+  }, [finish, openReview, pendingLap, setTempo, settings, target, updateLaps]);
+
+  const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean' && l.tempo >= target));
+
+  /**
+   * No tap during the count-in: use what the microphone heard, if anything.
+   * A weak lap never interrupts the player here; it only keeps the tempo.
+   */
+  const settleRating = useCallback(() => {
+    setPendingLap(null);
+    const lap = lapsRef.current[lapsRef.current.length - 1];
+    if (!lap || lap.rating) return;
+    const rating = suggestRating(lap.heard);
+    if (!rating) return;
+    updateLaps(lapsRef.current.map((l) => (l === lap ? { ...l, rating } : l)));
+    if (settings.ramp) setTempo(nextTempo(tempoRef.current, rating, target));
+  }, [setTempo, settings.ramp, target, updateLaps]);
+
+  /** New loop bars or lap count start a fresh set of laps. */
+  const applySettings = useCallback((next: LoopSettings) => {
+    engine.stop();
+    const moved = next.startBar !== settings.startBar || next.endBar !== settings.endBar || next.laps !== settings.laps || lastLapDone;
+    if (moved && lapsRef.current.length) {
+      save();
+      saved.current = false;
+      seconds.current = 0;
+      updateLaps([]);
+    }
+    pausedAt.current = null;
+    setSettings(next);
+    setReview(null);
+    setPendingLap(null);
+    setLive(IDLE);
+    beat.set(next.startBar * timeline.beatsPerBar);
+    setPhase('idle');
+  }, [beat, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
+
+  useEffect(() => engine.setMix({ metronome, guide }), [engine, metronome, guide]);
+
+  // Follow the transport: smooth position for the lane, coarse state for React.
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    let frame = 0;
+    let key = '';
+    let last = Date.now();
+    const update = () => {
+      frame = requestAnimationFrame(update);
+      const now = Date.now();
+      seconds.current += Math.min(1, (now - last) / 1000);
+      last = now;
+      const at = engine.position();
+      if (!at || at.phase === 'done') return;
+      beat.set(at.beat);
+      const inPlay = at.phase === 'play';
+      const musical = inPlay ? at.beat : settings.startBar * timeline.beatsPerBar;
+      const cue = cueIndexAt(cues, musical);
+      let activeBeat = -1;
+      if (inPlay) for (const e of timeline.events) { if (e.beat <= at.beat + 1e-3) activeBeat = e.beat; else break; }
+      const beatInBar = Math.floor(musical % timeline.beatsPerBar);
+      const nextKey = `${at.phase}|${at.countBeat}|${beatInBar}|${cue}|${activeBeat}|${at.lap}`;
+      if (nextKey === key) return;
+      key = nextKey;
+      setLive({ phase: at.phase, countBeat: at.countBeat, beatInBar, cue, activeBeat, bar: Math.floor(musical / timeline.beatsPerBar), lap: at.lap });
+      if (inPlay) settleRating();
+    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
+  }, [phase, beat, cues, engine, settings.startBar, settleRating, timeline]);
+
+  // Compare each microphone frame with the cues that may be sounding.
+  useEffect(() => {
+    if (phase !== 'playing' || !listening) return;
+    let shown = '';
+    onFrame((frame, rate, level, gate) => {
+      const at = engine.position();
+      const lap = score.current;
+      if (!at || !lap || at.phase !== 'play') return;
+      const perSecond = (piece.bpm * tempoRef.current) / 6000;
+      const heardBeat = at.beat - MIC_LATENCY * perSecond;
+      const options = lap.candidates(heardBeat, GRACE * perSecond);
+      options.forEach((index, i) => {
+        // A cue already recognised only needs work while it is on screen.
+        if (i > 0 && lap.has(index)) return;
+        const result = matcher.listen(frame, rate, cues[index], level, gate);
+        if (result.match) lap.vote(index, 1 / (perSecond * HOP_SECONDS));
+        if (i > 0) return;
+        const key = `${index}|${lap.has(index)}|${result.strings.join()}`;
+        if (key === shown) return;
+        shown = key;
+        setCueHit(lap.has(index));
+        setStrings(result.strings);
+      });
+    });
+    return () => {
+      onFrame(null);
+      setStrings(null);
+      setCueHit(false);
+    };
+  }, [cues, engine, listening, matcher, onFrame, phase, piece.bpm]);
+
+  useEffect(() => {
+    // A hidden tab stops drawing and slows its timers, so playing on would drift.
+    const onHide = () => {
+      if (document.visibilityState !== 'hidden') return;
+      pause();
+      suspendMic();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [pause, suspendMic]);
+
+  const saveRef = useRef(save);
+  useEffect(() => {
+    saveRef.current = save;
+  }, [save]);
+  useEffect(() => () => {
+    engine.stop();
+    saveRef.current();
+  }, [engine]);
+
+  return {
+    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit,
+    mic, check,
+    suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
+    start, pause, rate, finish, applySettings,
+    toggleMetronome: () => setMetronome((m) => !m),
+    toggleGuide: () => {
+      if (!guide && listening && !headphones) stopListening();
+      setGuide(!guide);
+    },
+    toggleListening: () => {
+      if (listening) return stopListening();
+      // The microphone opens on the next start, after the check.
+      pause();
+      if (!headphones) setGuide(false);
+      setListening(true);
+    },
+    retryCheck: runCheck,
+    closeCheck: () => {
+      closeCheck();
+      void play(true);
+    },
+    playWithoutMic: () => {
+      stopListening();
+      void play(false);
+    },
+    slower: () => setTempo(tempoRef.current - TEMPO_STEP),
+    faster: () => setTempo(tempoRef.current + TEMPO_STEP),
+  };
+}
+
+export type Practice = ReturnType<typeof usePractice>;

@@ -1,0 +1,67 @@
+import { useSyncExternalStore } from 'react';
+import { mergeStep, stepKey, type SessionLog, type StepMap } from './progress';
+
+const KEY = 'plectrum/v1';
+
+export interface AppState {
+  onboarded: boolean;
+  level: number;
+  goalMinutes: number;
+  favorites: string[];
+  steps: StepMap;
+  lessons: Record<string, boolean>;
+  sessions: SessionLog[];
+  lastPieceId: string | null;
+  /** Chosen devices. Null = whatever the Mac uses by default. */
+  micId: string | null;
+  cameraId: string | null;
+  mirror: boolean;
+  /** With headphones the guide guitar cannot leak into the microphone. */
+  headphones: boolean;
+}
+
+const initial: AppState = {
+  onboarded: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
+  micId: null, cameraId: null, mirror: true, headphones: false,
+};
+
+function load(): AppState {
+  try {
+    return { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+  } catch (e) {
+    console.warn('Could not read saved progress', e);
+    return initial;
+  }
+}
+
+let state = load();
+const listeners = new Set<() => void>();
+
+function set(patch: Partial<AppState>) {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('Could not save progress', e);
+  }
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+
+export const useStore = (): AppState => useSyncExternalStore(subscribe, () => state);
+export const getState = () => state;
+
+export const actions = {
+  set: (patch: Partial<Pick<AppState, 'level' | 'goalMinutes' | 'onboarded' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
+  toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
+  completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
+  completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {
+    const key = stepKey(pieceId, stepId);
+    set({ steps: { ...state.steps, [key]: mergeStep(state.steps[key], { stars, bestTempo }) } });
+  },
+  logSession: (s: SessionLog) => set({ sessions: [...state.sessions, s] }),
+};

@@ -1,0 +1,58 @@
+import { memo, useEffect, useRef } from 'react';
+import { STRING_NAMES } from '@/music/theory';
+import type { Timeline, TimelineEvent } from '@/music/types';
+import type { Signal } from '@/practice/signal';
+
+/** Pixels per beat. Raise it to spread the score out. */
+const PPB = 96;
+const PLAYHEAD = 210;
+
+const TabNote = memo(function TabNote({ e, active, y, r }: { e: TimelineEvent; active: boolean; y: number[]; r: number }) {
+  return e.notes.map((n) => (
+    <div key={n.s} className={active ? 'note on' : 'note'} style={{ left: e.beat * PPB, top: y[n.s] - r, width: Math.max(r * 2, e.dur * PPB - 5), height: r * 2, fontSize: r * 1.2 }}>
+      <b style={{ width: r * 2 }}>{n.f}</b>
+    </div>
+  ));
+});
+
+const Strum = memo(function Strum({ e, active, top }: { e: TimelineEvent; active: boolean; top: number }) {
+  return (
+    <svg className={active ? 'strum on' : 'strum'} style={{ left: e.beat * PPB - 9, top }} width={18} height={32} viewBox="0 0 18 32" aria-label={e.dir === 'D' ? 'down' : 'up'}>
+      <path d={e.dir === 'D' ? 'M9 2v18M2 19l7 11 7-11z' : 'M9 30V12M2 13L9 2l7 11z'} stroke="currentColor" strokeWidth={3.4} fill="currentColor" strokeLinejoin="round" />
+    </svg>
+  );
+});
+
+/** The score scrolls from right to left under a fixed playhead. */
+export function Lane({ timeline, view, beat, activeBeat, loop }: { timeline: Timeline; view: 'tab' | 'chords'; beat: Signal; activeBeat: number; loop: [number, number] }) {
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => beat.subscribe((b) => {
+    if (track.current) track.current.style.transform = `translate3d(${PLAYHEAD - b * PPB}px, 0, 0)`;
+  }), [beat]);
+
+  const tab = view === 'tab';
+  const height = tab ? 206 : 132;
+  const gap = (height - 34 - 20) / 5;
+  // Tablature puts the high E string on top.
+  const y = STRING_NAMES.map((_, s) => 34 + (5 - s) * gap);
+
+  return (
+    <div className="lane" style={{ height }}>
+      <div ref={track} className="track" style={{ width: timeline.totalBeats * PPB }}>
+        <div className="loop" style={{ left: loop[0] * PPB, width: (loop[1] - loop[0]) * PPB }} />
+        {tab && y.map((top) => <div key={top} className="wire" style={{ top }} />)}
+        {timeline.bars.map((bar) => (
+          <div key={bar.index} className="measure" style={{ left: bar.startBeat * PPB, width: timeline.beatsPerBar * PPB }}>
+            <span className="number">{bar.index + 1}</span>
+            {bar.chords.map((c) => <b key={c.at} style={tab ? { left: c.at * PPB + 30, top: 2, color: 'var(--accent-soft)' } : { left: c.at * PPB + 10, top: 26, fontSize: 25 }}>{c.chord}</b>)}
+          </div>
+        ))}
+        {timeline.events.map((e) => tab
+          ? <TabNote key={e.beat} e={e} active={e.beat === activeBeat} y={y} r={Math.min(14, gap * 0.48)} />
+          : <Strum key={e.beat} e={e} active={e.beat === activeBeat} top={height - 44} />)}
+      </div>
+      <div className="playhead" style={{ left: PLAYHEAD - 1 }} />
+      {tab && <div className="names">{y.map((top, s) => <span key={top} style={{ top }}>{s === 5 ? 'e' : STRING_NAMES[s]}</span>)}</div>}
+    </div>
+  );
+}

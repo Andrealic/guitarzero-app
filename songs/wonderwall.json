@@ -1,0 +1,146 @@
+{
+  "id": "wonderwall",
+  "title": "Wonderwall",
+  "artist": "Oasis",
+  "summary": "Five open chords · 4/4 · capo 2",
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 87,
+  "beatsPerBar": 4,
+  "capo": 2,
+  "colors": ["#FFB08A", "#7A2E12"],
+  "patterns": {"simple": "D...D...D...D...", "full": "D.D.D.DU.UDUD.DU"},
+  "arrangements": [{"id": "simple", "label": "Downstrokes"}, {"id": "full", "label": "Full strumming"}],
+  "sections": [
+    {
+      "id": "verse",
+      "name": "Verse",
+      "bars": {
+        "simple": [
+          {"strum": "simple", "chords": ["Em7", "G"]},
+          {"strum": "simple", "chords": ["Dsus4", "A7sus4"]},
+          {"strum": "simple", "chords": ["Em7", "G"]},
+          {"strum": "simple", "chords": ["Dsus4", "A7sus4"]}
+        ],
+        "full": [
+          {"strum": "full", "chords": ["Em7", "G"]},
+          {"strum": "full", "chords": ["Dsus4", "A7sus4"]},
+          {"strum": "full", "chords": ["Em7", "G"]},
+          {"strum": "full", "chords": ["Dsus4", "A7sus4"]}
+        ]
+      }
+    },
+    {
+      "id": "pre",
+      "name": "Pre-chorus",
+      "bars": {
+        "simple": [
+          {"strum": "simple", "chords": ["Cadd9", "Dsus4"]},
+          {"strum": "simple", "chords": ["Em7"]},
+          {"strum": "simple", "chords": ["Cadd9", "Dsus4"]},
+          {"strum": "simple", "chords": ["Em7"]}
+        ],
+        "full": [
+          {"strum": "full", "chords": ["Cadd9", "Dsus4"]},
+          {"strum": "full", "chords": ["Em7"]},
+          {"strum": "full", "chords": ["Cadd9", "Dsus4"]},
+          {"strum": "full", "chords": ["Em7"]}
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": "Chorus",
+      "bars": {
+        "simple": [
+          {"strum": "simple", "chords": ["Cadd9", "Em7"]},
+          {"strum": "simple", "chords": ["G", "Em7"]},
+          {"strum": "simple", "chords": ["Cadd9", "Em7"]},
+          {"strum": "simple", "chords": ["G", "Em7"]}
+        ],
+        "full": [
+          {"strum": "full", "chords": ["Cadd9", "Em7"]},
+          {"strum": "full", "chords": ["G", "Em7"]},
+          {"strum": "full", "chords": ["Cadd9", "Em7"]},
+          {"strum": "full", "chords": ["G", "Em7"]}
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": "Listen to the verse",
+      "subtitle": "Capo on the second fret",
+      "arrangement": "full",
+      "sections": ["verse"],
+      "tempo": [100, 100]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": "The chords",
+      "subtitle": "Em7, G, Dsus4, A7sus4, Cadd9",
+      "arrangement": "simple",
+      "sections": ["verse"],
+      "tempo": [60, 100],
+      "shapes": ["Em7", "G", "Dsus4", "A7sus4", "Cadd9"]
+    },
+    {
+      "id": "verse-slow",
+      "kind": "loop",
+      "title": "Verse, one strum per beat",
+      "subtitle": "Bars 1–4 · two chords per bar",
+      "arrangement": "simple",
+      "sections": ["verse"],
+      "tempo": [60, 80]
+    },
+    {
+      "id": "verse-tempo",
+      "kind": "loop",
+      "title": "Verse, up to speed",
+      "subtitle": "Still downstrokes only",
+      "arrangement": "simple",
+      "sections": ["verse"],
+      "tempo": [80, 100]
+    },
+    {
+      "id": "strum",
+      "kind": "loop",
+      "title": "Full strumming",
+      "subtitle": "Down and up on the sixteenths",
+      "arrangement": "full",
+      "sections": ["verse"],
+      "tempo": [50, 100]
+    },
+    {
+      "id": "chorus",
+      "kind": "loop",
+      "title": "Pre-chorus and chorus",
+      "subtitle": "Cadd9 comes in",
+      "arrangement": "simple",
+      "sections": ["pre", "chorus"],
+      "tempo": [60, 100]
+    },
+    {"id": "full", "kind": "full", "title": "The whole song", "subtitle": "Verse, pre-chorus and chorus", "arrangement": "full", "tempo": [70, 100]}
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "G",
+      "chord": "A7sus4",
+      "label": "the change from Dsus4 to A7sus4",
+      "cause": "the middle finger lies flat and touches the open G string",
+      "fix": "drop the thumb behind the neck and land on the tip of the middle finger"
+    },
+    {
+      "bar": 5,
+      "string": "B",
+      "chord": "Dsus4",
+      "label": "the change from Cadd9 to Dsus4",
+      "cause": "the ring finger lifts together with the others, so the B string stops",
+      "fix": "leave ring and little finger down: only index and middle move"
+    }
+  ]
+}

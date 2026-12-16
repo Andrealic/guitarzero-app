@@ -1,0 +1,82 @@
+# Make Plectrum yours
+
+Keep `npm start` running while you edit: the page updates as you save. Run `npm run check` at the end. It checks the code and every song.
+
+## Add a song
+
+Create a file in `songs/`, for example `songs/my-song.json`. It appears in the app by itself. If something is wrong, the Songs page says where.
+
+```json
+{
+  "id": "my-song",
+  "title": "My Song",
+  "artist": "Me",
+  "summary": "Two chords · 4/4 · no capo",
+  "level": "Beginner",
+  "view": "chords",
+  "bpm": 80,
+  "capo": 0,
+  "patterns": { "easy": "D...D...D...D..." },
+  "arrangements": [{ "id": "main", "label": "Downstrokes" }],
+  "sections": [
+    { "id": "verse", "name": "Verse", "bars": { "main": [
+      { "strum": "easy", "chords": ["Em"] },
+      { "strum": "easy", "chords": ["G", "D"] }
+    ] } }
+  ],
+  "steps": [
+    { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "main" },
+    { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "main", "shapes": ["Em", "G", "D"] },
+    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "main", "sections": ["verse"], "tempo": [60, 100] }
+  ],
+  "hardSpots": [
+    { "bar": 2, "string": "D", "chord": "D", "label": "the change from G to D", "cause": "all the fingers move at once", "fix": "place the index finger first" }
+  ]
+}
+```
+
+### Bars
+
+Each bar is written in one of three ways.
+
+- **Strumming:** `{ "strum": "D.DU", "chords": ["Em7", "G"] }`. Four characters per beat, so 16 in a 4/4 bar. `D` is down, `U` is up, a dot is a miss. Use the pattern itself or a name from `patterns`. Several chords share the bar equally.
+- **Single notes:** `{ "notes": [[0, 1, "G0"], [1, 1.5, "D3 G3"]] }`. Each note is `[beat, length, where]`. The first beat is 0. `G3` is the third fret of the G string. Strings are `E A D G B e`, with the low E in capitals.
+- **Repeated chord:** `{ "pulse": "G5", "every": 0.5 }`. Add `"notes": "E3"` to play only some strings.
+
+Every arrangement needs the same number of bars in each section. Frets count from the capo.
+
+### Steps
+
+- `kind` is `listen`, `shapes`, `loop` or `full`.
+- `tempo` is where the step starts and where it aims, in percent of the song's tempo.
+- Without `sections`, the step covers the whole song.
+
+### New chords
+
+Common open chords are already there, in `src/music/chords.ts`. To add one for a song, put it in the song file:
+
+```json
+"shapes": { "Gmaj7": { "frets": [3, 2, 0, 0, 0, 2], "fingers": [3, 2, 0, 0, 0, 1], "tip": "Keep the index arched." } }
+```
+
+Six numbers from low E to high E. In `frets`, -1 is a string you do not play. In `fingers`, 1 is the index, 4 the little finger, 0 none.
+
+## Change the look
+
+Colours and fonts are at the top of `src/ui/styles.css`.
+
+## Make recognition stricter or more forgiving
+
+- `CLEAN_SHARE` in `src/listen/lapScore.ts`: how many changes make a clean lap. 0.75 means three out of four.
+- `MATCH` in `src/listen/matcher.ts`: how closely a chord must fit. Raise it to be stricter.
+- `MARGIN` in the same file: how much better another chord may fit before yours is rejected. Lower it to be stricter.
+
+These values were set on synthetic guitar sounds. If they feel wrong on your guitar, change them and tell us.
+
+## Change the course
+
+The lessons are in `src/music/course.ts`, the exercises in `src/music/drills.ts`.
+
+## Connect a real coach
+
+Screens talk to the coach through one interface, `CoachProvider` in `src/coach/types.ts`. Write another implementation and swap it in `src/coach/index.ts`. Keep API keys out of the browser: anything in this code can be read by whoever opens the page.

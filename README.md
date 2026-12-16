@@ -1,0 +1,50 @@
+# Plectrum
+
+Learn guitar one song at a time, on your Mac. Pick a song, loop the hard bars, and let the tempo rise when they are clean. The app listens through the microphone and recognises the chords you play.
+
+Free, open source, and made to be changed: songs are text files, and everything runs on your computer.
+
+## Start
+
+You need [Node](https://nodejs.org) 22.12 or newer (20.19 also works) and Chrome.
+
+```sh
+git clone https://github.com/Andrealic/plectrum-app.git
+cd plectrum-app
+npm install
+npm start
+```
+
+Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if you want to see your hands.
+
+## Use your iPhone as camera and microphone
+
+macOS does this by itself with Continuity Camera. There is nothing to install.
+
+1. Use macOS 13 or later and iOS 16 or later, with the same Apple Account on both.
+2. Keep the iPhone close, locked and still, or connect it with a cable.
+3. In Plectrum open **Camera & mic** and pick the iPhone from the lists.
+
+If it does not show up, check that Continuity Camera is on in the iPhone settings under General, AirPlay & Handoff. With the iPhone microphone, choose **Standard** from the microphone menu in the Mac menu bar: Voice Isolation removes the guitar.
+
+## What works today
+
+- Two songs, Smoke on the Water and Wonderwall, from first listen to full tempo
+- Loops on any bars, with a tempo that rises after clean laps
+- Chord and note recognition, with a short microphone check
+- A six-unit course, a tuner, a metronome and a guide guitar
+- Stars, daily goal and streak, saved in your browser
+
+The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video and sound never leave your Mac.
+
+Made for classical guitar. Electric is coming later.
+
+## Change it
+
+[CUSTOMIZE.md](CUSTOMIZE.md) explains how to add a song, change the colours, and tune the recognition. If you use Claude Code or another assistant, open it in this folder and ask: the project has instructions for it.
+
+## Songs and rights
+
+The code is under the [MIT licence](LICENSE). The licence does not cover the songs, which belong to their authors. The files in `songs/` are simplified arrangements made for study, without lyrics or recordings. If you hold the rights to one of them and want it removed, open an issue.
+
+Tempo and rhythm were written from memory. Corrections are welcome.
