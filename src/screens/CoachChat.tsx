@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { coach, type CoachContext, type CoachReply } from '@/coach';
+import { useText } from '@/i18n';
 import { go } from '@/router';
 import { Avatar, Chip, RoundButton } from '@/ui/kit';
 
 type Message = { from: 'me'; text: string } | ({ from: 'coach' } & CoachReply);
 
 export function CoachChat({ context }: { context: CoachContext }) {
+  const { t } = useText();
   const [messages, setMessages] = useState<Message[]>([]);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -27,8 +29,8 @@ export function CoachChat({ context }: { context: CoachContext }) {
 
   const all: Message[] = [{ from: 'coach', ...coach.greeting(context) }, ...messages];
   return (
-    <section className="card chat" aria-label="Coach">
-      <div className="row between"><h2>Coach</h2>{coach.demo && <span className="tag">Demo: prepared answers</span>}</div>
+    <section className="card chat" aria-label={t.coach}>
+      <div className="row between"><h2>{t.coach}</h2>{coach.demo && <span className="tag">{t.chat.demo}</span>}</div>
       <div className="log" ref={log} aria-live="polite">
         {all.map((m, i) => m.from === 'me' ? <div key={i} className="bubble me">{m.text}</div> : (
           <div key={i} className="row" style={{ alignItems: 'flex-start', gap: 10 }}>
@@ -39,12 +41,12 @@ export function CoachChat({ context }: { context: CoachContext }) {
             </div>
           </div>
         ))}
-        {busy && <span className="small">Coach is writing…</span>}
+        {busy && <span className="small">{t.chat.busy}</span>}
       </div>
-      <div className="row wrap" style={{ gap: 8 }}>{coach.suggestions().map((s) => <Chip key={s} onClick={() => void send(s)}>{s}</Chip>)}</div>
+      <div className="row wrap" style={{ gap: 8 }}>{coach.suggestions(context.language).map((s) => <Chip key={s} onClick={() => void send(s)}>{s}</Chip>)}</div>
       <form className="row" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
-        <input className="field" aria-label="Message to the coach" placeholder="Ask the coach…" value={text} onChange={(e) => setText(e.target.value)} />
-        <RoundButton icon="send" label="Send" solid type="submit" />
+        <input className="field" aria-label={t.chat.label} placeholder={t.chat.placeholder} value={text} onChange={(e) => setText(e.target.value)} />
+        <RoundButton icon="send" label={t.chat.send} solid type="submit" />
       </form>
     </section>
   );

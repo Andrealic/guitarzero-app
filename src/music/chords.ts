@@ -1,3 +1,4 @@
+import type { Localized } from '@/i18n/language';
 import type { FrettedNote, StringIndex } from './types';
 
 export interface ChordShape {
@@ -6,21 +7,21 @@ export interface ChordShape {
   frets: number[];
   /** 0 = open or muted, 1 index, 2 middle, 3 ring, 4 little finger. */
   fingers: number[];
-  tip?: string;
+  tip?: Localized;
 }
 
-const shape = (name: string, frets: number[], fingers: number[], tip?: string): ChordShape => ({ name, frets, fingers, tip });
+const shape = (name: string, frets: number[], fingers: number[], tip?: Localized): ChordShape => ({ name, frets, fingers, tip });
 
 export const CHORDS: Record<string, ChordShape> = Object.fromEntries(
   [
-    shape('Em7', [0, 2, 2, 0, 3, 3], [0, 1, 2, 0, 3, 4], 'Ring and little finger stay on the third fret. They will not move for the whole verse.'),
-    shape('G', [3, 2, 0, 0, 3, 3], [2, 1, 0, 0, 3, 4], 'Only the index and middle finger move over from Em7.'),
-    shape('Dsus4', [-1, -1, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], 'Strum from the open D string. Leave the two low strings out.'),
-    shape('A7sus4', [-1, 0, 2, 0, 3, 3], [0, 0, 2, 0, 3, 4], 'Let the open G ring: keep the middle finger arched.'),
-    shape('Cadd9', [-1, 3, 2, 0, 3, 3], [0, 2, 1, 0, 3, 4], 'The same hand as G, one string over.'),
-    shape('G5', [3, 5, 5, -1, -1, -1], [1, 3, 4, 0, 0, 0], 'Index on the root, ring and little finger two frets up.'),
-    shape('F5', [1, 3, 3, -1, -1, -1], [1, 3, 4, 0, 0, 0], 'The G5 shape, two frets down. Slide without lifting.'),
-    shape('C5', [-1, 3, 5, 5, -1, -1], [0, 1, 3, 4, 0, 0], 'The G5 shape, one string over. Mute the low E with the index tip.'),
+    shape('Em7', [0, 2, 2, 0, 3, 3], [0, 1, 2, 0, 3, 4], { en: 'Ring and little finger stay on the third fret. They will not move for the whole verse.', it: 'Anulare e mignolo restano al terzo tasto. Non si muovono per tutta la strofa.' }),
+    shape('G', [3, 2, 0, 0, 3, 3], [2, 1, 0, 0, 3, 4], { en: 'Only the index and middle finger move over from Em7.', it: 'Da Em7 si spostano solo indice e medio.' }),
+    shape('Dsus4', [-1, -1, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], { en: 'Strum from the open D string. Leave the two low strings out.', it: 'Parti dalla corda D a vuoto. Lascia fuori le due corde gravi.' }),
+    shape('A7sus4', [-1, 0, 2, 0, 3, 3], [0, 0, 2, 0, 3, 4], { en: 'Let the open G ring: keep the middle finger arched.', it: 'Lascia suonare la G a vuoto: tieni il medio ben curvo.' }),
+    shape('Cadd9', [-1, 3, 2, 0, 3, 3], [0, 2, 1, 0, 3, 4], { en: 'The same hand as G, one string over.', it: 'La stessa mano di G, spostata di una corda.' }),
+    shape('G5', [3, 5, 5, -1, -1, -1], [1, 3, 4, 0, 0, 0], { en: 'Index on the root, ring and little finger two frets up.', it: 'Indice sulla fondamentale, anulare e mignolo due tasti più avanti.' }),
+    shape('F5', [1, 3, 3, -1, -1, -1], [1, 3, 4, 0, 0, 0], { en: 'The G5 shape, two frets down. Slide without lifting.', it: 'La forma di G5, due tasti più indietro. Scivola senza staccare le dita.' }),
+    shape('C5', [-1, 3, 5, 5, -1, -1], [0, 1, 3, 4, 0, 0], { en: 'The G5 shape, one string over. Mute the low E with the index tip.', it: 'La forma di G5, spostata di una corda. Smorza la E grave con la punta dell’indice.' }),
     shape('C', [-1, 3, 2, 0, 1, 0], [0, 3, 2, 0, 1, 0]),
     shape('D', [-1, -1, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2]),
     shape('Dm', [-1, -1, 0, 2, 3, 1], [0, 0, 0, 2, 3, 1]),
@@ -35,7 +36,7 @@ export const CHORDS: Record<string, ChordShape> = Object.fromEntries(
     shape('A7', [-1, 0, 2, 0, 2, 0], [0, 0, 2, 0, 3, 0]),
     shape('Bm', [-1, 2, 4, 4, 3, 2], [0, 1, 3, 4, 2, 1]),
     shape('B7', [-1, 2, 1, 2, 0, 2], [0, 2, 1, 3, 0, 4]),
-    shape('Ab5', [4, 6, 6, -1, -1, -1], [1, 3, 4, 0, 0, 0], 'The G5 shape, one fret up.'),
+    shape('Ab5', [4, 6, 6, -1, -1, -1], [1, 3, 4, 0, 0, 0], { en: 'The G5 shape, one fret up.', it: 'La forma di G5, un tasto più avanti.' }),
   ].map((c) => [c.name, c]),
 );
 

@@ -28,7 +28,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 svg { display: block; flex-shrink: 0; }
 
 .small { font-size: 13px; line-height: 1.4; color: var(--text-3); font-weight: 600; }
-.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.05em; color: var(--text-4); }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-4); }
 .accent { color: var(--accent-soft); }
 .good { color: var(--mint-soft); }
 .center { text-align: center; }
@@ -46,6 +46,12 @@ svg { display: block; flex-shrink: 0; }
 .side a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--text-3); text-decoration: none; font-weight: 700; }
 .side a:hover { background: var(--card); color: var(--text); }
 .side a[aria-current] { background: var(--selected); color: var(--accent-soft); }
+.language { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: var(--text-3); font-size: 14px; font-weight: 700; }
+.language:hover { background: var(--card); color: var(--text); }
+.language select { flex: 1; min-width: 0; border: 0; background: none; cursor: pointer; }
+.language option { background: var(--card); color: var(--text); }
+.side .language { margin-top: auto; }
+.corner { position: absolute; top: 18px; right: 22px; }
 .page { overflow-y: auto; background: linear-gradient(var(--glow), #130c09 320px, var(--bg) 720px) no-repeat; }
 .content { max-width: 1080px; margin: 0 auto; padding: 38px 36px 60px; display: flex; flex-direction: column; gap: 22px; }
 .content.narrow { max-width: 680px; }
@@ -210,6 +216,9 @@ a { color: var(--accent-soft); }
   .shell { grid-template-columns: 64px 1fr; }
   .side { padding: 18px 8px; }
   .side a span, .brand span { display: none; }
+  .side .language { justify-content: center; }
+  .side .language select { position: absolute; inset: 0; opacity: 0; }
+  .side .language:focus-within { outline: 2px solid var(--accent-soft); }
   .brand, .side a { justify-content: center; padding-left: 0; padding-right: 0; }
   .columns, .two { grid-template-columns: 1fr; }
   .content { padding: 28px 22px 48px; }

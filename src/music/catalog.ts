@@ -1,6 +1,7 @@
+import { DEFAULT_LANGUAGE } from '@/i18n/language';
 import { DRILLS } from './drills';
 import { parseSong } from './parseSong';
-import type { Piece } from './types';
+import type { Level, Piece } from './types';
 
 /** Every JSON file in the songs folder becomes a song. No registration needed. */
 const files = import.meta.glob<unknown>('/songs/*.json', { eager: true, import: 'default' });
@@ -19,8 +20,8 @@ for (const [path, content] of Object.entries(files)) {
     SONG_ERRORS.push(e instanceof Error ? e.message : String(e));
   }
 }
-const LEVEL_ORDER: Piece['level'][] = ['Beginner', 'Easy', 'Intermediate'];
-SONGS.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.title.localeCompare(b.title));
+const LEVEL_ORDER: Level[] = ['Beginner', 'Easy', 'Intermediate'];
+SONGS.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.title[DEFAULT_LANGUAGE].localeCompare(b.title[DEFAULT_LANGUAGE]));
 
 export { DRILLS };
 export const findPiece = (id: string | null | undefined): Piece | undefined => [...SONGS, ...DRILLS].find((p) => p.id === id);

@@ -7,7 +7,7 @@ import { DRILLS, findPiece, SONGS } from '../src/music/catalog';
 import { COURSE } from '../src/music/course';
 import { buildCues, cueIndexAt } from '../src/music/cues';
 import { baseFret, CHORDS } from '../src/music/chords';
-import { speedLabel } from '../src/music/speeds';
+import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
 import { dayKey, nextTempo, shiftDay, starsFor, streak, type SessionLog } from '../src/state/progress';
@@ -121,9 +121,9 @@ test('two clean laps in a row raise the speed; stars follow the speed', () => {
   assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
   assert.deepEqual([60, 80, 100].map((t) => starsFor(t, 80)), [2, 3, 3]);
   // Progress saved before the three speeds.
-  assert.equal(speedLabel(65), 'Slow');
-  assert.equal(speedLabel(95), 'Medium');
-  assert.equal(speedLabel(50), 'Slow');
+  assert.equal(speedAt(65), 'slow');
+  assert.equal(speedAt(95), 'medium');
+  assert.equal(speedAt(50), 'slow');
 });
 
 test('streak counts goal days and survives an unfinished today', () => {

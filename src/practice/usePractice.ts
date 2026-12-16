@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PracticeEngine } from '@/audio/engine';
 import { coach, type LapReview } from '@/coach';
+import { useText, type Text } from '@/i18n';
 import { GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
 import { CueMatcher } from '@/listen/matcher';
 import { HOP_SECONDS, useListener } from '@/listen/useListener';
@@ -45,6 +46,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const timeline = useMemo(() => buildTimeline(piece, arrangement), [piece, arrangement]);
   const cues = useMemo(() => buildCues(timeline), [timeline]);
   const listen = step?.kind === 'listen';
+  const { language } = useText();
   const target = step?.targetTempo ?? 100;
 
   const [settings, setSettings] = useState<LoopSettings>(() => {
@@ -74,7 +76,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const [laps, setLaps] = useState<LapLog[]>([]);
   const [pendingLap, setPendingLap] = useState<number | null>(null);
   const [review, setReview] = useState<LapReview | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<keyof Text['practice']['errors'] | null>(null);
 
   const [beat] = useState(() => new Signal(settings.startBar * timeline.beatsPerBar));
   const [engine] = useState(() => new PracticeEngine());
@@ -144,7 +146,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       if (started) setPhase('playing');
     } catch (e) {
       console.warn('Playback failed', e);
-      setError('Sound could not start. Reload the page and try again.');
+      setError('sound');
       setPhase('idle');
     }
   }, [cues, engine, finish, guide, listen, metronome, piece, settings, timeline, updateLaps]);
@@ -160,7 +162,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       setPhase('idle');
       setListening(false);
       setGuide(true);
-      setError('The microphone is not available, so the guide guitar is on instead. Check the browser permission, then try the microphone button again.');
+      setError('microphone');
       return;
     }
     if (micChecked()) return play(true);
@@ -248,10 +250,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const openReview = useCallback(async (lap: LapLog, rating: Rating) => {
     engine.stop();
     setPhase('reviewing');
-    const result = await coach.reviewLap({ piece, startBar: settings.startBar, endBar: settings.endBar, lap: lap.lap + 1, tempo: lap.tempo, rating, heard: lap.heard });
+    const result = await coach.reviewLap({ language, piece, startBar: settings.startBar, endBar: settings.endBar, lap: lap.lap + 1, tempo: lap.tempo, rating, heard: lap.heard });
     setReview(result);
     setPhase((p) => (p === 'reviewing' ? 'review' : p));
-  }, [engine, piece, settings.endBar, settings.startBar]);
+  }, [engine, language, piece, settings.endBar, settings.startBar]);
 
   const rate = useCallback((rating: Rating) => {
     if (pendingLap === null) return;

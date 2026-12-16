@@ -12,15 +12,14 @@ export const fretToMidi = (n: FrettedNote, capo = 0) => OPEN_STRINGS[n.s] + n.f 
 export const centsBetween = (freq: number, target: number) => 1200 * Math.log2(freq / target);
 
 export interface Tuning {
-  id: string;
-  name: string;
+  id: 'standard' | 'half-down' | 'drop-d';
   midis: number[];
 }
 
 export const TUNINGS: Tuning[] = [
-  { id: 'standard', name: 'Standard', midis: [40, 45, 50, 55, 59, 64] },
-  { id: 'half-down', name: 'Half step down', midis: [39, 44, 49, 54, 58, 63] },
-  { id: 'drop-d', name: 'Drop D', midis: [38, 45, 50, 55, 59, 64] },
+  { id: 'standard', midis: [40, 45, 50, 55, 59, 64] },
+  { id: 'half-down', midis: [39, 44, 49, 54, 58, 63] },
+  { id: 'drop-d', midis: [38, 45, 50, 55, 59, 64] },
 ];
 
 /** Index of the tuning string closest in pitch to the given frequency. */

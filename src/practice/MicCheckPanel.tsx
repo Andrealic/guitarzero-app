@@ -1,12 +1,13 @@
+import { useText } from '@/i18n';
 import type { Listener } from '@/listen/useListener';
-import { VERDICTS } from '@/screens/Setup';
 import { Icon } from '@/ui/Icon';
 import { Bar, Button } from '@/ui/kit';
 
 export function MicCheckPanel({ check, onRetry, onContinue, onOff }: { check: NonNullable<Listener['check']>; onRetry: () => void; onContinue: () => void; onOff: () => void }) {
+  const { t: { micCheck: t, setup } } = useText();
   const verdict = check.result?.verdict;
   const good = verdict === 'good';
-  const [title, body] = verdict ? VERDICTS[verdict] : check.stage === 'room' ? ['Mic check: keep quiet', 'Listening to the room for a moment.'] : ['Now strum a few times', 'Any chord or open strings, as loud as you usually play.'];
+  const { title, body } = t[verdict ?? (check.stage === 'room' ? 'room' : 'play')];
   const color = good ? 'var(--mint)' : verdict ? 'var(--amber)' : 'var(--accent)';
   return (
     <div className="full" role="status">
@@ -14,11 +15,11 @@ export function MicCheckPanel({ check, onRetry, onContinue, onOff }: { check: No
       <h1>{title}</h1>
       <p style={{ maxWidth: 520, fontSize: 17 }}>{body}</p>
       {verdict ? (
-        <div className="row">{!good && <Button kind="outline" onClick={onRetry}>Check again</Button>}<Button onClick={onContinue}>{good ? 'Start playing' : 'Play anyway'}</Button></div>
+        <div className="row">{!good && <Button kind="outline" onClick={onRetry}>{setup.checkAgain}</Button>}<Button onClick={onContinue}>{good ? t.start : t.anyway}</Button></div>
       ) : (
         <>
           <div className="stack" style={{ width: 340 }}><Bar value={check.progress} /><Bar mint value={check.level * 8} /></div>
-          <div className="row"><Button kind="quiet" onClick={onContinue}>Skip check</Button><Button kind="quiet" onClick={onOff}>Play without mic</Button></div>
+          <div className="row"><Button kind="quiet" onClick={onContinue}>{t.skip}</Button><Button kind="quiet" onClick={onOff}>{t.without}</Button></div>
         </>
       )}
     </div>

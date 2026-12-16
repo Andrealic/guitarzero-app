@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
+import { useText } from '@/i18n';
 import { Icon, Pick, type IconName } from './Icon';
 
 const join = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
@@ -20,7 +21,8 @@ export function Bar({ value, mint }: { value: number; mint?: boolean }) {
 }
 
 export function Stars({ n, size = 15 }: { n: number; size?: number }) {
-  return <span role="img" aria-label={`${n} of 3 stars`} style={{ display: 'flex', gap: 2 }}>{[1, 2, 3].map((i) => <Icon key={i} name="star" size={size} color={i <= n ? 'var(--accent)' : 'var(--raised-line)'} fill />)}</span>;
+  const { t } = useText();
+  return <span role="img" aria-label={t.stars(n)} style={{ display: 'flex', gap: 2 }}>{[1, 2, 3].map((i) => <Icon key={i} name="star" size={size} color={i <= n ? 'var(--accent)' : 'var(--raised-line)'} fill />)}</span>;
 }
 
 export function Switch({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
@@ -37,4 +39,3 @@ export function Choice({ title, body, checked, onSelect }: { title: string; body
 }
 
 export const Avatar = () => <div className="avatar"><Pick size={17} color="var(--ink)" /></div>;
-export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

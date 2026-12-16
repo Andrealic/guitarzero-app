@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef } from 'react';
+import { useText } from '@/i18n';
 import { STRING_NAMES } from '@/music/theory';
 import type { Timeline, TimelineEvent } from '@/music/types';
 import type { Signal } from '@/practice/signal';
@@ -16,8 +17,9 @@ const TabNote = memo(function TabNote({ e, active, y, r }: { e: TimelineEvent; a
 });
 
 const Strum = memo(function Strum({ e, active, top }: { e: TimelineEvent; active: boolean; top: number }) {
+  const { t } = useText();
   return (
-    <svg className={active ? 'strum on' : 'strum'} style={{ left: e.beat * PPB - 9, top }} width={18} height={32} viewBox="0 0 18 32" aria-label={e.dir === 'D' ? 'down' : 'up'}>
+    <svg className={active ? 'strum on' : 'strum'} style={{ left: e.beat * PPB - 9, top }} width={18} height={32} viewBox="0 0 18 32" aria-label={e.dir === 'D' ? t.practice.down : t.practice.up}>
       <path d={e.dir === 'D' ? 'M9 2v18M2 19l7 11 7-11z' : 'M9 30V12M2 13L9 2l7 11z'} stroke="currentColor" strokeWidth={3.4} fill="currentColor" strokeLinejoin="round" />
     </svg>
   );

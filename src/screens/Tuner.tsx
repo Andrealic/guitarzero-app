@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { previewNotes } from '@/audio/engine';
 import { MicDeniedError, startMic } from '@/audio/mic';
 import { detectPitch, rms } from '@/audio/pitch';
+import { useText } from '@/i18n';
 import { PcmBuffer } from '@/listen/pcmBuffer';
 import { centsBetween, midiToFreq, nearestString, noteName, noteOctave, TUNINGS } from '@/music/theory';
 import { useStore } from '@/state/store';
@@ -12,6 +13,7 @@ const HOLD_MS = 600;
 type MicState = 'off' | 'starting' | 'on' | 'denied' | 'failed';
 
 export function Tuner() {
+  const { language, t: text } = useText();
   const { micId } = useStore();
   const [auto, setAuto] = useState(true);
   const [tuningIndex, setTuningIndex] = useState(0);
@@ -105,16 +107,17 @@ export function Tuner() {
   const ok = !!reading && Math.abs(reading.cents) <= IN_TUNE;
   const color = ok ? 'var(--mint)' : reading ? 'var(--accent)' : 'var(--line)';
   const angle = Math.max(-50, Math.min(50, reading?.cents ?? 0)) * 1.4;
-  const message = !reading ? (mic === 'on' ? 'Play a string' : mic === 'starting' ? 'Starting the microphone' : 'Microphone is off') : ok ? 'In tune' : `${cents > 0 ? '+' : ''}${cents} cents · ${cents > 0 ? 'loosen' : 'tighten'}${Math.abs(cents) < 20 ? ' a little' : ''}`;
+  const message = !reading ? (mic === 'on' ? text.tuner.playString : mic === 'starting' ? text.tuner.starting : text.tuner.off) : ok ? text.tuner.inTune : text.tuner.adjust(cents);
+  const hertz = (n: number) => n.toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const point = (deg: number, r: number) => [150 + r * Math.sin((deg * Math.PI) / 180), 160 - r * Math.cos((deg * Math.PI) / 180)];
 
   return (
     <div className="content narrow" style={{ alignItems: 'stretch' }}>
       <div className="row between wrap">
-        <h1>Tuner</h1>
-        <div className="row" style={{ gap: 8 }}><Chip on={auto} onClick={() => setAuto(true)}>Auto</Chip><Chip on={!auto} onClick={() => setAuto(false)}>Manual</Chip></div>
+        <h1>{text.tuner.title}</h1>
+        <div className="row" style={{ gap: 8 }}><Chip on={auto} onClick={() => setAuto(true)}>{text.tuner.auto}</Chip><Chip on={!auto} onClick={() => setAuto(false)}>{text.tuner.manual}</Chip></div>
       </div>
-      <div className="row wrap" style={{ gap: 8 }}>{TUNINGS.map((t, i) => <Chip key={t.id} on={i === tuningIndex} onClick={() => changeTuning(i)}>{t.name} · {t.midis.map(noteName).join(' ')}</Chip>)}</div>
+      <div className="row wrap" style={{ gap: 8 }}>{TUNINGS.map((t, i) => <Chip key={t.id} on={i === tuningIndex} onClick={() => changeTuning(i)}>{text.tuner.tunings[t.id]} · {t.midis.map(noteName).join(' ')}</Chip>)}</div>
       <div className="stack" style={{ alignItems: 'center', gap: 6 }}>
         <svg width={420} height={245} viewBox="0 0 300 175" aria-hidden="true">
           <path d={`M${point(-70, 140).join(' ')}A140 140 0 0 1 ${point(70, 140).join(' ')}`} stroke="var(--track)" strokeWidth={4} fill="none" />
@@ -129,24 +132,24 @@ export function Tuner() {
           <circle cx={150} cy={160} r={9} fill={color} />
         </svg>
         <div className={ok ? 'good' : undefined} style={{ font: '600 80px/1 var(--serif)' }}>{noteName(midi)}</div>
-        <span className="small">{noteName(midi)}{noteOctave(midi)} · {midiToFreq(midi).toFixed(1)} Hz{reading ? ` · heard ${reading.freq.toFixed(1)} Hz` : ''}</span>
+        <span className="small">{noteName(midi)}{noteOctave(midi)} · {hertz(midiToFreq(midi))} Hz{reading ? ` · ${text.tuner.heard(hertz(reading.freq))}` : ''}</span>
         <h3 className={ok ? 'good' : 'accent'} style={{ fontSize: 19 }} role="status">{message}</h3>
       </div>
       <div className="row" style={{ gap: 8 }}>
         {tuning.midis.map((m, i) => (
-          <button key={m} type="button" className="card grow" aria-pressed={i === selected} aria-label={`String ${6 - i}, ${noteName(m)}${tuned[i] ? ', tuned' : ''}`} onClick={() => { setAuto(false); setSelected(i); }}
+          <button key={m} type="button" className="card grow" aria-pressed={i === selected} aria-label={text.tuner.string(6 - i, noteName(m), tuned[i])} onClick={() => { setAuto(false); setSelected(i); }}
             style={{ alignItems: 'center', gap: 0, padding: 12, ...(tuned[i] && { background: 'var(--mint-bg)', borderColor: 'var(--mint-line)', color: 'var(--mint-soft)' }), ...(i === selected && { borderColor: 'var(--accent)' }) }}>
             <h2>{noteName(m)}</h2><span className="small">{tuned[i] ? '✓' : 6 - i}</span>
           </button>
         ))}
       </div>
       <div className="row wrap" style={{ justifyContent: 'center' }}>
-        <Button kind="outline" icon="play" onClick={() => void previewNotes([midi])}>Hear {noteName(midi)}</Button>
-        {mic !== 'on' && mic !== 'starting' && <Button icon="mic" onClick={() => void start()}>Turn on microphone</Button>}
+        <Button kind="outline" icon="play" onClick={() => void previewNotes([midi])}>{text.tuner.hear(noteName(midi))}</Button>
+        {mic !== 'on' && mic !== 'starting' && <Button icon="mic" onClick={() => void start()}>{text.tuner.turnOn}</Button>}
       </div>
-      {mic === 'denied' && <p className="center">The browser is not allowed to use the microphone. Allow it from the icon next to the address. Sound stays on this Mac.</p>}
-      {mic === 'failed' && <p className="center">The microphone did not start. Pick another one in Camera & mic.</p>}
-      {tuned.every(Boolean) && <p className="center good">All six strings are in tune.</p>}
+      {mic === 'denied' && <p className="center">{text.tuner.denied}</p>}
+      {mic === 'failed' && <p className="center">{text.tuner.failed}</p>}
+      {tuned.every(Boolean) && <p className="center good">{text.tuner.allTuned}</p>}
     </div>
   );
 }

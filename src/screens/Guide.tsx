@@ -1,19 +1,21 @@
+import { useText } from '@/i18n';
 import { ALL_GROUPS } from '@/ui/symbols';
 import { SymbolGuide } from '@/ui/SymbolGuide';
 
-const KEYS: [string[], string][] = [
-  [['Space'], 'Play, stop, play on from the same beat'], [['←', '→'], 'Move by a beat. Hold to keep moving'], [['B'], 'Go back one bar'], [['↑', '↓'], 'Faster or slower: Slow, Medium, Full'],
-  [['L'], 'Choose the bars to loop'], [['M'], 'Metronome on or off'], [['G'], 'Guide guitar on or off'], [['V'], 'Camera on or off'], [['H'], 'Legend of the symbols'], [['1', '2'], 'After a lap: clean, or try again'], [['Esc'], 'Close or leave'],
-];
-
 export function Guide() {
+  const { t } = useText();
+  const k = t.guide.keys;
+  const keys: [string[], string][] = [
+    [[t.spaceKey], k.play], [['←', '→'], k.move], [['B'], k.bar], [['↑', '↓'], k.speed], [['L'], k.loop], [['M'], k.metronome],
+    [['G'], k.guitar], [['V'], k.camera], [['H'], k.legend], [['1', '2'], k.rate], [['Esc'], k.leave],
+  ];
   return (
     <div className="content">
-      <div className="stack tight"><h1>Guide</h1><p>What the signs mean and which keys to use. While you practise, press H to open the legend.</p></div>
-      <h2>Symbols</h2>
+      <div className="stack tight"><h1>{t.guide.title}</h1><p>{t.guide.body}</p></div>
+      <h2>{t.guide.symbols}</h2>
       <SymbolGuide groups={ALL_GROUPS} />
-      <h2>Keyboard</h2>
-      <div className="card"><dl className="keys">{KEYS.map(([keys, text]) => <div key={text}><dt>{keys.map((k) => <kbd key={k}>{k}</kbd>)}</dt><dd>{text}</dd></div>)}</dl></div>
+      <h2>{t.guide.keyboard}</h2>
+      <div className="card"><dl className="keys">{keys.map(([names, text]) => <div key={text}><dt>{names.map((n) => <kbd key={n}>{n}</kbd>)}</dt><dd>{text}</dd></div>)}</dl></div>
     </div>
   );
 }

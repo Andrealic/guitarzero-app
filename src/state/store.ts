@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react';
+import type { Language } from '@/i18n/language';
 import { mergeStep, stepKey, type SessionLog, type StepMap } from './progress';
 
 const KEY = 'plectrum/v1';
 
 export interface AppState {
+  /** Null = the language of the browser. */
+  language: Language | null;
   onboarded: boolean;
   level: number;
   goalMinutes: number;
@@ -21,6 +24,7 @@ export interface AppState {
 }
 
 const initial: AppState = {
+  language: null,
   onboarded: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
   micId: null, cameraId: null, mirror: true, headphones: false,
 };
@@ -56,7 +60,7 @@ export const useStore = (): AppState => useSyncExternalStore(subscribe, () => st
 export const getState = () => state;
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'level' | 'goalMinutes' | 'onboarded' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
+  set: (patch: Partial<Pick<AppState, 'language' | 'level' | 'goalMinutes' | 'onboarded' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
   toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
   completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {

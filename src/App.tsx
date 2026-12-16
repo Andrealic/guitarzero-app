@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useText } from '@/i18n';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { useRoute } from './router';
 import { Course } from './screens/Course';
@@ -13,9 +14,10 @@ import { Songs } from './screens/Songs';
 import { Tuner } from './screens/Tuner';
 import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
-import { Icon, Pick, type IconName } from './ui/Icon';
+import { Icon, Pick } from './ui/Icon';
+import { LanguagePicker } from './ui/LanguagePicker';
 
-const NAV: [string, string, IconName][] = [['home', 'Home', 'home'], ['songs', 'Songs', 'songs'], ['course', 'Course', 'course'], ['tuner', 'Tuner', 'tuner'], ['progress', 'Progress', 'progress'], ['guide', 'Guide', 'help'], ['setup', 'Camera & mic', 'setup']];
+const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup']] as const;
 /** Screens without their own menu entry light up the one they belong to. */
 const PARENT: Record<string, string> = { song: 'songs', shapes: 'songs', lesson: 'course' };
 
@@ -37,20 +39,25 @@ function screen([name, a, b]: string[]) {
 export function App() {
   const route = useRoute();
   const { onboarded } = useStore();
+  const { language, t } = useText();
   const page = useRef<HTMLElement>(null);
   const path = route.join('/');
   useEffect(() => {
     page.current?.scrollTo(0, 0);
   }, [path]);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   if (!onboarded) return <Welcome />;
   if (route[0] === 'practice') return <PracticeScreen key={path} pieceId={route[1]} stepId={route[2]} arrangementId={route[3]} />;
   const current = PARENT[route[0]] ?? (route[0] || 'home');
   return (
     <div className="shell">
-      <nav className="side" aria-label="Sections">
+      <nav className="side" aria-label={t.nav.label}>
         <div className="brand"><Pick lines="var(--ink)" color="var(--accent)" /><span>Plectrum</span></div>
-        {NAV.map(([id, label, icon]) => <a key={id} href={`#/${id}`} title={label} aria-current={id === current ? 'page' : undefined}><Icon name={icon} /><span>{label}</span></a>)}
+        {NAV.map(([id, icon]) => <a key={id} href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} /><span>{t.nav[id]}</span></a>)}
+        <LanguagePicker />
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>
     </div>

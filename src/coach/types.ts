@@ -1,3 +1,4 @@
+import type { Language } from '@/i18n/language';
 import type { LapHeard } from '@/listen/lapScore';
 import type { Piece, StringIndex } from '@/music/types';
 import type { Rating } from '@/state/progress';
@@ -6,6 +7,8 @@ import type { Rating } from '@/state/progress';
 export type StringState = 'skip' | 'wait' | 'ok' | 'muted';
 
 export interface LapInput {
+  /** The coach answers in this language. */
+  language: Language;
   piece: Piece;
   startBar: number;
   endBar: number;
@@ -27,6 +30,8 @@ export interface LapReview {
 }
 
 export interface CoachContext {
+  /** The coach answers in this language. */
+  language: Language;
   resume: Piece | null;
   /** Where to start when there is nothing to resume. */
   suggested: Piece | undefined;
@@ -48,7 +53,7 @@ export interface CoachProvider {
   /** True while answers are scripted. Screens then show a "Demo" label. */
   readonly demo: boolean;
   greeting(context: CoachContext): CoachReply;
-  suggestions(): string[];
+  suggestions(language: Language): string[];
   reply(message: string, context: CoachContext): Promise<CoachReply>;
   /** Deeper look at a finished lap. */
   reviewLap(input: LapInput): Promise<LapReview>;

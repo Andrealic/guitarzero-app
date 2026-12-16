@@ -1,7 +1,8 @@
+import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_IDS, sameText, type Localized } from '@/i18n/language';
 import { pulseBar, strumBar } from './build';
 import { SPEEDS, speedPercent } from './speeds';
 import { addChord, chordNotes, CHORDS } from './chords';
-import type { Arrangement, BarSpec, FrettedNote, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
+import type { Arrangement, BarSpec, FrettedNote, Level, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
 
 /**
  * Turns a song file into a Piece. Song files are written by hand or by an
@@ -13,7 +14,7 @@ type Json = Record<string, unknown>;
 
 const STRINGS = 'EADGBe';
 const STEP_KINDS: StepKind[] = ['listen', 'shapes', 'loop', 'full'];
-const LEVELS: Piece['level'][] = ['Beginner', 'Easy', 'Intermediate'];
+const LEVELS: Level[] = ['Beginner', 'Easy', 'Intermediate'];
 
 function fail(where: string, message: string): never {
   throw new Error(`${where}: ${message}`);
@@ -27,6 +28,14 @@ function list(v: unknown, where: string): unknown[] {
 }
 function text(v: unknown, where: string): string {
   return typeof v === 'string' && v.trim() ? v : fail(where, 'expected some text');
+}
+/** Text shown to the player: "Verse", or { "en": "Verse", "it": "Strofa" }. A missing language falls back to English. */
+function words(v: unknown, where: string): Localized {
+  if (typeof v !== 'object' || v === null) return sameText(text(v, where));
+  const byLanguage = object(v, where);
+  for (const key of Object.keys(byLanguage)) if (!isLanguage(key)) fail(where, `unknown language "${key}". Use: ${LANGUAGE_IDS.join(', ')}`);
+  const fallback = text(byLanguage[DEFAULT_LANGUAGE], `${where}, ${DEFAULT_LANGUAGE}`);
+  return { ...sameText(fallback), ...Object.fromEntries(Object.entries(byLanguage).map(([key, value]) => [key, text(value, `${where}, ${key}`)])) };
 }
 function number(v: unknown, where: string, min: number, max: number): number {
   return typeof v === 'number' && v >= min && v <= max ? v : fail(where, `expected a number from ${min} to ${max}`);
@@ -89,7 +98,7 @@ export function parseSong(input: unknown, file: string): Piece {
       return values.map((n) => number(n, `${where}, ${key}`, min, max));
     };
     try {
-      addChord({ name, frets: six('frets', -1, 15), fingers: six('fingers', 0, 4), tip: shape.tip === undefined ? undefined : text(shape.tip, `${where}, tip`) });
+      addChord({ name, frets: six('frets', -1, 15), fingers: six('fingers', 0, 4), tip: shape.tip === undefined ? undefined : words(shape.tip, `${where}, tip`) });
     } catch (e) {
       throw e instanceof Error && e.message.startsWith(file) ? e : new Error(`${where}: ${(e as Error).message}`, { cause: e });
     }
@@ -98,7 +107,7 @@ export function parseSong(input: unknown, file: string): Piece {
   const arrangements: Arrangement[] = list(song.arrangements, `${file}, arrangements`).map((v, i) => {
     const where = `${file}, arrangement ${i + 1}`;
     const a = object(v, where);
-    return { id: text(a.id, `${where}, id`), label: text(a.label, `${where}, label`) };
+    return { id: text(a.id, `${where}, id`), label: words(a.label, `${where}, label`) };
   });
   const arrangementIds = arrangements.map((a) => a.id);
   const patterns = object(song.patterns ?? {}, `${file}, patterns`);
@@ -109,7 +118,7 @@ export function parseSong(input: unknown, file: string): Piece {
     const bars = object(s.bars, `${where}, bars`);
     return {
       id: text(s.id, `${where}, id`),
-      name: text(s.name, `${where}, name`),
+      name: words(s.name, `${where}, name`),
       bars: Object.fromEntries(arrangementIds.map((a) => [a, list(bars[a], `${where}, bars, ${a}`).map((b, k) => parseBar(b, `${where}, ${a}, bar ${k + 1}`, beatsPerBar, patterns))])),
     };
   });
@@ -125,7 +134,7 @@ export function parseSong(input: unknown, file: string): Piece {
     const [startTempo, targetTempo] = list(s.speed ?? ['full', 'full'], `${where}, speed`).map((v) => speedPercent(oneOf(v, SPEEDS.map((x) => x.id), `${where}, speed`)));
     if (targetTempo === undefined || targetTempo < startTempo) fail(`${where}, speed`, 'expected [start, goal], like ["slow", "full"]');
     return {
-      id: text(s.id, `${where}, id`), kind, title: text(s.title, `${where}, title`), subtitle: text(s.subtitle, `${where}, subtitle`),
+      id: text(s.id, `${where}, id`), kind, title: words(s.title, `${where}, title`), subtitle: words(s.subtitle, `${where}, subtitle`),
       arrangement: oneOf(s.arrangement, arrangementIds, `${where}, arrangement`),
       sections: s.sections === undefined ? [] : list(s.sections, `${where}, sections`).map((x) => oneOf(x as string, sectionIds, `${where}, sections`)),
       startTempo, targetTempo,
@@ -140,7 +149,7 @@ export function parseSong(input: unknown, file: string): Piece {
     return {
       // Bars are counted from 1 in song files, from 0 in the code.
       bar: number(t.bar, `${where}, bar`, 1, barCount) - 1,
-      label: text(t.label, `${where}, label`), cause: text(t.cause, `${where}, cause`), fix: text(t.fix, `${where}, fix`),
+      label: words(t.label, `${where}, label`), cause: words(t.cause, `${where}, cause`), fix: words(t.fix, `${where}, fix`),
       string: STRINGS.indexOf(oneOf(t.string, [...STRINGS], `${where}, string`)) as StringIndex,
       chord: t.chord === undefined ? undefined : chordName(t.chord, `${where}, chord`),
     };
@@ -148,7 +157,7 @@ export function parseSong(input: unknown, file: string): Piece {
 
   const colors = list(song.colors ?? ['#FFB08A', '#7A2E12'], `${file}, colors`).map((c) => text(c, `${file}, colors`));
   return {
-    id, kind: 'song', title: text(song.title, `${file}, title`), artist: text(song.artist, `${file}, artist`), summary: text(song.summary, `${file}, summary`),
+    id, kind: 'song', title: words(song.title, `${file}, title`), artist: text(song.artist, `${file}, artist`), summary: words(song.summary, `${file}, summary`),
     bpm: number(song.bpm, `${file}, bpm`, 30, 260), beatsPerBar, capo: number(song.capo ?? 0, `${file}, capo`, 0, 11),
     view: oneOf(song.view, ['tab', 'chords'] as const, `${file}, view`), level: oneOf(song.level, LEVELS, `${file}, level`),
     colors: [colors[0], colors[1] ?? colors[0]], arrangements, sections, steps, troubles,

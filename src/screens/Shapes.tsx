@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { previewNotes } from '@/audio/engine';
+import { useText } from '@/i18n';
 import { findPiece } from '@/music/catalog';
 import { chordNotes, CHORDS } from '@/music/chords';
 import { fretToMidi } from '@/music/theory';
@@ -10,11 +11,13 @@ import { Button, Chip } from '@/ui/kit';
 import { Missing } from './Missing';
 
 export function Shapes({ pieceId, stepId }: { pieceId: string; stepId: string }) {
+  const { t, say } = useText();
   const [index, setIndex] = useState(0);
   const piece = findPiece(pieceId);
   const step = piece?.steps.find((s) => s.id === stepId);
-  if (!piece || !step?.shapes) return <Missing what="chord lesson" back="songs" label="Back to songs" />;
+  if (!piece || !step?.shapes) return <Missing what="shapes" back="songs" />;
   const name = step.shapes[index];
+  const { tip } = CHORDS[name];
   const last = index === step.shapes.length - 1;
   const next = () => {
     if (!last) return setIndex(index + 1);
@@ -23,16 +26,16 @@ export function Shapes({ pieceId, stepId }: { pieceId: string; stepId: string })
   };
   return (
     <div className="content">
-      <div className="stack tight"><span className="eyebrow accent">{piece.title.toUpperCase()}</span><h1>{step.title}</h1>{piece.capo > 0 && <p>Capo on fret {piece.capo}</p>}</div>
+      <div className="stack tight"><span className="eyebrow accent">{say(piece.title)}</span><h1>{say(step.title)}</h1>{piece.capo > 0 && <p>{t.capo(piece.capo)}</p>}</div>
       <div className="row wrap" style={{ gap: 8 }}>{step.shapes.map((c, i) => <Chip key={c} on={i === index} onClick={() => setIndex(i)}>{c}</Chip>)}</div>
       <div className="columns">
-        <div className="card" style={{ alignItems: 'center', padding: 28 }}><ChordDiagram name={name} width={290} /><span className="small">1 index · 2 middle · 3 ring · 4 little finger<br />○ open string · × do not play · <a href="#/guide">all symbols</a></span></div>
+        <div className="card" style={{ alignItems: 'center', padding: 28 }}><ChordDiagram name={name} width={290} /><span className="small">{t.shapes.fingers}<br />{t.shapes.marks} · <a href="#/guide">{t.shapes.allSymbols}</a></span></div>
         <div className="stack" style={{ gap: 20 }}>
           <h1 className="accent" style={{ fontSize: 72 }}>{name}</h1>
-          {CHORDS[name].tip && <p style={{ fontSize: 17 }}>{CHORDS[name].tip}</p>}
+          {tip && <p style={{ fontSize: 17 }}>{say(tip)}</p>}
           <div className="row wrap">
-            <Button kind="outline" icon="play" onClick={() => void previewNotes(chordNotes(name).map((n) => fretToMidi(n, piece.capo)))}>Hear it</Button>
-            <Button onClick={next}>{last ? 'Done' : 'Next chord'}</Button>
+            <Button kind="outline" icon="play" onClick={() => void previewNotes(chordNotes(name).map((n) => fretToMidi(n, piece.capo)))}>{t.hear}</Button>
+            <Button onClick={next}>{last ? t.shapes.done : t.shapes.next}</Button>
           </div>
         </div>
       </div>

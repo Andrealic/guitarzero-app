@@ -1,13 +1,15 @@
+import { useText } from '@/i18n';
 import { findPiece, SONGS } from '@/music/catalog';
-import { speedLabel } from '@/music/speeds';
+import { speedAt } from '@/music/speeds';
 import { go } from '@/router';
 import { dayKey, pieceProgress, secondsByDay, shiftDay, streak } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Icon } from '@/ui/Icon';
-import { Bar, Button, Chip, plural } from '@/ui/kit';
+import { Bar, Button, Chip } from '@/ui/kit';
 import { GOALS } from './Welcome';
 
 export function Progress() {
+  const { language, t, say } = useText();
   const s = useStore();
   const today = new Date();
   const days = secondsByDay(s.sessions);
@@ -22,38 +24,40 @@ export function Progress() {
 
   return (
     <div className="content">
-      <h1>Progress</h1>
+      <h1>{t.progress.title}</h1>
       <div className="columns">
         <div className="stack" style={{ gap: 16 }}>
           <div className="card" style={{ gap: 16 }}>
-            <div className="row"><Icon name="flame" size={34} color="var(--accent)" fill /><div><h2>{count ? `${plural(count, 'day')} in a row` : 'No streak yet'}</h2><p>{left > 0 ? `${plural(left, 'more minute', 'more minutes')} to reach today's goal` : "Today's goal is done"}</p></div></div>
+            <div className="row"><Icon name="flame" size={34} color="var(--accent)" fill /><div><h2>{t.progress.streak(count)}</h2><p>{t.progress.left(left)}</p></div></div>
             <div className="row between">
-              {week.map((d, i) => {
+              {week.map((d) => {
                 const met = (days[dayKey(d)] ?? 0) >= goal;
-                return <span key={d.getTime()} role="img" aria-label={`${d.toLocaleDateString('en', { weekday: 'long' })}: ${met ? 'goal reached' : 'goal not reached'}`} style={{ width: 42, height: 42, borderRadius: '50%', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 14, background: met ? 'var(--accent)' : 'var(--raised)', color: met ? 'var(--ink)' : 'var(--text-2)', outline: dayKey(d) === dayKey(today) ? '2px solid var(--accent)' : undefined }}>{'MTWTFSS'[i]}</span>;
+                return <span key={d.getTime()} role="img" aria-label={t.progress.day(d.toLocaleDateString(language, { weekday: 'long' }), met)} style={{ width: 42, height: 42, borderRadius: '50%', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 14, background: met ? 'var(--accent)' : 'var(--raised)', color: met ? 'var(--ink)' : 'var(--text-2)', outline: dayKey(d) === dayKey(today) ? '2px solid var(--accent)' : undefined }}>{d.toLocaleDateString(language, { weekday: 'narrow' })}</span>;
               })}
             </div>
-            <span className="small">{plural(weekMinutes, 'minute')} played this week</span>
+            <span className="small">{t.progress.week(weekMinutes)}</span>
           </div>
-          <div className="card"><h3>Daily goal</h3><div className="row wrap" style={{ gap: 8 }}>{GOALS.map(([g]) => <Chip key={g} on={g === s.goalMinutes} onClick={() => actions.set({ goalMinutes: g })}>{g} min</Chip>)}</div></div>
+          <div className="card"><h3>{t.progress.goal}</h3><div className="row wrap" style={{ gap: 8 }}>{GOALS.map((g) => <Chip key={g} on={g === s.goalMinutes} onClick={() => actions.set({ goalMinutes: g })}>{t.minutes(g)}</Chip>)}</div></div>
           {SONGS.map((song) => {
             const p = pieceProgress(song, s.steps);
-            return <button key={song.id} type="button" className="card" onClick={() => go(`song/${song.id}`)}><span className="row between"><h3>{song.title}</h3><h3 className="accent">{Math.round(p * 100)}%</h3></span><Bar value={p} /></button>;
+            return <button key={song.id} type="button" className="card" onClick={() => go(`song/${song.id}`)}><span className="row between"><h3>{say(song.title)}</h3><h3 className="accent">{p.toLocaleString(language, { style: 'percent' })}</h3></span><Bar value={p} /></button>;
           })}
         </div>
         <div className="stack">
-          <h2>Last sessions</h2>
-          {recent.length === 0 ? <div className="card"><p>Play your first loop and it will show up here: clean laps, best speed and time.</p><div><Button onClick={() => go('songs')}>Choose a song</Button></div></div> : (
+          <h2>{t.progress.sessions}</h2>
+          {recent.length === 0 ? <div className="card"><p>{t.progress.empty}</p><div><Button onClick={() => go('songs')}>{t.progress.choose}</Button></div></div> : (
             <div className="card" style={{ gap: 14 }}>
-              {recent.map((x) => (
-                <div key={x.at} className="row">
-                  <div className="grow"><h3>{stepOf(x.pieceId, x.stepId)?.title ?? 'Free play'}</h3><span className="small">{findPiece(x.pieceId)?.title ?? 'Removed song'} · {Math.max(1, Math.round(x.seconds / 60))} min</span></div>
-                  <div style={{ textAlign: 'right' }}><h3 className="accent">{x.bestTempo ? speedLabel(x.bestTempo) : '–'}</h3><span className="small">{x.clean} of {x.laps} clean</span></div>
-                </div>
-              ))}
+              {recent.map((x) => {
+                const step = stepOf(x.pieceId, x.stepId);
+                const piece = findPiece(x.pieceId);
+                return <div key={x.at} className="row">
+                  <div className="grow"><h3>{step ? say(step.title) : t.freePlay}</h3><span className="small">{`${piece ? say(piece.title) : t.progress.removed} · ${t.minutes(Math.max(1, Math.round(x.seconds / 60)))}`}</span></div>
+                  <div style={{ textAlign: 'right' }}><h3 className="accent">{x.bestTempo ? t.speeds[speedAt(x.bestTempo)] : '–'}</h3><span className="small">{t.progress.cleanLaps(x.clean, x.laps)}</span></div>
+                </div>;
+              })}
             </div>
           )}
-          <p className="small">Progress is saved in this browser only. Clearing the site data erases it.</p>
+          <p className="small">{t.progress.saved}</p>
         </div>
       </div>
     </div>

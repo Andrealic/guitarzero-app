@@ -1,3 +1,5 @@
+import type { Localized } from '@/i18n/language';
+
 /** String index: 0 = low E (6th string) … 5 = high E (1st string). */
 export type StringIndex = 0 | 1 | 2 | 3 | 4 | 5;
 
@@ -31,14 +33,14 @@ export interface BarSpec {
 
 export interface SectionSpec {
   id: string;
-  name: string;
+  name: Localized;
   /** Bars for each arrangement id. */
   bars: Record<string, BarSpec[]>;
 }
 
 export interface Arrangement {
   id: string;
-  label: string;
+  label: Localized;
 }
 
 export type StepKind = 'listen' | 'shapes' | 'loop' | 'full';
@@ -46,8 +48,8 @@ export type StepKind = 'listen' | 'shapes' | 'loop' | 'full';
 export interface Step {
   id: string;
   kind: StepKind;
-  title: string;
-  subtitle: string;
+  title: Localized;
+  subtitle: Localized;
   arrangement: string;
   /** Section ids covered by the step. Empty means the whole piece. */
   sections: string[];
@@ -61,25 +63,27 @@ export interface Step {
 export interface Trouble {
   /** Bar index from the start of the piece. */
   bar: number;
-  label: string;
-  cause: string;
-  fix: string;
+  label: Localized;
+  cause: Localized;
+  fix: Localized;
   string: StringIndex;
   chord?: string;
 }
 
+export type Level = 'Beginner' | 'Easy' | 'Intermediate';
+
 export interface Piece {
   id: string;
   kind: 'song' | 'drill';
-  title: string;
+  title: Localized;
   artist: string;
-  summary: string;
+  summary: Localized;
   bpm: number;
   beatsPerBar: number;
   capo: number;
   /** Which lane the practice screen shows. */
   view: 'tab' | 'chords';
-  level: 'Beginner' | 'Easy' | 'Intermediate';
+  level: Level;
   colors: [string, string];
   arrangements: Arrangement[];
   sections: SectionSpec[];
@@ -106,5 +110,5 @@ export interface Timeline {
   totalBeats: number;
   bars: TimelineBar[];
   events: TimelineEvent[];
-  sections: { id: string; name: string; startBar: number; endBar: number }[];
+  sections: { id: string; name: Localized; startBar: number; endBar: number }[];
 }

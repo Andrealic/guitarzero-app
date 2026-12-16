@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useText } from '@/i18n';
 import type { Timeline } from '@/music/types';
 import type { Signal } from './signal';
 
@@ -13,6 +14,7 @@ interface Props {
 
 /** The bar under the score: drag it to move along the loop. */
 export function Scrubber({ timeline, beat, loop, onSeek, onRelease }: Props) {
+  const { t } = useText();
   const input = useRef<HTMLInputElement>(null);
   const [first, end] = loop;
   useEffect(() => beat.subscribe((b) => {
@@ -26,7 +28,7 @@ export function Scrubber({ timeline, beat, loop, onSeek, onRelease }: Props) {
 
   return (
     <div className="scrubber">
-      <input ref={input} type="range" min={first} max={end - 1} step="any" defaultValue={first} tabIndex={-1} aria-label="Position in the loop"
+      <input ref={input} type="range" min={first} max={end - 1} step="any" defaultValue={first} tabIndex={-1} aria-label={t.practice.position}
         onInput={(e) => onSeek(Number(e.currentTarget.value))} onPointerUp={onRelease} onPointerCancel={onRelease} onKeyUp={onRelease} />
       <div className="ticks" aria-hidden="true">
         {bars.map((b) => <span key={b.index} style={{ left: `${((b.startBeat - first) / Math.max(1, end - 1 - first)) * 100}%` }}>{b.index + 1}</span>)}

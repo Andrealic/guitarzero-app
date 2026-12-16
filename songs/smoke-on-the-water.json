@@ -2,14 +2,14 @@
   "id": "smoke-on-the-water",
   "title": "Smoke on the Water",
   "artist": "Deep Purple",
-  "summary": "Riff in G minor · 4/4 · no capo",
+  "summary": {"en": "Riff in G minor · 4/4 · no capo", "it": "Riff in Sol minore · 4/4 · senza capotasto mobile"},
   "level": "Beginner",
   "view": "tab",
   "bpm": 112,
   "beatsPerBar": 4,
   "capo": 0,
   "colors": ["#7DB2FF", "#1C2A4F"],
-  "arrangements": [{"id": "single", "label": "One string"}, {"id": "full", "label": "Two strings and power chords"}],
+  "arrangements": [{"id": "single", "label": {"en": "One string", "it": "Una corda"}}, {"id": "full", "label": {"en": "Two strings and power chords", "it": "Due corde e power chord"}}],
   "sections": [
     {
       "id": "riff",
@@ -31,7 +31,7 @@
     },
     {
       "id": "verse",
-      "name": "Verse",
+      "name": {"en": "Verse", "it": "Strofa"},
       "bars": {
         "single": [
           {"pulse": "G5", "notes": "E3", "every": 1},
@@ -44,7 +44,7 @@
     },
     {
       "id": "chorus",
-      "name": "Chorus",
+      "name": {"en": "Chorus", "it": "Ritornello"},
       "bars": {
         "single": [
           {"pulse": "C5", "notes": "A3", "every": 1},
@@ -60,8 +60,8 @@
     {
       "id": "listen",
       "kind": "listen",
-      "title": "Listen to the riff",
-      "subtitle": "Four bars, then they repeat",
+      "title": {"en": "Listen to the riff", "it": "Ascolta il riff"},
+      "subtitle": {"en": "Four bars, then they repeat", "it": "Quattro battute, poi si ripetono"},
       "arrangement": "single",
       "sections": ["riff"],
       "speed": ["full", "full"]
@@ -69,8 +69,8 @@
     {
       "id": "riff-slow",
       "kind": "loop",
-      "title": "Riff on one string",
-      "subtitle": "G string only · frets 0, 3, 5, 6",
+      "title": {"en": "Riff on one string", "it": "Il riff su una corda"},
+      "subtitle": {"en": "G string only · frets 0, 3, 5, 6", "it": "Solo corda G · tasti 0, 3, 5, 6"},
       "arrangement": "single",
       "sections": ["riff"],
       "speed": ["slow", "medium"]
@@ -78,8 +78,8 @@
     {
       "id": "riff-tempo",
       "kind": "loop",
-      "title": "One string, full speed",
-      "subtitle": "The same notes at the original tempo",
+      "title": {"en": "One string, full speed", "it": "Una corda, velocità piena"},
+      "subtitle": {"en": "The same notes at the original tempo", "it": "Le stesse note al tempo originale"},
       "arrangement": "single",
       "sections": ["riff"],
       "speed": ["medium", "full"]
@@ -87,8 +87,8 @@
     {
       "id": "riff-double",
       "kind": "loop",
-      "title": "Riff on two strings",
-      "subtitle": "D and G strings together",
+      "title": {"en": "Riff on two strings", "it": "Il riff su due corde"},
+      "subtitle": {"en": "D and G strings together", "it": "Corde D e G insieme"},
       "arrangement": "full",
       "sections": ["riff"],
       "speed": ["slow", "full"]
@@ -96,7 +96,7 @@
     {
       "id": "shapes",
       "kind": "shapes",
-      "title": "Power chords",
+      "title": {"en": "Power chords", "it": "Power chord"},
       "subtitle": "G5, F5, C5, Ab5",
       "arrangement": "full",
       "sections": ["verse"],
@@ -106,8 +106,8 @@
     {
       "id": "verse",
       "kind": "loop",
-      "title": "Verse and chorus",
-      "subtitle": "One shape that moves along the neck",
+      "title": {"en": "Verse and chorus", "it": "Strofa e ritornello"},
+      "subtitle": {"en": "One shape that moves along the neck", "it": "Una forma che si sposta sul manico"},
       "arrangement": "full",
       "sections": ["verse", "chorus"],
       "speed": ["slow", "full"]
@@ -115,8 +115,8 @@
     {
       "id": "full",
       "kind": "full",
-      "title": "The whole song",
-      "subtitle": "Riff, verse and chorus in one go",
+      "title": {"en": "The whole song", "it": "La canzone intera"},
+      "subtitle": {"en": "Riff, verse and chorus in one go", "it": "Riff, strofa e ritornello di seguito"},
       "arrangement": "full",
       "speed": ["medium", "full"]
     }
@@ -125,17 +125,17 @@
     {
       "bar": 2,
       "string": "G",
-      "label": "the jump to fret 6",
-      "cause": "the finger leaves the string between frets 3 and 6, so the note starts late",
-      "fix": "keep the index over fret 3 and reach fret 6 with the little finger"
+      "label": {"en": "the jump to fret 6", "it": "il salto al tasto 6"},
+      "cause": {"en": "the finger leaves the string between frets 3 and 6, so the note starts late", "it": "il dito lascia la corda tra i tasti 3 e 6, quindi la nota parte in ritardo"},
+      "fix": {"en": "keep the index over fret 3 and reach fret 6 with the little finger", "it": "tieni l’indice sopra il tasto 3 e raggiungi il tasto 6 con il mignolo"}
     },
     {
       "bar": 7,
       "string": "A",
       "chord": "F5",
-      "label": "the slide from G5 to F5",
-      "cause": "the hand squeezes while it moves, so the A string goes quiet",
-      "fix": "release the pressure, slide two frets, then press again"
+      "label": {"en": "the slide from G5 to F5", "it": "il passaggio da G5 a F5"},
+      "cause": {"en": "the hand squeezes while it moves, so the A string goes quiet", "it": "la mano stringe mentre si sposta, quindi la corda A si spegne"},
+      "fix": {"en": "release the pressure, slide two frets, then press again", "it": "allenta la pressione, scivola di due tasti, poi premi di nuovo"}
     }
   ]
 }

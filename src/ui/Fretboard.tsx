@@ -1,3 +1,5 @@
+import { useText } from '@/i18n';
+import { cueLabel, cueStrings } from '@/i18n/cueText';
 import { CHORDS } from '@/music/chords';
 import type { Cue } from '@/music/cues';
 import { STRING_NAMES } from '@/music/theory';
@@ -11,6 +13,7 @@ const riffFinger = (f: number) => (f <= 2 ? f : Math.min(4, f - 2));
 
 /** The neck as seen by the player: low E on top, nut on the left. */
 export function Fretboard({ cue, states }: { cue: Cue | undefined; states?: StringState[] }) {
+  const { t } = useText();
   const frets = cue?.notes.map((n) => n.f) ?? [];
   const highest = Math.max(0, ...frets);
   const first = highest <= FRETS ? 1 : highest - FRETS + 1;
@@ -25,7 +28,7 @@ export function Fretboard({ cue, states }: { cue: Cue | undefined; states?: Stri
   const chord = cue?.chord ? CHORDS[cue.chord] : undefined;
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={cue ? `Neck: ${cue.label} ${cue.detail}` : 'Neck'}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t.practice.neck(cue ? `${cueLabel(t, cue.label)} ${cueStrings(t, cue)}`.trim() : '')}>
       <rect x={left} y={top} width={width - left} height={height - top - bottom} fill="var(--wood)" />
       {first === 1 && <rect x={left - 3} y={top} width={6} height={height - top - bottom} fill="var(--nut)" />}
       {Array.from({ length: FRETS }, (_, i) => (

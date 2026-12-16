@@ -51,6 +51,16 @@ Every arrangement needs the same number of bars in each section. Frets count fro
 - `speed` is where the step starts and where it aims: `slow`, `medium` or `full`. Without it, the step plays at full speed. The three speeds are 60%, 80% and 100% of the song's tempo, set in `src/music/speeds.ts`.
 - Without `sections`, the step covers the whole song.
 
+### Languages
+
+Any text the player reads can be one text for everyone, `"name": "Verse"`, or one for each language:
+
+```json
+"name": { "en": "Verse", "it": "Strofa" }
+```
+
+A language you leave out shows the English text. This works for `title`, `summary`, `label`, `name`, `subtitle`, `cause`, `fix` and `tip`.
+
 ### New chords
 
 Common open chords are already there, in `src/music/chords.ts`. To add one for a song, put it in the song file:
@@ -60,6 +70,16 @@ Common open chords are already there, in `src/music/chords.ts`. To add one for a
 ```
 
 Six numbers from low E to high E. In `frets`, -1 is a string you do not play. In `fingers`, 1 is the index, 4 the little finger, 0 none.
+
+## Change the words, or add a language
+
+The interface text is in `src/i18n/en.ts` and `src/i18n/it.ts`. The text of lessons, exercises and songs sits next to each of them.
+
+To add a language:
+
+1. Add it to `LANGUAGES` in `src/i18n/language.ts`. It appears in the menu by itself.
+2. Copy `en.ts`, translate it, and add it to `TEXTS` in `src/i18n/index.ts`.
+3. Run `npm run check`. It lists every text still to translate.
 
 ## Change the look
 

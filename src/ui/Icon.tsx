@@ -2,6 +2,7 @@
 const PATHS = {
   close: 'M6 6l12 12M18 6L6 18', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', check: 'M5 13l4 4L19 7',
   home: 'M3 11 12 3l9 8v10h-6v-6H9v6H3z', course: 'M2 7l10-4 10 4-10 4zM6 9v6c3 3 9 3 12 0V9',
+  globe: 'M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18',
   tuner: 'M4 16a8 8 0 1 1 16 0M12 16l4-6', progress: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   book: 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z',
   metronome: 'M8 3h8l4 18H4zM12 15l5-8', loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
