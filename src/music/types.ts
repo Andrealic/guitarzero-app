@@ -51,7 +51,7 @@ export interface Step {
   arrangement: string;
   /** Section ids covered by the step. Empty means the whole piece. */
   sections: string[];
-  /** Percent of the original tempo. */
+  /** Percent of the original tempo, always one of SPEEDS. */
   startTempo: number;
   targetTempo: number;
   /** Chord names shown by a 'shapes' step. */

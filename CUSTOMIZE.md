@@ -27,7 +27,7 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
   "steps": [
     { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "main" },
     { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "main", "shapes": ["Em", "G", "D"] },
-    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "main", "sections": ["verse"], "tempo": [60, 100] }
+    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "main", "sections": ["verse"], "speed": ["slow", "full"] }
   ],
   "hardSpots": [
     { "bar": 2, "string": "D", "chord": "D", "label": "the change from G to D", "cause": "all the fingers move at once", "fix": "place the index finger first" }
@@ -48,7 +48,7 @@ Every arrangement needs the same number of bars in each section. Frets count fro
 ### Steps
 
 - `kind` is `listen`, `shapes`, `loop` or `full`.
-- `tempo` is where the step starts and where it aims, in percent of the song's tempo.
+- `speed` is where the step starts and where it aims: `slow`, `medium` or `full`. Without it, the step plays at full speed. The three speeds are 60%, 80% and 100% of the song's tempo, set in `src/music/speeds.ts`.
 - Without `sections`, the step covers the whole song.
 
 ### New chords

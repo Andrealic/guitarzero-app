@@ -9,7 +9,7 @@ const minimal = () => ({
   id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
   arrangements: [{ id: 'main', label: 'Main' }],
   sections: [{ id: 'a', name: 'A', bars: { main: [{ strum: 'D...D...D...D...', chords: ['Em', 'G'] }, { notes: [[0, 1, 'D0 G0'], [1.5, 2, 'e3']] }] as unknown[] } }],
-  steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'Both bars', arrangement: 'main', tempo: [60, 100] }],
+  steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'Both bars', arrangement: 'main', speed: ['slow', 'full'] }],
   hardSpots: [{ bar: 1, string: 'G', label: 'the change', cause: 'slow fingers', fix: 'move earlier' }],
 });
 const errorOf = (change: (s: ReturnType<typeof minimal>) => void): string => {
@@ -45,6 +45,8 @@ test('mistakes are reported with their place', () => {
   assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[0, 1, 'H2']] }; }), /bar 2, note 1: "H2" is not a note/);
   assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[1, 1, 'G2'], [0, 1, 'G2']] }; }), /must be in order/);
   assert.match(errorOf((s) => { s.steps[0].arrangement = 'other'; }), /step 1, arrangement: expected one of: main/);
+  assert.match(errorOf((s) => { s.steps[0].speed = ['full', 'slow']; }), /step 1, speed: expected \[start, goal\]/);
+  assert.match(errorOf((s) => { s.steps[0].speed = ['fast']; }), /speed: expected one of: slow, medium, full/);
   assert.match(errorOf((s) => { s.hardSpots[0].bar = 9; }), /hard spot 1, bar: expected a number from 1 to 2/);
   assert.match(errorOf((s) => { (s as { bpm: unknown }).bpm = 'fast'; }), /bpm: expected a number/);
 });

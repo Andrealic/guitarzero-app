@@ -75,7 +75,7 @@
       "subtitle": "Capo on the second fret",
       "arrangement": "full",
       "sections": ["verse"],
-      "tempo": [100, 100]
+      "speed": ["full", "full"]
     },
     {
       "id": "shapes",
@@ -84,7 +84,7 @@
       "subtitle": "Em7, G, Dsus4, A7sus4, Cadd9",
       "arrangement": "simple",
       "sections": ["verse"],
-      "tempo": [60, 100],
+      "speed": ["slow", "full"],
       "shapes": ["Em7", "G", "Dsus4", "A7sus4", "Cadd9"]
     },
     {
@@ -94,16 +94,16 @@
       "subtitle": "Bars 1–4 · two chords per bar",
       "arrangement": "simple",
       "sections": ["verse"],
-      "tempo": [60, 80]
+      "speed": ["slow", "medium"]
     },
     {
       "id": "verse-tempo",
       "kind": "loop",
-      "title": "Verse, up to speed",
+      "title": "Verse, full speed",
       "subtitle": "Still downstrokes only",
       "arrangement": "simple",
       "sections": ["verse"],
-      "tempo": [80, 100]
+      "speed": ["medium", "full"]
     },
     {
       "id": "strum",
@@ -112,7 +112,7 @@
       "subtitle": "Down and up on the sixteenths",
       "arrangement": "full",
       "sections": ["verse"],
-      "tempo": [50, 100]
+      "speed": ["slow", "full"]
     },
     {
       "id": "chorus",
@@ -121,9 +121,9 @@
       "subtitle": "Cadd9 comes in",
       "arrangement": "simple",
       "sections": ["pre", "chorus"],
-      "tempo": [60, 100]
+      "speed": ["slow", "full"]
     },
-    {"id": "full", "kind": "full", "title": "The whole song", "subtitle": "Verse, pre-chorus and chorus", "arrangement": "full", "tempo": [70, 100]}
+    {"id": "full", "kind": "full", "title": "The whole song", "subtitle": "Verse, pre-chorus and chorus", "arrangement": "full", "speed": ["medium", "full"]}
   ],
   "hardSpots": [
     {

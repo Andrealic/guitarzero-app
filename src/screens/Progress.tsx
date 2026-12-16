@@ -1,4 +1,5 @@
 import { findPiece, SONGS } from '@/music/catalog';
+import { speedLabel } from '@/music/speeds';
 import { go } from '@/router';
 import { dayKey, pieceProgress, secondsByDay, shiftDay, streak } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
@@ -42,12 +43,12 @@ export function Progress() {
         </div>
         <div className="stack">
           <h2>Last sessions</h2>
-          {recent.length === 0 ? <div className="card"><p>Play your first loop and it will show up here: clean laps, best tempo and time.</p><div><Button onClick={() => go('songs')}>Choose a song</Button></div></div> : (
+          {recent.length === 0 ? <div className="card"><p>Play your first loop and it will show up here: clean laps, best speed and time.</p><div><Button onClick={() => go('songs')}>Choose a song</Button></div></div> : (
             <div className="card" style={{ gap: 14 }}>
               {recent.map((x) => (
                 <div key={x.at} className="row">
                   <div className="grow"><h3>{stepOf(x.pieceId, x.stepId)?.title ?? 'Free play'}</h3><span className="small">{findPiece(x.pieceId)?.title ?? 'Removed song'} · {Math.max(1, Math.round(x.seconds / 60))} min</span></div>
-                  <div style={{ textAlign: 'right' }}><h3 className="accent">{x.bestTempo ? `${x.bestTempo}%` : '–'}</h3><span className="small">{x.clean} of {x.laps} clean</span></div>
+                  <div style={{ textAlign: 'right' }}><h3 className="accent">{x.bestTempo ? speedLabel(x.bestTempo) : '–'}</h3><span className="small">{x.clean} of {x.laps} clean</span></div>
                 </div>
               ))}
             </div>

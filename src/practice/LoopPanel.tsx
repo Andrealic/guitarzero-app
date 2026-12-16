@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { troubleIn } from '@/music/cues';
 import type { Piece, Timeline } from '@/music/types';
-import { TEMPO_STEP } from '@/state/progress';
+import { speedLabel } from '@/music/speeds';
+import { CLEAN_TO_SPEED_UP } from '@/state/progress';
 import { Button, Chip, Switch } from '@/ui/kit';
 import type { CoachMode, LoopSettings } from './usePractice';
 
@@ -53,7 +54,7 @@ export function LoopPanel({ piece, timeline, settings, target, onClose, onApply 
         </div>
         <div className="stack" style={{ gap: 18 }}>
           <div className="stack"><h3>Repeats</h3><div className="row wrap" style={{ gap: 8 }}>{LAPS.map(([label, value]) => <Chip key={label} on={draft.laps === value} onClick={() => patch({ laps: value })}>{label}</Chip>)}</div></div>
-          <div className="stack tight"><Switch checked={draft.ramp} onChange={(ramp) => patch({ ramp })}><b>Speed up as I go</b></Switch><p className="small">Each clean lap adds {TEMPO_STEP}%, up to {target}%. Otherwise the tempo stays.</p></div>
+          <div className="stack tight"><Switch checked={draft.ramp} onChange={(ramp) => patch({ ramp })}><b>Speed up as I go</b></Switch><p className="small">{CLEAN_TO_SPEED_UP} clean laps in a row take you to the next speed, up to {speedLabel(target).toLowerCase()}.</p></div>
           <div className="stack"><h3>When the coach steps in</h3><div className="row wrap" style={{ gap: 8 }}>{MODES.map(([label, value]) => <Chip key={value} on={draft.coachMode === value} onClick={() => patch({ coachMode: value })}>{label}</Chip>)}</div></div>
         </div>
       </div>

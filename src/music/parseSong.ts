@@ -1,4 +1,5 @@
 import { pulseBar, strumBar } from './build';
+import { SPEEDS, speedPercent } from './speeds';
 import { addChord, chordNotes, CHORDS } from './chords';
 import type { Arrangement, BarSpec, FrettedNote, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
 
@@ -121,8 +122,8 @@ export function parseSong(input: unknown, file: string): Piece {
     const where = `${file}, step ${i + 1}`;
     const s = object(v, where);
     const kind = oneOf(s.kind, STEP_KINDS, `${where}, kind`);
-    const [startTempo, targetTempo] = list(s.tempo ?? [100, 100], `${where}, tempo`).map((n) => number(n, `${where}, tempo`, 40, 120));
-    if (targetTempo === undefined || targetTempo < startTempo) fail(`${where}, tempo`, 'expected [start, target] in percent, like [60, 100]');
+    const [startTempo, targetTempo] = list(s.speed ?? ['full', 'full'], `${where}, speed`).map((v) => speedPercent(oneOf(v, SPEEDS.map((x) => x.id), `${where}, speed`)));
+    if (targetTempo === undefined || targetTempo < startTempo) fail(`${where}, speed`, 'expected [start, goal], like ["slow", "full"]');
     return {
       id: text(s.id, `${where}, id`), kind, title: text(s.title, `${where}, title`), subtitle: text(s.subtitle, `${where}, subtitle`),
       arrangement: oneOf(s.arrangement, arrangementIds, `${where}, arrangement`),

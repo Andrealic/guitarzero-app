@@ -7,6 +7,7 @@ import { DRILLS, findPiece, SONGS } from '../src/music/catalog';
 import { COURSE } from '../src/music/course';
 import { buildCues, cueIndexAt } from '../src/music/cues';
 import { baseFret, CHORDS } from '../src/music/chords';
+import { speedLabel } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
 import { dayKey, nextTempo, shiftDay, starsFor, streak, type SessionLog } from '../src/state/progress';
@@ -109,12 +110,20 @@ test('pitch detection measures a detuned string and ignores silence and noise', 
   assert.equal(detectPitch(noise, 22050), null);
 });
 
-test('tempo ramp and stars', () => {
-  assert.equal(nextTempo(60, 'clean', 100), 65);
-  assert.equal(nextTempo(60, 'retry', 100), 60);
-  assert.equal(nextTempo(98, 'clean', 100), 100);
-  assert.equal(nextTempo(110, 'clean', 100), 110);
-  assert.deepEqual([0, 60, 85, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
+test('two clean laps in a row raise the speed; stars follow the speed', () => {
+  const lap = (tempo: number, rating: 'clean' | 'retry' | null) => ({ tempo, rating });
+  assert.equal(nextTempo([lap(60, 'clean')], 60, 100), 60);
+  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'clean')], 60, 100), 80);
+  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'retry')], 60, 100), 60);
+  assert.equal(nextTempo([lap(60, 'clean'), lap(80, 'clean')], 80, 100), 80);
+  assert.equal(nextTempo([lap(80, 'clean'), lap(80, 'clean')], 80, 80), 80);
+  assert.equal(nextTempo([lap(100, 'clean'), lap(100, 'clean')], 100, 100), 100);
+  assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
+  assert.deepEqual([60, 80, 100].map((t) => starsFor(t, 80)), [2, 3, 3]);
+  // Progress saved before the three speeds.
+  assert.equal(speedLabel(65), 'Slow');
+  assert.equal(speedLabel(95), 'Medium');
+  assert.equal(speedLabel(50), 'Slow');
 });
 
 test('streak counts goal days and survives an unfinished today', () => {

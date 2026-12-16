@@ -30,7 +30,7 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 ## What works today
 
 - Two songs, Smoke on the Water and Wonderwall, from first listen to full tempo
-- Loops on any bars, with a tempo that rises after clean laps
+- Loops on any bars, at three speeds that rise after clean laps
 - Chord and note recognition, with a short microphone check
 - A six-unit course, a tuner, a metronome and a guide guitar
 - Stars, daily goal and streak, saved in your browser

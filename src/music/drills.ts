@@ -1,5 +1,6 @@
 import { pulseBar, strumBar } from './build';
 import { chordNotes } from './chords';
+import { speedPercent } from './speeds';
 import type { BarSpec, Piece, StringIndex, Trouble } from './types';
 
 interface DrillSpec {
@@ -9,7 +10,6 @@ interface DrillSpec {
   bpm: number;
   view: Piece['view'];
   bars: BarSpec[];
-  startTempo?: number;
   trouble: Trouble;
 }
 
@@ -19,7 +19,7 @@ function drill(d: DrillSpec): Piece {
     view: d.view, level: 'Beginner', colors: ['#4FD1A5', '#12382C'],
     arrangements: [{ id: 'main', label: 'Exercise' }],
     sections: [{ id: 'main', name: 'Exercise', bars: { main: d.bars } }],
-    steps: [{ id: 'main', kind: 'loop', title: d.title, subtitle: d.summary, arrangement: 'main', sections: [], startTempo: d.startTempo ?? 60, targetTempo: 100 }],
+    steps: [{ id: 'main', kind: 'loop', title: d.title, subtitle: d.summary, arrangement: 'main', sections: [], startTempo: speedPercent('slow'), targetTempo: speedPercent('full') }],
     troubles: [d.trouble],
   };
 }
@@ -47,7 +47,7 @@ export const DRILLS: Piece[] = [
     trouble: { bar: 0, label: 'the change to A7sus4', chord: 'A7sus4', ...mutedG } }),
   drill({ id: 'down-up', title: 'Down and up', summary: 'Even eighth notes on Em7', bpm: 80, view: 'chords', bars: [strumBar(EIGHTHS, ['Em7']), strumBar(EIGHTHS, ['Em7'])],
     trouble: { bar: 0, label: 'the upstrokes', cause: 'the wrist stops after each downstroke', fix: 'keep the hand swinging even when it does not touch the strings', string: 4, chord: 'Em7' } }),
-  drill({ id: 'full-strum', title: 'Sixteenth strumming', summary: 'The full Wonderwall pattern on one chord', bpm: 87, view: 'chords', startTempo: 50, bars: [strumBar(FULL, ['Em7']), strumBar(FULL, ['Em7'])],
+  drill({ id: 'full-strum', title: 'Sixteenth strumming', summary: 'The full Wonderwall pattern on one chord', bpm: 87, view: 'chords', bars: [strumBar(FULL, ['Em7']), strumBar(FULL, ['Em7'])],
     trouble: { bar: 0, label: 'the skipped downstroke on beat 3', cause: 'the hand stops where the pattern has a gap', fix: 'keep the same down and up motion and miss the strings on purpose', string: 4, chord: 'Em7' } }),
   drill({ id: 'frets-0-3-5', title: 'Frets 0, 3 and 5', summary: 'Index on 3, ring finger on 5', bpm: 90, view: 'tab', bars: [onString(3, [0, 3, 5, 3]), onString(3, [0, 3, 5, 0])],
     trouble: { bar: 0, label: 'fret 5', cause: 'the finger lands in the middle of the fret', fix: 'press right behind the metal fret', string: 3 } }),

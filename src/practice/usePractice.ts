@@ -8,7 +8,8 @@ import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
 import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
-import { clampTempo, dayKey, nextTempo, starsFor, TEMPO_STEP, type Rating } from '@/state/progress';
+import { SPEEDS, speedIndex } from '@/music/speeds';
+import { dayKey, nextTempo, starsFor, type Rating } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Signal } from './signal';
 
@@ -91,8 +92,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setLaps(next);
   }, []);
 
-  const setTempo = useCallback((value: number) => {
-    const next = clampTempo(value);
+  const setTempo = useCallback((next: number) => {
     tempoRef.current = next;
     setTempoState(next);
     engine.setBpm((piece.bpm * next) / 100);
@@ -255,7 +255,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const lap = next[pendingLap];
     const reachedTarget = rating === 'clean' && lap.tempo >= target;
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
-    if (settings.ramp && !last) setTempo(nextTempo(tempoRef.current, rating, target));
+    if (settings.ramp && !last) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
     if (wantsReview) void openReview(lap, rating);
     else if (last) finish();
@@ -274,7 +274,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const rating = suggestRating(lap.heard);
     if (!rating) return;
     updateLaps(lapsRef.current.map((l) => (l === lap ? { ...l, rating } : l)));
-    if (settings.ramp) setTempo(nextTempo(tempoRef.current, rating, target));
+    if (settings.ramp) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
   }, [setTempo, settings.ramp, target, updateLaps]);
 
   /** New loop bars or lap count start a fresh set of laps. */
@@ -406,8 +406,9 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       stopListening();
       void play(false);
     },
-    slower: () => setTempo(tempoRef.current - TEMPO_STEP),
-    faster: () => setTempo(tempoRef.current + TEMPO_STEP),
+    setTempo,
+    slower: () => setTempo(SPEEDS[Math.max(0, speedIndex(tempoRef.current) - 1)].percent),
+    faster: () => setTempo(SPEEDS[Math.min(SPEEDS.length - 1, speedIndex(tempoRef.current) + 1)].percent),
   };
 }
 

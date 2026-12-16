@@ -3,6 +3,7 @@ import type { StringState } from '@/coach';
 import { findPiece } from '@/music/catalog';
 import { COURSE, lessonKey } from '@/music/course';
 import { cueIndexAt, troubleIn } from '@/music/cues';
+import { SPEEDS, speedLabel } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import type { Piece, Step } from '@/music/types';
 import { go } from '@/router';
@@ -122,15 +123,15 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     const earlier = step ? getState().steps[stepKey(piece.id, step.id)]?.stars ?? 0 : 0;
     const [title, advice] = p.listen ? ['Now it is your turn', 'You have heard how it goes. Next you play it slowly, in a loop.']
       : !step ? ['Song finished', 'Loop the bars that felt uncertain, or play it again.']
-      : stars === 3 ? ['Clean at full tempo', 'You can move on to the next step.']
-      : stars > 0 ? ['This passage is coming together', `Reach ${step.targetTempo}% clean for three stars.`]
-      : ['Good practice, keep looping', 'Mark at least one lap as clean to earn a star. A slower tempo helps.'];
+      : stars === 3 ? ['Clean at the target speed', 'You can move on to the next step.']
+      : stars > 0 ? ['This passage is coming together', `Play it clean at ${speedLabel(step.targetTempo).toLowerCase()} speed for three stars.`]
+      : ['Good practice, keep looping', 'Mark at least one lap as clean to earn a star. A slower speed helps.'];
     return (
       <main className="practice"><div className="full">
         {step && !p.listen && <Stars n={Math.max(stars, earlier)} size={54} />}
         <h1>{title}</h1>
         <p>{advice}</p>
-        {!p.listen && <div className="metrics" style={{ width: 480 }}><div><span className="small">Laps</span><b>{p.laps.length}</b></div><div><span className="small">Clean</span><b>{clean.length}</b></div><div><span className="small">Best clean tempo</span><b>{best ? `${best}%` : '–'}</b></div></div>}
+        {!p.listen && <div className="metrics" style={{ width: 480 }}><div><span className="small">Laps</span><b>{p.laps.length}</b></div><div><span className="small">Clean</span><b>{clean.length}</b></div><div><span className="small">Best clean speed</span><b>{best ? speedLabel(best) : '–'}</b></div></div>}
         <div className="row"><Button kind="outline" onClick={() => p.applySettings(p.settings)}>Play again</Button><Button onClick={leave}>Continue</Button></div>
       </div></main>
     );
@@ -153,10 +154,8 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
       <div className="toolbar">
         <RoundButton icon="close" label="Leave practice (Esc)" onClick={leave} />
         <div className="grow" style={{ paddingLeft: 8 }}><h3>{step?.title ?? 'Free play'}</h3><span className="small">{piece.kind === 'drill' ? 'Exercise' : piece.title}</span></div>
-        <div className="tempo">
-          <button type="button" aria-label="Slower" title="Slower (↓)" onClick={p.slower}>−</button>
-          <div>{p.tempo}%<small>{Math.round((piece.bpm * p.tempo) / 100)} BPM</small></div>
-          <button type="button" aria-label="Faster" title="Faster (↑)" onClick={p.faster}>+</button>
+        <div className="speed" role="radiogroup" aria-label="Speed" title="Change with ↑ and ↓">
+          {SPEEDS.map((x) => <button key={x.id} type="button" role="radio" aria-checked={p.tempo === x.percent} onClick={() => p.setTempo(x.percent)}>{x.label}<small>{Math.round((piece.bpm * x.percent) / 100)} BPM</small></button>)}
         </div>
         <RoundButton icon="metronome" label={`Metronome ${p.metronome ? 'on' : 'off'} (M)`} on={p.metronome} onClick={p.toggleMetronome} />
         {!p.listen && <RoundButton icon="mic" label={`Listening ${p.listening ? 'on' : 'off'}`} on={p.listening} onClick={p.toggleListening} />}
@@ -205,7 +204,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
 
       <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
-      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>B</kbd>previous bar</span><span><kbd>↑</kbd><kbd>↓</kbd>tempo</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
+      <div className="hints"><span><kbd>Space</kbd>play or pause</span><span><kbd>←</kbd><kbd>→</kbd>move by a beat</span><span><kbd>B</kbd>previous bar</span><span><kbd>↑</kbd><kbd>↓</kbd>speed</span><span><kbd>L</kbd>loop</span><span><kbd>M</kbd>metronome</span><span><kbd>G</kbd>guide guitar</span><span><kbd>V</kbd>camera</span><span><kbd>Esc</kbd>leave</span></div>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { troubleIn } from '@/music/cues';
+import { speedLabel } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import type { CoachProvider, CoachReply } from './types';
 
@@ -8,7 +9,7 @@ const ANSWERS: { match: RegExp; reply: CoachReply }[] = [
   { match: /tun(e|ing)|out of tune/i, reply: { text: 'Start with the low E and work your way up. Nylon strings drift, so check them again after ten minutes.', action: { label: 'Open the tuner', href: 'tuner' } } },
   { match: /capo/i, reply: { text: 'Place the capo right behind the second fret, parallel to it. If a string buzzes, move it closer to the metal.', action: { label: 'Open Wonderwall', href: songHref('wonderwall') } } },
   { match: /buzz|mut(e|ed)|clean/i, reply: { text: 'Play the chord one string at a time. When you find the one that buzzes, move that finger closer to the fret and bend the knuckle more.' } },
-  { match: /slow|fast|speed|tempo/i, reply: { text: 'Pick the tempo where you can play three laps in a row without stopping. Then go up by 5% at a time.' } },
+  { match: /slow|fast|speed|tempo/i, reply: { text: 'Start on Slow. After two clean laps in a row you are ready for the next speed.' } },
   { match: /strum|rhythm/i, reply: { text: 'Keep the hand moving down and up all the time, even when it misses the strings. The gaps in the pattern come from the misses.', action: { label: 'Practise down and up', href: 'practice/down-up/main' } } },
   { match: /song|suggest|play next/i, reply: { text: 'If you are just starting, try Smoke on the Water: the first version uses one string only. If you know a few chords, go for Wonderwall.', action: { label: 'See the songs', href: 'songs' } } },
   { match: /hurt|pain|sore/i, reply: { text: 'Sore fingertips are normal in the first weeks. Pain in the wrist or forearm is not: stop, rest, and check that the thumb is not squeezing the neck.' } },
@@ -44,7 +45,7 @@ export const demoCoach: CoachProvider = {
     const timing = Math.round((clean ? 90 : 76) + wobble(seed + 7) * 8);
     return {
       headline: clean ? 'That lap held together from start to end.' : `The weak spot is ${trouble.label}.`,
-      tryThis: clean ? `go up a little and watch ${trouble.label}.` : `${trouble.fix}.`,
+      tryThis: clean ? `keep it up and watch ${trouble.label}.` : `${trouble.fix}.`,
       goingWell: clean ? 'you kept the same pace across the whole loop.' : 'you got back in time after the mistake instead of stopping.',
       focus: { bar: trouble.bar, string: trouble.string, note: clean ? `${STRING_NAMES[trouble.string]} string rings` : trouble.cause },
       // Real numbers when the microphone was on, samples otherwise.
@@ -52,7 +53,7 @@ export const demoCoach: CoachProvider = {
         ? [
             { label: 'Heard', value: `${heard.hits} of ${heard.total}`, warn: !clean },
             { label: 'Missed most', value: heard.missed[0] ?? 'nothing' },
-            { label: 'Tempo', value: `${tempo}%` },
+            { label: 'Speed', value: speedLabel(tempo) },
           ]
         : [
             { label: 'Right notes', value: `${notes}%` },

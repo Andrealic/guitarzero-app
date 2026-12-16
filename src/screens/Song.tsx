@@ -52,7 +52,7 @@ export function Song({ id }: { id: string }) {
         <div className="stack">
           <h2>Free play</h2>
           <div className="stack" role="radiogroup" aria-label="Version">{piece.arrangements.map((a, i) => <Choice key={a.id} title={a.label} body={`${piece.bpm} BPM, the whole song`} checked={i === version} onSelect={() => setVersion(i)} />)}</div>
-          <p className="small">Change tempo, loop any bars or turn on the guide guitar while you play.</p>
+          <p className="small">Change speed, loop any bars or turn on the guide guitar while you play.</p>
           <div><Button kind="outline" icon="play" onClick={() => go(`practice/${piece.id}/free/${piece.arrangements[version].id}`)}>Play the song</Button></div>
         </div>
       </div>
