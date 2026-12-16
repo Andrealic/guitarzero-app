@@ -101,7 +101,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   useShortcuts({
     Escape: showLegend ? () => setShowLegend(false) : showLoop ? () => setShowLoop(false) : leave,
     h: showLegend ? () => setShowLegend(false) : onStage && p.phase !== 'rate' ? openLegend : undefined,
-    ' ': showLoop || showLegend || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' ? p.pause : waiting ? () => void p.start() : undefined,
+    ' ': showLoop || showLegend || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' || waiting ? p.toggle : undefined,
     ArrowLeft: canMove ? () => p.move(-1) : undefined,
     ArrowRight: canMove ? () => p.move(1) : undefined,
     b: canMove ? p.previousBar : undefined,
