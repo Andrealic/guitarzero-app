@@ -123,7 +123,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setReview(null);
     setPendingLap(null);
     setPhase('loading');
-    score.current = withMic ? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
+    // Stopping or moving within a lap keeps the changes already recognised.
+    score.current = withMic ? score.current ?? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
     try {
       const started = await engine.start({
         timeline, spec, capo: piece.capo, bpm: (piece.bpm * tempoRef.current) / 100, metronome, guide,
@@ -280,6 +281,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       updateLaps([]);
     }
     pausedAt.current = null;
+    score.current = null;
     setSettings(next);
     setReview(null);
     setPendingLap(null);
