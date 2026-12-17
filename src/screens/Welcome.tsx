@@ -23,7 +23,7 @@ export function Welcome() {
 
   if (step === 0) {
     return (
-      <main className="page" style={{ height: '100%' }}>
+      <main className="page welcome" style={{ height: '100%' }}>
         <div className="corner"><ThemePicker /><LanguagePicker /></div>
         <div className="full" style={{ height: '100%', padding: 32, gap: 24 }}>
           <div className="welcome-strings"><Strings height={160} /></div>
