@@ -1,0 +1,270 @@
+{
+  "id": "wish-you-were-here",
+  "title": "Wish You Were Here",
+  "artist": "Pink Floyd",
+  "summary": {
+    "en": "Four open chords · 4/4 · no capo",
+    "it": "Quattro accordi aperti · 4/4 · senza capotasto mobile"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 60,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#F7D27A",
+    "#5A4410"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "full": "D...D.DU.UDUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": {
+        "en": "Listen to the verse",
+        "it": "Ascolta la strofa"
+      },
+      "subtitle": {
+        "en": "Hear how it goes",
+        "it": "Senti come va"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "full",
+        "full"
+      ]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": {
+        "en": "The chords",
+        "it": "Gli accordi"
+      },
+      "subtitle": "C, D, Am, G",
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ],
+      "shapes": [
+        "C",
+        "D",
+        "Am",
+        "G"
+      ]
+    },
+    {
+      "id": "verse-slow",
+      "kind": "loop",
+      "title": {
+        "en": "Verse, one strum per beat",
+        "it": "Strofa, una pennata per battito"
+      },
+      "subtitle": {
+        "en": "Slowly at first",
+        "it": "Prima piano"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "strum",
+      "kind": "loop",
+      "title": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      },
+      "subtitle": {
+        "en": "Down and up",
+        "it": "Giù e su"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "subtitle": {
+        "en": "Every part, in order",
+        "it": "Tutte le parti, in ordine"
+      },
+      "arrangement": "full",
+      "speed": [
+        "medium",
+        "full"
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 3,
+      "string": "B",
+      "chord": "Am",
+      "label": {
+        "en": "the change from D to Am",
+        "it": "il cambio da D a Am"
+      },
+      "cause": {
+        "en": "the slow tempo makes it easy to rush",
+        "it": "il tempo lento invita ad andare di fretta"
+      },
+      "fix": {
+        "en": "let each chord ring for the whole bar",
+        "it": "lascia suonare ogni accordo per tutta la battuta"
+      }
+    }
+  ]
+}
