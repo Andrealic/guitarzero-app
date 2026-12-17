@@ -1,8 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { Button } from '@/design/components';
 import { useText } from '@/i18n';
 import { useShortcuts } from '@/practice/useShortcuts';
 import { Icon } from './Icon';
-import { Button } from './kit';
 import { throwSparks } from './sparks';
 
 export interface TourStep {
@@ -119,7 +119,7 @@ export function Tour({ steps, finish, onClose, onFinish }: Props) {
 
   useEffect(() => {
     if (!tried) return;
-    throwSparks(bubble.current?.querySelector('.try') ?? null, 'mint');
+    throwSparks(bubble.current?.querySelector('.try') ?? null, 'success');
     const timer = window.setTimeout(() => forwardRef.current(), DONE_MS);
     return () => clearTimeout(timer);
   }, [tried]);
@@ -136,15 +136,15 @@ export function Tour({ steps, finish, onClose, onFinish }: Props) {
       <div className={box ? 'light' : 'light none'} style={{ left: light.x, top: light.y, width: light.width, height: light.height }} />
       <div ref={bubble} className={`tip ${at.side}`} role="dialog" aria-modal="true" aria-labelledby={title} style={{ left: at.left, top: at.top, '--arrow': `${at.arrow}px` } as CSSProperties}>
         <div className="words" key={step.id}>
-          <div className="row between"><h3 id={title}>{step.title}</h3><button type="button" className="small" onClick={onClose}>{last ? t.tour.close : t.tour.skip}</button></div>
+          <div className="row between"><h3 id={title}>{step.title}</h3><Button variant="ghost" size="sm" onClick={onClose}>{last ? t.tour.close : t.tour.skip}</Button></div>
           <p>{step.body}</p>
           {step.tryIt && <div className={tried ? 'try done' : 'try'}><Icon name={tried ? 'check' : 'hand'} size={18} />{tried ? t.tour.tried : step.tryIt}</div>}
         </div>
         <div className="row between">
           <span className="steps" role="img" aria-label={t.welcome.step(index + 1, steps.length)}>{steps.map((s, i) => <i key={s.id} className={i === index ? 'on' : i < index ? 'past' : undefined} />)}</span>
           <div className="row" style={{ gap: 4 }}>
-            {index > 0 && <Button kind="quiet" onClick={() => move(index - 1)}>{t.welcome.back}</Button>}
-            <Button ref={next} kind={waiting ? 'outline' : undefined} onClick={forward}>{last ? finish : t.tour.next}</Button>
+            {index > 0 && <Button variant="ghost" onClick={() => move(index - 1)}>{t.welcome.back}</Button>}
+            <Button ref={next} variant={waiting ? 'secondary' : 'primary'} onClick={forward}>{last ? finish : t.tour.next}</Button>
           </div>
         </div>
       </div>

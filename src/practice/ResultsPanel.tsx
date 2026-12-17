@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
+import { Button, Stat } from '@/design/components';
 import { useText } from '@/i18n';
 import { speedAt } from '@/music/speeds';
 import type { Piece, Step } from '@/music/types';
 import { starsFor, stepKey } from '@/state/progress';
 import { useStore } from '@/state/store';
-import { Button, Stars } from '@/ui/kit';
+import { Stars } from '@/ui/kit';
 import { throwSparks } from '@/ui/sparks';
 import { StreakBall, useToday } from '@/ui/Streak';
 import type { Practice } from './usePractice';
@@ -38,12 +39,12 @@ export function ResultsPanel({ piece, step, practice: p, onLeave }: { piece: Pie
       <div ref={top}>{step && !p.listen && <Stars n={Math.max(stars, earlier)} size={54} />}</div>
       <h1>{title}</h1>
       <p>{body}</p>
-      {!p.listen && <div className="metrics" style={{ width: 480 }}><div><span className="small">{r.laps}</span><b>{p.laps.length}</b></div><div><span className="small">{r.clean}</span><b>{clean.length}</b></div><div><span className="small">{r.best}</span><b>{best ? t.speeds[speedAt(best)] : '–'}</b></div></div>}
+      {!p.listen && <div className="stats" style={{ width: 480 }}><Stat tone="reward" icon="loop" label={r.laps} value={p.laps.length} /><Stat tone="success" icon="check" label={r.clean} value={clean.length} /><Stat tone="info" icon="metronome" label={r.best} value={best ? t.speeds[speedAt(best)] : '–'} /></div>}
       <div className={today.justMet ? 'row fire met' : 'row fire'}>
         <div ref={fire}><StreakBall today={today} size={78} /></div>
-        <div><h3>{today.justMet ? t.progress.goalMet : t.progress.streak(today.days)}</h3><span className="small">{today.justMet ? t.progress.streak(today.days) : t.progress.left(today.left)}</span></div>
+        <div><h3>{today.justMet ? t.progress.goalMet : t.progress.streak(today.days)}</h3><span className="ui-caption">{today.justMet ? t.progress.streak(today.days) : t.progress.left(today.left)}</span></div>
       </div>
-      <div className="row"><Button kind="outline" onClick={() => p.applySettings(p.settings)}>{r.again}</Button><Button onClick={onLeave}>{r.next}</Button></div>
+      <div className="row"><Button size="lg" variant="secondary" onClick={() => p.applySettings(p.settings)}>{r.again}</Button><Button size="lg" onClick={onLeave}>{r.next}</Button></div>
     </div>
   );
 }

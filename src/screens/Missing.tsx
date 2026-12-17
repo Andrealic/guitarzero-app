@@ -1,6 +1,6 @@
+import { Button } from '@/design/components';
 import { useText } from '@/i18n';
 import { go } from '@/router';
-import { Button } from '@/ui/kit';
 
 export function Missing({ what, back }: { what: 'lesson' | 'shapes' | 'song' | 'exercise'; back: 'songs' | 'course' }) {
   const { t } = useText();

@@ -1,3 +1,4 @@
+import { Card, Kbd } from '@/design/components';
 import { useText } from '@/i18n';
 import { ALL_GROUPS } from '@/ui/symbols';
 import { SymbolGuide } from '@/ui/SymbolGuide';
@@ -15,7 +16,7 @@ export function Guide() {
       <h2>{t.guide.symbols}</h2>
       <SymbolGuide groups={ALL_GROUPS} />
       <h2>{t.guide.keyboard}</h2>
-      <div className="card"><dl className="keys">{keys.map(([names, text]) => <div key={text}><dt>{names.map((n) => <kbd key={n}>{n}</kbd>)}</dt><dd>{text}</dd></div>)}</dl></div>
+      <Card padding="lg"><dl className="keys">{keys.map(([names, text]) => <div key={text}><dt>{names.map((n) => <Kbd key={n}>{n}</Kbd>)}</dt><dd>{text}</dd></div>)}</dl></Card>
     </div>
   );
 }

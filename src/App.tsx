@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { previewNotes } from './audio/engine';
+import { applyTheme, isScheme, readColor, useScheme } from './design/theme';
 import { useText } from '@/i18n';
 import { OPEN_STRINGS } from '@/music/theory';
 import { PracticeScreen } from './practice/PracticeScreen';
@@ -21,6 +22,7 @@ import { Intro } from './ui/Intro';
 import { LanguagePicker } from './ui/LanguagePicker';
 import { calm } from './ui/motion';
 import { StreakLink } from './ui/Streak';
+import { ThemePicker } from './ui/ThemePicker';
 
 const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup']] as const;
 /** Screens without their own menu entry light up the one they belong to. */
@@ -44,7 +46,18 @@ function screen([name, a, b]: string[]) {
 /** Reloading the page is not opening it: no intro then. */
 const opened = () => (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type !== 'reload';
 
+/** Keeps the page in the chosen theme, and the browser's own colour in step with it. */
+function useTheme() {
+  const { theme } = useStore();
+  const scheme = useScheme();
+  useLayoutEffect(() => applyTheme(isScheme(theme) ? theme : null), [theme]);
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', readColor('--color-bg'));
+  }, [scheme]);
+}
+
 export function App() {
+  useTheme();
   const [intro, setIntro] = useState<'playing' | 'leaving' | null>(() => (!calm() && opened() ? 'playing' : null));
   // The page waits under the intro and comes in when it leaves.
   return (
@@ -79,10 +92,10 @@ function Pages({ onLogo }: { onLogo: () => void }) {
   return (
     <div className="shell">
       <nav className="side" aria-label={t.nav.label}>
-        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Pick lines="var(--ink)" color="var(--accent)" /><span>Plectrum</span></button>
+        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Pick lines="var(--color-on-fill)" color="var(--color-brand)" size={30} /><span>Plectrum</span></button>
         <StreakLink />
-        {NAV.map(([id, icon]) => <a key={id} href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} /><span>{t.nav[id]}</span></a>)}
-        <LanguagePicker />
+        {NAV.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
+        <div className="side-end"><ThemePicker /><LanguagePicker /></div>
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>
     </div>

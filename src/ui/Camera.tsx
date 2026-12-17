@@ -1,7 +1,7 @@
+import { Button } from '@/design/components';
 import { useCamera } from '@/devices/useCamera';
 import { useText } from '@/i18n';
 import { useStore } from '@/state/store';
-import { Button } from './kit';
 
 /** Live picture from the chosen camera. Nothing is recorded or sent. */
 export function Camera({ onReady, style }: { onReady?: () => void; style?: React.CSSProperties }) {
@@ -13,7 +13,7 @@ export function Camera({ onReady, style }: { onReady?: () => void; style?: React
       <video ref={video} muted playsInline aria-label={t.camera.label} />
       {state !== 'on' && (
         <div className="cover">
-          {state === 'starting' ? <p className="small">{t.camera.starting}</p> : <><p className="small">{t.camera[state]}</p><Button kind="outline" onClick={retry}>{t.tryAgain}</Button></>}
+          {state === 'starting' ? <p className="ui-caption">{t.camera.starting}</p> : <><p className="ui-caption">{t.camera[state]}</p><Button variant="secondary" onClick={retry}>{t.tryAgain}</Button></>}
         </div>
       )}
     </div>

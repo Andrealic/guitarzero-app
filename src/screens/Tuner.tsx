@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { previewNotes } from '@/audio/engine';
 import { MicDeniedError, startMic } from '@/audio/mic';
 import { detectPitch, rms } from '@/audio/pitch';
+import { Button, CardButton, Chip } from '@/design/components';
 import { useText } from '@/i18n';
 import { PcmBuffer } from '@/listen/pcmBuffer';
 import { centsBetween, midiToFreq, nearestString, noteName, noteOctave, TUNINGS } from '@/music/theory';
 import { useStore } from '@/state/store';
-import { Button, Chip } from '@/ui/kit';
 
 const IN_TUNE = 5;
 const HOLD_MS = 600;
@@ -105,7 +105,7 @@ export function Tuner() {
   const midi = tuning.midis[selected];
   const cents = reading ? Math.round(reading.cents) : 0;
   const ok = !!reading && Math.abs(reading.cents) <= IN_TUNE;
-  const color = ok ? 'var(--mint)' : reading ? 'var(--accent)' : 'var(--line)';
+  const color = ok ? 'var(--color-success-text)' : reading ? 'var(--color-brand-text)' : 'var(--color-border-strong)';
   const angle = Math.max(-50, Math.min(50, reading?.cents ?? 0)) * 1.4;
   const message = !reading ? (mic === 'on' ? text.tuner.playString : mic === 'starting' ? text.tuner.starting : text.tuner.off) : ok ? text.tuner.inTune : text.tuner.adjust(cents);
   const hertz = (n: number) => n.toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -115,36 +115,35 @@ export function Tuner() {
     <div className="content narrow" style={{ alignItems: 'stretch' }}>
       <div className="row between wrap">
         <h1>{text.tuner.title}</h1>
-        <div className="row" style={{ gap: 8 }}><Chip on={auto} onClick={() => setAuto(true)}>{text.tuner.auto}</Chip><Chip on={!auto} onClick={() => setAuto(false)}>{text.tuner.manual}</Chip></div>
+        <div className="row" style={{ gap: 8 }}><Chip selected={auto} onClick={() => setAuto(true)}>{text.tuner.auto}</Chip><Chip selected={!auto} onClick={() => setAuto(false)}>{text.tuner.manual}</Chip></div>
       </div>
-      <div className="row wrap" style={{ gap: 8 }}>{TUNINGS.map((t, i) => <Chip key={t.id} on={i === tuningIndex} onClick={() => changeTuning(i)}>{text.tuner.tunings[t.id]} · {t.midis.map(noteName).join(' ')}</Chip>)}</div>
+      <div className="row wrap" style={{ gap: 8 }}>{TUNINGS.map((t, i) => <Chip key={t.id} selected={i === tuningIndex} onClick={() => changeTuning(i)}>{text.tuner.tunings[t.id]} · {t.midis.map(noteName).join(' ')}</Chip>)}</div>
       <div className="stack" style={{ alignItems: 'center', gap: 6 }}>
         <svg width={420} height={245} viewBox="0 0 300 175" aria-hidden="true">
-          <path d={`M${point(-70, 140).join(' ')}A140 140 0 0 1 ${point(70, 140).join(' ')}`} stroke="var(--track)" strokeWidth={4} fill="none" />
-          <path d={`M${point(-7, 140).join(' ')}A140 140 0 0 1 ${point(7, 140).join(' ')}`} stroke="var(--mint)" strokeWidth={8} strokeLinecap="round" fill="none" />
+          <path d={`M${point(-70, 140).join(' ')}A140 140 0 0 1 ${point(70, 140).join(' ')}`} stroke="var(--color-track)" strokeWidth={6} strokeLinecap="round" fill="none" />
+          <path d={`M${point(-7, 140).join(' ')}A140 140 0 0 1 ${point(7, 140).join(' ')}`} stroke="var(--color-success)" strokeWidth={10} strokeLinecap="round" fill="none" />
           {[-50, -40, -30, -20, -10, 10, 20, 30, 40, 50].map((c) => {
             const [x1, y1] = point(c * 1.4, 134);
             const [x2, y2] = point(c * 1.4, 122);
-            return <line key={c} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--line)" strokeWidth={2} />;
+            return <line key={c} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--color-border-strong)" strokeWidth={2.5} strokeLinecap="round" />;
           })}
-          {[-50, 50].map((c) => <text key={c} x={point(c * 1.4, 106)[0]} y={point(c * 1.4, 106)[1]} fontSize={10} fontWeight={700} fill="var(--text-3)" textAnchor="middle">{c > 0 ? '+50' : '−50'}</text>)}
-          <line x1={150} y1={160} x2={point(angle, 118)[0]} y2={point(angle, 118)[1]} stroke={color} strokeWidth={3.5} strokeLinecap="round" />
+          {[-50, 50].map((c) => <text key={c} x={point(c * 1.4, 106)[0]} y={point(c * 1.4, 106)[1]} fontSize={10} fontWeight={800} fill="var(--color-text-muted)" textAnchor="middle">{c > 0 ? '+50' : '−50'}</text>)}
+          <line x1={150} y1={160} x2={point(angle, 118)[0]} y2={point(angle, 118)[1]} stroke={color} strokeWidth={4} strokeLinecap="round" />
           <circle cx={150} cy={160} r={9} fill={color} />
         </svg>
-        <div className={ok ? 'good' : undefined} style={{ font: '600 80px/1 var(--serif)' }}>{noteName(midi)}</div>
-        <span className="small">{noteName(midi)}{noteOctave(midi)} · {hertz(midiToFreq(midi))} Hz{reading ? ` · ${text.tuner.heard(hertz(reading.freq))}` : ''}</span>
+        <div className={ok ? 'tuner-note good' : 'tuner-note'}>{noteName(midi)}</div>
+        <span className="ui-caption">{noteName(midi)}{noteOctave(midi)} · {hertz(midiToFreq(midi))} Hz{reading ? ` · ${text.tuner.heard(hertz(reading.freq))}` : ''}</span>
         <h3 className={ok ? 'good' : 'accent'} style={{ fontSize: 19 }} role="status">{message}</h3>
       </div>
       <div className="row" style={{ gap: 8 }}>
         {tuning.midis.map((m, i) => (
-          <button key={m} type="button" className="card grow" aria-pressed={i === selected} aria-label={text.tuner.string(6 - i, noteName(m), tuned[i])} onClick={() => { setAuto(false); setSelected(i); }}
-            style={{ alignItems: 'center', gap: 0, padding: 12, ...(tuned[i] && { background: 'var(--mint-bg)', borderColor: 'var(--mint-line)', color: 'var(--mint-soft)' }), ...(i === selected && { borderColor: 'var(--accent)' }) }}>
-            <h2>{noteName(m)}</h2><span className="small">{tuned[i] ? '✓' : 6 - i}</span>
-          </button>
+          <CardButton key={m} className="string-button" data-tuned={tuned[i] || undefined} aria-pressed={i === selected} aria-label={text.tuner.string(6 - i, noteName(m), tuned[i])} onClick={() => { setAuto(false); setSelected(i); }}>
+            <h2>{noteName(m)}</h2><span className="ui-caption">{tuned[i] ? '✓' : 6 - i}</span>
+          </CardButton>
         ))}
       </div>
       <div className="row wrap" style={{ justifyContent: 'center' }}>
-        <Button kind="outline" icon="play" onClick={() => void previewNotes([midi])}>{text.tuner.hear(noteName(midi))}</Button>
+        <Button variant="secondary" icon="play" onClick={() => void previewNotes([midi])}>{text.tuner.hear(noteName(midi))}</Button>
         {mic !== 'on' && mic !== 'starting' && <Button icon="mic" onClick={() => void start()}>{text.tuner.turnOn}</Button>}
       </div>
       {mic === 'denied' && <p className="center">{text.tuner.denied}</p>}

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { fitCanvas } from './motion';
+import { rgb, tokenRgb } from './paint';
 import { burst, drawSparks, type Spark } from './sparks';
-import { StringSet } from './stringSet';
+import { stringColors, StringSet } from './stringSet';
 
 /** Seconds. The strings appear, the pick strums them, settles in the middle, and the page comes in. */
 const STRUM = [0.55, 1] as const;
@@ -47,7 +48,8 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
     const ctx = fitCanvas(canvas.current!, width, height);
     const gap = Math.min(34, height / 22);
     const middle = height * 0.42;
-    const strings = new StringSet(middle - gap * 2.5, gap);
+    const strings = new StringSet(middle - gap * 2.5, gap, stringColors());
+    const [brand, ink, comet] = (['--color-brand', '--color-on-fill', '--color-reward'] as const).map(tokenRgb);
     const [pick, bars] = [new Path2D(PICK), new Path2D(BARS)];
     let sparks: Spark[] = [];
     let struck = 0;
@@ -62,8 +64,8 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
 
       const settled = part(time, STRUM[1], SETTLED);
       const halo = ctx.createRadialGradient(width / 2, middle, 0, width / 2, middle, 320);
-      halo.addColorStop(0, `rgb(242 120 60 / ${0.42 * ease(settled)})`);
-      halo.addColorStop(1, 'rgb(242 120 60 / 0)');
+      halo.addColorStop(0, rgb(brand, 0.42 * ease(settled)));
+      halo.addColorStop(1, rgb(brand, 0));
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, width, height);
 
@@ -88,9 +90,9 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
         ctx.rotate(-0.35 * (1 - back));
         ctx.scale(scale, scale);
         ctx.globalAlpha = part(time, STRUM[0] - 0.1, STRUM[0] + 0.05);
-        ctx.fillStyle = '#f2783c';
+        ctx.fillStyle = rgb(brand);
         ctx.fill(pick);
-        ctx.strokeStyle = '#1a0a03';
+        ctx.strokeStyle = rgb(ink);
         ctx.lineWidth = 7;
         ctx.lineCap = 'round';
         ctx.stroke(bars);
@@ -103,13 +105,13 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
         ctx.save();
         ctx.translate(width / 2, middle);
         ctx.rotate(-0.38);
-        ctx.strokeStyle = '#f2783c';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = rgb(brand);
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.ellipse(0, 0, 150, 56, 0, -2.4, turn);
         ctx.stroke();
         if (orbit < 1) {
-          ctx.fillStyle = '#fff1c9';
+          ctx.fillStyle = rgb(comet);
           ctx.beginPath();
           ctx.arc(Math.cos(turn) * 150, Math.sin(turn) * 56, 4, 0, Math.PI * 2);
           ctx.fill();

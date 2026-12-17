@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { previewCount, previewNotes } from '@/audio/engine';
+import { Button } from '@/design/components';
 import { useText } from '@/i18n';
-import { Button } from './kit';
 import { SYMBOLS, type SymbolGroup, type SymbolInfo } from './symbols';
 
 /** Pick a sign to see it large, read what it means and hear it. */
@@ -27,12 +27,12 @@ export function SymbolGuide({ groups }: { groups: SymbolGroup[] }) {
           </section>
         ))}
       </div>
-      <aside className="card symbol-detail" aria-live="polite">
+      <aside className="ui-card symbol-detail" aria-live="polite">
         <div className="drawing">{current.drawing}</div>
-        <span className="eyebrow accent">{t.symbolGroups[current.group]}</span>
+        <span className="ui-eyebrow accent">{t.symbolGroups[current.group]}</span>
         <h2>{t.symbols[id].name}</h2>
         <p>{t.symbols[id].text}</p>
-        {current.sound && <div><Button kind="outline" icon="play" onClick={hear}>{t.hear}</Button></div>}
+        {current.sound && <div><Button variant="secondary" icon="play" onClick={hear}>{t.hear}</Button></div>}
       </aside>
     </div>
   );

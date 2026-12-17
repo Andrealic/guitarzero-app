@@ -15,6 +15,8 @@ const levels: Record<Level, string> = { Beginner: 'Beginner', Easy: 'Easy', Inte
  */
 export const en = {
   language: 'Language',
+  theme: 'Theme',
+  themes: { system: 'Same as the Mac', light: 'Light', dark: 'Dark' },
   speeds,
   levels,
   demo: 'Demo',

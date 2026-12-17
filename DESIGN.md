@@ -31,7 +31,9 @@ The theme follows the system unless the person picks one. `applyTheme('dark')` s
 
 Each colour role holds both values: `--color-bg: light-dark(white, navy)`. The browser picks one wherever the token is used, so any part of a page can take the other theme with `color-scheme: dark`. The style guide does this to show the two themes side by side.
 
-Canvases can't read CSS, so `readColor('--color-brand')` returns the colour as drawn now, and `onSchemeChange` says when to read it again. `useScheme()` gives the current theme to React.
+Canvases can't read CSS, so `readColor('--color-brand')` returns the colour as drawn now, and `onSchemeChange` says when to read it again. `useScheme()` gives the current theme to React. In the app, `src/ui/paint.ts` turns a token into numbers a canvas can mix.
+
+In Plectrum the choice is in the menu, under the language, and saved with the rest of the progress. A small script in `index.html` applies it before the page draws, so a dark page never flashes white.
 
 ## Tokens
 
@@ -52,6 +54,8 @@ There are two layers.
 | `on-fill` | Text and icons on a bright fill. It is dark in both themes: white on orange or gold is hard to read |
 | `focus`, `selection` | The keyboard focus ring; selected text and the halo of a field |
 | `scrim`, `shadow` | Behind a dialog; the shadow of something that floats |
+| `veil` | The page seen through a question asked over part of it |
+| `on-art`, `art-shadow` | Marks on artwork and on the fire, light in both themes, with a shadow that keeps them readable |
 | `knob`, `shine` | The knob of a switch; the shine on a progress bar |
 | `wood`, `nut`, `fret`, `string`, `inlay`, `finger` | The fretboard and chord diagrams |
 
@@ -129,4 +133,5 @@ Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-numb
 - every colour role is a colour in both themes;
 - text stands out from what it sits on, in both themes (WCAG: 7 for headings and body, 4.5 for the rest, 3 for the focus ring);
 - no component uses the palette directly;
-- every `var()` names a custom property that exists.
+- every `var()` names a custom property that exists;
+- the interface writes no colour by hand: no hex, `rgb()`, `hsl()` or `oklch()` outside `tokens.css`. Song artwork brings its own colours from the song files.

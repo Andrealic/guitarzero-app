@@ -15,9 +15,9 @@ export function SongDisc({ colors, size = 120, spin = false }: { colors: [string
           </linearGradient>
         </defs>
         <circle cx={60} cy={60} r={57} fill={`url(#${id})`} stroke={colors[0]} strokeWidth={3} />
-        {[28, 36, 44].map((r) => <circle key={r} cx={60} cy={60} r={r} fill="none" stroke="var(--bg)" strokeOpacity={0.22} strokeWidth={1.2} />)}
+        {[28, 36, 44].map((r) => <circle key={r} cx={60} cy={60} r={r} fill="none" stroke="var(--color-on-fill)" strokeOpacity={0.2} strokeWidth={1.2} />)}
       </svg>
-      <Pick size={size * 0.34} color="var(--text)" lines={size > 70 ? colors[1] : undefined} />
+      <Pick size={size * 0.34} color="var(--color-on-art)" lines={size > 70 ? colors[1] : undefined} />
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { previewNotes } from '@/audio/engine';
+import { onSchemeChange } from '@/design/theme';
 import { OPEN_STRINGS } from '@/music/theory';
 import { calm, fitCanvas } from './motion';
-import { StringSet } from './stringSet';
+import { stringColors, StringSet } from './stringSet';
 
 /** Strings to play with: they swing under the pointer, and sound while the button is down. */
 export function Strings({ height }: { height: number }) {
@@ -10,7 +11,7 @@ export function Strings({ height }: { height: number }) {
   useEffect(() => {
     const element = canvas.current!;
     const gap = (height * 0.7) / 5;
-    const set = new StringSet(height * 0.15, gap);
+    const set = new StringSet(height * 0.15, gap, stringColors());
     let width = element.clientWidth;
     let ctx = fitCanvas(element, width, height);
     let id = 0;
@@ -28,6 +29,10 @@ export function Strings({ height }: { height: number }) {
       wake();
     });
     observer.observe(element);
+    const stopTheme = onSchemeChange(() => {
+      set.colors = stringColors();
+      wake();
+    });
 
     let previous: number | null = null;
     const hit = (string: number, x: number, sound: boolean) => {
@@ -53,6 +58,7 @@ export function Strings({ height }: { height: number }) {
     return () => {
       cancelAnimationFrame(id);
       observer.disconnect();
+      stopTheme();
       element.removeEventListener('pointermove', onMove);
       element.removeEventListener('pointerdown', onDown);
       element.removeEventListener('pointerleave', onLeave);

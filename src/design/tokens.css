@@ -33,7 +33,7 @@
   --red-500: #f34046; --red-600: #d22432; --red-700: #b01525; --red-800: #8b101c; --red-900: #670f15; --red-950: #472f34;
 
   /* Cool greys with a little blue: the orange and the gold carry the warmth. */
-  --slate-0: #ffffff; --slate-50: #f6f8fb; --slate-100: #ebf0f5; --slate-200: #dce3ea; --slate-300: #c3ced7; --slate-400: #9aa6b2;
+  --slate-0: #ffffff; --slate-50: #f6f8fb; --slate-100: #ebf0f5; --slate-200: #dce3ea; --slate-300: #c3ced7; --slate-350: #aebac4; --slate-400: #9aa6b2;
   --slate-500: #717f8c; --slate-600: #566572; --slate-700: #414f5c; --slate-800: #2c3843; --slate-850: #212d37; --slate-900: #18232c;
   --slate-925: #131d25; --slate-950: #0f171e; --slate-1000: #090f15;
 
@@ -59,7 +59,7 @@
   /* Text */
   --color-text-strong: light-dark(var(--slate-800), var(--slate-50));
   --color-text: light-dark(var(--slate-700), var(--slate-200));
-  --color-text-muted: light-dark(var(--slate-600), var(--slate-400));
+  --color-text-muted: light-dark(var(--slate-600), var(--slate-350));
   /* Placeholders and switched-off controls only: too faint for anything that must be read. */
   --color-text-subtle: var(--slate-500);
   /* Ink on every bright fill: buttons, badges, the pick. */
@@ -111,10 +111,15 @@
   --color-focus: light-dark(var(--blue-500), var(--blue-300));
   --color-selection: light-dark(var(--blue-100), var(--blue-800));
   --color-scrim: light-dark(rgb(15 23 30 / 0.6), rgb(3 6 9 / 0.8));
+  /* The page seen through a question asked over part of it */
+  --color-veil: light-dark(rgb(255 255 255 / 0.9), rgb(15 23 30 / 0.9));
   --color-shadow: light-dark(rgb(20 36 52 / 0.16), rgb(0 0 0 / 0.55));
   /* The knob of a switch, and the shine along a progress bar */
   --color-knob: light-dark(var(--slate-0), var(--slate-50));
   --color-shine: rgb(255 255 255 / 0.32);
+  /* Marks on artwork and on fire, light in both themes, with a shadow that keeps them readable */
+  --color-on-art: var(--slate-0);
+  --color-art-shadow: rgb(43 12 0 / 0.85);
 
   /* Instrument */
   --color-wood: light-dark(var(--rosewood-light), var(--rosewood-dark));

@@ -1,3 +1,4 @@
+import { Badge, Card, StepNode } from '@/design/components';
 import { useText } from '@/i18n';
 import { COURSE, lessonKey, nextLesson, unitDone } from '@/music/course';
 import { go } from '@/router';
@@ -14,22 +15,22 @@ export function Course() {
       {COURSE.map((unit, i) => {
         const done = unitDone(unit, lessons);
         return (
-          <section key={unit.id} className="stack" style={{ gap: 10 }}>
-            <div className="row"><span className={`mark ${done ? 'done' : next?.unit.id === unit.id ? 'next' : ''}`}>{done ? <Icon name="check" size={14} width={3} /> : i + 1}</span><h2>{say(unit.title)}</h2></div>
-            <div className="card list">
+          <section key={unit.id} className="stack" style={{ gap: 12 }}>
+            <div className="row"><StepNode state={done ? 'done' : next?.unit.id === unit.id ? 'next' : 'todo'}>{i + 1}</StepNode><h2>{say(unit.title)}</h2></div>
+            <Card padding="none" className="ui-list">
               {unit.lessons.map((l) => {
                 const finished = lessons[lessonKey(unit.id, l.id)];
                 const isNext = next?.unit.id === unit.id && next.lesson.id === l.id;
                 return (
                   <button key={l.id} type="button" onClick={() => go(`lesson/${unit.id}/${l.id}`)}>
-                    <span className="grow"><h3 className={isNext ? 'accent' : undefined}>{say(l.title)}</h3><span className="small">{`${t.course.kinds[l.kind]} · ${t.minutes(l.minutes)}`}</span></span>
-                    {finished ? <span className="small good">{t.course.done}</span> : isNext ? <span className="small accent">{t.course.next}</span> : null}
-                    <Icon name="next" size={16} color="var(--text-4)" />
+                    <span className="grow"><h3 className={isNext ? 'accent' : undefined}>{say(l.title)}</h3><span className="ui-caption">{`${t.course.kinds[l.kind]} · ${t.minutes(l.minutes)}`}</span></span>
+                    {finished ? <Badge tone="success">{t.course.done}</Badge> : isNext ? <Badge tone="brand">{t.course.next}</Badge> : null}
+                    <Icon name="next" size={18} color="var(--color-text-muted)" />
                   </button>
                 );
               })}
-            </div>
-            {unit.leadsTo && <p className="small">{t.course.leadsTo(say(unit.leadsTo.label))}</p>}
+            </Card>
+            {unit.leadsTo && <p className="ui-caption">{t.course.leadsTo(say(unit.leadsTo.label))}</p>}
           </section>
         );
       })}

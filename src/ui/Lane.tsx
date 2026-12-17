@@ -71,7 +71,7 @@ export function Lane({ timeline, view, beat, activeBeat, loop, onSeek, onRelease
         {timeline.bars.map((bar) => (
           <div key={bar.index} className="measure" style={{ left: bar.startBeat * PPB, width: timeline.beatsPerBar * PPB }}>
             <span className="number">{bar.index + 1}</span>
-            {bar.chords.map((c) => <b key={c.at} style={tab ? { left: c.at * PPB + 30, top: 2, color: 'var(--accent-soft)' } : { left: c.at * PPB + 10, top: 26, fontSize: 25 }}>{c.chord}</b>)}
+            {bar.chords.map((c) => <b key={c.at} style={tab ? { left: c.at * PPB + 30, top: 2, color: 'var(--color-brand-text)' } : { left: c.at * PPB + 10, top: 26, fontSize: 25 }}>{c.chord}</b>)}
           </div>
         ))}
         {timeline.events.map((e) => tab
