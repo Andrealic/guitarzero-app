@@ -55,9 +55,10 @@ There are two layers.
 | `focus`, `selection` | The keyboard focus ring; selected text and the halo of a field |
 | `scrim`, `shadow` | Behind a dialog; the shadow of something that floats |
 | `veil` | The page seen through a question asked over part of it |
-| `on-art`, `art-shadow` | Marks on artwork and on the fire, light in both themes, with a shadow that keeps them readable |
+| `on-art`, `art-shadow` | Marks on artwork, light in both themes, with a shadow that keeps them readable |
 | `knob`, `shine` | The knob of a switch; the shine on a progress bar |
 | `wood`, `nut`, `fret`, `string`, `inlay`, `finger` | The fretboard and chord diagrams |
+| `flame`, `flame-shade`, `flame-inner`, `flame-core` | The streak flame; `flame-blue-*` from 30 days; `flame-off`, `flame-off-inner` with no streak |
 
 Each tone (`brand`, `success`, `danger`, `info`, `reward`, `coach`) has five roles:
 
@@ -114,6 +115,7 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-stars` | `Stars` | |
 | `ui-stat` | `Stat` | `data-tone` |
 | `ui-stats` | `Stats` | One row of stats: labels line up, and so do the numbers |
+| `ui-flame` | `Flame` | `data-tier`: 0 to 5 · `data-lit` · a ring with `goal`. See Streak flame below |
 | `ui-popover` | | |
 | `ui-nav-item` | | `aria-current="page"` |
 
@@ -142,6 +144,31 @@ Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark 
 - `idle`, on by default, makes it blink and move as its mood asks. Turn it off where something else moves, or for a second mascot in the same view. `motion.css` stills it for people who ask for less movement.
 - `extras` adds sparkles, sound waves or the loop around it, outside its box: for 96px and up, with room around.
 - A mood follows something that really happened. It never stands in for a measurement.
+
+## Streak flame
+
+The streak is a flame, flat and round like the rest of the interface. `Flame` in `components.tsx` draws it. Its tier comes from the days in a row: `flameTier` in `src/state/progress.ts`, with the steps in `FLAME_DAYS`.
+
+| Tier | Days in a row | What it adds |
+| --- | --- | --- |
+| 0 | None | Unlit: grey, a shade that suits each theme |
+| 1 | 1 | Lit: orange, with a gold heart |
+| 2 | 3 | Bigger, with a darker side |
+| 3 | 7 | Bigger again, with a bright core |
+| 4 | 15 | A deeper flame behind it, and three sparkles |
+| 5 | 30 | It burns blue, with five sparkles |
+
+| State | When | How it looks |
+| --- | --- | --- |
+| Lit | Today's goal is met (`lit`) | Bright, and it flickers |
+| Waiting | A streak, but today's goal is not met yet | Faded and still |
+| Unlit | No streak | Grey: tier 0 |
+
+- With `goal`, a ring around it fills with today's goal. The children, the number of days, sit on its belly: `--color-on-fill` on a lit or waiting flame, `--color-text-strong` on the grey one. A long streak takes smaller type.
+- Its colours are the `flame-*` roles. Lit, they are the same in both themes, like a fill. Only the grey has a light and a dark value.
+- Each part is a layer with a class, so CSS can colour, size and animate it. `ui-flame-fire` holds all that burns and takes its size from the tier, with `scale`. Inside it are `ui-flame-outer`, `ui-flame-body` with `ui-flame-shade`, `ui-flame-inner` and `ui-flame-core`. `ui-flame-sparkle` lies around it.
+- `motion.css` moves it: a gentle flicker while lit, each layer at its own pace; a spring when the tier changes; the ring as it fills. All of it stops for people who ask for less movement, and nothing draws in a loop.
+- Without `size`, it takes its size from CSS, as in the legend of the symbols.
 
 ## Rules
 

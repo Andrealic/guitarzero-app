@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
 import { Icon, Pick, type IconName } from '@/ui/Icon';
 
 /**
@@ -165,4 +165,75 @@ export const Stats = ({ className, ...rest }: ComponentProps<'div'>) => <div {..
 
 export function Stat({ tone, label, value, icon }: { tone?: Tone; label: ReactNode; value: ReactNode; icon?: IconName }) {
   return <div className="ui-stat" data-tone={tone}><span>{label}</span><b>{icon && <Icon name={icon} size={20} fill />}{value}</b></div>;
+}
+
+/*
+ * The streak flame, drawn in a 100 × 100 box: the same box as its ring. The belly is at 50, 62, where the number sits.
+ * Each part is a layer of its own, so CSS colours it, sizes it by tier, and makes it flicker.
+ */
+const FLAME = {
+  /** From tier 4: a wider flame behind, in the shade, with a tip on each side. */
+  outer: 'M50 93C68 93 83 79 83 62C83 53 82 46 80 40C80 36 82 32 86 29C87 28 86.5 26.5 85 26.8C78 28 72 31 67 36L36 34C33 28 28 22 24 16C23 14.5 21 15 21.2 17C22 22 22 28 21 33C18 40 17 50 17 62C17 79 32 93 50 93Z',
+  body: 'M50 90C65.5 90 78 77.5 78 62C78 52 75 45 71 39C69 34 70 29 72 24C72.5 22.5 71 22 69.5 23.5C66 27 64 30 62 32C58 22 52 13 46 7C44.5 5.5 42.5 6.5 43 8.5C44 16 38 22 32 29C26 36 22 48 22 62C22 77.5 34.5 90 50 90Z',
+  /** From tier 2, cut to the body: its right side in the shade. */
+  shade: 'M84 22C94 22 100 42 100 62C100 82 94 102 84 102C74 102 66 82 66 62C66 42 74 22 84 22Z',
+  inner: 'M50 87C60 87 67 80 67 70C67 61 62 55 58 50C55 46 53 42 53 37C53 35 51 34.5 49.5 35.5C44 40 38 46 35 53C33.5 57 33 63 33 70C33 80 40 87 50 87Z',
+  /** From tier 3. */
+  core: 'M50 84C55.5 84 59 80 59 74.5C59 69 55 65 52 60C51 58.5 49 58.5 48 60C45 65 41 69 41 74.5C41 80 44.5 84 50 84Z',
+};
+
+/** A four-pointed sparkle at x, y, reaching r from its centre. */
+function sparkle(x: number, y: number, r: number) {
+  const k = r * 0.16;
+  return `M${x} ${y - r}C${x + k} ${y - k} ${x + k} ${y - k} ${x + r} ${y}C${x + k} ${y + k} ${x + k} ${y + k} ${x} ${y + r}C${x - k} ${y + k} ${x - k} ${y + k} ${x - r} ${y}C${x - k} ${y - k} ${x - k} ${y - k} ${x} ${y - r}Z`;
+}
+/** Three come at tier 4, all five at tier 5. */
+const SPARKLES = [sparkle(80, 14, 5.5), sparkle(15, 33, 4.5), sparkle(89, 42, 3.5), sparkle(12, 12, 3.5), sparkle(30, 5, 3)];
+type FlameProps = {
+  /** 0: no streak, unlit and grey. 1 to 5: richer at each tier, and blue at 5. */
+  tier: 0 | 1 | 2 | 3 | 4 | 5;
+  /** Today's goal is met: bright, and flickering. Before that the flame waits, faded and still. */
+  lit?: boolean;
+  /** 0 to 1: today's goal, as a ring around the flame. No ring without it. */
+  goal?: number;
+  /** In pixels. Without it, the flame takes its size from CSS. */
+  size?: number;
+  className?: string;
+  /** The number of days, on the belly of the flame. */
+  children?: ReactNode;
+};
+
+/**
+ * The streak flame. Its layers have classes, for CSS and for animations. ui-flame-fire holds all that burns, sized by the tier:
+ * ui-flame-outer (from tier 4), ui-flame-body with ui-flame-shade (from tier 2), ui-flame-inner, ui-flame-core (from tier 3).
+ * Around it, ui-flame-sparkle from tier 4.
+ */
+export function Flame({ tier, lit = false, goal, size, className, children }: FlameProps) {
+  const clip = useId();
+  // A long streak takes smaller type, so it stays on the flame.
+  const digits = typeof children === 'number' || typeof children === 'string' ? Math.min(4, String(children).length) : undefined;
+  return (
+    <span className={join('ui-flame', className)} data-tier={tier} data-lit={(lit && tier > 0) || undefined} data-digits={digits} style={size ? { width: size, height: size } : undefined}>
+      {goal !== undefined && (
+        <svg className="ui-flame-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx={50} cy={50} r={46} pathLength={1} />
+          <circle className="ui-flame-goal" cx={50} cy={50} r={46} pathLength={1} strokeDasharray={`${goal} 1`} />
+        </svg>
+      )}
+      <svg className="ui-flame-art" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><clipPath id={clip}><path d={FLAME.body} /></clipPath></defs>
+        <g className="ui-flame-fire">
+          {tier >= 4 && <path className="ui-flame-outer" d={FLAME.outer} />}
+          <g className="ui-flame-body">
+            <path d={FLAME.body} />
+            {tier >= 2 && <path className="ui-flame-shade" d={FLAME.shade} clipPath={`url(#${clip})`} />}
+          </g>
+          <path className="ui-flame-inner" d={FLAME.inner} />
+          {tier >= 3 && <path className="ui-flame-core" d={FLAME.core} />}
+        </g>
+        {tier >= 4 && SPARKLES.slice(0, tier === 5 ? 5 : 3).map((d) => <path key={d} className="ui-flame-sparkle" d={d} />)}
+      </svg>
+      {children !== undefined && <b>{children}</b>}
+    </span>
+  );
 }

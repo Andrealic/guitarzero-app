@@ -94,7 +94,7 @@ export interface Today {
   justMet: boolean;
 }
 
-/** Everything the fireball shows. */
+/** Everything the streak flame shows. */
 export function todayStatus(sessions: SessionLog[], goalMinutes: number, today: Date): Today {
   const goal = goalMinutes * 60;
   const key = dayKey(today);
@@ -109,10 +109,24 @@ export function todayStatus(sessions: SessionLog[], goalMinutes: number, today: 
   };
 }
 
-/** How strongly the fireball burns: embers without a streak, then a little more every day for a month. */
-export function heat({ days, share }: Today): number {
-  return days === 0 ? 0.12 + 0.38 * share : Math.min(1, 0.55 + (0.45 * days) / 30);
+/** Days in a row at which the streak flame changes: it lights on the first day and grows richer at each of the others. */
+export const FLAME_DAYS = [1, 3, 7, 15, 30] as const;
+
+/** 0 is unlit: no streak. 1 to 5 count the steps of FLAME_DAYS reached. */
+export type FlameTier = 0 | 1 | 2 | 3 | 4 | 5;
+
+export function flameTier(days: number): FlameTier {
+  return FLAME_DAYS.filter((step) => days >= step).length as FlameTier;
 }
 
-/** From this many days the fire turns blue. */
-export const BLUE_FIRE_DAYS = 30;
+/** From this many days the fire turns blue: the last tier. */
+export const BLUE_FIRE_DAYS = FLAME_DAYS[FLAME_DAYS.length - 1];
+
+/** Days in a row still missing to the next tier, and whether that tier is the blue fire. Null once the fire is blue. */
+export function nextFlame(days: number): { missing: number; blue: boolean } | null {
+  const step = FLAME_DAYS.find((d) => d > days);
+  return step === undefined ? null : { missing: step - days, blue: step === BLUE_FIRE_DAYS };
+}
+
+/** The flame burns bright once today's goal is met. Before that a streak waits, dimmer. */
+export const flameLit = ({ days, share }: Today) => days > 0 && share >= 1;

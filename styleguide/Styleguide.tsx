@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
+import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, Flame, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
 import { Icon } from '@/ui/Icon';
@@ -21,10 +21,13 @@ const TONE_USE: Record<Tone, string> = {
 const SURFACES = ['bg', 'bg-subtle', 'surface', 'surface-raised', 'surface-hover', 'surface-sunken', 'track', 'border', 'border-strong'];
 const TEXTS = ['text-strong', 'text', 'text-muted', 'text-subtle'];
 const INSTRUMENT = ['wood', 'nut', 'fret', 'string', 'inlay', 'finger'];
+const FLAME = ['flame', 'flame-shade', 'flame-inner', 'flame-core', 'flame-blue', 'flame-blue-shade', 'flame-blue-inner', 'flame-blue-core', 'flame-off', 'flame-off-inner'];
+/** The days in a row that reach each tier of the flame, as FLAME_DAYS in src/state/progress.ts. */
+const TIERS = [{ tier: 0, days: 0, label: 'No streak' }, { tier: 1, days: 1, label: '1 day' }, { tier: 2, days: 3, label: '3 days' }, { tier: 3, days: 7, label: '7 days' }, { tier: 4, days: 15, label: '15 days' }, { tier: 5, days: 30, label: '30 days' }] as const;
 const HUES = ['orange', 'gold', 'green', 'blue', 'purple', 'red'];
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const SLATE = [0, 50, 100, 200, 300, 350, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000];
-const ROLES = [...SURFACES, ...TEXTS, 'on-fill', 'focus', ...INSTRUMENT, ...TONES.flatMap((t) => [t, `${t}-lip`, `${t}-tint`, `${t}-border`, `${t}-text`])];
+const ROLES = [...SURFACES, ...TEXTS, 'on-fill', 'focus', ...INSTRUMENT, ...FLAME, ...TONES.flatMap((t) => [t, `${t}-lip`, `${t}-tint`, `${t}-border`, `${t}-text`])];
 
 export function Styleguide() {
   const [mode, setMode] = useState<Mode>(() => (window.innerWidth >= 1500 ? 'both' : 'light'));
@@ -94,6 +97,8 @@ function Pane({ scheme }: { scheme: Scheme }) {
         </div>
         <h3>Instrument</h3>
         <div className="sg-swatches">{INSTRUMENT.map((r) => <Swatch key={r} role={r} hex={hex(r)} />)}</div>
+        <h3>Flame</h3>
+        <div className="sg-swatches">{FLAME.map((r) => <Swatch key={r} role={r} hex={hex(r)} />)}</div>
       </Section>
 
       <Section title="Palette" body="Ramps made in OKLCH, so a step has the same lightness in every hue. 950 is the tint for dark surfaces.">
@@ -173,6 +178,15 @@ function Pane({ scheme }: { scheme: Scheme }) {
         </div>
       </Section>
 
+      <Section title="Streak flame" body="The streak, drawn flat in layers. It lights on the first day, grows richer at 3, 7 and 15 days in a row, and burns blue from 30. With no streak it is unlit and grey. Until today's goal is met it waits, faded and still; then it brightens and flickers. The ring is today's goal.">
+        <div className="sg-flames">
+          <span />{TIERS.map(({ tier, label }) => <code key={tier}>{label}</code>)}
+          <small>Lit</small>{TIERS.map(({ tier, days }) => <Flame key={tier} tier={tier} lit goal={tier ? 1 : 0.4} size={88}>{days}</Flame>)}
+          <small>Waiting</small>{TIERS.map(({ tier, days }) => <Flame key={tier} tier={tier} goal={0.4} size={88}>{days}</Flame>)}
+          <small>Small</small>{TIERS.map(({ tier }) => <Flame key={tier} tier={tier} lit size={40} />)}
+        </div>
+      </Section>
+
       <Section title="Containers" body="A card when things belong together. Tinted cards carry a tone; cards that do one thing are buttons.">
         <div className="sg-grid">
           <Card><h3>Today</h3><p>6 of 10 minutes</p><Progress value={0.6} tone="reward" /></Card>
@@ -249,7 +263,7 @@ function Patterns() {
 
       <Card tone="reward" padding="lg">
         <div className="sg-row" style={{ flexWrap: 'nowrap' }}>
-          <span className="sg-flame"><Icon name="flame" size={34} fill /></span>
+          <Flame tier={3} goal={0.6} size={64}>7</Flame>
           <span style={{ flex: 1 }}><h2>7 days</h2><span className="ui-caption" style={{ color: 'var(--color-text)' }}>4 minutes to today&apos;s goal</span></span>
         </div>
         <Progress value={0.6} tone="reward" size="lg" label="Today" />

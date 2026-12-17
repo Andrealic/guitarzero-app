@@ -43,7 +43,8 @@
 .mascot[data-idle][data-mood='encouraging'] .mascot-body { animation: mascot-nod 3.2s var(--ease-standard) infinite; }
 .picker { transition: background-color var(--duration-fast), color var(--duration-fast); }
 .streak, .bars button, .symbol-grid button { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard), background-color var(--duration-fast), border-color var(--duration-fast), filter var(--duration-fast); }
-.streak-ball .done { transition: stroke-dasharray 1s var(--ease-out); }
+/* The tiers on the Progress page and the flame in the legend are a key: they stay still. */
+:is(.flame-steps, .drawing) .ui-flame[data-lit] :is(.ui-flame-outer, .ui-flame-body, .ui-flame-inner, .ui-flame-core, .ui-flame-sparkle) { animation: none; }
 .disc.spin > svg:first-child, button:hover .disc > svg:first-child { animation: spin 16s linear infinite; }
 .emblem .comet { animation: orbit 5s linear infinite; }
 .emblem > circle { animation: breathe 5s ease-in-out infinite; }

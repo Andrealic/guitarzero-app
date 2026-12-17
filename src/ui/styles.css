@@ -40,7 +40,7 @@ html, body, #root { height: 100%; }
 .columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4); }
 
-/* Streak: a ball of fire with the days inside, today's goal as a ring */
+/* Streak: the flame with the days on it, today's goal as a ring around it. The flame is ui-flame, from the design system. */
 .streak {
   display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); padding: var(--space-4) var(--space-2) var(--space-3);
   border: var(--border) solid var(--color-reward-border); border-radius: var(--radius-lg); background: var(--color-reward-tint); box-shadow: 0 var(--lip-md) 0 var(--color-reward-border);
@@ -51,16 +51,6 @@ html, body, #root { height: 100%; }
 .streak strong, .streak small { display: block; }
 .streak strong { font: var(--type-subheading); color: var(--color-text-strong); }
 .streak small { font: var(--type-caption); color: var(--color-text); }
-.streak-ball { position: relative; display: grid; place-items: center; flex-shrink: 0; }
-.streak-ball svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-.streak-ball circle { fill: none; stroke: var(--color-track); stroke-width: 5; }
-.streak-ball .done { stroke: var(--color-reward); stroke-linecap: round; }
-.streak-ball .done[stroke-dasharray^='0 '] { stroke: none; }
-.streak-ball b { position: relative; font-family: var(--font-sans); font-weight: var(--weight-black); line-height: 1; color: var(--color-text-strong); }
-.streak-ball.lit b { color: var(--color-on-art); text-shadow: 0 0 3px var(--color-art-shadow), 0 1px 8px var(--color-art-shadow), 0 2px 14px var(--color-art-shadow); }
-/* Larger than its place, so the flames can leave the ring. The glow behind is what stays without WebGL. */
-.fireball { position: absolute; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; }
-.fireball:not(.live) { background: radial-gradient(circle at 50% 60%, var(--color-reward), var(--color-brand) 18%, color-mix(in srgb, var(--color-brand-lip) 50%, transparent) 28%, transparent 42%); }
 
 /* Hero with strings to play */
 .hero { position: relative; height: 150px; display: flex; align-items: center; }
@@ -86,6 +76,10 @@ html, body, #root { height: 100%; }
 .day { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--color-track); color: var(--color-text); font: var(--type-caption); font-weight: var(--weight-black); }
 .day[data-met] { background: var(--color-reward); box-shadow: 0 var(--lip-sm) 0 var(--color-reward-lip); color: var(--color-on-fill); }
 .day[aria-current] { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+/* The tiers of the streak flame: those reached are bright, the current one in bold. */
+.flame-steps { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.flame-steps li { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); font: var(--type-caption); color: var(--color-text-muted); }
+.flame-steps li[aria-current] { color: var(--color-text-strong); font-weight: var(--weight-black); }
 
 /* Tuner */
 .tuner-note { font: var(--weight-black) 84px/1 var(--font-sans); letter-spacing: var(--tracking-tight); color: var(--color-text-strong); }
@@ -196,6 +190,7 @@ html, body, #root { height: 100%; }
 .drawing { height: 62px; display: flex; align-items: center; justify-content: center; }
 .drawing svg { height: 100%; width: auto; }
 .drawing [role='img'] svg { height: auto; }
+.drawing .ui-flame { width: auto; height: 100%; aspect-ratio: 1; }
 .symbol-detail { position: sticky; top: 0; }
 .symbol-detail .drawing { height: 150px; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
 .keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-3) var(--space-8); }
@@ -244,9 +239,9 @@ html, body, #root { height: 100%; }
   .symbol-detail { order: -1; }
   .shell { grid-template-columns: 76px 1fr; }
   .side { padding: var(--space-5) var(--space-2); }
-  .side a > span, .brand span { display: none; }
+  .side a > span:not(.ui-flame), .brand span { display: none; }
   .streak { padding: var(--space-2) 0; }
-  .streak-ball { zoom: 0.46; }
+  .side .streak-ball { zoom: 0.46; }
   .hero > .ui-caption { display: none; }
   .side .picker { justify-content: center; }
   .side .picker select { position: absolute; inset: 0; opacity: 0; }
