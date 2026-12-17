@@ -31,6 +31,7 @@ import { PolicyGate } from '@/ui/PolicyGate';
 import { Scrubber } from './Scrubber';
 import { usePractice } from './usePractice';
 import { useShortcuts } from './useShortcuts';
+import { useLandscape } from './useLandscape';
 
 /** Address: practice/<piece>/<step>, or practice/<piece>/free/<version>. */
 export function PracticeScreen({ pieceId, stepId, arrangementId }: { pieceId: string; stepId?: string; arrangementId?: string }) {
@@ -71,6 +72,7 @@ function useWakeLock() {
 
 function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | null; arrangement: string }) {
   useWakeLock();
+  const turn = useLandscape();
   const { t, say } = useText();
   const p = usePractice(piece, step, arrangement);
   const [camera, setCamera] = useState(false);
@@ -259,6 +261,14 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
       </div>
       <div className="hints">{hints.map(([keys, text]) => <span key={text}>{keys.map((k) => <Kbd key={k}>{k}</Kbd>)}{text}</span>)}</div>
       {tour && <PracticeTour practice={p} onClose={() => setTour(false)} />}
+      {turn.ask && (
+        <div className="turn" role="dialog" aria-modal="true" aria-labelledby="turn-title">
+          <Icon name="rotate" size={64} />
+          <h2 id="turn-title">{t.practice.turn.title}</h2>
+          <p>{t.practice.turn.body}</p>
+          <Button variant="secondary" data-upright onClick={turn.keepUpright}>{t.practice.turn.keep}</Button>
+        </div>
+      )}
     </main>
   );
 }

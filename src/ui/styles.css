@@ -302,6 +302,29 @@ html, body, #root { height: 100%; }
   /* Start and the question after a lap: as wide as their words, up to the width of the stage. Placed from the middle, the bar would get only half of it, and its words would wrap into a narrow column. */
   .prompt { width: max-content; }
 }
+/* A phone on its side, on a song: everything on one screen, the score always in view. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .practice { height: 100%; min-height: 0; padding-top: max(var(--space-2), env(safe-area-inset-top)); padding-bottom: max(var(--space-2), env(safe-area-inset-bottom)); }
+  .toolbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .toolbar > * { flex-shrink: 0; }
+  .toolbar > .grow { flex: 1 1 0; min-width: 80px; }
+  .toolbar .ui-caption { display: none; }
+  /* Leave and pause first: if the row is too long, what scrolls away are the rarer controls. */
+  .toolbar > * { order: 1; }
+  .toolbar > :first-child, .toolbar > .grow, .toolbar > .pause { order: 0; }
+  .toolbar > [data-tour='loop'] { flex-shrink: 1; min-width: 0; overflow: hidden; }
+  .stage { flex: 1 1 0; min-height: 0; }
+  /* Start and resume over the neck, so the chord stays in view. */
+  .prompt { left: 28%; max-width: 54%; padding-left: var(--space-4); }
+  .now .label { font-size: 36px; }
+  .now .diagram, .now .strings { display: none; }
+  .score { gap: var(--space-1); }
+}
+/* Phone upright on a song: asks to turn it. src/practice/useLandscape.ts */
+.turn { position: fixed; inset: 0; z-index: var(--layer-intro); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-6); background: var(--color-bg); color: var(--color-brand); text-align: center; }
+.turn h2, .turn p { margin: 0; }
+.turn p { max-width: 320px; color: var(--color-text); }
+
 /* Keys mean nothing on a touch screen. */
 @media (pointer: coarse) { .hints, .practice button > .ui-kbd { display: none; } }
 

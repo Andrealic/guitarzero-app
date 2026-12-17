@@ -348,6 +348,7 @@ export const en = {
   },
 
   practice: {
+    turn: { title: 'Turn your phone', body: 'Songs read better sideways: the score has more room.', keep: 'Stay upright' },
     leave: 'Leave practice (Esc)',
     speed: 'Speed',
     speedHint: 'Change with ↑ and ↓',
