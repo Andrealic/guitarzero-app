@@ -65,7 +65,10 @@ function place(box: Box | null, width: number, height: number): { left: number; 
   if (box.y - GAP - height - EDGE >= 0) return { left, top: box.y - GAP - height, side: 'above', arrow: arrowX };
   if (box.x + box.width + GAP + width + EDGE <= w) return { left: box.x + box.width + GAP, top, side: 'right', arrow: arrowY };
   if (box.x - GAP - width - EDGE >= 0) return { left: box.x - GAP - width, top, side: 'left', arrow: arrowY };
-  return { left, top, side: 'middle', arrow: 0 };
+  // No side has room, as on a phone: the bubble goes against the screen edge with more room, so it covers as little of the element as it can.
+  const room = { above: box.y, below: h - box.y - box.height };
+  if (room.above >= room.below) return { left, top: EDGE, side: room.above >= height / 2 ? 'above' : 'middle', arrow: arrowX };
+  return { left, top: h - height - EDGE, side: room.below >= height / 2 ? 'below' : 'middle', arrow: arrowX };
 }
 
 /** Darkens the page, lights one part at a time and explains it. */
