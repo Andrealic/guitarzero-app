@@ -19,6 +19,8 @@ export interface AppState {
   steps: StepMap;
   lessons: Record<string, boolean>;
   sessions: SessionLog[];
+  /** The last day whose goal had its moment, YYYY-MM-DD. It comes once a day. */
+  celebrated: string | null;
   lastPieceId: string | null;
   /** Chosen devices. Null = whatever the Mac uses by default. */
   micId: string | null;
@@ -34,7 +36,7 @@ export interface AppState {
 
 const initial: AppState = {
   language: null, theme: null,
-  onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
+  onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], celebrated: null, lastPieceId: null,
   micId: null, cameraId: null, mirror: true, headphones: false, record: true, choicesAt: {},
 };
 
@@ -85,4 +87,6 @@ export const actions = {
   logSession: (s: SessionLog) => set({ sessions: [...state.sessions, s] }),
   /** Progress merged with the copy in the account. */
   receive: (saved: Saved) => set(saved),
+  /** Today's goal had its moment in this browser. */
+  celebrate: (day: string) => set({ celebrated: day }),
 };

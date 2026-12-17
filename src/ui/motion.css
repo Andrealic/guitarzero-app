@@ -2,6 +2,7 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes fade { from { opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
 @keyframes pop { from { opacity: 0.2; transform: scale(0.9); } }
 @keyframes land { 0% { opacity: 0; transform: scale(2.6) rotate(-30deg); } 70% { transform: scale(0.9); } }
 @keyframes count { from { opacity: 0; transform: scale(1.35); } }
@@ -57,6 +58,12 @@
 .results .ui-stars > * { animation: land 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .results .ui-stars > :nth-child(2) { animation-delay: 0.18s; }
 .results .ui-stars > :nth-child(3) { animation-delay: 0.36s; }
+
+/* The goal moment: the old number leaves, the flame lights up (ignite, in the design system), then the words rise. */
+@keyframes count-out { to { opacity: 0; transform: translateY(-45%) scale(0.8); } }
+.goal[data-step='turn'] .ui-flame > b { animation: count-out 0.2s var(--ease-standard) forwards; }
+.goal:not([data-step='lit']) > .goal-words { opacity: 0; animation: none; }
+.goal[data-step='lit'] > .goal-words { animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards; }
 
 /* Tour: the light slides from one part to the next */
 .tour { animation: fade 0.3s; }

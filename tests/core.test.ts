@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, nextFlame, nextTempo, shiftDay, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, goalMoment, nextFlame, nextTempo, shiftDay, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -212,4 +212,24 @@ test('the flame grows at 1, 3, 7, 15 and 30 days in a row, and turns blue at the
   assert.equal(nextFlame(30), null);
   // Every tier reached is the one its days ask for.
   FLAME_DAYS.forEach((days, i) => assert.equal(flameTier(days), i + 1));
+});
+
+test('the goal moment comes once a day, for the session that crosses the goal, and is bigger at a new tier', () => {
+  const today = new Date(2026, 2, 30, 9);
+  const day = dayKey(today);
+  const log = (back: number, minutes: number): SessionLog => ({ day: dayKey(shiftDay(today, -back)), at: 0, pieceId: 'x', stepId: 'y', seconds: minutes * 60, laps: 1, clean: 1, bestTempo: 60 });
+  const days = (n: number) => Array.from({ length: n }, (_, i) => log(n - i, 10));
+  // Short of the goal: nothing yet.
+  assert.equal(goalMoment([...days(2), log(0, 2)], log(0, 4), 10, today, null), null);
+  // The session that crosses it: from 2 to 3 days, a new tier, and the ring closes from 6 of 10 minutes.
+  assert.deepEqual(goalMoment([...days(2), log(0, 6)], log(0, 5), 10, today, null), { day, from: 2, to: 3, share: 0.6, grew: true });
+  // Today's goal was already met, for example in another browser: the next session brings nothing.
+  assert.equal(goalMoment([...days(2), log(0, 11)], log(0, 5), 10, today, null), null);
+  // Once a day in this browser, even after a reload; another day can have it again.
+  assert.equal(goalMoment([...days(2), log(0, 6)], log(0, 5), 10, today, day), null);
+  assert.ok(goalMoment([...days(2), log(0, 6)], log(0, 5), 10, today, dayKey(shiftDay(today, -1))));
+  // The first day lights the flame, but only 3, 7, 15 and 30 days are a new tier.
+  const grew = (n: number) => goalMoment(days(n - 1), log(0, 10), 10, today, null)!.grew;
+  assert.deepEqual([1, 2, 3, 4, 7, 8, 15, 30, 31].map(grew), [false, false, true, false, true, false, true, true, false]);
+  assert.deepEqual(goalMoment([], log(0, 10), 10, today, null), { day, from: 0, to: 1, share: 0, grew: false });
 });
