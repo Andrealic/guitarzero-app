@@ -13,6 +13,14 @@
 .ui-switch input, .ui-switch input::after { transition: background-color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-base) var(--ease-spring), box-shadow var(--duration-fast); }
 .ui-field { transition: border-color var(--duration-fast), box-shadow var(--duration-fast); }
 
+/* A select: its arrow turns over, and its list unfolds from the side of the button. */
+.ui-select { transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast); }
+.ui-select > svg:last-child { transition: rotate var(--duration-base) var(--ease-spring); }
+.ui-listbox > [role='option'] { transition: background-color var(--duration-instant), color var(--duration-instant); }
+@keyframes ui-listbox-in { from { opacity: 0; transform: translateY(var(--ui-listbox-from)) scale(0.96); } }
+.ui-listbox { --ui-listbox-from: -6px; transform-origin: top; animation: ui-listbox-in var(--duration-fast) var(--ease-out); }
+.ui-listbox[data-side='top'] { --ui-listbox-from: 6px; transform-origin: bottom; }
+
 @keyframes ui-pulse { 50% { box-shadow: 0 var(--lip-lg) 0 var(--edge), 0 0 0 8px var(--color-brand-tint); } }
 .ui-node[data-state='next'][data-size='lg'] { animation: ui-pulse 2.4s var(--ease-standard) infinite; }
 
