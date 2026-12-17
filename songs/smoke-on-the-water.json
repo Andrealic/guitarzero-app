@@ -82,7 +82,7 @@
       "subtitle": {"en": "The same notes at the original tempo", "it": "Le stesse note al tempo originale"},
       "arrangement": "single",
       "sections": ["riff"],
-      "speed": ["medium", "full"]
+      "speed": ["full", "full"]
     },
     {
       "id": "riff-double",
