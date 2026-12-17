@@ -3,7 +3,7 @@ import { PracticeEngine } from '@/audio/engine';
 import { coach, type LapReview } from '@/coach';
 import { useText, type Text } from '@/i18n';
 import { SessionRecorder } from '@/data/recorder';
-import { shareNow } from '@/account/share';
+import { savingSessions, shareNow } from '@/account/share';
 import { keepSession } from '@/data/journal';
 import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
 import { ClipWatch } from '@/listen/level';
@@ -177,7 +177,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
         loop: { startBar: settings.startBar, endBar: settings.endBar, startBeat: spec.startBeat, endBeat: spec.endBeat, laps: Number.isFinite(settings.laps) ? settings.laps : null, ramp: settings.ramp, coachMode: settings.coachMode },
         cues,
         tuning: { ...MATCH_TUNING, cleanShare: CLEAN_SHARE, grace: GRACE, latency: MIC_LATENCY },
-      }, Date.now(), { sound: getState().recordSound });
+      }, Date.now(), { sound: getState().recordSound || savingSessions() });
     }
     recorder.current?.event(Date.now(), { type: 'play', tempo: tempoRef.current, fromBeat: pausedAt.current ?? spec.startBeat, microphone: withMic, guide, metronome });
     try {

@@ -7,8 +7,9 @@ import { supabase } from './supabase';
 
 /**
  * Sharing practice sessions with the Plectrum team, only with the player's
- * consent (issue #19, DATA.md). Off unless they turn it on; the sound has a
- * switch of its own. Sessions go to the private bucket `sessions` through the
+ * consent (issue #19, DATA.md). Off unless they turn it on. One choice
+ * covers the record and its sound: the sound is what the recognition is
+ * tuned on. Sessions go to the private bucket `sessions` through the
  * Edge Functions start-upload and finish-upload, which check everything: the
  * app never writes to the bucket or to the `sessions` table itself.
  */
@@ -20,7 +21,7 @@ export type Consent =
   | { status: 'off' }
   | { status: 'loading' }
   | { status: 'failed' }
-  | { status: 'ready'; sessions: boolean; sound: boolean; since: number | null };
+  | { status: 'ready'; on: boolean; since: number | null };
 
 let consent: Consent = { status: 'off' };
 const listeners = new Set<() => void>();
@@ -31,6 +32,8 @@ function set(next: Consent) {
 }
 
 export const getConsent = () => consent;
+/** Sessions are saved with us, so their sound is kept too. */
+export const savingSessions = () => consent.status === 'ready' && consent.on;
 export const useConsent = (): Consent => useSyncExternalStore((l) => {
   listeners.add(l);
   return () => listeners.delete(l);
@@ -44,8 +47,7 @@ interface ConsentRow {
 
 const fromRow = (row: ConsentRow | null): Consent => ({
   status: 'ready',
-  sessions: !!row?.share_sessions,
-  sound: !!row?.share_sound,
+  on: !!row?.share_sessions,
   since: row?.granted_at ? Date.parse(row.granted_at) : null,
 });
 
@@ -63,12 +65,12 @@ async function readConsent(user: string) {
   void shareNow();
 }
 
-/** Turns sharing on or off. Sound is shared only with sessions. */
-export async function setConsent(sessions: boolean, sound: boolean): Promise<boolean> {
+/** Turns saving sessions, with their sound, on or off. `share_sound` follows `share_sessions`: one choice. */
+export async function setConsent(on: boolean): Promise<boolean> {
   const account = getAccount();
   if (!supabase || account.status !== 'in') return false;
   const { data, error } = await supabase.from('data_consent')
-    .upsert({ user_id: account.id, share_sessions: sessions, share_sound: sessions && sound, policy_version: POLICY_VERSION })
+    .upsert({ user_id: account.id, share_sessions: on, share_sound: on, policy_version: POLICY_VERSION })
     .select('share_sessions, share_sound, granted_at')
     .single<ConsentRow>();
   if (error) {
@@ -94,10 +96,10 @@ interface Upload {
 }
 
 /** Sends one session. True when the account's store has settled it, either way. */
-async function send(record: SessionRecord, withSound: boolean): Promise<boolean> {
+async function send(record: SessionRecord): Promise<boolean> {
   if (!supabase) return false;
   const json = new Blob([JSON.stringify(record)], { type: 'application/json' });
-  const files = withSound ? await readSound(record) : [];
+  const files = await readSound(record);
   // Only the first files, in order: start-upload accepts audio-000 onwards with no gap.
   const sound = files.filter((f, i) => f.name === record.sound?.chunks[i]?.name).map((f) => ({ name: f.name, bytes: f.data.size, data: f.data }));
   const { data: start, error: startError } = await supabase.functions.invoke<{ status: string; uploads: Upload[] }>('start-upload', {
@@ -127,7 +129,7 @@ let again = false;
  */
 export async function shareNow(): Promise<void> {
   const c = consent;
-  if (c.status !== 'ready' || !c.sessions || c.since === null || getAccount().status !== 'in') return;
+  if (c.status !== 'ready' || !c.on || c.since === null || getAccount().status !== 'in') return;
   if (running) {
     again = true;
     return;
@@ -137,7 +139,7 @@ export async function shareNow(): Promise<void> {
     for (const summary of await unshared(c.since)) {
       const record = await readSession(summary.id);
       if (!record) continue;
-      if (await send(record, c.sound)) await markShared(record.id);
+      if (await send(record)) await markShared(record.id);
       if (consent !== c) break;
     }
   } catch (e) {
