@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { capture } from '@/analytics';
 import { Button, Chip, Option, Progress } from '@/design/components';
 import { useText } from '@/i18n';
 import { go } from '@/router';
@@ -18,6 +19,7 @@ export function Welcome() {
   const [step, setStep] = useState(0);
   const done = () => {
     actions.set({ onboarded: true });
+    capture('onboarding_completed', { level, goal_minutes: goalMinutes });
     go('home');
   };
 

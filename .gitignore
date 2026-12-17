@@ -11,3 +11,4 @@ dist/
 
 # Supabase CLI state (linked project, versions)
 supabase/.temp/
+.env.local

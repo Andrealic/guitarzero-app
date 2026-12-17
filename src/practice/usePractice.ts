@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { capture, log } from '@/analytics';
 import { PracticeEngine } from '@/audio/engine';
 import { coach, type LapReview } from '@/coach';
 import { useText, type Text } from '@/i18n';
@@ -144,6 +145,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
     const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
+    capture('practice_session_saved', { piece_id: piece.id, step_id: session.stepId, step_kind: step?.kind ?? null, seconds: session.seconds, laps: session.laps, clean_laps: session.clean, best_tempo: bestTempo, stars });
+    log.info('practice session saved', { piece_id: piece.id, step_id: session.stepId, seconds: session.seconds, laps: session.laps, stars });
+    if (step && stars > 0) capture('step_completed', { piece_id: piece.id, step_id: step.id, step_kind: step.kind, stars, best_tempo: bestTempo });
+    if (crossed.current) capture('daily_goal_reached', { streak_days: crossed.current.to });
     if (record && getState().record) {
       const done = record.finish(Date.now(), clock.seconds, stars);
       // Shared only when the player turned sharing on: see src/account/share.ts.
@@ -339,13 +344,14 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setPendingLap(null);
     recorder.current?.rate(pendingLap, rating, 'player');
     const lap = next[pendingLap];
+    capture('lap_rated', { piece_id: piece.id, step_id: step?.id ?? 'free', rating, tempo: lap.tempo, lap: pendingLap + 1 });
     const reachedTarget = rating === 'clean' && lap.tempo >= target;
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
     if (settings.ramp && !last) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
     if (wantsReview) void openReview(lap, rating);
     else if (last) finish();
-  }, [finish, openReview, pendingLap, setTempo, settings, target, updateLaps]);
+  }, [finish, openReview, pendingLap, piece.id, setTempo, settings, step?.id, target, updateLaps]);
 
   const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean' && l.tempo >= target));
 
