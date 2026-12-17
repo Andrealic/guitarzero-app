@@ -12,7 +12,8 @@
     "start": "vite --open",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "check": "tsc --noEmit && oxlint && vitest run"
+    "check": "tsc --noEmit && oxlint && vitest run",
+    "data": "node scripts/data.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

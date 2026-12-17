@@ -7,6 +7,7 @@ import { dayKey, FLAME_DAYS, flameTier, nextFlame, pieceProgress, secondsByDay, 
 import { actions, useStore } from '@/state/store';
 import { StreakBall, useToday } from '@/ui/Streak';
 import { GOALS } from './Welcome';
+import { YourData } from './YourData';
 
 export function Progress() {
   const { language, t, say } = useText();
@@ -63,6 +64,7 @@ export function Progress() {
             </Card>
           )}
           <p className="ui-caption">{t.progress.saved}</p>
+          <YourData />
         </div>
       </div>
     </div>
