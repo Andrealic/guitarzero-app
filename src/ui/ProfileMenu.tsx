@@ -3,7 +3,6 @@ import { accountsOn } from '@/account/auth';
 import { useText } from '@/i18n';
 import { Icon, type IconName } from './Icon';
 import { LanguagePicker } from './LanguagePicker';
-import { calm } from './motion';
 import { ThemePicker } from './ThemePicker';
 
 /** The pages that live under the profile, not in the menu. */
@@ -12,7 +11,7 @@ const PAGES: readonly (readonly [(typeof PROFILE_PAGES)[number], IconName])[] = 
 const LINKS = PAGES.filter(([id]) => id !== 'account' || accountsOn);
 
 /** The settings, behind one button at the end of the menu. Closes on a click outside, on Escape, and on any choice. */
-export function ProfileMenu({ current, onIntro }: { current: string; onIntro: () => void }) {
+export function ProfileMenu({ current }: { current: string }) {
   const { t } = useText();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -56,7 +55,6 @@ export function ProfileMenu({ current, onIntro }: { current: string; onIntro: ()
           <hr />
           <LanguagePicker />
           <ThemePicker />
-          {!calm() && <button type="button" className="ui-nav-item" onClick={() => { setOpen(false); onIntro(); }}><Icon name="play" size={22} /><span>{t.nav.intro}</span></button>}
         </div>
       )}
     </div>

@@ -13,7 +13,7 @@ const speeds: Record<SpeedId, string> = { slow: 'Lenta', medium: 'Media', full: 
 export const it: Text = {
   language: 'Lingua',
   theme: 'Tema',
-  themes: { system: 'Come il Mac', light: 'Chiaro', dark: 'Scuro' },
+  themes: { system: 'Sistema', light: 'Chiaro', dark: 'Scuro' },
   speeds,
   levels: { Beginner: 'Principiante', Easy: 'Facile', Intermediate: 'Intermedio' },
   demo: 'Demo',
@@ -32,7 +32,7 @@ export const it: Text = {
   spaceKey: 'Spazio',
   privacy: 'Informativa sulla privacy',
 
-  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra', intro: 'Rivedi l’intro' },
+  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra' },
 
   missing: {
     lesson: 'Questa lezione non esiste',
@@ -221,7 +221,7 @@ export const it: Text = {
     mirror: 'Rifletti l’immagine come uno specchio',
     microphone: 'Microfono',
     useMicrophone: 'Usa questo microfono',
-    macDefault: 'Predefinito del Mac',
+    systemDefault: 'Predefinito di sistema',
     gone: 'Non collegato in questo momento',
     device: (n) => `Dispositivo ${n}`,
     denied: 'Il browser non può usare il microfono. Consentilo dall’icona accanto all’indirizzo, poi riprova.',

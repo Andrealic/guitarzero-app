@@ -170,7 +170,7 @@ function Pane({ scheme }: { scheme: Scheme }) {
       <Section title="Fields">
         <div className="sg-grid">
           <SearchField aria-label="Search" placeholder="Search songs or artists" />
-          <Select aria-label="Microphone" defaultValue="mac"><option value="mac">The Mac&apos;s default</option><option value="iphone">iPhone microphone</option></Select>
+          <MicPicker />
           <Field aria-label="Message" placeholder="Ask the coach" />
         </div>
       </Section>
@@ -296,6 +296,18 @@ function Choices() {
         {[['Starting from zero', 'I have never played'], ['A few open chords', 'E minor, A minor, C, G']].map(([title, body], i) => <Option key={title} title={title} body={body} checked={level === i} onSelect={() => setLevel(i)} />)}
       </div>
       <Switch checked={mirror} onChange={setMirror}>Mirror the picture</Switch>
+    </>
+  );
+}
+
+/** A select as a field, with a device that is gone, and as an entry of a menu. */
+function MicPicker() {
+  const [mic, setMic] = useState('mac');
+  const [language, setLanguage] = useState('en');
+  return (
+    <>
+      <Select label="Microphone" value={mic} onChange={setMic} options={[{ value: 'mac', label: 'The default microphone' }, { value: 'gone', label: 'Not connected', disabled: true }, { value: 'iphone', label: 'iPhone microphone' }, { value: 'usb', label: 'USB audio interface' }]} />
+      <Select variant="row" icon="globe" label="Language" value={language} onChange={setLanguage} options={[{ value: 'en', label: 'English', lang: 'en' }, { value: 'it', label: 'Italiano', lang: 'it' }]} />
     </>
   );
 }

@@ -118,9 +118,8 @@ export function SearchField({ className, ...rest }: Omit<ComponentProps<'input'>
   return <span className={join('ui-search', className)}><Icon name="search" size={20} /><input type="search" {...rest} className="ui-field" /></span>;
 }
 
-export function Select({ className, children, ...rest }: ComponentProps<'select'>) {
-  return <span className={join('ui-select', className)}><select {...rest} className="ui-field">{children}</select><Icon name="down" size={18} width={2.6} /></span>;
-}
+/** A menu to pick one of a few choices: see Select.tsx. */
+export { Select, type SelectOption } from './Select';
 
 export function Badge({ tone, children }: { tone?: Tone; children: ReactNode }) {
   return <span className="ui-badge" data-tone={tone}>{children}</span>;
