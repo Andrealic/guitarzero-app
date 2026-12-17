@@ -20,6 +20,7 @@ import { throwSparks } from '@/ui/sparks';
 import { groupsFor } from '@/ui/symbols';
 import { SymbolGuide } from '@/ui/SymbolGuide';
 import { Missing } from '@/screens/Missing';
+import { stageLayers } from './layers';
 import { LoopPanel } from './LoopPanel';
 import { MicCheckPanel } from './MicCheckPanel';
 import { PracticeTour } from './PracticeTour';
@@ -82,8 +83,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const finished = p.phase === 'finished';
   const playing = p.phase === 'playing';
   const waiting = p.phase === 'idle' || p.phase === 'paused';
-  const countingIn = playing && p.live.phase === 'countIn';
-  const asking = p.pendingLap !== null && (countingIn || p.phase === 'rate');
+  const { countingIn, asking, question } = stageLayers(p.phase, p.live.phase, p.pendingLap);
   const reviewing = p.phase === 'reviewing' || p.phase === 'review';
 
   const passed = finished && clean.length > 0;
@@ -174,6 +174,13 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const a = t.practice.advice;
   const advice = !p.advice ? null : p.advice.kind === 'loud' ? a.loud : p.advice.kind === 'capo' ? a.capo(p.advice.actual, p.advice.wanted) : a.tuning(p.advice.semitones);
   const h = t.practice.hints;
+  const askText = p.pendingLap === null ? '' : p.heard && p.heard.hits > 0 ? t.practice.heard(p.pendingLap + 1, p.heard.hits, p.heard.total) : t.practice.howWas(p.pendingLap + 1);
+  const rateButtons = (size: 'md' | 'lg') => (
+    <>
+      <Button size={size} variant="success" onClick={(e) => { throwSparks(e.currentTarget, 'success', 34); p.rate('clean'); }}><Kbd>1</Kbd>{t.practice.clean}</Button>
+      <Button size={size} variant="secondary" onClick={() => p.rate('retry')}><Kbd>2</Kbd>{t.tryAgain}</Button>
+    </>
+  );
   const hints: [string[], string][] = [
     [[t.spaceKey], h.play], [['←', '→'], h.move], [['B'], h.bar], [['↑', '↓'], h.speed], [['L'], h.loop], [['M'], h.metronome],
     [['G'], h.guitar], [['V'], h.camera], [['H'], h.legend], [['Esc'], h.leave],
@@ -218,12 +225,18 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         </div>
 
         {advice && !asking && <Callout className="advice" role="alert" tone={p.advice?.kind === 'loud' ? 'danger' : 'info'} icon="alert" title={advice.title}>{advice.body}</Callout>}
-        {countingIn && !asking && <div className="count"><span key={p.live.countBeat}>{p.live.countBeat}</span></div>}
-        {asking && (
+        {countingIn && <div className="count"><span key={p.live.countBeat}>{p.live.countBeat}</span></div>}
+        {question === 'cover' && (
           <div className="overlay">
-            <h1>{p.heard && p.heard.hits > 0 ? t.practice.heard(p.pendingLap! + 1, p.heard.hits, p.heard.total) : t.practice.howWas(p.pendingLap! + 1)}</h1>
-            <div className="row"><Button size="lg" variant="success" onClick={(e) => { throwSparks(e.currentTarget, 'success', 34); p.rate('clean'); }}><Kbd>1</Kbd>{t.practice.clean}</Button><Button size="lg" variant="secondary" onClick={() => p.rate('retry')}><Kbd>2</Kbd>{t.tryAgain}</Button></div>
-            {countingIn && <p>{t.practice.countdown(p.suggestion, perBar - p.live.countBeat + 1)}</p>}
+            <h1>{askText}</h1>
+            <div className="row">{rateButtons('lg')}</div>
+          </div>
+        )}
+        {/* The count-in of the next lap: the stage stays in view, the question waits below. */}
+        {question === 'bar' && (
+          <div className="prompt">
+            <p role="status"><b>{askText}</b> {t.practice.countdown(p.suggestion, perBar - p.live.countBeat + 1)}</p>
+            {rateButtons('md')}
           </div>
         )}
         {(waiting || p.phase === 'loading') && (
