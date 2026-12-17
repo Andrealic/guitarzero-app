@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   The landing page at https://guitarzero.app/. The app itself is at /app/.
-  A page on its own, with no JavaScript, so search engines and Google's brand check read it whole.
+  A page on its own: all its content is in the HTML, so search engines and Google's brand check read it whole.
+  Its only scripts count visits anonymously (analytics.js, issue #69).
   `npm run build` copies this folder to the root of dist/, next to the app.
   Colours are the role values of src/design/tokens.css, written out: this page does not load the app's styles.
 -->
@@ -24,6 +25,8 @@
 <meta property="og:image:alt" content="The GuitarZero mascot, an orange guitar pick, above six strings">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1 100 100'%3E%3Cpath d='M50 96C45 96 41.6 93.2 38.6 88.6C27 71 8 50 8 32C8 15 25 6 50 6S92 15 92 32C92 50 73 71 61.4 88.6C58.4 93.2 55 96 50 96Z' fill='%23FE7802'/%3E%3Cg transform='translate(50 43) scale(1.2) translate(-50 -43)' fill='%23090F15'%3E%3Crect x='28.5' y='32' width='13' height='22' rx='6.5'/%3E%3Crect x='58.5' y='32' width='13' height='22' rx='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<script src="ph.js" defer></script>
+<script src="analytics.js" defer></script>
 <style>
   @font-face { font-family: Nunito; src: url(nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; }
   :root {
@@ -138,7 +141,7 @@
     <h2 id="why">Made to help you practise</h2>
     <ul class="grid">
       <li class="card"><h3>It hears you</h3><p>The microphone recognises the chords and notes you play, as you play them.</p></li>
-      <li class="card"><h3>Your data stays yours</h3><p>Sound and camera are processed in your browser. Sharing anything with us is your choice. No ads, no tracking.</p></li>
+      <li class="card"><h3>Your data stays yours</h3><p>Sound and camera are processed in your browser. We count visits anonymously, with no cookies and no ads.</p></li>
       <li class="card"><h3>Free and open</h3><p>The code is open source. Songs are text files you can add and change.</p></li>
     </ul>
   </section>
