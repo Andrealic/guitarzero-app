@@ -3,6 +3,7 @@ import { MicDeniedError, startMic } from '@/audio/mic';
 import { rms } from '@/audio/pitch';
 import { Signal } from '@/practice/signal';
 import { getState } from '@/state/store';
+import { GateTracker } from './gateTracker';
 import { isClipped, peakOf } from './level';
 import { DEFAULT_GATE, MicCheck, type MicResult, type MicStage } from './micCheck';
 import { PcmBuffer } from './pcmBuffer';
@@ -17,6 +18,18 @@ export type FrameHandler = (frame: Float32Array, sampleRate: number, level: numb
 /** The check is asked once per visit and microphone; the room rarely changes in between. */
 let lastCheck: MicResult | null = null;
 let checkedMic: string | null = null;
+/**
+ * Starts from the gate of the check, then follows the room for the rest of the
+ * visit: if the input is turned down after the check, playing must not become
+ * silence.
+ */
+let gates: GateTracker | null = null;
+
+function remember(result: MicResult) {
+  lastCheck = result;
+  checkedMic = getState().micId;
+  gates = new GateTracker(result.gate);
+}
 
 /** Owns the microphone during practice: capture, buffering and the mic check. */
 export function useListener() {
@@ -51,14 +64,14 @@ export function useListener() {
       if (current) {
         current.push(loudness, peakOf(frame), HOP_SECONDS, clipped);
         if (current.result) {
-          lastCheck = current.result;
-          checkedMic = getState().micId;
+          remember(current.result);
           checking.current = null;
         }
         setCheck({ stage: current.stage, progress: current.progress, level: loudness, result: current.result });
         return;
       }
-      handler.current?.(frame, rate, loudness, lastCheck?.gate ?? DEFAULT_GATE, clipped);
+      gates ??= new GateTracker(lastCheck?.gate ?? DEFAULT_GATE);
+      handler.current?.(frame, rate, loudness, gates.push(loudness, peakOf(frame)), clipped);
     });
     try {
       const stopMic = await startMic(getState().micId, (packet, rate) => buffer.push(packet, rate));
@@ -92,8 +105,7 @@ export function useListener() {
   const closeCheck = useCallback(() => {
     checking.current = null;
     // Skipping counts as done, so the question does not come back on every start.
-    if (!lastCheck || checkedMic !== getState().micId) lastCheck = { verdict: 'good', gate: DEFAULT_GATE };
-    checkedMic = getState().micId;
+    if (!lastCheck || checkedMic !== getState().micId) remember({ verdict: 'good', gate: DEFAULT_GATE });
     setCheck(null);
   }, []);
 
