@@ -48,7 +48,7 @@
 
   <article class="part" id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="date">Effective date: 17 December 2026</p>
+    <p class="date">Effective date: 18 December 2026</p>
 
     <h2>Who we are</h2>
     <p>Plectrum is a free, open-source guitar app that runs in your browser. Its code is on <a href="https://github.com/Andrealic/plectrum-app">GitHub</a>.</p>
@@ -58,12 +58,12 @@
     <p>Everything stays in your browser, on your device. None of it is sent to us.</p>
     <ul>
       <li>Progress and settings are saved in the browser's local storage (localStorage).</li>
-      <li>Detailed practice records are saved in the browser's database (IndexedDB). They hold the loop, the laps, your ratings, and what the microphone recognised moment by moment, as numbers. They hold no sound.</li>
+      <li>Detailed practice records are saved in the browser's database (IndexedDB). They hold the loop, the laps, your ratings, and what the microphone recognised moment by moment, as numbers. They hold no sound, unless you turn on "Keep the sound too": then they also keep the sound of each session as WAV files, only while you play.</li>
       <li>Practice records are on by default. You can turn them off, download them or delete them on the Progress page.</li>
     </ul>
 
     <h2>Microphone and camera</h2>
-    <p>The app uses the microphone to recognise the chords you play, and the camera to show your hands. Both are processed only in your browser. No sound or picture is recorded or sent.</p>
+    <p>The app uses the microphone to recognise the chords you play, and the camera to show your hands. Both are processed in your browser. No picture is recorded or sent. Sound is recorded only if you turn on "Keep the sound too", and sent only when you use the coach or choose to save it with us (see "The coach" and "Saving your sessions to improve Plectrum").</p>
 
     <h2>With an account</h2>
     <p>An account is optional. Sign-in and storage are provided by Supabase. With an account we keep:</p>
@@ -73,30 +73,53 @@
       <li>Your progress, synced to the account as one document: the steps and lessons you completed, the practice log (day, time, song, step, duration, laps, clean laps, best speed), favourite songs, level, daily goal, the last song you played, and when you made these choices.</li>
     </ul>
     <p>Supabase keeps a session token in your browser, to keep you signed in.</p>
-    <p>Practice records, the devices you chose, the microphone and the camera never leave your browser.</p>
+    <p>The devices you chose and the camera never leave your browser. Practice records and their sound leave it only when you use the coach or choose to save them with us.</p>
+
+    <h2>Saving your sessions to improve Plectrum</h2>
+    <p>With an account you can choose to save your practice sessions with us, to improve chord recognition: the switch "Save my sessions to improve chord recognition" on the Progress page. It is off unless you turn it on, and the sound has a separate switch. It is separate from the coach: using the coach does not save your sessions with us.</p>
+    <ul>
+      <li>What we receive: the practice record of each session you play after turning sharing on, linked to your account. With "Save the sound too", also its sound, as WAV files. The sound can include voices and other noises in the room.</li>
+      <li>Why: to study how the app recognises chords, make it better, and give better advice.</li>
+      <li>Where: in a private storage area of our Supabase project. Only we can read it.</li>
+      <li>Turning sharing off stops sending at once. To delete what you already shared, write to <mark>[PRIVACY EMAIL]</mark>.</li>
+    </ul>
+
+    <h2>The coach</h2>
+    <p>The coach answers with AI models from OpenAI and Google (Gemini). To use it you need to accept this policy first. The app asks once, and again when the policy changes.</p>
+    <ul>
+      <li>What we send: what you write to the coach, and the session it talks about: the song, the loop, the laps, your ratings and what the microphone recognised. If the session kept its sound, also the sound. Only what the answer needs.</li>
+      <li>Why: to give you the answer you asked for. Without sending it, the coach cannot answer.</li>
+      <li>The providers process the data on our behalf, under a data processing agreement. They may not use it to train their models.</li>
+      <li>Using the coach does not save your sessions with us. That is a separate choice (see below).</li>
+    </ul>
 
     <h2>Who else handles data</h2>
     <ul>
       <li>GitHub Pages hosts the site. It may log technical data, such as your IP address.</li>
-      <li>Supabase provides sign-in and the database. Our project is in the region <mark>[SUPABASE REGION]</mark>.</li>
+      <li>Supabase provides sign-in and the database. Our project is in the European Union, in Ireland (AWS eu-west-1).</li>
       <li>Google, only when you choose to sign in with Google.</li>
+      <li>OpenAI and Google (Gemini), for the coach's answers, only when you use the coach.</li>
     </ul>
     <p>There are no analytics, no advertising and no trackers. We do not sell your data. The fonts are part of the app, not loaded from other sites.</p>
 
     <h2>Why we use data, and on what basis</h2>
     <ul>
       <li>Your account and its data: to give you the account and the sync you asked for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
+      <li>The coach's answers: to give you the service you ask for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
+      <li>Sessions saved to improve Plectrum, and their sound: your consent (GDPR, art. 6(1)(a)). You can withdraw it at any time by turning the switch off. Using the app and the coach never depends on it.</li>
       <li>The providers' technical logs: for security. The legal basis is legitimate interest (GDPR, art. 6(1)(f)).</li>
     </ul>
 
     <h2>Transfers outside Europe</h2>
-    <p>Some providers may process data outside the European Economic Area. Where they do, they rely on the safeguards the GDPR requires, such as the EU standard contractual clauses.</p>
+    <p>Some providers may process data outside the European Economic Area. OpenAI and Google may process the coach's data in the United States. Where data leaves the EEA, it relies on the safeguards the GDPR requires: the EU-US Data Privacy Framework or the EU standard contractual clauses.</p>
 
     <h2>How long we keep it</h2>
     <ul>
       <li>Account data: until you delete the account.</li>
       <li>An account is deleted automatically, with its synced progress, after 24 months without a sign-in and without any progress saved to it.</li>
-      <li>Data in your browser: until you clear it.</li>
+      <li>Data sent to the coach's providers: only as long as they need to answer, and at most as their agreement with us allows.</li>
+      <li>Sessions saved to improve Plectrum, and their sound: until you ask us to delete them, or until the account is deleted. Their files are removed without undue delay, and within one month at most, after the account is deleted (GDPR, art. 12(3) and 17).</li>
+      <li>Data in your browser: until you clear it. The sound is kept for the newest 10 sessions only.</li>
     </ul>
 
     <h2>Your rights</h2>
@@ -116,7 +139,7 @@
 
   <article class="part" id="it" lang="it">
     <h1>Informativa sulla privacy</h1>
-    <p class="date">In vigore dal 17 dicembre 2026</p>
+    <p class="date">In vigore dal 18 dicembre 2026</p>
 
     <h2>Chi siamo</h2>
     <p>Plectrum è un’app per chitarra gratuita e open source che funziona nel browser. Il codice è su <a href="https://github.com/Andrealic/plectrum-app">GitHub</a>.</p>
@@ -126,12 +149,12 @@
     <p>Tutto resta nel tuo browser, sul tuo dispositivo. Niente viene inviato a noi.</p>
     <ul>
       <li>Progressi e impostazioni sono salvati nella memoria locale del browser (localStorage).</li>
-      <li>Le registrazioni dettagliate degli esercizi sono salvate nel database del browser (IndexedDB). Contengono il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto momento per momento, sotto forma di numeri. Non contengono suoni.</li>
+      <li>Le registrazioni dettagliate degli esercizi sono salvate nel database del browser (IndexedDB). Contengono il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto momento per momento, sotto forma di numeri. Non contengono suoni, a meno che tu non attivi "Tieni anche il suono": in quel caso conservano anche il suono di ogni sessione come file WAV, solo mentre suoni.</li>
       <li>Le registrazioni degli esercizi sono attive in partenza. Puoi spegnerle, scaricarle o cancellarle dalla pagina Progressi.</li>
     </ul>
 
     <h2>Microfono e camera</h2>
-    <p>L’app usa il microfono per riconoscere gli accordi che suoni e la camera per mostrarti le mani. Entrambi sono elaborati solo nel tuo browser. Nessun suono o immagine viene registrato o inviato.</p>
+    <p>L’app usa il microfono per riconoscere gli accordi che suoni e la camera per mostrarti le mani. Entrambi sono elaborati nel tuo browser. Nessuna immagine viene registrata o inviata. Il suono viene registrato solo se attivi "Tieni anche il suono", e inviato solo quando usi il coach o scegli di salvarlo presso di noi (vedi "Il coach" e "Salvare le tue sessioni per migliorare Plectrum").</p>
 
     <h2>Con un account</h2>
     <p>L’account è facoltativo. Accesso e archiviazione sono forniti da Supabase. Con un account conserviamo:</p>
@@ -141,30 +164,53 @@
       <li>I tuoi progressi, sincronizzati con l’account come un unico documento: i passi e le lezioni completati, il diario degli esercizi (giorno, ora, canzone, passo, durata, giri, giri puliti, velocità migliore), le canzoni preferite, il livello, l’obiettivo giornaliero, l’ultima canzone suonata e quando hai fatto queste scelte.</li>
     </ul>
     <p>Supabase conserva nel tuo browser un token di sessione, per tenerti collegato.</p>
-    <p>Le registrazioni degli esercizi, i dispositivi che hai scelto, il microfono e la camera non lasciano mai il tuo browser.</p>
+    <p>I dispositivi che hai scelto e la camera non lasciano mai il tuo browser. Le registrazioni degli esercizi e il loro suono lo lasciano solo quando usi il coach o scegli di salvarle presso di noi.</p>
+
+    <h2>Salvare le tue sessioni per migliorare Plectrum</h2>
+    <p>Con un account puoi scegliere di salvare presso di noi le tue sessioni di esercizio, per migliorare il riconoscimento degli accordi: l’interruttore "Salva le mie sessioni per migliorare il riconoscimento degli accordi" nella pagina Progressi. È spento finché non lo attivi, e il suono ha un interruttore a parte. È separato dal coach: usare il coach non salva le tue sessioni presso di noi.</p>
+    <ul>
+      <li>Cosa riceviamo: la registrazione di ogni sessione che fai dopo aver attivato la condivisione, collegata al tuo account. Con "Salva anche il suono", anche il suo suono, come file WAV. Il suono può contenere voci e altri rumori della stanza.</li>
+      <li>Perché: per studiare come l’app riconosce gli accordi, migliorarla e dare consigli migliori.</li>
+      <li>Dove: in un’area di archiviazione privata del nostro progetto Supabase. Solo noi possiamo leggerla.</li>
+      <li>Spegnere la condivisione ferma subito gli invii. Per cancellare ciò che hai già condiviso, scrivi a <mark>[EMAIL PRIVACY]</mark>.</li>
+    </ul>
+
+    <h2>Il coach</h2>
+    <p>Il coach risponde con modelli di intelligenza artificiale di OpenAI e Google (Gemini). Per usarlo devi prima accettare questa informativa. L’app lo chiede una volta, e di nuovo quando l’informativa cambia.</p>
+    <ul>
+      <li>Cosa inviamo: quello che scrivi al coach, e la sessione di cui parla: la canzone, il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto. Se la sessione ha tenuto il suono, anche il suono. Solo ciò che serve alla risposta.</li>
+      <li>Perché: per darti la risposta che hai chiesto. Senza inviarli, il coach non può rispondere.</li>
+      <li>I fornitori trattano i dati per nostro conto, con un accordo sul trattamento dei dati. Non possono usarli per addestrare i loro modelli.</li>
+      <li>Usare il coach non salva le tue sessioni presso di noi. È una scelta separata (vedi sotto).</li>
+    </ul>
 
     <h2>Chi altro tratta i dati</h2>
     <ul>
       <li>GitHub Pages ospita il sito. Può registrare dati tecnici, come il tuo indirizzo IP.</li>
-      <li>Supabase fornisce l’accesso e il database. Il nostro progetto si trova nella regione <mark>[REGIONE SUPABASE]</mark>.</li>
+      <li>Supabase fornisce l’accesso e il database. Il nostro progetto si trova nell’Unione europea, in Irlanda (AWS eu-west-1).</li>
       <li>Google, solo se scegli di accedere con Google.</li>
+      <li>OpenAI e Google (Gemini), per le risposte del coach, solo quando usi il coach.</li>
     </ul>
     <p>Non ci sono statistiche di utilizzo, pubblicità o tracciamenti. Non vendiamo i tuoi dati. I caratteri fanno parte dell’app e non sono caricati da altri siti.</p>
 
     <h2>Perché usiamo i dati, e su quale base</h2>
     <ul>
       <li>Il tuo account e i suoi dati: per darti l’account e la sincronizzazione che hai chiesto. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
+      <li>Le risposte del coach: per darti il servizio che chiedi. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
+      <li>Le sessioni salvate per migliorare Plectrum, e il loro suono: il tuo consenso (GDPR, art. 6, par. 1, lett. a). Puoi revocarlo quando vuoi spegnendo l’interruttore. L’uso dell’app e del coach non dipende mai da questo.</li>
       <li>I registri tecnici dei fornitori: per la sicurezza. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f).</li>
     </ul>
 
     <h2>Trasferimenti fuori dall’Europa</h2>
-    <p>Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. Quando lo fanno, si basano sulle garanzie richieste dal GDPR, come le clausole contrattuali tipo dell’Unione europea.</p>
+    <p>Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. OpenAI e Google possono trattare i dati del coach negli Stati Uniti. Quando i dati escono dallo SEE, si basano sulle garanzie richieste dal GDPR: il Data Privacy Framework UE-USA o le clausole contrattuali tipo dell’Unione europea.</p>
 
     <h2>Per quanto tempo li conserviamo</h2>
     <ul>
       <li>Dati dell’account: finché non cancelli l’account.</li>
       <li>Un account viene cancellato automaticamente, insieme ai progressi sincronizzati, dopo 24 mesi senza accessi e senza progressi salvati.</li>
-      <li>Dati nel browser: finché non li cancelli.</li>
+      <li>Dati inviati ai fornitori del coach: solo per il tempo che serve a rispondere, e al massimo quanto consente il loro accordo con noi.</li>
+      <li>Sessioni salvate per migliorare Plectrum, e il loro suono: finché non ci chiedi di cancellarle, o finché l’account non viene cancellato. I loro file vengono rimossi senza ingiustificato ritardo, e al più tardi entro un mese, dopo la cancellazione dell’account (GDPR, artt. 12, par. 3, e 17).</li>
+      <li>Dati nel browser: finché non li cancelli. Il suono resta solo per le 10 sessioni più recenti.</li>
     </ul>
 
     <h2>I tuoi diritti</h2>

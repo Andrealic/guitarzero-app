@@ -4,6 +4,7 @@ import { Badge, Button, Chip, Field, IconButton } from '@/design/components';
 import { useText } from '@/i18n';
 import { go } from '@/router';
 import { Mascot } from '@/ui/Mascot';
+import { PolicyGate } from '@/ui/PolicyGate';
 
 type Message = { from: 'me'; text: string } | ({ from: 'coach' } & CoachReply);
 
@@ -36,6 +37,7 @@ export function CoachChat({ context }: { context: CoachContext }) {
   return (
     <section className="ui-card chat" aria-label={t.coach}>
       <div className="row between wrap"><h2>{t.coach}</h2>{coach.demo && <Badge tone="coach">{t.chat.demo}</Badge>}</div>
+      <PolicyGate>
       <div className="log" ref={log} aria-live="polite">
         {all.map((m, i) => m.from === 'me' ? <div key={i} className="bubble me">{m.text}</div> : (
           <div key={i} className="said">
@@ -53,6 +55,7 @@ export function CoachChat({ context }: { context: CoachContext }) {
         <Field aria-label={t.chat.label} placeholder={t.chat.placeholder} value={text} onChange={(e) => setText(e.target.value)} />
         <IconButton icon="send" label={t.chat.send} variant="primary" type="submit" />
       </form>
+      </PolicyGate>
     </section>
   );
 }
