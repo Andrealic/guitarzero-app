@@ -52,7 +52,7 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 - Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
 - A detailed record of each session, kept on your computer, to download and study with `npm run data`
 
-The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video and sound never leave your Mac.
+The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video never leaves your Mac. Sound leaves it only if you sign in and choose to share your sessions.
 
 Made for classical guitar. Electric is coming later.
 

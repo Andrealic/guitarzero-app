@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
-import { invalidRecord, MIRROR_PATH, type SessionRecord } from '../src/data/model.ts';
+import { CHUNK_NAME, invalidRecord, MIRROR_PATH, type SessionRecord } from '../src/data/model.ts';
 
 /** Largest record accepted, in bytes. A long session with frames is a few MB. */
 const LIMIT = 32 * 1024 * 1024;
@@ -9,7 +9,8 @@ const LIMIT = 32 * 1024 * 1024;
 /**
  * For the copy that runs on your own computer with `npm start`: every session
  * the app records is also written to `data/sessions/<day>/<id>.json` in the
- * project folder, so you can open it with any tool. Only the dev server has
+ * project folder, so you can open it with any tool. Its sound, when kept, goes
+ * to `data/sessions/<day>/<id>/audio-000.wav` and so on. Only the dev server has
  * this; a built copy (GitHub Pages or any static host) keeps records in the
  * browser alone. Only pages served by this same dev server may write.
  */
@@ -24,10 +25,13 @@ export function dataMirror(folder = 'data/sessions'): Plugin {
           res.setHeader('content-type', 'text/plain');
           res.end(message);
         };
-        if (req.method !== 'POST') return reply(405, 'POST a session record');
         const origin = req.headers.origin;
         if (origin && new URL(origin).host !== req.headers.host) return reply(403, 'Only the app itself may write here');
-        if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, 'Send JSON');
+        // PUT /<day>/<id>/audio-000.wav: a sound file of a session.
+        const sound = req.method === 'PUT' && /^\/(\d{4}-\d{2}-\d{2}|undated)\/([\w-]{1,64})\/([^/]+)$/.exec(req.url ?? '');
+        if (req.method === 'PUT' && (!sound || !CHUNK_NAME.test(sound[3]))) return reply(404, 'PUT /<day>/<id>/audio-000.wav');
+        if (req.method !== 'POST' && !sound) return reply(405, 'POST a session record');
+        if (!req.headers['content-type']?.startsWith(sound ? 'audio/wav' : 'application/json')) return reply(415, sound ? 'Send audio/wav' : 'Send JSON');
         const chunks: Buffer[] = [];
         let size = 0;
         req.on('data', (chunk: Buffer) => {
@@ -39,6 +43,17 @@ export function dataMirror(folder = 'data/sessions'): Plugin {
         });
         req.on('end', () => {
           if (res.writableEnded) return;
+          if (sound) {
+            const dir = join(server.config.root, folder, sound[1], sound[2]);
+            try {
+              mkdirSync(dir, { recursive: true });
+              writeFileSync(join(dir, sound[3]), Buffer.concat(chunks));
+            } catch (e) {
+              server.config.logger.warn(`Could not write the sound of ${sound[2]}: ${String(e)}`);
+              return reply(500, 'Could not write');
+            }
+            return reply(204, '');
+          }
           let record: SessionRecord;
           try {
             record = JSON.parse(Buffer.concat(chunks).toString('utf8')) as SessionRecord;

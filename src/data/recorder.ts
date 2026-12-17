@@ -1,5 +1,6 @@
 import type { Cue } from '@/music/cues';
 import type { Rating } from '@/state/progress';
+import { SoundTake } from './soundTake';
 import { emptyFrames, round, SCHEMA, SCHEMA_VERSION, type FrameTrack, type RatedBy, type RecordedLap, type RecordedTuning, type SessionEvent, type SessionRecord } from './model';
 
 /** Everything known when a session starts. */
@@ -41,8 +42,13 @@ export class SessionRecorder {
   private readonly events: SessionEvent[] = [];
   private readonly frames: FrameTrack = emptyFrames();
   private audio: SessionRecord['audio'] = null;
+  /** The raw sound, when the player keeps it. */
+  private readonly take: SoundTake | null;
+  private files: Uint8Array[] = [];
 
-  constructor(private readonly start: SessionStart, private readonly startedAt: number) {}
+  constructor(private readonly start: SessionStart, private readonly startedAt: number, options: { sound?: boolean } = {}) {
+    this.take = options.sound ? new SoundTake() : null;
+  }
 
   private seconds(now: number) {
     return round(Math.max(0, now - this.startedAt) / 1000);
@@ -69,6 +75,27 @@ export class SessionRecorder {
     track.clipped?.push(f.clipped ? 1 : 0);
   }
 
+  /**
+   * The raw samples of a microphone frame, for the sound of the session.
+   * `sounding`: the frame heard a note. `keep`: false while the guide guitar
+   * plays through the speakers, whose sound is not the player's.
+   */
+  sound(now: number, frame: Float32Array, sampleRate: number, hopSeconds: number, sounding: boolean, keep: boolean) {
+    if (!this.take) return;
+    if (!keep) return this.take.pause();
+    this.take.frame(Math.max(0, now - this.startedAt) / 1000, frame, sampleRate, hopSeconds, sounding);
+  }
+
+  /** Frames stopped: a pause, a seek or the count-in. The next sound starts a new stretch. */
+  quiet() {
+    this.take?.pause();
+  }
+
+  /** The WAV files of the sound, in the order of `record.sound.chunks`. Filled by `finish`. */
+  get soundFiles(): Uint8Array[] {
+    return this.files;
+  }
+
   lap(now: number, lap: number, tempo: number, heard: RecordedLap['heard']) {
     this.laps.push({ lap, tempo, endedAt: this.seconds(now), rating: null, ratedBy: null, heard });
   }
@@ -87,6 +114,8 @@ export class SessionRecorder {
   finish(now: number, seconds: number, stars: number): SessionRecord {
     const { id, app, day, language, piece, loop, cues, tuning } = this.start;
     const clean = this.laps.filter((l) => l.rating === 'clean');
+    const sound = this.take?.finish() ?? { index: null, files: [] };
+    this.files = sound.files;
     return {
       schema: SCHEMA,
       version: SCHEMA_VERSION,
@@ -99,6 +128,7 @@ export class SessionRecorder {
       laps: this.laps.map((l) => ({ ...l, heard: l.heard && { ...l.heard } })),
       events: [...this.events],
       frames: this.frames.t.length ? this.frames : null,
+      sound: sound.index,
       outcome: { clean: clean.length, bestTempo: Math.max(0, ...clean.map((l) => l.tempo)), stars },
     };
   }

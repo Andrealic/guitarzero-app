@@ -87,6 +87,13 @@ export const it: Text = {
     courseDone: 'Corso completato',
   },
 
+  policy: {
+    title: 'Accetta l’informativa sulla privacy',
+    body: 'Per parlare con il coach, leggi l’informativa sulla privacy e accettala.',
+    accept: 'Accetto',
+    skip: 'Continua senza il coach',
+  },
+
   chat: {
     demo: 'Demo: risposte preparate',
     busy: 'Il coach sta scrivendo…',
@@ -161,8 +168,15 @@ export const it: Text = {
 
   data: {
     title: 'I tuoi dati',
-    body: 'Plectrum può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Il suono non viene salvato e niente lascia questo Mac.',
+    body: 'Plectrum può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Niente lascia questo Mac, a meno che tu non scelga di condividerlo.',
     keep: 'Registra ogni sessione',
+    keepSound: 'Tieni anche il suono, solo mentre suoni',
+    soundNote: (n) => `Il suono occupa circa 3 MB per ogni minuto in cui suoni. Lo tengono le ${count(n, 'sessione più recente', 'sessioni più recenti')}.`,
+    shareTitle: 'Aiuta a migliorare Plectrum',
+    shareBody: 'Salva le registrazioni delle tue sessioni e il loro suono presso il team di Plectrum, per aiutare l’app a riconoscere meglio gli accordi. Il suono viene tenuto solo mentre suoni. È separato dal coach. Vengono salvate solo le sessioni da adesso in poi. Puoi disattivarlo quando vuoi.',
+    shareSessions: 'Salva le mie sessioni e il loro suono per migliorare il riconoscimento degli accordi',
+    shareSoundNote: 'Il suono può contenere voci e altri rumori della stanza.',
+    shareFailed: 'La scelta non è stata salvata. Riprova.',
     count: (n) => (n ? count(n, 'sessione registrata', 'sessioni registrate') : 'Ancora nessuna sessione registrata'),
     folder: 'Stai usando la tua copia: ogni registrazione viene salvata anche nella cartella data del progetto.',
     download: 'Scarica',
