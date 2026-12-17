@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
+import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
 import { Icon, Pick } from '@/ui/Icon';
@@ -167,7 +167,7 @@ function Pane({ scheme }: { scheme: Scheme }) {
         </div>
         <div className="sg-row">
           <Stars n={2} size={28} label="2 of 3 stars" />
-          <div className="sg-stats"><Stat tone="reward" label="Laps" value="5" icon="star" /><Stat tone="success" label="Clean" value="4" icon="check" /><Stat tone="info" label="Best" value="Full" icon="metronome" /></div>
+          <Stats className="sg-stats"><Stat tone="reward" label="Laps" value="5" icon="star" /><Stat tone="success" label="Clean" value="4" icon="check" /><Stat tone="info" label="Best speed" value="Full" icon="metronome" /></Stats>
         </div>
       </Section>
 

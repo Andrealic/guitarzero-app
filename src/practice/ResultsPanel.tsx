@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Button, Stat } from '@/design/components';
+import { Button, Stat, Stats } from '@/design/components';
 import { useText } from '@/i18n';
 import { speedAt } from '@/music/speeds';
 import type { Piece, Step } from '@/music/types';
@@ -39,7 +39,7 @@ export function ResultsPanel({ piece, step, practice: p, onLeave }: { piece: Pie
       <div ref={top}>{step && !p.listen && <Stars n={Math.max(stars, earlier)} size={54} />}</div>
       <h1>{title}</h1>
       <p>{body}</p>
-      {!p.listen && <div className="stats" style={{ width: 480 }}><Stat tone="reward" icon="loop" label={r.laps} value={p.laps.length} /><Stat tone="success" icon="check" label={r.clean} value={clean.length} /><Stat tone="info" icon="metronome" label={r.best} value={best ? t.speeds[speedAt(best)] : '–'} /></div>}
+      {!p.listen && <Stats style={{ width: 480 }}><Stat tone="reward" icon="loop" label={r.laps} value={p.laps.length} /><Stat tone="success" icon="check" label={r.clean} value={clean.length} /><Stat tone="info" icon="metronome" label={r.best} value={best ? t.speeds[speedAt(best)] : '–'} /></Stats>}
       <div className={today.justMet ? 'row fire met' : 'row fire'}>
         <div ref={fire}><StreakBall today={today} size={78} /></div>
         <div><h3>{today.justMet ? t.progress.goalMet : t.progress.streak(today.days)}</h3><span className="ui-caption">{today.justMet ? t.progress.streak(today.days) : t.progress.left(today.left)}</span></div>

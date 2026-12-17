@@ -280,6 +280,11 @@
 .ui-stat[data-tone='reward'] { --tone: var(--color-reward); --tone-text: var(--color-reward-text); }
 .ui-stat[data-tone='coach'] { --tone: var(--color-coach); --tone-text: var(--color-coach-text); }
 
+/* Stats in one row. They share the rows of the grid, so a label on two lines doesn't push its number below the others. */
+.ui-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-3); }
+.ui-stats > .ui-stat { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.ui-stats > .ui-stat > span { align-self: center; }
+
 /* Popover: floats over the page, like the tips of the tour */
 .ui-popover {
   padding: var(--space-5); border: var(--border) solid var(--color-border); border-radius: var(--radius-xl);

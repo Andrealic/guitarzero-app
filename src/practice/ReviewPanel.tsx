@@ -1,5 +1,5 @@
 import { coach, type LapReview } from '@/coach';
-import { Avatar, Badge, Button, Callout, Stat } from '@/design/components';
+import { Avatar, Badge, Button, Callout, Stat, Stats } from '@/design/components';
 import { useText } from '@/i18n';
 import type { Cue } from '@/music/cues';
 import { speedAt } from '@/music/speeds';
@@ -36,7 +36,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, measured, cue, last
         <h1>{review.headline}</h1>
         <p><b className="accent">{t.tryThis}</b> {review.tryThis}</p>
         <p><b className="good">{t.goingWell}</b> {review.goingWell}</p>
-        <div className="stats">{review.metrics.map((m) => <Stat key={m.label} tone={m.warn ? 'danger' : 'info'} label={m.label} value={m.value} />)}</div>
+        <Stats>{review.metrics.map((m) => <Stat key={m.label} tone={m.warn ? 'danger' : 'info'} label={m.label} value={m.value} />)}</Stats>
         <div className="row wrap"><Button onClick={onNext}>{last ? t.results : t.nextLap(lap + 1, speedAt(tempo))}</Button><Button variant="secondary" onClick={onFocus}>{t.onlyBar(review.focus.bar + 1)}</Button></div>
       </div>
     </div>
