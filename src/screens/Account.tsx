@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { enabledProviders, sendLoginLink, signInWith, signOut, useAccount, type Provider, type SendResult } from '@/account/auth';
+import { deleteAccount, enabledProviders, sendLoginLink, signInWith, signOut, useAccount, type Provider, type SendResult } from '@/account/auth';
 import { Button, Callout, Card, Field } from '@/design/components';
 import { useText } from '@/i18n';
+import { PrivacyLink } from '@/ui/PrivacyLink';
 import googleLogo from '@/assets/google.svg';
 
 /** Official provider marks. They keep their own colours, as each provider asks. */
@@ -81,6 +82,35 @@ function SignIn({ linkFailed }: { linkFailed: boolean }) {
         {problem && <Callout tone="danger" icon="alert" role="alert">{problem}</Callout>}
         <div><Button type="submit" icon="send" disabled={sending || !email.trim()}>{sending ? t.account.sending : t.account.send}</Button></div>
       </form>
+      <PrivacyLink />
+    </Card>
+  );
+}
+
+/** Deletes the account for good, after a confirmation. Kept apart from signing out. */
+function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
+  const { t } = useText();
+  const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const erase = async () => {
+    if (!window.confirm(t.account.deleteConfirm)) return;
+    setDeleting(true);
+    setFailed(false);
+    if (await deleteAccount()) {
+      onDeleted();
+      return;
+    }
+    setDeleting(false);
+    setFailed(true);
+  };
+
+  return (
+    <Card padding="lg">
+      <h3>{t.account.deleteTitle}</h3>
+      <p>{t.account.deleteBody}</p>
+      {failed && <Callout tone="danger" icon="alert" role="alert">{t.account.deleteFailed}</Callout>}
+      <div><Button variant="secondary" disabled={deleting} onClick={() => void erase()}>{deleting ? t.account.deleting : t.account.delete}</Button></div>
     </Card>
   );
 }
@@ -88,17 +118,23 @@ function SignIn({ linkFailed }: { linkFailed: boolean }) {
 export function Account() {
   const { t } = useText();
   const account = useAccount();
+  const [deleted, setDeleted] = useState(false);
   return (
     <div className="content narrow">
       <div className="stack tight"><h1>{t.account.title}</h1><p>{t.account.body}</p></div>
       {account.status === 'loading' && <p role="status">{t.account.loading}</p>}
+      {account.status === 'out' && deleted && <Callout tone="success" icon="check" role="status">{t.account.deleted}</Callout>}
       {account.status === 'out' && <SignIn linkFailed={account.failed} />}
       {account.status === 'in' && (
-        <Card padding="lg">
-          <h3>{t.account.signedIn(account.email)}</h3>
-          <p>{t.account.signedInBody}</p>
-          <div><Button variant="secondary" onClick={() => void signOut()}>{t.account.signOut}</Button></div>
-        </Card>
+        <>
+          <Card padding="lg">
+            <h3>{t.account.signedIn(account.email)}</h3>
+            <p>{t.account.signedInBody}</p>
+            <div><Button variant="secondary" onClick={() => void signOut()}>{t.account.signOut}</Button></div>
+            <PrivacyLink />
+          </Card>
+          <DeleteAccount onDeleted={() => setDeleted(true)} />
+        </>
       )}
     </div>
   );

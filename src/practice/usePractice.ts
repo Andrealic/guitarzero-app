@@ -14,7 +14,7 @@ import { buildCues, cueIndexAt } from '@/music/cues';
 import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
 import { SPEEDS, speedIndex } from '@/music/speeds';
-import { dayKey, nextTempo, starsFor, type Rating } from '@/state/progress';
+import { dayKey, goalMoment, nextTempo, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
 import { actions, getState, useStore } from '@/state/store';
 import { Signal } from './signal';
 
@@ -104,6 +104,9 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const pauses = useRef(0);
   /** The detailed record of this session, when the player keeps one. */
   const recorder = useRef<SessionRecorder | null>(null);
+  /** Today's goal was crossed by a session saved here. Its moment waits for the end of the practice, so it never stops a lap. */
+  const crossed = useRef<GoalMoment | null>(null);
+  const [moment, setMoment] = useState<GoalMoment | null>(null);
 
   const updateLaps = useCallback((next: LapLog[]) => {
     lapsRef.current = next;
@@ -125,7 +128,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     saved.current = true;
     const clean = lapsRef.current.filter((l) => l.rating === 'clean');
     const bestTempo = Math.max(0, ...clean.map((l) => l.tempo));
-    actions.logSession({ day: dayKey(new Date()), at: Date.now(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(seconds.current), laps: lapsRef.current.length, clean: clean.length, bestTempo });
+    const now = new Date();
+    const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(seconds.current), laps: lapsRef.current.length, clean: clean.length, bestTempo };
+    const before = getState();
+    actions.logSession(session);
+    crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
     const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
     if (record && getState().record) keepSession(record.finish(Date.now(), seconds.current, stars)).catch((e: unknown) => console.warn('Could not keep the session record', e));
@@ -134,6 +141,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const finish = useCallback(() => {
     engine.stop();
     save();
+    // Today's goal gets its moment before the results, once: the day is remembered in this browser.
+    const due = crossed.current;
+    crossed.current = null;
+    if (due) actions.celebrate(due.day);
+    setMoment(due);
     setPhase('finished');
   }, [engine, save]);
 
@@ -456,6 +468,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     mic, check, micLevel,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
     start, pause: stopPlaying, toggle, seek, release, move: moveBy, previousBar, rate, finish, applySettings,
+    /** The moment for today's goal, shown before the results. */
+    moment, closeMoment: () => setMoment(null),
     toggleMetronome: () => setMetronome((m) => !m),
     toggleGuide: () => {
       if (!guide && listening && !headphones) stopListening();

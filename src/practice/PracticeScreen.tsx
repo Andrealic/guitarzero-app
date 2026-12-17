@@ -21,6 +21,7 @@ import { groupsFor } from '@/ui/symbols';
 import { SymbolGuide } from '@/ui/SymbolGuide';
 import { Missing } from '@/screens/Missing';
 import { stageLayers } from './layers';
+import { GoalPanel } from './GoalPanel';
 import { LoopPanel } from './LoopPanel';
 import { MicCheckPanel } from './MicCheckPanel';
 import { PracticeTour } from './PracticeTour';
@@ -120,9 +121,9 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   // Between laps the next step is the rating, not the position.
   const canMove = onStage && p.phase !== 'rate';
   useShortcuts(tour ? {} : {
-    Escape: showLegend ? () => setShowLegend(false) : showLoop ? () => setShowLoop(false) : leave,
+    Escape: showLegend ? () => setShowLegend(false) : showLoop ? () => setShowLoop(false) : finished && p.moment ? p.closeMoment : leave,
     h: showLegend ? () => setShowLegend(false) : onStage && p.phase !== 'rate' ? openLegend : undefined,
-    ' ': showLoop || showLegend || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? leave : playing || p.phase === 'loading' || waiting ? p.toggle : undefined,
+    ' ': showLoop || showLegend || p.check ? undefined : p.phase === 'review' ? nextLap : finished ? (p.moment ? p.closeMoment : leave) : playing || p.phase === 'loading' || waiting ? p.toggle : undefined,
     ArrowLeft: canMove ? () => p.move(-1) : undefined,
     ArrowRight: canMove ? () => p.move(1) : undefined,
     b: canMove ? p.previousBar : undefined,
@@ -158,7 +159,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     return <main className="practice"><ReviewPanel review={p.review} lap={p.laps.length} totalLaps={p.settings.laps} tempo={p.tempo} measured={!!p.heard} clean={p.laps.at(-1)?.rating === 'clean'} cue={cue} last={p.lastLapDone} onNext={nextLap} onFocus={() => p.applySettings({ ...p.settings, startBar: bar, endBar: bar, laps: 5 })} /></main>;
   }
 
-  if (finished) return <main className="practice"><ResultsPanel piece={piece} step={step} practice={p} onLeave={leave} /></main>;
+  if (finished) return <main className="practice">{p.moment ? <GoalPanel moment={p.moment} onContinue={p.closeMoment} /> : <ResultsPanel piece={piece} step={step} practice={p} onLeave={leave} />}</main>;
 
   const loopStart = p.settings.startBar * perBar;
   const loopEnd = (p.settings.endBar + 1) * perBar;

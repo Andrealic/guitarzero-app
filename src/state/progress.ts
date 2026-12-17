@@ -217,3 +217,30 @@ export function mergeSaved(a: Saved, b: Saved): Saved {
     choicesAt: sorted(choicesAt),
   };
 }
+
+/** The moment for today's goal: the flame lights up, once a day. */
+export interface GoalMoment {
+  /** The day whose goal was met, YYYY-MM-DD. */
+  day: string;
+  /** Days in a row before the goal was met, and with it. */
+  from: number;
+  to: number;
+  /** Today's goal before the session that met it, 0 to 1: the ring closes from there. */
+  share: number;
+  /** A new tier beyond the first: 3, 7, 15 or 30 days in a row. */
+  grew: boolean;
+}
+
+/**
+ * The moment for the session that crossed today's goal, or null.
+ * `before` is the sessions logged before it. The goal must not be met without the session and be met with it,
+ * so sessions that come from another browser never bring it. `celebrated` is the last day that had the moment
+ * in this browser: it never comes twice in a day, even after a reload.
+ */
+export function goalMoment(before: SessionLog[], session: SessionLog, goalMinutes: number, now: Date, celebrated: string | null): GoalMoment | null {
+  const day = dayKey(now);
+  const was = todayStatus(before, goalMinutes, now);
+  const is = todayStatus([...before, session], goalMinutes, now);
+  if (celebrated === day || flameLit(was) || !flameLit(is)) return null;
+  return { day, from: was.days, to: is.days, share: was.share, grew: was.days >= FLAME_DAYS[0] && flameTier(is.days) > flameTier(was.days) };
+}

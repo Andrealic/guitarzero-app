@@ -320,6 +320,8 @@
 .ui-flame[data-tier='2'] .ui-flame-fire { scale: 0.83; }
 .ui-flame:is([data-tier='3'], [data-tier='4'], [data-tier='5']) .ui-flame-fire { scale: 0.88; }
 .ui-flame:not([data-lit]) .ui-flame-art { filter: saturate(0.35); }
+/* The light that bursts out as the flame lights up (data-ignite). Unseen until motion.css moves it. */
+.ui-flame[data-ignite]::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: var(--flame); opacity: 0; pointer-events: none; }
 /* The number: dark ink on the bright flame, like every fill. */
 .ui-flame > b { position: relative; top: 11%; font-family: var(--font-sans); font-weight: var(--weight-black); font-size: 34cqw; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-on-fill); }
 .ui-flame[data-digits='3'] > b { font-size: 27cqw; }
