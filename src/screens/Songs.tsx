@@ -24,7 +24,7 @@ export function Songs() {
         <Chip selected={!onlyFavorites} onClick={() => setOnlyFavorites(false)}>{t.songs.all}</Chip>
         <Chip selected={onlyFavorites} onClick={() => setOnlyFavorites(true)}>{t.songs.favourites}</Chip>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(420px, 100%), 1fr))' }}>
         {list.map((s) => {
           const liked = favorites.includes(s.id);
           return (

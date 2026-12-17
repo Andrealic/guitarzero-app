@@ -100,7 +100,10 @@ function Pages({ onLogo }: { onLogo: () => void }) {
       <nav className="side" aria-label={t.nav.label}>
         <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Mascot size={34} /><span>Plectrum</span></button>
         <StreakLink />
-        {MENU.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
+        {/* On a phone the pages become a bar at the bottom; the rest stays at the top. */}
+        <div className="side-links">
+          {MENU.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
+        </div>
         <div className="side-end"><ThemePicker /><LanguagePicker /></div>
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>

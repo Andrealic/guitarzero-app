@@ -30,7 +30,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cu
   return (
     <div className="two" style={{ flex: 1, alignItems: 'center', maxWidth: 1240, width: '100%', margin: '0 auto' }}>
       <div className="stack">
-        <div className="row between"><span className="ui-caption">{t.place(lap, review.focus.bar + 1)}{cue?.chord ? ` · ${cue.chord}` : ''}</span>{coach.demo && <Badge tone="coach">{demo}</Badge>}</div>
+        <div className="row between wrap"><span className="ui-caption">{t.place(lap, review.focus.bar + 1)}{cue?.chord ? ` · ${cue.chord}` : ''}</span>{coach.demo && <Badge tone="coach">{demo}</Badge>}</div>
         <div className="panel neck"><Fretboard cue={cue} states={states} /></div>
         <Callout tone={weak ? 'danger' : 'success'} icon={weak ? 'alert' : 'check'}>{review.focus.note[0].toUpperCase() + review.focus.note.slice(1)}</Callout>
       </div>
