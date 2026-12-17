@@ -33,7 +33,7 @@ Each colour role holds both values: `--color-bg: light-dark(white, navy)`. The b
 
 Canvases can't read CSS, so `readColor('--color-brand')` returns the colour as drawn now, and `onSchemeChange` says when to read it again. `useScheme()` gives the current theme to React. In the app, `src/ui/paint.ts` turns a token into numbers a canvas can mix.
 
-In Plectrum the choice is in the menu, under the language, and saved with the rest of the progress. A small script in `index.html` applies it before the page draws, so a dark page never flashes white.
+In Plectrum the choice is in the profile menu, under the language, and saved with the rest of the progress. A small script in `index.html` applies it before the page draws, so a dark page never flashes white.
 
 ## Tokens
 

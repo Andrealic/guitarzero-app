@@ -77,7 +77,7 @@ The interface text is in `src/i18n/en.ts` and `src/i18n/it.ts`. The text of less
 
 To add a language:
 
-1. Add it to `LANGUAGES` in `src/i18n/language.ts`. It appears in the menu by itself.
+1. Add it to `LANGUAGES` in `src/i18n/language.ts`. It appears in the profile menu by itself.
 2. Copy `en.ts`, translate it, and add it to `TEXTS` in `src/i18n/index.ts`.
 3. Run `npm run check`. It lists every text still to translate.
 
