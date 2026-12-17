@@ -119,7 +119,7 @@ export function Tuner() {
       </div>
       <div className="row wrap" style={{ gap: 8 }}>{TUNINGS.map((t, i) => <Chip key={t.id} selected={i === tuningIndex} onClick={() => changeTuning(i)}>{text.tuner.tunings[t.id]} · {t.midis.map(noteName).join(' ')}</Chip>)}</div>
       <div className="stack" style={{ alignItems: 'center', gap: 6 }}>
-        <svg width={420} height={245} viewBox="0 0 300 175" aria-hidden="true">
+        <svg width={420} height={245} viewBox="0 0 300 175" style={{ maxWidth: '100%', height: 'auto' }} aria-hidden="true">
           <path d={`M${point(-70, 140).join(' ')}A140 140 0 0 1 ${point(70, 140).join(' ')}`} stroke="var(--color-track)" strokeWidth={6} strokeLinecap="round" fill="none" />
           <path d={`M${point(-7, 140).join(' ')}A140 140 0 0 1 ${point(7, 140).join(' ')}`} stroke="var(--color-success)" strokeWidth={10} strokeLinecap="round" fill="none" />
           {[-50, -40, -30, -20, -10, 10, 20, 30, 40, 50].map((c) => {
