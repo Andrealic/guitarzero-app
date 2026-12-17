@@ -3,6 +3,7 @@ import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, IconButt
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
 import { Icon, Pick } from '@/ui/Icon';
+import { SongDisc } from '@/ui/SongDisc';
 
 /*
  * The living reference of the design system: every token and component, drawn by the real CSS.
@@ -232,7 +233,7 @@ function Patterns() {
     <div className="sg-patterns">
       <CardButton padding="lg">
         <div className="sg-row" style={{ gap: 'var(--space-4)', flexWrap: 'nowrap' }}>
-          <span className="sg-disc"><Pick size={30} color="var(--color-on-fill)" /></span>
+          <SongDisc colors={['var(--color-brand)', 'var(--color-brand-lip)']} size={64} />
           <span style={{ flex: 1, minWidth: 0 }}><span className="ui-eyebrow" style={{ color: 'var(--color-brand-text)' }}>Start here</span><h2>Wonderwall</h2><span className="ui-caption">Next: loop the verse</span></span>
           <Stars n={1} size={20} label="1 of 3 stars" />
         </div>
