@@ -230,6 +230,9 @@ export const en = {
     failed: 'The microphone did not start. Pick another one or try again.',
     check: 'Check microphone',
     checkAgain: 'Check again',
+    checkBody: 'The check listens to the room, then to a few strums: the guitar must stand out from the noise without distorting.',
+    level: 'Microphone level',
+    zones: { quiet: 'Too quiet', good: 'Good', loud: 'Too loud' },
     headphones: 'I play with headphones. The guide guitar can stay on while the app listens.',
     phone: 'Use your iPhone',
     phoneReady: (name: string) => `${name} is available`,
@@ -253,12 +256,12 @@ export const en = {
   },
 
   micCheck: {
-    room: { title: 'Keep quiet for a moment', body: 'Listening to the room.' },
-    play: { title: 'Now strum a few times', body: 'Any chord or open strings, as loud as you usually play.' },
-    good: { title: 'All clear', body: 'I can hear your guitar well.' },
+    room: { title: 'Keep quiet for a moment', body: 'Listening to the room, to tell your guitar apart from the background noise.' },
+    play: { title: 'Now strum a few times', body: 'Any chord or open strings, as hard as you play when you get going. I check that the guitar is loud enough, and not so loud that it distorts.' },
+    good: { title: 'All clear', body: 'Your guitar stands out from the room, and it does not distort.' },
     noisy: { title: 'The room is noisy', body: 'Background noise is close to the level of your guitar. Move to a quieter spot, or bring the microphone nearer.' },
     quiet: { title: 'The guitar is too quiet', body: 'Bring the microphone closer, about half a metre away, with nothing covering it.' },
-    loud: { title: 'The sound is too loud', body: 'It is distorting. Move the microphone a little further away, or lower its input level in the Mac sound settings.' },
+    loud: { title: 'The sound is too loud', body: 'It distorts, or is about to, and a distorted chord is not recognised. Move the microphone a little further away, or lower its input level in the Mac sound settings.' },
     silent: { title: 'No sound at all', body: 'This microphone sends nothing. Pick another one, or check the Mac sound settings.' },
     start: 'Start playing',
     anyway: 'Play anyway',
@@ -315,6 +318,17 @@ export const en = {
     resume: 'Resume',
     listen: 'Listen',
     start: 'Start',
+    advice: {
+      loud: { title: 'The microphone is distorting', body: 'Chords are hard to recognise like this. Move the microphone further away, or lower its input level in the Mac sound settings.' },
+      capo: (actual: number, wanted: number) => ({
+        title: 'Check the capo',
+        body: wanted === 0 ? `It sounds as if there is a capo on fret ${actual}. This song is played without one.` : actual === 0 ? `It sounds as if the capo is off. This song wants it on fret ${wanted}.` : `It sounds as if the capo is on fret ${actual}. This song wants it on fret ${wanted}.`,
+      }),
+      tuning: (semitones: number) => ({
+        title: 'Check the tuning',
+        body: `Every chord sounds ${count(Math.abs(semitones), 'semitone')} ${semitones < 0 ? 'lower' : 'higher'} than it should. Tune the guitar with the tuner.`,
+      }),
+    },
     errors: {
       sound: 'Sound could not start. Reload the page and try again.',
       microphone: 'The microphone is not available, so the guide guitar is on instead. Check the browser permission, then try the microphone button again.',

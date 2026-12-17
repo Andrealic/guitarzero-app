@@ -28,11 +28,11 @@ const HOP = 0.093;
 const LATENCY = 0.15;
 const random = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-function strum(cue: Cue, next: () => number): Float32Array {
+function strum(cue: Cue, next: () => number, capo = wonderwall.capo): Float32Array {
   const frame = new Float32Array(Math.round(RATE * 0.186));
   for (const n of cue.notes) {
     const gain = 0.2 * 10 ** (((next() - 0.5) * 10) / 20);
-    const sound = renderPluck(midiToFreq(fretToMidi(n, wonderwall.capo)), RATE, 0.5);
+    const sound = renderPluck(midiToFreq(fretToMidi(n, capo)), RATE, 0.5);
     for (let i = 0; i < frame.length; i++) frame[i] += gain * sound[i + 1000];
   }
   for (let i = 0; i < frame.length; i++) frame[i] += (next() - 0.5) * 0.01;
@@ -51,7 +51,7 @@ const start = (id = 'session-1'): SessionStart => ({
  * Plays laps of the first two bars as the practice screen would, with the same
  * scoring, and records them. `skip` cue indexes are not played in that lap.
  */
-function session(laps: { skip: number[]; rating: 'clean' | 'retry' | null; quiet?: boolean }[], id?: string): { record: SessionRecord; live: number[] } {
+function session(laps: { skip: number[]; rating: 'clean' | 'retry' | null; quiet?: boolean; capo?: number; clipped?: boolean }[], id?: string): { record: SessionRecord; live: number[] } {
   const next = random(7);
   const matcher = new CueMatcher(cues, wonderwall.capo);
   const recorder = new SessionRecorder(start(id), 1_000_000);
@@ -59,13 +59,13 @@ function session(laps: { skip: number[]; rating: 'clean' | 'retry' | null; quiet
   const live: number[] = [];
   let now = 1_000_000;
   recorder.event(now, { type: 'play', tempo: 100, fromBeat: 0, microphone: true, guide: false, metronome: true });
-  laps.forEach(({ skip, rating, quiet }, lap) => {
+  laps.forEach(({ skip, rating, quiet, capo, clipped }, lap) => {
     const score = new LapScore(cues, 0, 8);
     for (let t = 0; t * perSecond < 8; t += HOP) {
       now += HOP * 1000;
       const heardBeat = t * perSecond - LATENCY * perSecond;
       const playing = cueIndexAt(cues, Math.max(0, heardBeat));
-      const frame = quiet || skip.includes(playing) ? new Float32Array(4101) : strum(cues[playing], next);
+      const frame = quiet || skip.includes(playing) ? new Float32Array(4101) : strum(cues[playing], next, capo);
       const level = rms(frame);
       const notes = matcher.analyse(frame, RATE);
       const options = score.candidates(heardBeat, GRACE * perSecond);
@@ -76,7 +76,7 @@ function session(laps: { skip: number[]; rating: 'clean' | 'retry' | null; quiet
         if (result.match) score.vote(index, 1 / (perSecond * HOP));
         if (i === 0) first = result;
       }
-      recorder.frame(now, { lap, tempo: 100, beat: heardBeat, level, gate: 0.005, cue: options[0] ?? -1, similarity: first?.similarity ?? 0, match: first?.match ?? false, notes }, { sampleRate: RATE, frameSize: frame.length, hopSeconds: HOP });
+      recorder.frame(now, { lap, tempo: 100, beat: heardBeat, level, gate: 0.005, cue: options[0] ?? -1, similarity: first?.similarity ?? 0, match: first?.match ?? false, notes, clipped: !!clipped && level > 0.005 }, { sampleRate: RATE, frameSize: frame.length, hopSeconds: HOP });
     }
     const recognised = score.recognised();
     const heard = score.finish();
@@ -154,7 +154,7 @@ test('the report counts changes and finds what deserves a look', () => {
 test('the recorder stops adding frames past its limit', () => {
   const recorder = new SessionRecorder(start(), 0);
   const audio = { sampleRate: RATE, frameSize: 4101, hopSeconds: HOP };
-  for (let i = 0; i < MAX_FRAMES + 10; i++) recorder.frame(i, { lap: 0, tempo: 100, beat: 0, level: 0, gate: 0.005, cue: 0, similarity: 0, match: false, notes: null }, audio);
+  for (let i = 0; i < MAX_FRAMES + 10; i++) recorder.frame(i, { lap: 0, tempo: 100, beat: 0, level: 0, gate: 0.005, cue: 0, similarity: 0, match: false, notes: null, clipped: false }, audio);
   assert.equal(recorder.finish(1, 1, 0).frames?.t.length, MAX_FRAMES);
   assert.equal(new SessionRecorder(start(), 0).finish(1, 0, 0).frames, null);
 });
@@ -214,4 +214,16 @@ test('npm run data reports on files and replays them with other thresholds', () 
   assert.throws(() => parseArgs(['--match', 'x']), /--match needs a number/);
   assert.throws(() => parseArgs(['--nope']), /Unknown option --nope/);
   if (process.env.PLECTRUM_SAMPLE) writeFileSync(process.env.PLECTRUM_SAMPLE, toJsonLines([a]));
+});
+
+test('the report finds a missing capo and a distorting microphone in the frames', () => {
+  const capoOff = session([{ skip: [], rating: 'retry', capo: 0 }, { skip: [], rating: 'retry', capo: 0 }], 'capo-off').record;
+  assert.deepEqual(anomalies(capoOff).filter((a) => a.code === 'transposed').map((a) => a.detail), ['chords heard 2 semitones low, capo 2']);
+  const hot = session([{ skip: [], rating: 'clean', clipped: true }], 'hot').record;
+  assert.deepEqual(anomalies(hot).map((a) => a.code), ['clipping']);
+  const fine = session([{ skip: [], rating: 'clean' }], 'fine').record;
+  assert.deepEqual(anomalies(fine), []);
+  // Records from before the clipping column still read.
+  assert.equal(invalidRecord({ ...fine, frames: { ...fine.frames!, clipped: undefined } }), null);
+  assert.match(invalidRecord({ ...fine, frames: { ...fine.frames!, clipped: [1] } }) ?? '', /frame columns/);
 });
