@@ -1,9 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { previewNotes } from './audio/engine';
 import { applyTheme, isScheme, readColor, useScheme } from './design/theme';
 import { accountsOn } from './account/auth';
 import { useText } from '@/i18n';
-import { OPEN_STRINGS } from '@/music/theory';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { useRoute } from './router';
 import { Account } from './screens/Account';
@@ -66,18 +64,13 @@ export function App() {
   // The page waits under the intro and comes in when it leaves.
   return (
     <div className={intro === 'playing' ? 'app waiting' : 'app'}>
-      <Pages onIntro={() => {
-        if (calm()) return;
-        setIntro('playing');
-        // Together with the mascot's strum in the intro.
-        window.setTimeout(() => void previewNotes([...OPEN_STRINGS], 0.06), 600);
-      }} />
+      <Pages />
       {intro && <Intro leaving={intro === 'leaving'} onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
     </div>
   );
 }
 
-function Pages({ onIntro }: { onIntro: () => void }) {
+function Pages() {
   const route = useRoute();
   const { onboarded } = useStore();
   const { language, t } = useText();
@@ -104,7 +97,7 @@ function Pages({ onIntro }: { onIntro: () => void }) {
         </div>
         <div className="side-end">
           <a className="ui-nav-item tune" href="#/tuner" title={t.nav.tune} aria-current={current === 'tuner' ? 'page' : undefined}><Icon name="tuner" size={22} /><span>{t.nav.tune}</span></a>
-          <ProfileMenu key={path} current={current} onIntro={onIntro} />
+          <ProfileMenu key={path} current={current} />
         </div>
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>

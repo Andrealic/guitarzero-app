@@ -11,15 +11,16 @@ import { Icon } from '@/ui/Icon';
 function Picker({ label, devices, value, onChange }: { label: string; devices: Device[]; value: string | null; onChange: (id: string | null) => void }) {
   const { t } = useText();
   const known = value === null || devices.some((d) => d.id === value);
+  const options = [
+    { value: '', label: t.setup.systemDefault },
+    ...(known ? [] : [{ value: 'gone', label: t.setup.gone, disabled: true }]),
+    ...devices.map((d, i) => ({ value: d.id, label: d.label || t.setup.device(i + 1) })),
+  ];
   return (
-    <label className="stack tight">
-      <span className="ui-caption">{label}</span>
-      <Select value={known ? value ?? '' : 'gone'} onChange={(e) => onChange(e.target.value || null)}>
-        <option value="">{t.setup.macDefault}</option>
-        {!known && <option value="gone" disabled>{t.setup.gone}</option>}
-        {devices.map((d, i) => <option key={d.id} value={d.id}>{d.label || t.setup.device(i + 1)}</option>)}
-      </Select>
-    </label>
+    <div className="stack tight">
+      <span className="ui-caption" aria-hidden="true">{label}</span>
+      <Select label={label} options={options} value={known ? value ?? '' : 'gone'} onChange={(id) => onChange(id || null)} />
+    </div>
   );
 }
 
