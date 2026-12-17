@@ -160,6 +160,9 @@ export function Stars({ n, of = 3, size = 16, label }: { n: number; of?: number;
   );
 }
 
+/** Stats side by side, in one row: their labels line up, and so do their numbers. */
+export const Stats = ({ className, ...rest }: ComponentProps<'div'>) => <div {...rest} className={join('ui-stats', className)} />;
+
 export function Stat({ tone, label, value, icon }: { tone?: Tone; label: ReactNode; value: ReactNode; icon?: IconName }) {
   return <div className="ui-stat" data-tone={tone}><span>{label}</span><b>{icon && <Icon name={icon} size={20} fill />}{value}</b></div>;
 }

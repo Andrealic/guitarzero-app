@@ -113,6 +113,7 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-node` | `StepNode` | `data-state`: todo, next, done, locked · lg |
 | `ui-stars` | `Stars` | |
 | `ui-stat` | `Stat` | `data-tone` |
+| `ui-stats` | `Stats` | One row of stats: labels line up, and so do the numbers |
 | `ui-popover` | | |
 | `ui-nav-item` | | `aria-current="page"` |
 
