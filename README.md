@@ -50,7 +50,7 @@ Made for classical guitar. Electric is coming later.
 
 ## Change it
 
-[CUSTOMIZE.md](CUSTOMIZE.md) explains how to add a song, change the colours, add a language, and tune the recognition. If you use Claude Code or another assistant, open it in this folder and ask: the project has instructions for it.
+[CUSTOMIZE.md](CUSTOMIZE.md) explains how to add a song, change the colours, add a language, and tune the recognition. [DESIGN.md](DESIGN.md) describes the design system: colours, type and components, in a light and a dark theme. While the app runs, `http://localhost:5273/styleguide/` shows them all. If you use Claude Code or another assistant, open it in this folder and ask: the project has instructions for it.
 
 ## Songs and rights
 

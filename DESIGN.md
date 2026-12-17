@@ -1,0 +1,132 @@
+# Design system
+
+Plectrum should feel like a game you want to come back to: bright, round, and easy to press. The look takes its cue from playful learning apps such as Duolingo, with a palette and shapes of its own.
+
+Everything lives in `src/design`. To see it all, run `npm start` and open `http://localhost:5273/styleguide/`. The page shows every token and component in the light theme, the dark theme, or both side by side, with the contrast of each colour pair.
+
+## Principles
+
+1. **One colour, one meaning.** Orange acts, green confirms, red warns, blue selects, gold rewards, purple is the coach. A colour that means something is never decoration.
+2. **Press, don't hover.** What can be pressed stands on a lip, a solid edge of a darker shade, and goes down onto it when pressed. Flat things can't be pressed.
+3. **Space before boxes.** Group with space first. Use a card only when things truly belong together.
+4. **Few type styles.** One rounded family, Nunito. Weight and size make the hierarchy, in sentence case.
+5. **Both themes, always.** Every colour role has a light and a dark value, and a test checks the contrast of both.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `tokens.css` | The palette and the roles: colour, type, space, shape, motion, layers |
+| `base.css` | The page, headings, links, focus ring, and a few text classes |
+| `components.css` | The components, as `ui-` classes |
+| `motion.css` | How the components move, and the switch for people who ask for less movement |
+| `index.css` | Imports the four files above in order |
+| `components.tsx` | The same components for React |
+| `theme.ts` | The theme choice, and colours for canvases |
+| `contrast.ts` | WCAG contrast, used by the test and the style guide |
+
+## Themes
+
+The theme follows the system unless the person picks one. `applyTheme('dark')` sets `data-theme` on the root element; `applyTheme(null)` goes back to the system.
+
+Each colour role holds both values: `--color-bg: light-dark(white, navy)`. The browser picks one wherever the token is used, so any part of a page can take the other theme with `color-scheme: dark`. The style guide does this to show the two themes side by side.
+
+Canvases can't read CSS, so `readColor('--color-brand')` returns the colour as drawn now, and `onSchemeChange` says when to read it again. `useScheme()` gives the current theme to React.
+
+## Tokens
+
+There are two layers.
+
+- **The palette** (`--orange-500`, `--slate-900` and so on) is made in OKLCH, so a step has the same lightness in every hue. Step 950 is the tint for dark surfaces. Only `tokens.css` uses the palette. A test fails if a component does.
+- **The roles** (`--color-*`) say what a colour is for. Components use only these.
+
+### Colour roles
+
+| Role | For |
+| --- | --- |
+| `bg`, `bg-subtle` | The page |
+| `surface`, `surface-raised`, `surface-hover`, `surface-sunken` | Cards, popovers, hover, fields and wells |
+| `track` | The empty part of a bar, a switch that is off, a disabled button |
+| `border`, `border-strong` | Lines around cards; edges and lips of controls |
+| `text-strong`, `text`, `text-muted`, `text-subtle` | Headings and numbers; body; secondary; placeholders only |
+| `on-fill` | Text and icons on a bright fill. It is dark in both themes: white on orange or gold is hard to read |
+| `focus`, `selection` | The keyboard focus ring; selected text and the halo of a field |
+| `scrim`, `shadow` | Behind a dialog; the shadow of something that floats |
+| `knob`, `shine` | The knob of a switch; the shine on a progress bar |
+| `wood`, `nut`, `fret`, `string`, `inlay`, `finger` | The fretboard and chord diagrams |
+
+Each tone (`brand`, `success`, `danger`, `info`, `reward`, `coach`) has five roles:
+
+| Role | For |
+| --- | --- |
+| `--color-success` | The fill of a button, node, bar or badge |
+| `--color-success-lip` | The lip under that fill |
+| `--color-success-tint` | A tinted card or callout |
+| `--color-success-border` | The edge of a tinted card |
+| `--color-success-text` | Text in that tone, on the page or on its tint |
+
+Selection is always `info` blue: a selected chip, option, menu entry or toggle.
+
+### Type
+
+`--type-display`, `--type-title` (h1), `--type-heading` (h2), `--type-subheading` (h3), `--type-body`, `--type-label` (buttons), `--type-caption`, `--type-micro` (badges and eyebrows). Each is a whole `font` value: `font: var(--type-label)`.
+
+### Space, shape and depth
+
+- Space: `--space-1` to `--space-16`, in steps of 4px.
+- Radius: `--radius-xs` to `--radius-xl`, and `--radius-pill`. Bigger things get rounder corners.
+- `--border` is 2px everywhere.
+- Lips: `--lip-sm` (chips, keys), `--lip-md` (buttons, cards), `--lip-lg` (big buttons, path nodes). Draw one with `box-shadow: 0 var(--lip-md) 0 <the lip colour>`, without blur.
+- Controls are `--control-sm` (36px), `--control-md` (44px) or `--control-lg` (56px) tall.
+- Only things that float get a real shadow: `--shadow-float`, `--shadow-overlay`.
+
+### Motion and layers
+
+`--duration-instant` to `--duration-slow`, and four curves: `--ease-standard`, `--ease-out`, `--ease-spring`, `--ease-bounce`. Transitions go in a motion file, never next to the shape, so one block can turn them off.
+
+`--layer-sticky`, `--layer-tour`, `--layer-sparks`, `--layer-intro`, from lowest to highest.
+
+## Components
+
+Each one is a CSS class, and a React component in `components.tsx`. Variants are data attributes. State comes from ARIA (`aria-pressed`, `aria-checked`, `aria-current`), so it is also read out.
+
+| Class | React | Variants |
+| --- | --- | --- |
+| `ui-button` | `Button` | `data-variant`: primary, secondary, ghost, success · `data-size`: sm, md, lg · `data-block` |
+| `ui-icon-button` | `IconButton` | primary, secondary · square, circle · sm, md, lg · `aria-pressed` |
+| `ui-chip` | `Chip` | `aria-pressed` |
+| `ui-segmented` | `Segmented` | a radiogroup of buttons, each with an optional hint |
+| `ui-option`, `ui-radio` | `Option` | a card to pick in a list |
+| `ui-card` | `Card`, `CardButton` | `data-tone` · `data-padding`: none, lg · `data-interactive` |
+| `ui-list` | | rows in a card, divided by lines |
+| `ui-progress` | `Progress` | `data-tone` · sm, lg |
+| `ui-switch` | `Switch` | |
+| `ui-field`, `ui-select`, `ui-search` | `Field`, `Select`, `SearchField` | |
+| `ui-badge` | `Badge` | `data-tone` |
+| `ui-callout` | `Callout` | `data-tone` |
+| `ui-kbd` | `Kbd` | |
+| `ui-avatar` | `Avatar` | the coach |
+| `ui-node` | `StepNode` | `data-state`: todo, next, done, locked · lg |
+| `ui-stars` | `Stars` | |
+| `ui-stat` | `Stat` | `data-tone` |
+| `ui-popover` | | |
+| `ui-nav-item` | | `aria-current="page"` |
+
+Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-number`.
+
+## Rules
+
+- One primary button per view: the next thing to do.
+- Bright fills carry `--color-on-fill`, never white.
+- Never use colour alone: a mistake also has an icon or a word.
+- Components hold no words. Their labels come from the language files, like the rest of the interface.
+- A new colour role needs a light and a dark value. If text sits on it, add the pair to the contrast test.
+
+## Tests
+
+`tests/design.test.ts` checks that:
+
+- every colour role is a colour in both themes;
+- text stands out from what it sits on, in both themes (WCAG: 7 for headings and body, 4.5 for the rest, 3 for the focus ring);
+- no component uses the palette directly;
+- every `var()` names a custom property that exists.

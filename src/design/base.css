@@ -1,0 +1,30 @@
+/* What every element looks like before a component styles it. Load after tokens.css. */
+
+*, ::before, ::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--type-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+h1 { font: var(--type-title); letter-spacing: var(--tracking-tight); color: var(--color-text-strong); }
+h2 { font: var(--type-heading); letter-spacing: -0.01em; color: var(--color-text-strong); }
+h3 { font: var(--type-subheading); color: var(--color-text-strong); }
+p { color: var(--color-text); }
+a { color: var(--color-info-text); font-weight: var(--weight-bold); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; text-align: inherit; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+svg { display: block; flex-shrink: 0; }
+::selection { background: var(--color-selection); }
+
+/* Type roles for text that is not a heading */
+.ui-display { font: var(--type-display); letter-spacing: var(--tracking-tight); color: var(--color-text-strong); }
+.ui-caption { font: var(--type-caption); color: var(--color-text-muted); }
+.ui-eyebrow { font: var(--type-micro); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-text-muted); }
+.ui-number { font-variant-numeric: tabular-nums; }
