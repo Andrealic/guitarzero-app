@@ -112,11 +112,11 @@ Add fields freely: readers ignore what they do not know. To rename, remove or ch
 
 ## Sharing sessions
 
-A signed-in player can save their sessions with the Plectrum team to improve chord recognition, with the switch **Save my sessions to improve chord recognition** on the Progress page. It is off unless they turn it on, and the sound has a separate switch. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/account/share.ts` is its date.
+A signed-in player can save their sessions with the Plectrum team to improve chord recognition, with the switch **Save my sessions and their sound to improve chord recognition** on the Progress page. It is off unless they turn it on. One switch covers the record and its sound: turning it on also keeps the sound in the browser. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/account/share.ts` is its date.
 
 | What | Where |
 | --- | --- |
-| The consent: `share_sessions`, `share_sound`, `policy_version`, `granted_at` (set by the database) | Postgres, `public.data_consent`, one row per user |
+| The consent: `share_sessions`, `share_sound` (the app sets both together), `policy_version`, `granted_at` (set by the database) | Postgres, `public.data_consent`, one row per user |
 | One small row per shared session: piece, step, loop bars, laps, clean laps, stars, seconds, sound seconds, bytes, status (`pending`, `complete`, `rejected`) | Postgres, `public.sessions` |
 | The record, and its sound | Storage, private bucket `sessions`: `<user_id>/<session_id>/record.json` and `<user_id>/<session_id>/audio-000.wav` and so on |
 

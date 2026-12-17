@@ -12,6 +12,8 @@ import { PrivacyLink } from '@/ui/PrivacyLink';
 export function YourData() {
   const { t } = useText();
   const { record, recordSound } = useStore();
+  const consent = useConsent();
+  const saving = consent.status === 'ready' && consent.on;
   const [count, setCount] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -33,8 +35,9 @@ export function YourData() {
       <h3>{t.data.title}</h3>
       <p>{t.data.body}</p>
       <Switch checked={record} onChange={(v) => actions.set({ record: v })}>{t.data.keep}</Switch>
-      {record && <Switch checked={recordSound} onChange={(v) => actions.set({ recordSound: v })}>{t.data.keepSound}</Switch>}
-      {record && recordSound && <span className="ui-caption">{t.data.soundNote(KEEP_SOUND)}</span>}
+      {/* Saving sessions with us keeps the sound too: see Sharing. */}
+      {record && !saving && <Switch checked={recordSound} onChange={(v) => actions.set({ recordSound: v })}>{t.data.keepSound}</Switch>}
+      {record && (recordSound || saving) && <span className="ui-caption">{t.data.soundNote(KEEP_SOUND)}</span>}
       {failed ? <p className="ui-caption">{t.data.failed}</p> : count !== null && <span className="ui-caption">{t.data.count(count)}</span>}
       {import.meta.env.DEV && <span className="ui-caption">{t.data.folder}</span>}
       <div className="row wrap" style={{ gap: 8 }}>
@@ -46,27 +49,25 @@ export function YourData() {
   );
 }
 
-/** Sharing with the Plectrum team: only for a signed-in player, off unless they turn it on. */
+/** Saving sessions, with their sound, with the Plectrum team: only for a signed-in player, off unless they turn it on. */
 function Sharing() {
   const { t } = useText();
   const consent = useConsent();
   const [failed, setFailed] = useState(false);
   if (consent.status !== 'ready' && consent.status !== 'failed') return null;
-  const sessions = consent.status === 'ready' && consent.sessions;
-  const sound = consent.status === 'ready' && consent.sound;
-  const choose = (nextSessions: boolean, nextSound: boolean) => {
+  const on = consent.status === 'ready' && consent.on;
+  const choose = (next: boolean) => {
     setFailed(false);
-    // Only what is recorded can be shared.
-    if (nextSessions) actions.set({ record: true, ...(nextSound ? { recordSound: true } : {}) });
-    void setConsent(nextSessions, nextSound).then((ok) => setFailed(!ok));
+    // Only what is recorded can be saved: the record and its sound.
+    if (next) actions.set({ record: true, recordSound: true });
+    void setConsent(next).then((ok) => setFailed(!ok));
   };
   return (
     <>
       <h3>{t.data.shareTitle}</h3>
       <p>{t.data.shareBody}</p>
-      <Switch checked={sessions} onChange={(v) => choose(v, v && sound)}>{t.data.shareSessions}</Switch>
-      {sessions && <Switch checked={sound} onChange={(v) => choose(true, v)}>{t.data.shareSound}</Switch>}
-      {sessions && <span className="ui-caption">{t.data.shareSoundNote}</span>}
+      <Switch checked={on} onChange={choose}>{t.data.shareSessions}</Switch>
+      <span className="ui-caption">{t.data.shareSoundNote}</span>
       {(failed || consent.status === 'failed') && <span className="ui-caption">{t.data.shareFailed}</span>}
       <PrivacyLink />
     </>

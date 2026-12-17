@@ -34,7 +34,7 @@ test('the privacy page keeps every placeholder in both languages', () => {
 });
 
 test('the privacy page names the region and asks consent for sharing sessions and sound', () => {
-  for (const [lang, words] of Object.entries({ en: ['Ireland', 'art. 6(1)(a)', 'Save the sound too', 'within one month', 'OpenAI', 'Gemini', 'art. 6(1)(b)'], it: ['Irlanda', 'lett. a', 'Salva anche il suono', 'entro un mese', 'OpenAI', 'Gemini', 'lett. b'] })) {
+  for (const [lang, words] of Object.entries({ en: ['Ireland', 'art. 6(1)(a)', 'Save my sessions and their sound', 'within one month', 'OpenAI', 'Gemini', 'art. 6(1)(b)'], it: ['Irlanda', 'lett. a', 'Salva le mie sessioni e il loro suono', 'entro un mese', 'OpenAI', 'Gemini', 'lett. b'] })) {
     const text = part(lang);
     for (const w of words) assert.ok(text.includes(w), `${lang}: ${w}`);
   }
