@@ -299,3 +299,35 @@
 }
 .ui-nav-item:hover { background: var(--color-surface-hover); color: var(--color-text-strong); text-decoration: none; }
 .ui-nav-item[aria-current='page'] { border-color: var(--color-info-border); background: var(--color-info-tint); color: var(--color-info-text); }
+
+/* Flame: the streak. Tier 0 is unlit; 1 to 5 grow richer, and 5 burns blue. Until today's goal is met it waits, faded. */
+.ui-flame {
+  --flame: var(--color-flame);
+  --flame-shade: var(--color-flame-shade);
+  --flame-inner: var(--color-flame-inner);
+  --flame-core: var(--color-flame-core);
+  position: relative; display: inline-grid; place-items: center; flex-shrink: 0; width: 96px; height: 96px;
+  /* The number is sized by the flame: cqw is a hundredth of its width. */
+  container-type: size;
+}
+.ui-flame[data-tier='0'] { --flame: var(--color-flame-off); --flame-inner: var(--color-flame-off-inner); }
+.ui-flame[data-tier='5'] { --flame: var(--color-flame-blue); --flame-shade: var(--color-flame-blue-shade); --flame-inner: var(--color-flame-blue-inner); --flame-core: var(--color-flame-blue-core); }
+.ui-flame > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ui-flame-ring { rotate: -90deg; }
+.ui-flame-ring circle { fill: none; stroke: var(--color-track); stroke-width: 5; }
+.ui-flame-ring .ui-flame-goal { stroke: var(--color-reward); stroke-linecap: round; }
+.ui-flame-ring .ui-flame-goal[stroke-dasharray^='0 '] { stroke: none; }
+.ui-flame-body, .ui-flame-sparkle { fill: var(--flame); }
+.ui-flame-outer, .ui-flame-shade { fill: var(--flame-shade); }
+.ui-flame-inner { fill: var(--flame-inner); }
+.ui-flame-core { fill: var(--flame-core); }
+/* Each tier a little bigger, grown from the belly, where the number sits. From tier 4 the outer flame makes it wider. */
+.ui-flame-fire { transform-box: view-box; transform-origin: 50% 62%; scale: 0.78; }
+.ui-flame[data-tier='2'] .ui-flame-fire { scale: 0.83; }
+.ui-flame:is([data-tier='3'], [data-tier='4'], [data-tier='5']) .ui-flame-fire { scale: 0.88; }
+.ui-flame:not([data-lit]) .ui-flame-art { filter: saturate(0.35); }
+/* The number: dark ink on the bright flame, like every fill. */
+.ui-flame > b { position: relative; top: 11%; font-family: var(--font-sans); font-weight: var(--weight-black); font-size: 34cqw; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-on-fill); }
+.ui-flame[data-digits='3'] > b { font-size: 27cqw; }
+.ui-flame[data-digits='4'] > b { font-size: 21cqw; }
+.ui-flame[data-tier='0'] > b { color: var(--color-text-strong); }

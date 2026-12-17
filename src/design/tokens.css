@@ -117,9 +117,24 @@
   /* The knob of a switch, and the shine along a progress bar */
   --color-knob: light-dark(var(--slate-0), var(--slate-50));
   --color-shine: rgb(255 255 255 / 0.32);
-  /* Marks on artwork and on fire, light in both themes, with a shadow that keeps them readable */
+  /* Marks on artwork, light in both themes, with a shadow that keeps them readable */
   --color-on-art: var(--slate-0);
   --color-art-shadow: rgb(43 12 0 / 0.85);
+
+  /*
+   * The streak flame. Lit, it burns the same in both themes, like a fill, and the day number on it is --color-on-fill.
+   * From 30 days it burns blue. With no streak it is unlit: a grey that suits each theme, under --color-text-strong.
+   */
+  --color-flame: var(--orange-500);
+  --color-flame-shade: var(--orange-600);
+  --color-flame-inner: var(--gold-400);
+  --color-flame-core: var(--gold-100);
+  --color-flame-blue: var(--blue-500);
+  --color-flame-blue-shade: var(--blue-600);
+  --color-flame-blue-inner: var(--blue-200);
+  --color-flame-blue-core: var(--blue-50);
+  --color-flame-off: light-dark(var(--slate-200), var(--slate-700));
+  --color-flame-off-inner: light-dark(var(--slate-100), var(--slate-600));
 
   /* Instrument */
   --color-wood: light-dark(var(--rosewood-light), var(--rosewood-dark));

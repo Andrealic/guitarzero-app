@@ -56,6 +56,12 @@ const PAIRS: [string, string, number][] = [
   ['text', 'track', 7],
   ['focus', 'bg', 3],
   ['focus', 'surface', 3],
+  // The day number on the streak flame. Only the edge of a second digit reaches the shade, and the number is large and bold.
+  ...['flame', 'flame-inner', 'flame-core', 'flame-blue', 'flame-blue-inner', 'flame-blue-core'].map((bg) => ['on-fill', bg, 4.5] as [string, string, number]),
+  ['on-fill', 'flame-shade', 3],
+  ['on-fill', 'flame-blue-shade', 3],
+  ['text-strong', 'flame-off', 4.5],
+  ['text-strong', 'flame-off-inner', 4.5],
 ];
 
 test('every colour role is a colour in both themes', () => {

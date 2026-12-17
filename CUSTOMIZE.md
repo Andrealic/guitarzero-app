@@ -88,7 +88,7 @@ Colours, fonts, spacing and the shapes of buttons and cards come from the design
 The layout of the screens is in `src/ui/styles.css`. Animations are in `src/ui/motion.css`.
 
 - The intro is `src/ui/Intro.tsx`, with its timings at the top. To switch it off, remove `<Intro …/>` from `src/App.tsx`.
-- The fire of the streak is a small shader in `src/ui/Fireball.tsx`. How strongly it burns is `heat` in `src/state/progress.ts`.
+- The flame of the streak is `Flame` in `src/design/components.tsx`, coloured by the `flame-*` roles in `src/design/tokens.css`. The days in a row where it grows are `FLAME_DAYS` in `src/state/progress.ts`.
 - The stops of the tutorial are `STOPS` in `src/practice/PracticeTour.tsx`. Their words are under `tour` in the language files.
 
 ## Make recognition stricter or more forgiving

@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { dayKey, heat, nextTempo, shiftDay, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, nextFlame, nextTempo, shiftDay, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -187,15 +187,29 @@ test('playback picks up at the exact beat, after a short lead-in', () => {
   assert.ok(Math.abs(locateWithLead(leadStart(between, 2), spec, between, 2).beat - 25.7) < 1e-6);
 });
 
-test('the fireball: days, what is missing today, and the session that reaches the goal', () => {
+test('the streak flame: days, what is missing today, and the session that reaches the goal', () => {
   const today = new Date(2026, 2, 30, 9);
   const log = (back: number, minutes: number): SessionLog => ({ day: dayKey(shiftDay(today, -back)), at: 0, pieceId: 'x', stepId: 'y', seconds: minutes * 60, laps: 1, clean: 1, bestTempo: 60 });
   const none = todayStatus([], 10, today);
   assert.deepEqual(none, { days: 0, seconds: 0, left: 10, share: 0, justMet: false });
-  assert.deepEqual(todayStatus([log(1, 10), log(0, 4)], 10, today), { days: 1, seconds: 240, left: 6, share: 0.4, justMet: false });
-  assert.deepEqual(todayStatus([log(1, 10), log(0, 4), log(0, 7)], 10, today), { days: 2, seconds: 660, left: 0, share: 1, justMet: true });
+  const waiting = todayStatus([log(1, 10), log(0, 4)], 10, today);
+  assert.deepEqual(waiting, { days: 1, seconds: 240, left: 6, share: 0.4, justMet: false });
+  const met = todayStatus([log(1, 10), log(0, 4), log(0, 7)], 10, today);
+  assert.deepEqual(met, { days: 2, seconds: 660, left: 0, share: 1, justMet: true });
   assert.equal(todayStatus([log(0, 12), log(0, 3)], 10, today).justMet, false);
-  // More days, more fire, up to the top.
-  const fire = [0, 1, 7, 30, 90].map((days) => heat({ ...none, days }));
-  fire.forEach((h, i) => assert.ok(h > 0 && h <= 1 && (i === 0 || h >= fire[i - 1]), String(fire)));
+  // Bright once today's goal is met; a streak waiting for today is dimmer, and no streak is unlit.
+  assert.deepEqual([none, waiting, met].map(flameLit), [false, false, true]);
+});
+
+test('the flame grows at 1, 3, 7, 15 and 30 days in a row, and turns blue at the last', () => {
+  assert.deepEqual([0, 1, 2, 3, 6, 7, 14, 15, 29, 30, 365].map(flameTier), [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+  assert.equal(flameTier(BLUE_FIRE_DAYS), 5);
+  assert.equal(flameTier(BLUE_FIRE_DAYS - 1), 4);
+  assert.deepEqual(nextFlame(0), { missing: 1, blue: false });
+  assert.deepEqual(nextFlame(4), { missing: 3, blue: false });
+  assert.deepEqual(nextFlame(15), { missing: 15, blue: true });
+  assert.deepEqual(nextFlame(29), { missing: 1, blue: true });
+  assert.equal(nextFlame(30), null);
+  // Every tier reached is the one its days ask for.
+  FLAME_DAYS.forEach((days, i) => assert.equal(flameTier(days), i + 1));
 });

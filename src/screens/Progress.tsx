@@ -1,9 +1,9 @@
-import { Button, Card, CardButton, Chip, Progress as Bar } from '@/design/components';
+import { Button, Card, CardButton, Chip, Flame, Progress as Bar } from '@/design/components';
 import { useText } from '@/i18n';
 import { findPiece, SONGS } from '@/music/catalog';
 import { speedAt } from '@/music/speeds';
 import { go } from '@/router';
-import { BLUE_FIRE_DAYS, dayKey, pieceProgress, secondsByDay, shiftDay } from '@/state/progress';
+import { dayKey, FLAME_DAYS, flameTier, nextFlame, pieceProgress, secondsByDay, shiftDay } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { StreakBall, useToday } from '@/ui/Streak';
 import { GOALS } from './Welcome';
@@ -15,6 +15,9 @@ export function Progress() {
   const days = secondsByDay(s.sessions);
   const goal = s.goalMinutes * 60;
   const status = useToday();
+  const tier = flameTier(status.days);
+  const next = nextFlame(status.days);
+  const fire = t.progress.fire;
   const monday = shiftDay(today, -((today.getDay() + 6) % 7));
   const week = Array.from({ length: 7 }, (_, i) => shiftDay(monday, i));
   const weekMinutes = Math.round(week.reduce((sum, d) => sum + (days[dayKey(d)] ?? 0), 0) / 60);
@@ -27,7 +30,7 @@ export function Progress() {
       <div className="columns">
         <div className="stack" style={{ gap: 16 }}>
           <Card padding="lg" style={{ gap: 20 }}>
-            <div className="row" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight"><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="ui-caption">{t.progress.fire(BLUE_FIRE_DAYS)}</span></div></div>
+            <div className="row" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight"><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="ui-caption">{tier === 0 ? fire.light : next ? fire.next(next.missing, next.blue) : fire.top}</span></div></div>
             <div className="row between">
               {week.map((d) => {
                 const met = (days[dayKey(d)] ?? 0) >= goal;
@@ -35,6 +38,9 @@ export function Progress() {
               })}
             </div>
             <span className="ui-caption">{t.progress.week(weekMinutes)}</span>
+            <ol className="flame-steps" aria-label={fire.steps}>
+              {FLAME_DAYS.map((days) => <li key={days} aria-current={flameTier(days) === tier ? 'step' : undefined}><Flame tier={flameTier(days)} lit={status.days >= days} size={44} />{fire.days(days)}</li>)}
+            </ol>
           </Card>
           <Card><h3>{t.progress.goal}</h3><div className="row wrap" style={{ gap: 8 }}>{GOALS.map((g) => <Chip key={g} selected={g === s.goalMinutes} onClick={() => actions.set({ goalMinutes: g })}>{t.minutes(g)}</Chip>)}</div></Card>
           {SONGS.map((song) => {

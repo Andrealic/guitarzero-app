@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Flame } from '@/design/components';
 import { useText, type Text } from '@/i18n';
 import { chordNotes } from '@/music/chords';
 import { fretToMidi } from '@/music/theory';
@@ -54,6 +55,7 @@ export const SYMBOLS: SymbolInfo[] = [
   { id: 'beats', group: 'screen', drawing: <Box>{[0, 1, 2, 3].map((i) => <circle key={i} cx={27 + i * 22} cy={35} r={8} fill={i < 3 ? 'var(--color-brand)' : 'var(--color-track)'} />)}</Box> },
   { id: 'hit', group: 'screen', drawing: <Box><rect x={14} y={8} width={92} height={54} rx={10} fill="var(--color-success-tint)" stroke="var(--color-success)" strokeWidth={2} /><GotIt /><Label x={60} y={51} size={20} color="var(--color-brand-text)">Em7</Label></Box> },
   { id: 'stars', group: 'screen', drawing: <Stars n={2} size={28} /> },
+  { id: 'flame', group: 'screen', drawing: <Flame tier={3} lit goal={1}>7</Flame> },
 
   { id: 'minor', group: 'names', drawing: <Letters mark="m">E</Letters>, sound: { midis: EM } },
   { id: 'seven', group: 'names', drawing: <Letters mark="7">Em</Letters>, sound: { midis: chordNotes('Em7').map((n) => fretToMidi(n)) } },
