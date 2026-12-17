@@ -30,7 +30,7 @@ export function Song({ id }: { id: string }) {
 
   return (
     <div className="content">
-      <div className="row" style={{ gap: 26 }}>
+      <div className="row song-head">
         <SongDisc colors={piece.colors} size={140} spin />
         <div className="grow stack tight">
           <h1>{say(piece.title)}</h1>

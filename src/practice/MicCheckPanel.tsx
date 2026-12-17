@@ -16,11 +16,11 @@ export function MicCheckPanel({ check, level, onRetry, onContinue, onOff }: { ch
       <h1>{title}</h1>
       <p style={{ maxWidth: 520, fontSize: 17 }}>{body}</p>
       {verdict ? (
-        <div className="row">{!good && <Button variant="secondary" onClick={onRetry}>{setup.checkAgain}</Button>}<Button onClick={onContinue}>{good ? t.start : t.anyway}</Button></div>
+        <div className="row wrap">{!good && <Button variant="secondary" onClick={onRetry}>{setup.checkAgain}</Button>}<Button onClick={onContinue}>{good ? t.start : t.anyway}</Button></div>
       ) : (
         <>
-          <div className="stack" style={{ width: 340 }}><Progress value={check.progress} /><LevelMeter level={level} /></div>
-          <div className="row"><Button variant="ghost" onClick={onContinue}>{t.skip}</Button><Button variant="ghost" onClick={onOff}>{t.without}</Button></div>
+          <div className="stack" style={{ width: 340, maxWidth: '100%' }}><Progress value={check.progress} /><LevelMeter level={level} /></div>
+          <div className="row wrap"><Button variant="ghost" onClick={onContinue}>{t.skip}</Button><Button variant="ghost" onClick={onOff}>{t.without}</Button></div>
         </>
       )}
     </div>

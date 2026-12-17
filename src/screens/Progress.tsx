@@ -31,8 +31,8 @@ export function Progress() {
       <div className="columns">
         <div className="stack" style={{ gap: 16 }}>
           <Card padding="lg" style={{ gap: 20 }}>
-            <div className="row" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight"><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="ui-caption">{tier === 0 ? fire.light : next ? fire.next(next.missing, next.blue) : fire.top}</span></div></div>
-            <div className="row between">
+            <div className="row wrap" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight" style={{ flex: '1 1 180px' }}><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="ui-caption">{tier === 0 ? fire.light : next ? fire.next(next.missing, next.blue) : fire.top}</span></div></div>
+            <div className="row between week">
               {week.map((d) => {
                 const met = (days[dayKey(d)] ?? 0) >= goal;
                 return <span key={d.getTime()} role="img" aria-label={t.progress.day(d.toLocaleDateString(language, { weekday: 'long' }), met)} className="day" data-met={met || undefined} aria-current={dayKey(d) === dayKey(today) ? 'date' : undefined}>{d.toLocaleDateString(language, { weekday: 'narrow' })}</span>;

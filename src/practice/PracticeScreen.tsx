@@ -142,7 +142,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     return (
       <main className="practice">
         <Card padding="lg" style={{ flex: 1, minHeight: 0, overflowY: 'auto', gap: 20 }}>
-          <div className="row between"><div><h1>{t.practice.legendTitle}</h1><p>{t.practice.legendBody}</p></div><Button onClick={() => setShowLegend(false)}>{t.practice.legendClose}</Button></div>
+          <div className="row between wrap"><div><h1>{t.practice.legendTitle}</h1><p>{t.practice.legendBody}</p></div><Button onClick={() => setShowLegend(false)}>{t.practice.legendClose}</Button></div>
           <SymbolGuide groups={groupsFor(piece.view)} />
         </Card>
       </main>
@@ -204,7 +204,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           <Button className="tour-button" variant="secondary" title={t.tour.again} aria-label={t.tour.again} disabled={!canMove} onClick={openTour}><Icon name="course" size={18} /><span>{t.tour.button}</span></Button>
         </div>
         <Button variant="secondary" icon="loop" data-tour="loop" aria-label={t.practice.loopSettings(lapText)} onClick={openLoop}>{lapText}</Button>
-        {playing && <IconButton icon="pause" label={t.practice.pause} variant="primary" onClick={p.pause} />}
+        {playing && <IconButton className="pause" icon="pause" label={t.practice.pause} variant="primary" onClick={p.pause} />}
       </div>
 
       <div className="stage">
