@@ -221,7 +221,7 @@ export const it: Text = {
     mirror: 'Rifletti l’immagine come uno specchio',
     microphone: 'Microfono',
     useMicrophone: 'Usa questo microfono',
-    macDefault: 'Predefinito del Mac',
+    systemDefault: 'Predefinito di sistema',
     gone: 'Non collegato in questo momento',
     device: (n) => `Dispositivo ${n}`,
     denied: 'Il browser non può usare il microfono. Consentilo dall’icona accanto all’indirizzo, poi riprova.',
