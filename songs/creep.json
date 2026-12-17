@@ -1,0 +1,268 @@
+{
+  "id": "creep",
+  "title": "Creep",
+  "artist": "Radiohead",
+  "summary": {
+    "en": "Four chords · 4/4 · no capo",
+    "it": "Quattro accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 92,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#C8C8D8",
+    "#1A1A2A"
+  ],
+  "shapes": {
+    "B": {
+      "frets": [
+        -1,
+        2,
+        4,
+        4,
+        4,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "Index across the second fret, the other three in a row on the fourth.",
+        "it": "Indice di traverso al secondo tasto, le altre tre in fila al quarto."
+      }
+    },
+    "Cm": {
+      "frets": [
+        -1,
+        3,
+        5,
+        5,
+        4,
+        3
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "The C shape of the barre, with the middle finger one fret back.",
+        "it": "La forma di Do col barré, con il medio un tasto indietro."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "full": "D...D.DU.UDUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cm"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cm"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": {
+        "en": "Listen to the verse",
+        "it": "Ascolta la strofa"
+      },
+      "subtitle": {
+        "en": "Hear how it goes",
+        "it": "Senti come va"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "full",
+        "full"
+      ]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": {
+        "en": "The chords",
+        "it": "Gli accordi"
+      },
+      "subtitle": "G, B, C, Cm",
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ],
+      "shapes": [
+        "G",
+        "B",
+        "C",
+        "Cm"
+      ]
+    },
+    {
+      "id": "verse-slow",
+      "kind": "loop",
+      "title": {
+        "en": "Verse, one strum per beat",
+        "it": "Strofa, una pennata per battito"
+      },
+      "subtitle": {
+        "en": "Slowly at first",
+        "it": "Prima piano"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "strum",
+      "kind": "loop",
+      "title": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      },
+      "subtitle": {
+        "en": "Down and up",
+        "it": "Giù e su"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "subtitle": {
+        "en": "Every part, in order",
+        "it": "Tutte le parti, in ordine"
+      },
+      "arrangement": "full",
+      "speed": [
+        "medium",
+        "full"
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "B",
+      "chord": "B",
+      "label": {
+        "en": "the change from G to B",
+        "it": "il cambio da G a B"
+      },
+      "cause": {
+        "en": "the barre on the second fret needs force the hand does not have yet",
+        "it": "il barré al secondo tasto chiede una forza che la mano non ha ancora"
+      },
+      "fix": {
+        "en": "press with the weight of the arm, not by squeezing with the thumb",
+        "it": "premi con il peso del braccio, non stringendo con il pollice"
+      }
+    }
+  ]
+}
