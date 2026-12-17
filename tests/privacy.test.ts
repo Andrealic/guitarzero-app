@@ -13,8 +13,8 @@ function part(lang: string): string {
 
 /** Text still to be filled in. Each must stay until someone replaces it on purpose, in both languages. */
 const PLACEHOLDERS = {
-  en: ['[DATA CONTROLLER]', '[PRIVACY EMAIL]', '[SUPABASE REGION]'],
-  it: ['[TITOLARE DEL TRATTAMENTO]', '[EMAIL PRIVACY]', '[REGIONE SUPABASE]'],
+  en: ['[DATA CONTROLLER]', '[PRIVACY EMAIL]'],
+  it: ['[TITOLARE DEL TRATTAMENTO]', '[EMAIL PRIVACY]'],
 };
 
 test('the privacy page works without JavaScript', () => {
@@ -33,9 +33,23 @@ test('the privacy page keeps every placeholder in both languages', () => {
   for (const [lang, names] of Object.entries(PLACEHOLDERS)) for (const name of names) assert.ok(part(lang).includes(name), `${lang}: ${name}`);
 });
 
+test('the privacy page names the region and asks consent for sharing sessions and sound', () => {
+  for (const [lang, words] of Object.entries({ en: ['Ireland', 'art. 6(1)(a)', 'Save the sound too', 'within one month', 'OpenAI', 'Gemini', 'art. 6(1)(b)'], it: ['Irlanda', 'lett. a', 'Salva anche il suono', 'entro un mese', 'OpenAI', 'Gemini', 'lett. b'] })) {
+    const text = part(lang);
+    for (const w of words) assert.ok(text.includes(w), `${lang}: ${w}`);
+  }
+});
+
 test('the privacy page states the retention, the delete button and the authority', () => {
   for (const [lang, words] of Object.entries({ en: ['24 months', '"Delete account"'], it: ['24 mesi', '"Elimina account"'] })) {
     const text = part(lang);
     for (const w of [...words, 'Garante per la protezione dei dati personali']) assert.ok(text.includes(w), `${lang}: ${w}`);
   }
+});
+
+test('the policy version the app asks to accept is the date of the page', async () => {
+  const { POLICY_VERSION } = await import('../src/state/policy');
+  const [year, month, day] = POLICY_VERSION.split('-').map(Number);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  assert.ok(part('en').includes(`Effective date: ${day} ${months[month - 1]} ${year}`), 'raise POLICY_VERSION when the policy changes');
 });

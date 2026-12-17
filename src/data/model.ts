@@ -76,9 +76,31 @@ export interface SessionRecord {
   events: SessionEvent[];
   /** What the microphone heard, frame by frame. Null when off, or dropped to save space. */
   frames: FrameTrack | null;
+  /**
+   * Where the raw sound of the session is, when the player keeps it: only the
+   * stretches where they played. The files travel next to the record. Null or
+   * missing when no sound was kept (older records lack it).
+   */
+  sound?: SoundIndex | null;
 
   outcome: { clean: number; bestTempo: number; stars: number };
 }
+
+/** The sound of a session: WAV files of 16-bit mono PCM, and where each stretch of playing sits in them. */
+export interface SoundIndex {
+  format: 'wav';
+  sampleRate: number;
+  /** Seconds of sound kept, all files together. */
+  seconds: number;
+  /** In order. Named audio-000.wav, audio-001.wav and so on. */
+  chunks: { name: string; seconds: number; bytes: number }[];
+  /** Stretches of playing, in order. `t`: seconds from the start of the session. `chunk`: index in `chunks`. `at`: seconds into that file. */
+  segments: { t: number; seconds: number; chunk: number; at: number }[];
+  /** The session went on past the most sound kept, MAX_SOUND_SECONDS. */
+  truncated: boolean;
+}
+
+export const CHUNK_NAME = /^audio-\d{3}\.wav$/;
 
 export type RecordedCue = Pick<Cue, 'beat' | 'label' | 'notes'>;
 
@@ -162,9 +184,15 @@ export interface SessionSummary {
   stepId: string;
   laps: number;
   frames: number;
+  /** Bytes of sound kept in the browser. Missing in older summaries. */
+  sound?: number;
+  /** The session reached the account's store. */
+  shared?: boolean;
 }
 
-export const summarize = (r: SessionRecord): SessionSummary => ({ id: r.id, startedAt: r.startedAt, pieceId: r.piece.id, stepId: r.piece.stepId, laps: r.laps.length, frames: r.frames?.t.length ?? 0 });
+export const soundBytes = (r: SessionRecord) => r.sound?.chunks.reduce((n, c) => n + c.bytes, 0) ?? 0;
+
+export const summarize = (r: SessionRecord): SessionSummary => ({ id: r.id, startedAt: r.startedAt, pieceId: r.piece.id, stepId: r.piece.stepId, laps: r.laps.length, frames: r.frames?.t.length ?? 0, sound: soundBytes(r) });
 
 /** Checks the shape of something read from a file. Returns the reason it is not a record, or null. */
 export function invalidRecord(value: unknown): string | null {
@@ -178,6 +206,12 @@ export function invalidRecord(value: unknown): string | null {
     const n = r.frames.t?.length;
     if (FRAME_COLUMNS.some((c) => !Array.isArray(r.frames![c]) || r.frames![c].length !== n)) return 'frame columns differ in length';
     if (LATER_FRAME_COLUMNS.some((c) => r.frames![c] !== undefined && (!Array.isArray(r.frames![c]) || r.frames![c]!.length !== n))) return 'frame columns differ in length';
+  }
+  if (r.sound) {
+    const { chunks, segments } = r.sound;
+    if (!Array.isArray(chunks) || !Array.isArray(segments)) return 'sound has no chunks or segments';
+    if (chunks.some((c, i) => c.name !== `audio-${String(i).padStart(3, '0')}.wav` || !(c.bytes > 0))) return 'sound chunks must be named audio-000.wav, audio-001.wav and so on';
+    if (segments.some((s) => !Number.isInteger(s.chunk) || s.chunk < 0 || s.chunk >= chunks.length)) return 'a sound segment points to no chunk';
   }
   return null;
 }

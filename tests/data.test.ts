@@ -18,6 +18,7 @@ import { buildTimeline } from '../src/music/build';
 import { findPiece } from '../src/music/catalog';
 import { buildCues, cueIndexAt, type Cue } from '../src/music/cues';
 import { fretToMidi, midiToFreq } from '../src/music/theory';
+import { encodeWav } from '../src/data/wav';
 import { dataMirror } from '../tools/dataMirror';
 
 const wonderwall = findPiece('wonderwall')!;
@@ -98,7 +99,7 @@ test('a recorded session is a valid, self-contained record', () => {
   assert.ok(record.frames && record.frames.t.length > 20);
   assert.equal(record.frames.notes[0]?.length, 37);
   assert.deepEqual(record.audio, { sampleRate: RATE, frameSize: 4101, hopSeconds: HOP });
-  assert.deepEqual(summarize(record), { id: 'session-1', startedAt: 1_000_000, pieceId: 'wonderwall', stepId: 'loop', laps: 2, frames: record.frames.t.length });
+  assert.deepEqual(summarize(record), { id: 'session-1', startedAt: 1_000_000, pieceId: 'wonderwall', stepId: 'loop', laps: 2, frames: record.frames.t.length, sound: 0 });
   // The record survives JSON: a copy on disk is the same as the one in the browser.
   assert.deepEqual(JSON.parse(JSON.stringify(record)), record);
 });
@@ -160,11 +161,13 @@ test('the recorder stops adding frames past its limit', () => {
   assert.equal(new SessionRecorder(start(), 0).finish(1, 0, 0).frames, null);
 });
 
-test('retention deletes the oldest sessions and drops the frames of older ones', () => {
-  const s = (i: number, frames = 10) => ({ id: `s${i}`, startedAt: i, pieceId: 'p', stepId: 'x', laps: 1, frames });
-  const all = [s(1), s(5, 0), s(2), s(4), s(3)];
-  assert.deepEqual(retention(all, 4, 2), { remove: ['s1'], dropFrames: ['s3', 's2'] });
-  assert.deepEqual(retention(all), { remove: [], dropFrames: [] });
+test('retention deletes the oldest sessions and drops the frames and sound of older ones', () => {
+  const s = (i: number, frames = 10, sound = 100) => ({ id: `s${i}`, startedAt: i, pieceId: 'p', stepId: 'x', laps: 1, frames, sound });
+  const all = [s(1), s(5, 0), s(2), s(4, 10, 0), s(3)];
+  assert.deepEqual(retention(all, 4, 2, 1), { remove: ['s1'], dropFrames: ['s3', 's2'], dropSound: ['s3', 's2'] });
+  assert.deepEqual(retention(all), { remove: [], dropFrames: [], dropSound: [] });
+  // Older summaries have no sound field.
+  assert.deepEqual(retention([{ id: 'old', startedAt: 0, pieceId: 'p', stepId: 'x', laps: 1, frames: 0 }], 5, 5, 0).dropSound, []);
 });
 
 test('the dev server writes records from the app to the data folder', async () => {
@@ -175,8 +178,8 @@ test('the dev server writes records from the app to the data folder', async () =
   const plugin = dataMirror();
   const server = { middlewares: { use: (path: string, h: Handler) => { assert.equal(path, MIRROR_PATH); handler = h; } }, config: { root, logger: { warn: () => {} } } };
   (plugin.configureServer as (s: unknown) => void)(server);
-  const send = async (body: string, headers: Record<string, string> = {}, method = 'POST') => {
-    const req = Object.assign(new PassThrough(), { method, headers: { host: 'localhost:5273', 'content-type': 'application/json', ...headers } });
+  const send = async (body: string | Uint8Array, headers: Record<string, string> = {}, method = 'POST', url = '/') => {
+    const req = Object.assign(new PassThrough(), { method, url, headers: { host: 'localhost:5273', 'content-type': 'application/json', ...headers } });
     let done: (s: string) => void = () => {};
     const res: Response = { statusCode: 200, ended: new Promise((r) => (done = r)), setHeader: () => {}, end: (b: string) => { res.writableEnded = true; done(b); }, writableEnded: false };
     handler!(req, res);
@@ -194,6 +197,13 @@ test('the dev server writes records from the app to the data folder', async () =
     assert.equal(await send('{nope'), 400);
     assert.equal(await send(JSON.stringify(record), { 'content-type': 'text/plain' }), 415);
     assert.equal(await send('', {}, 'GET'), 405);
+    // The sound goes next to the record, one folder per session.
+    const wav = encodeWav(new Int16Array([1, -1, 2]), 22050);
+    assert.equal(await send(wav, { 'content-type': 'audio/wav' }, 'PUT', '/2026-12-17/mirrored/audio-000.wav'), 204);
+    assert.deepEqual(new Uint8Array(readFileSync(join(root, 'data/sessions/2026-12-17/mirrored/audio-000.wav'))), wav);
+    assert.equal(await send(wav, { 'content-type': 'audio/wav' }, 'PUT', '/2026-12-17/mirrored/../../escape.wav'), 404);
+    assert.equal(await send(wav, { 'content-type': 'audio/wav' }, 'PUT', '/2026-12-17/mirrored/notes.txt'), 404);
+    assert.equal(await send(wav, {}, 'PUT', '/2026-12-17/mirrored/audio-001.wav'), 415);
     assert.deepEqual(readdirSync(join(root, 'data/sessions')), ['2026-12-17']);
   } finally {
     rmSync(root, { recursive: true, force: true });
