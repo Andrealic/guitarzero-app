@@ -181,5 +181,5 @@
   --ease-bounce: cubic-bezier(0.3, 2, 0.5, 1);
 
   /* What lies over what */
-  --layer-sticky: 10; --layer-tour: 20; --layer-sparks: 30; --layer-intro: 40;
+  --layer-sticky: 10; --layer-tour: 20; --layer-notice: 25; --layer-sparks: 30; --layer-intro: 40;
 }

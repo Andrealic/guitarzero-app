@@ -220,6 +220,9 @@ html, body, #root { height: 100%; }
 .tour { position: fixed; inset: 0; z-index: var(--layer-tour); pointer-events: none; }
 .tour .catch { position: absolute; inset: 0; pointer-events: auto; }
 .tour .tip { pointer-events: auto; }
+.notice-scrim { position: fixed; inset: 0; z-index: var(--layer-notice); display: flex; align-items: center; justify-content: center; padding: var(--space-4); background: var(--color-scrim); }
+.notice { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); width: min(480px, 100%); padding: var(--space-6); border: var(--border) solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface-raised); box-shadow: var(--shadow-overlay); }
+.notice p { margin: 0; }
 .tour .light { position: absolute; border-radius: var(--radius-lg); pointer-events: none; box-shadow: 0 0 0 3px var(--color-brand), 0 0 34px 4px color-mix(in srgb, var(--color-brand) 70%, transparent), 0 0 0 200vmax var(--color-scrim); }
 .tour .light.none { box-shadow: 0 0 0 0 var(--color-brand), 0 0 120px 60px color-mix(in srgb, var(--color-brand) 30%, transparent), 0 0 0 200vmax var(--color-scrim); }
 .tip { position: absolute; display: flex; flex-direction: column; gap: var(--space-4); width: min(380px, calc(100vw - 32px)); padding: var(--space-5); border: var(--border) solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-surface-raised); box-shadow: var(--shadow-overlay); }

@@ -71,4 +71,7 @@
 .tip .words { animation: fade 0.35s 0.1s backwards; }
 .tip .steps i { transition: width 0.25s; }
 
+.notice-scrim { animation: fade 0.25s ease-out; }
+.notice { animation: rise 0.35s ease-out; }
+
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

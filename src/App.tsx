@@ -19,6 +19,7 @@ import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
 import { Icon } from './ui/Icon';
 import { Intro } from './ui/Intro';
+import { RightsNotice } from './ui/RightsNotice';
 import { Mascot } from './ui/Mascot';
 import { calm } from './ui/motion';
 import { ProfileMenu } from './ui/ProfileMenu';
@@ -65,6 +66,7 @@ export function App() {
   return (
     <div className={intro === 'playing' ? 'app waiting' : 'app'}>
       <Pages />
+      {!intro && <RightsNotice />}
       {intro && <Intro leaving={intro === 'leaving'} onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
     </div>
   );
