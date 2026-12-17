@@ -161,6 +161,18 @@ export const en = {
     saved: 'Progress is saved in this browser only. Clearing the site data erases it.',
   },
 
+  data: {
+    title: 'Your data',
+    body: 'Plectrum can keep a record of each session in this browser: laps, ratings and what the microphone recognised, moment by moment. No sound is kept, and nothing leaves this Mac.',
+    keep: 'Keep a record of each session',
+    count: (n: number) => (n ? `${count(n, 'session')} recorded` : 'No sessions recorded yet'),
+    folder: 'Running from your own copy: each record is also saved in the data folder of the project.',
+    download: 'Download',
+    erase: 'Delete records',
+    confirm: 'Delete every session record in this browser? Your progress, stars and streak stay.',
+    failed: 'This browser does not let Plectrum keep records here.',
+  },
+
   guide: {
     title: 'Guide',
     body: 'What the signs mean and which keys to use. While you practise, press H to open the legend.',

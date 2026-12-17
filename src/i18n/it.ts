@@ -158,6 +158,18 @@ export const it: Text = {
     saved: 'I progressi sono salvati solo in questo browser. Se cancelli i dati del sito, li perdi.',
   },
 
+  data: {
+    title: 'I tuoi dati',
+    body: 'Plectrum può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Il suono non viene salvato e niente lascia questo Mac.',
+    keep: 'Registra ogni sessione',
+    count: (n) => (n ? count(n, 'sessione registrata', 'sessioni registrate') : 'Ancora nessuna sessione registrata'),
+    folder: 'Stai usando la tua copia: ogni registrazione viene salvata anche nella cartella data del progetto.',
+    download: 'Scarica',
+    erase: 'Cancella le registrazioni',
+    confirm: 'Cancellare tutte le registrazioni delle sessioni in questo browser? Progressi, stelle e serie restano.',
+    failed: 'Questo browser non permette a Plectrum di tenere registrazioni qui.',
+  },
+
   guide: {
     title: 'Guida',
     body: 'Che cosa significano i simboli e quali tasti usare. Mentre suoni, premi H per aprire la legenda.',

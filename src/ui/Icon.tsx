@@ -9,7 +9,7 @@ const PATHS = {
   metronome: 'M8 3h8l4 18H4zM12 15l5-8', loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
   send: 'M5 12h14M13 6l6 6-6 6', camera: 'M3 7h12v10H3zM15 11l6-3v8l-6-3', sound: 'M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6',
   pause: 'M9 5v14M15 5v14', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', alert: 'M12 7v6M12 17v.01', search: 'M16 16l5 5', help: 'M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.1-1.5 2.3M12 18.5v.01', setup: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5', headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z', phone: 'M8 3h8v18H8zM11 18h2',
-  down: 'M6 9l6 6 6-6', info: 'M12 11v5.5M12 7.5v.01', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
+  down: 'M6 9l6 6 6-6', download: 'M12 4v11M7 10l5 5 5-5M5 20h14', info: 'M12 11v5.5M12 7.5v.01', moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
   sun: 'M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
 } as const;
 const FILLED = {
