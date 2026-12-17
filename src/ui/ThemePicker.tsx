@@ -3,7 +3,7 @@ import { useText } from '@/i18n';
 import { actions, useStore } from '@/state/store';
 import { Icon } from './Icon';
 
-/** Light, dark, or the same as the Mac. Sits next to the language. */
+/** Light, dark, or the same as the system. Sits next to the language. */
 export function ThemePicker() {
   const { t } = useText();
   const { theme } = useStore();
