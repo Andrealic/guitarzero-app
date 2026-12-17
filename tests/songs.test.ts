@@ -4,6 +4,8 @@ import { buildTimeline } from '../src/music/build';
 import { SONG_ERRORS, SONGS } from '../src/music/catalog';
 import { CHORDS } from '../src/music/chords';
 import { parseNotes, parseSong } from '../src/music/parseSong';
+import { speedPercent } from '../src/music/speeds';
+import { CLEAN_TO_SPEED_UP, nextTempo } from '../src/state/progress';
 
 const minimal = () => ({
   id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
@@ -57,4 +59,35 @@ test('a song can bring its own chord, but not redefine a known one', () => {
   parseSong(song, 'songs/test.json');
   assert.ok(CHORDS.Gmaj7);
   assert.throws(() => parseSong({ ...minimal(), shapes: { G: { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] } } }, 'songs/test.json'), /shapes, G: chord "G" already exists/);
+});
+
+test('a step starts at the first speed of its file, and at full speed without one', () => {
+  const step = (speed?: string[]) => {
+    const song = minimal();
+    if (speed) song.steps[0].speed = speed;
+    else delete (song.steps[0] as { speed?: string[] }).speed;
+    return parseSong(song, 'songs/test.json').steps[0];
+  };
+  assert.deepEqual([step(['full', 'full']).startTempo, step(['full', 'full']).targetTempo], [100, 100]);
+  assert.deepEqual([step(['medium', 'full']).startTempo, step(['medium', 'full']).targetTempo], [80, 100]);
+  assert.equal(step().startTempo, 100);
+});
+
+// User test #10: "Verse, full speed" opened at the medium speed.
+test('a step called full speed starts at full speed', () => {
+  const steps = SONGS.flatMap((s) => s.steps).filter((s) => typeof s.title !== 'string' && /full speed/i.test(s.title.en));
+  assert.ok(steps.length >= 2);
+  for (const s of steps) assert.equal(s.startTempo, speedPercent('full'), s.id);
+});
+
+test('clean laps take every song step from its start to its goal', () => {
+  for (const s of SONGS.flatMap((p) => p.steps)) {
+    const laps: { tempo: number; rating: 'clean' }[] = [];
+    let tempo = s.startTempo;
+    for (let i = 0; i < 10 * CLEAN_TO_SPEED_UP; i++) {
+      laps.push({ tempo, rating: 'clean' });
+      tempo = nextTempo(laps, tempo, s.targetTempo);
+    }
+    assert.equal(tempo, s.targetTempo, s.id);
+  }
 });

@@ -103,7 +103,7 @@
       "subtitle": {"en": "Still downstrokes only", "it": "Ancora solo pennate in giù"},
       "arrangement": "simple",
       "sections": ["verse"],
-      "speed": ["medium", "full"]
+      "speed": ["full", "full"]
     },
     {
       "id": "strum",
