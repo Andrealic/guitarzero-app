@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, Flame, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
+import { Badge, Button, Callout, Card, CardButton, Chip, Field, Flame, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
 import { Icon } from '@/ui/Icon';
 import { Mascot } from '@/ui/Mascot';
-import { MOODS } from '@/ui/mascotShape';
+import { MOODS, type Mood } from '@/ui/mascotShape';
 import { SongDisc } from '@/ui/SongDisc';
 
 /*
@@ -27,6 +27,14 @@ const TIERS = [{ tier: 0, days: 0, label: 'No streak' }, { tier: 1, days: 1, lab
 const HUES = ['orange', 'gold', 'green', 'blue', 'purple', 'red'];
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const SLATE = [0, 50, 100, 200, 300, 350, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000];
+/** The coach is the mascot: its size and mood at each moment, still because they are many here. */
+const COACH: { moment: string; size: number; mood: Mood }[] = [
+  { moment: 'Chat', size: 40, mood: 'neutral' },
+  { moment: 'Writing', size: 40, mood: 'listening' },
+  { moment: 'Looking at a lap', size: 56, mood: 'listening' },
+  { moment: 'Clean lap', size: 48, mood: 'happy' },
+  { moment: 'Try again', size: 48, mood: 'encouraging' },
+];
 const ROLES = [...SURFACES, ...TEXTS, 'on-fill', 'focus', ...INSTRUMENT, ...FLAME, ...TONES.flatMap((t) => [t, `${t}-lip`, `${t}-tint`, `${t}-border`, `${t}-text`])];
 
 export function Styleguide() {
@@ -203,12 +211,13 @@ function Pane({ scheme }: { scheme: Scheme }) {
 
       <Section title="Small pieces">
         <div className="sg-row"><span className="sg-keys"><Kbd>Space</Kbd> play <Kbd>←</Kbd><Kbd>→</Kbd> move <Kbd>B</Kbd> back a bar</span></div>
-        <div className="sg-row"><Avatar /><Avatar size={56} /><div className="ui-popover sg-popover"><h3>The score</h3><p>The notes come from the right. Play each one as it reaches the line.</p><div className="sg-row" style={{ justifyContent: 'flex-end' }}><Button variant="ghost" size="sm">Back</Button><Button size="sm">Next</Button></div></div></div>
+        <div className="sg-row"><div className="ui-popover sg-popover"><h3>The score</h3><p>The notes come from the right. Play each one as it reaches the line.</p><div className="sg-row" style={{ justifyContent: 'flex-end' }}><Button variant="ghost" size="sm">Back</Button><Button size="sm">Next</Button></div></div></div>
       </Section>
 
-      <Section title="Mascot" body="Plectrum itself: the logo, and a character with moods. Its eyes carry the mood. Small sizes get bigger eyes, large ones a light in each eye.">
+      <Section title="Mascot" body="Plectrum itself: the logo, the coach, and a character with moods. Its eyes carry the mood. Small sizes get bigger eyes, large ones a light in each eye. The last row is the coach, in the chat and over a lap.">
         <div className="sg-mascots">{[16, 24, 34, 56, 96].map((size) => <figure key={size}><Mascot size={size} /><figcaption><code>{size}</code></figcaption></figure>)}</div>
         <div className="sg-mascots">{MOODS.map((mood) => <figure key={mood}><Mascot size={96} mood={mood} extras /><figcaption><code>{mood}</code></figcaption></figure>)}</div>
+        <div className="sg-mascots">{COACH.map(({ moment, size, mood }) => <figure key={moment}><Mascot size={size} mood={mood} idle={false} /><figcaption>{moment} <code>{size}</code></figcaption></figure>)}</div>
       </Section>
 
       <Section title="Patterns" body="How the pieces come together on real screens.">

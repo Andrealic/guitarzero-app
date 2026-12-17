@@ -110,7 +110,6 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-badge` | `Badge` | `data-tone` |
 | `ui-callout` | `Callout` | `data-tone` |
 | `ui-kbd` | `Kbd` | |
-| `ui-avatar` | `Avatar` | the coach |
 | `ui-node` | `StepNode` | `data-state`: todo, next, done, locked · lg |
 | `ui-stars` | `Stars` | |
 | `ui-stat` | `Stat` | `data-tone` |
@@ -128,22 +127,30 @@ Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark 
 | Size | Where | How it is drawn |
 | --- | --- | --- |
 | Under 24px | Favicons and other tiny marks | Bigger eyes |
-| 24 to 55px | The logo beside the name: 34px in the sidebar | Plain eyes |
-| 56px and up | The welcome screen, celebrations, the coach | A light in each eye |
+| 24 to 55px | The logo beside the name: 34px in the sidebar. The coach: 40px in the chat, 48px over a lap review | Plain eyes |
+| 56px and up | The welcome screen, celebrations, the coach while it looks at a lap | A light in each eye |
 
 | Mood | When | Eyes | Moves |
 | --- | --- | --- | --- |
 | `neutral` | The logo, and waiting | Open, looking at you | Blinks |
-| `happy` | Something went well | Closed, like ^ ^ | Bobs |
-| `listening` | The app hears you play | Looking aside, leaning in | Sways |
+| `happy` | Something went well, like a clean lap | Closed, like ^ ^ | Bobs |
+| `listening` | The app hears you play, or the coach works on an answer | Looking aside, leaning in | Sways |
 | `cheering` | A goal reached | Squeezed shut, like > < | Jumps |
-| `encouraging` | After a miss | Smiling, head tilted | Nods |
+| `encouraging` | After a miss: a lap to try again | Smiling, head tilted | Nods |
 
 - It stands for Plectrum itself: the logo, the welcome, the intro, and the moments when the app speaks to you. It is not decoration for cards or buttons.
 - Keep it orange with dark eyes. Don't recolour it, outline it or set it on orange.
 - `idle`, on by default, makes it blink and move as its mood asks. Turn it off where something else moves, or for a second mascot in the same view. `motion.css` stills it for people who ask for less movement.
 - `extras` adds sparkles, sound waves or the loop around it, outside its box: for 96px and up, with room around.
 - A mood follows something that really happened. It never stands in for a measurement.
+
+### The coach
+
+The coach is the mascot. It shows once in a view, as the one that speaks.
+
+- In the chat on Home it sits beside the coach's latest words, and the older ones line up with them. While the coach answers, it moves down to the line that says so and is `listening`. The card's header holds only the name and the Demo badge. Here `idle` is off: the logo already blinks in the menu.
+- Over a lap review it is `listening` while the review loads, then `happy` after a clean lap or `encouraging` after a lap to try again. The mood follows how the lap was rated, by the player or from what the microphone heard, never the coach's numbers: in the demo they are made up.
+- The coach's purple is for its badges and callouts, such as Demo. The mascot itself stays orange.
 
 ## Streak flame
 

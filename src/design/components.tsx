@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { Icon, Pick, type IconName } from '@/ui/Icon';
+import { Icon, type IconName } from '@/ui/Icon';
 
 /**
  * The components of the design system, drawn by components.css.
@@ -136,9 +136,6 @@ export function Callout({ tone = 'info', icon, title, children, className, ...re
 }
 
 export const Kbd = ({ children }: { children: ReactNode }) => <kbd className="ui-kbd">{children}</kbd>;
-
-/** The coach: a pick on purple. */
-export const Avatar = ({ size = 40 }: { size?: number }) => <span className="ui-avatar" style={{ width: size, height: size }}><Pick size={size * 0.44} color="currentColor" /></span>;
 
 export type NodeState = 'todo' | 'next' | 'done' | 'locked';
 
