@@ -1,0 +1,165 @@
+/*
+ * Plectrum design tokens: every colour, size and timing of the interface.
+ *
+ * Two layers:
+ *   - The palette (--orange-500) is raw colour. Use it only in this file.
+ *   - Roles (--color-brand) say what a colour is for. Components use only roles.
+ *
+ * Each colour role holds both themes: light-dark(light value, dark value).
+ * The theme follows the system; data-theme="light" or "dark" on <html> fixes it.
+ * DESIGN.md explains the roles. tests/design.test.ts checks the contrast of every text role in both themes.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Palette. Ramps from OKLCH: the same step has the same lightness in every hue. 950 is the tint used on dark surfaces. */
+  --orange-50: #fef6f2; --orange-100: #feeae0; --orange-200: #fed3bc; --orange-300: #feb68e; --orange-400: #ff985a;
+  --orange-500: #fe7802; --orange-600: #d96604; --orange-700: #b15203; --orange-800: #8a3f02; --orange-900: #652c01; --orange-950: #473732;
+
+  --gold-50: #fff8e1; --gold-100: #ffefb5; --gold-200: #ffe07a; --gold-300: #ffd447; --gold-400: #ffcb2e;
+  --gold-500: #fcc108; --gold-600: #dca80a; --gold-700: #b18707; --gold-800: #876602; --gold-900: #604802; --gold-950: #444336;
+
+  --green-50: #edfdee; --green-100: #d6f8da; --green-200: #acefb5; --green-300: #78e28b; --green-400: #45d268;
+  --green-500: #18c151; --green-600: #01a542; --green-700: #017a30; --green-800: #026827; --green-900: #014c1a; --green-950: #1f4338;
+
+  --blue-50: #edf5fe; --blue-100: #d2e8ff; --blue-200: #a6d3ff; --blue-300: #6fbaff; --blue-400: #30a2fe;
+  --blue-500: #0191ee; --blue-600: #0678c6; --blue-700: #0462a3; --blue-800: #014d82; --blue-900: #023962; --blue-950: #1d3952;
+
+  --purple-50: #f2f0fe; --purple-100: #e1dcfe; --purple-200: #c8bbfe; --purple-300: #ad94ff; --purple-400: #9970ff;
+  --purple-500: #8a5af4; --purple-600: #7342d4; --purple-700: #5f33b3; --purple-800: #4b288f; --purple-900: #371f6a; --purple-950: #323455;
+
+  --red-50: #fff0ef; --red-100: #fedcd9; --red-200: #ffb9b4; --red-300: #fe8f89; --red-400: #ff605f;
+  --red-500: #f34046; --red-600: #d22432; --red-700: #b01525; --red-800: #8b101c; --red-900: #670f15; --red-950: #472f34;
+
+  /* Cool greys with a little blue: the orange and the gold carry the warmth. */
+  --slate-0: #ffffff; --slate-50: #f6f8fb; --slate-100: #ebf0f5; --slate-200: #dce3ea; --slate-300: #c3ced7; --slate-400: #9aa6b2;
+  --slate-500: #717f8c; --slate-600: #566572; --slate-700: #414f5c; --slate-800: #2c3843; --slate-850: #212d37; --slate-900: #18232c;
+  --slate-925: #131d25; --slate-950: #0f171e; --slate-1000: #090f15;
+
+  /* Instrument: real materials, close to the same in both themes. */
+  --rosewood-light: #5b3b28; --rosewood-dark: #3e2a1c; --bone: #f2ead9; --nickel: #c9b89d; --steel: #efe6d8; --pearl: #d9ccb6;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+:root {
+  /* Surfaces, from the page down to wells */
+  --color-bg: light-dark(var(--slate-0), var(--slate-950));
+  --color-bg-subtle: light-dark(var(--slate-50), var(--slate-925));
+  --color-surface: light-dark(var(--slate-0), var(--slate-900));
+  --color-surface-raised: light-dark(var(--slate-0), var(--slate-850));
+  --color-surface-hover: light-dark(var(--slate-50), var(--slate-850));
+  --color-surface-sunken: light-dark(var(--slate-50), var(--slate-1000));
+  --color-track: light-dark(var(--slate-100), var(--slate-800));
+  --color-border: light-dark(var(--slate-200), var(--slate-800));
+  --color-border-strong: light-dark(var(--slate-300), var(--slate-700));
+
+  /* Text */
+  --color-text-strong: light-dark(var(--slate-800), var(--slate-50));
+  --color-text: light-dark(var(--slate-700), var(--slate-200));
+  --color-text-muted: light-dark(var(--slate-600), var(--slate-400));
+  /* Placeholders and switched-off controls only: too faint for anything that must be read. */
+  --color-text-subtle: var(--slate-500);
+  /* Ink on every bright fill: buttons, badges, the pick. */
+  --color-on-fill: var(--slate-1000);
+
+  /*
+   * Tones. One meaning each, everywhere:
+   * brand = the main action and Plectrum itself, success = clean and in tune, danger = mistakes and errors,
+   * info = selection, links and fingers, reward = stars and goals, coach = the coach and its demo.
+   * Each has a fill, a lip (the solid edge under a raised fill), a tint, a border for tinted boxes, and a text colour.
+   */
+  --color-brand: var(--orange-500);
+  --color-brand-lip: light-dark(var(--orange-600), var(--orange-700));
+  --color-brand-tint: light-dark(var(--orange-50), var(--orange-950));
+  --color-brand-border: light-dark(var(--orange-200), var(--orange-800));
+  --color-brand-text: light-dark(var(--orange-700), var(--orange-300));
+
+  --color-success: var(--green-500);
+  --color-success-lip: light-dark(var(--green-600), var(--green-700));
+  --color-success-tint: light-dark(var(--green-50), var(--green-950));
+  --color-success-border: light-dark(var(--green-200), var(--green-800));
+  --color-success-text: light-dark(var(--green-700), var(--green-300));
+
+  --color-danger: var(--red-500);
+  --color-danger-lip: light-dark(var(--red-600), var(--red-700));
+  --color-danger-tint: light-dark(var(--red-50), var(--red-950));
+  --color-danger-border: light-dark(var(--red-200), var(--red-800));
+  --color-danger-text: light-dark(var(--red-700), var(--red-300));
+
+  --color-info: var(--blue-500);
+  --color-info-lip: light-dark(var(--blue-600), var(--blue-700));
+  --color-info-tint: light-dark(var(--blue-50), var(--blue-950));
+  --color-info-border: light-dark(var(--blue-200), var(--blue-800));
+  --color-info-text: light-dark(var(--blue-700), var(--blue-300));
+
+  --color-reward: var(--gold-500);
+  --color-reward-lip: light-dark(var(--gold-600), var(--gold-700));
+  --color-reward-tint: light-dark(var(--gold-50), var(--gold-950));
+  --color-reward-border: light-dark(var(--gold-200), var(--gold-800));
+  --color-reward-text: light-dark(var(--gold-800), var(--gold-300));
+
+  --color-coach: var(--purple-400);
+  --color-coach-lip: light-dark(var(--purple-600), var(--purple-700));
+  --color-coach-tint: light-dark(var(--purple-50), var(--purple-950));
+  --color-coach-border: light-dark(var(--purple-200), var(--purple-800));
+  --color-coach-text: light-dark(var(--purple-700), var(--purple-300));
+
+  /* Focus, selection and what lies over the page */
+  --color-focus: light-dark(var(--blue-500), var(--blue-300));
+  --color-selection: light-dark(var(--blue-100), var(--blue-800));
+  --color-scrim: light-dark(rgb(15 23 30 / 0.6), rgb(3 6 9 / 0.8));
+  --color-shadow: light-dark(rgb(20 36 52 / 0.16), rgb(0 0 0 / 0.55));
+  /* The knob of a switch, and the shine along a progress bar */
+  --color-knob: light-dark(var(--slate-0), var(--slate-50));
+  --color-shine: rgb(255 255 255 / 0.32);
+
+  /* Instrument */
+  --color-wood: light-dark(var(--rosewood-light), var(--rosewood-dark));
+  --color-nut: var(--bone);
+  --color-fret: var(--nickel);
+  --color-string: var(--steel);
+  --color-inlay: var(--pearl);
+  --color-finger: var(--color-info);
+
+  /* Type. One rounded family; weight and size make the hierarchy. */
+  --font-sans: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --weight-body: 600;
+  --weight-bold: 800;
+  --weight-black: 900;
+  --type-display: var(--weight-black) 52px/1.05 var(--font-sans);
+  --type-title: var(--weight-black) 34px/1.15 var(--font-sans);
+  --type-heading: var(--weight-black) 23px/1.25 var(--font-sans);
+  --type-subheading: var(--weight-bold) 18px/1.3 var(--font-sans);
+  --type-body: var(--weight-body) 16px/1.5 var(--font-sans);
+  --type-label: var(--weight-bold) 16px/1.2 var(--font-sans);
+  --type-caption: 700 14px/1.4 var(--font-sans);
+  --type-micro: var(--weight-black) 12px/1.3 var(--font-sans);
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* Space: multiples of 4px. --space-4 is 16px. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* Shape */
+  --radius-xs: 6px; --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px; --radius-xl: 24px; --radius-pill: 999px;
+  --border: 2px;
+  /* The lip: how far a raised control stands. Pressing it brings it down to the page. */
+  --lip-sm: 2px; --lip-md: 4px; --lip-lg: 5px;
+  --control-sm: 36px; --control-md: 44px; --control-lg: 56px;
+  --shadow-float: 0 16px 40px -12px var(--color-shadow);
+  --shadow-overlay: 0 24px 64px -16px var(--color-shadow);
+
+  /* Motion. Transitions live in motion.css, which switches them off for people who ask for less movement. */
+  --duration-instant: 90ms; --duration-fast: 150ms; --duration-base: 240ms; --duration-slow: 450ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-bounce: cubic-bezier(0.3, 2, 0.5, 1);
+
+  /* What lies over what */
+  --layer-sticky: 10; --layer-tour: 20; --layer-sparks: 30; --layer-intro: 40;
+}
