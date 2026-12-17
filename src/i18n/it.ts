@@ -472,7 +472,7 @@ export const it: Text = {
       quota: 'Il tuo account OpenAI non ha più credito.',
       busy: 'OpenAI è occupato. Riprova tra un momento.',
       refused: 'Astra non ha risposto a questa richiesta.',
-      network: 'Nessuna connessione con OpenAI. Controlla internet e riprova.',
+      network: 'Nessuna risposta da OpenAI. Controlla la connessione e la chiave, poi riprova.',
       failed: 'Non si riesce a leggere la risposta di Astra. Riprova.',
     },
   },

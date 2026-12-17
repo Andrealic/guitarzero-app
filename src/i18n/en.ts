@@ -476,7 +476,7 @@ export const en = {
       quota: 'Your OpenAI account has no credit left.',
       busy: 'OpenAI is busy. Try again in a moment.',
       refused: 'Astra did not answer this request.',
-      network: 'No connection to OpenAI. Check the internet and try again.',
+      network: 'No answer from OpenAI. Check the internet connection and the key, then try again.',
       failed: 'The answer from Astra could not be read. Try again.',
     },
   },

@@ -18,10 +18,12 @@ After a lap, the player presses **Analyse with Astra**. The sound of the lap, th
 
 ## Still to do, in order
 
-1. **Tests** in `tests/`: `LapTake` (blocks, beats, lap change, silence, `secondsAt`), `lapPrompt` (bars, seconds, capo, language), `parseReview` (valid, wrong shape throws, findings outside the loop lose their bar), `outputText` and `askAstra` with a fake `fetch` (ok, 401, insufficient_quota, 429, refusal, not JSON).
-2. **Privacy policy** `public/privacy.html`, both languages: a section on "Analysis with your own OpenAI key" (what is sent, only on request, straight to OpenAI under the player's own account, Plectrum receives nothing, the key stays in the browser). `POLICY_VERSION` is already `2026-12-18`, today: no need to raise it.
-3. **Browser test** with a real key that has access to `gpt-6.3-astra` (`npm start`, a song, microphone on, play a lap, rate it "retry", Analyse with Astra). Check that OpenAI accepts calls from the browser (CORS) and the exact request shape: the audio part is `{ type: 'input_audio', audio_url: 'data:audio/wav;base64,…' }` per OpenAI's audio-understanding guide. If the browser is refused, the fallback is a Supabase Edge Function that forwards the player's key (ADR 0001).
-4. `npm run check`, `npm run build`, open the PR with "Part of #65".
+Done since: tests in `tests/astra.test.ts` (160 tests pass), and the section "Analysis with your own OpenAI key" in `public/privacy.html`.
+
+CORS, checked with curl on 18 December: the preflight of `POST /v1/responses` answers `Access-Control-Allow-Origin: *`, but a 401 for a wrong key carries no such header, so the browser reports a network error. The message for `network` mentions the key for this reason. Whether a 200 carries the header is not yet confirmed: that is the first thing the browser test shows.
+
+1. **Browser test** with a real key that has access to `gpt-6.3-astra` (`npm start`, a song, microphone on, play a lap, rate it "retry", Analyse with Astra). Check that OpenAI accepts calls from the browser (CORS) and the exact request shape: the audio part is `{ type: 'input_audio', audio_url: 'data:audio/wav;base64,…' }` per OpenAI's audio-understanding guide. If the browser is refused, the fallback is a Supabase Edge Function that forwards the player's key (ADR 0001).
+2. `npm run check`, `npm run build`, mark PR #67 ready for review.
 
 ## Later (not for the launch)
 

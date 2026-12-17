@@ -51,6 +51,7 @@ export async function askAstra({ key, prompt, wav, fetcher = fetch, signal }: { 
     });
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e;
+    // A wrong key looks the same: OpenAI's error answers carry no CORS header, so the browser hides them.
     throw new AstraError('network', String(e));
   }
   const body: unknown = await res.json().catch(() => null);

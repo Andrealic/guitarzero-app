@@ -8,8 +8,8 @@
 export const LAP_RATE = 16000;
 /** Longest lap kept. Longer laps keep their first minute and a half. */
 export const MAX_LAP_SECONDS = 90;
-/** Laps kept in memory, the newest. */
-const KEPT = 2;
+/** Finished laps kept in memory besides the one being played: two laps in all. */
+const KEPT = 1;
 
 export interface LapSound {
   lap: number;
