@@ -8,3 +8,6 @@ dist/
 /data/
 # Debug recordings of older versions. They now go outside the project.
 /recordings/
+
+# Supabase CLI state (linked project, versions)
+supabase/.temp/

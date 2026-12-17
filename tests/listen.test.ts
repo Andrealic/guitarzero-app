@@ -7,6 +7,7 @@ import { LapScore, suggestRating } from '../src/listen/lapScore';
 import { CueMatcher, cueId } from '../src/listen/matcher';
 import { MicCheck } from '../src/listen/micCheck';
 import { PcmBuffer } from '../src/listen/pcmBuffer';
+import { PLAY_GRACE, PlayClock } from '../src/listen/playClock';
 import { buildTimeline } from '../src/music/build';
 import { DRILLS, findPiece, SONGS } from '../src/music/catalog';
 import { buildCues, type Cue } from '../src/music/cues';
@@ -139,4 +140,64 @@ test('mic check tells a good setup from a bad one', () => {
   assert.equal(run(0.001, 0.4, 1).verdict, 'loud');
   assert.equal(run(0, 0, 0).verdict, 'silent');
   assert.ok(run(0.004, 0.08).gate > 0.004);
+});
+
+test('a note sounds, a click or a hiss does not', () => {
+  const cues = buildCues(buildTimeline(wonderwall, 'full'));
+  const matcher = new CueMatcher(cues, wonderwall.capo);
+  const next = random(11);
+  const rate = 22050;
+  const note = strum(cues[0], wonderwall.capo, rate, next);
+  assert.equal(matcher.sounds(matcher.analyse(note, rate), rms(note), 0.005), true);
+  const click = new Float32Array(note.length);
+  click[100] = 0.9;
+  assert.equal(matcher.sounds(matcher.analyse(click, rate), rms(click), 0.005), false);
+  const hiss = Float32Array.from({ length: note.length }, () => (next() - 0.5) * 0.2);
+  assert.equal(matcher.sounds(matcher.analyse(hiss, rate), rms(hiss), 0.005), false);
+  assert.equal(matcher.sounds(matcher.analyse(note, rate), rms(note), 1), false);
+  assert.equal(matcher.sounds(null, 1, 0.005), false);
+});
+
+test('practice time counts only while the guitar is heard', () => {
+  const HOP = 0.093;
+  /** Feeds frames from `from` for `seconds`; `sounding` says which frames sound. */
+  const feed = (clock: PlayClock, from: number, seconds: number, sounding: (i: number) => boolean) => {
+    const n = Math.round(seconds / HOP);
+    for (let i = 0; i < n; i++) clock.frame(from + i * HOP, sounding(i));
+    return from + n * HOP;
+  };
+  const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.3, `${actual} is not about ${expected}`);
+
+  // The song runs for a minute and nobody plays.
+  const silent = new PlayClock();
+  feed(silent, 0, 60, () => false);
+  assert.equal(silent.seconds, 0);
+
+  // Only the metronome: one loud frame on each beat.
+  const clicks = new PlayClock();
+  feed(clicks, 0, 60, (i) => i % 6 === 0);
+  assert.equal(clicks.seconds, 0);
+
+  // Ten seconds of strumming, with a two second rest in the middle that still counts.
+  const playing = new PlayClock();
+  let t = feed(playing, 0, 4, () => true);
+  t = feed(playing, t, 2, () => false);
+  feed(playing, t, 4, () => true);
+  near(playing.seconds, 10);
+
+  // The player stops and the song goes on: only the grace after the last note counts.
+  const stopped = new PlayClock();
+  t = feed(stopped, 0, 5, () => true);
+  feed(stopped, t, 60, () => false);
+  near(stopped.seconds, 5 + PLAY_GRACE);
+
+  // A pause stops the frames: the minute away does not count, and the next frames start fresh.
+  const paused = new PlayClock();
+  t = feed(paused, 0, 3, () => true);
+  paused.pause();
+  feed(paused, t + 60, 3, () => true);
+  near(paused.seconds, 6);
+
+  paused.reset();
+  assert.equal(paused.seconds, 0);
 });

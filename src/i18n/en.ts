@@ -90,6 +90,13 @@ export const en = {
     courseDone: 'Course complete',
   },
 
+  policy: {
+    title: 'Accept the privacy policy',
+    body: 'To talk with the coach, read the privacy policy and accept it.',
+    accept: 'I accept',
+    skip: 'Go on without the coach',
+  },
+
   chat: {
     demo: 'Demo: prepared answers',
     busy: 'Coach is writing…',
@@ -164,8 +171,15 @@ export const en = {
 
   data: {
     title: 'Your data',
-    body: 'Plectrum can keep a record of each session in this browser: laps, ratings and what the microphone recognised, moment by moment. No sound is kept, and nothing leaves this Mac.',
+    body: 'Plectrum can keep a record of each session in this browser: laps, ratings and what the microphone recognised, moment by moment. Nothing leaves this Mac unless you choose to share it.',
     keep: 'Keep a record of each session',
+    keepSound: 'Keep the sound too, only while you play',
+    soundNote: (n: number) => `The sound takes about 3 MB for each minute you play. The newest ${count(n, 'session')} keep it.`,
+    shareTitle: 'Help improve Plectrum',
+    shareBody: 'Save your session records and their sound with the Plectrum team, to make the app better at hearing chords. The sound is kept only while you play. This is separate from the coach. Only sessions from now on are saved. You can turn this off at any time.',
+    shareSessions: 'Save my sessions and their sound to improve chord recognition',
+    shareSoundNote: 'The sound can include voices and other noises in the room.',
+    shareFailed: 'Your choice was not saved. Try again.',
     count: (n: number) => (n ? `${count(n, 'session')} recorded` : 'No sessions recorded yet'),
     folder: 'Running from your own copy: each record is also saved in the data folder of the project.',
     download: 'Download',
