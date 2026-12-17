@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  The landing page at https://guitarzero.app/. The app itself is at /app/.
+  A page on its own, with no JavaScript, so search engines and Google's brand check read it whole.
+  `npm run build` copies this folder to the root of dist/, next to the app.
+  Colours are the role values of src/design/tokens.css, written out: this page does not load the app's styles.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GuitarZero: learn guitar through the songs you love</title>
+<meta name="description" content="Learn guitar one song at a time. Loop the hard bars, and the tempo rises when they are clean. GuitarZero listens and recognises the chords you play. Free and open source.">
+<link rel="canonical" href="https://guitarzero.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GuitarZero">
+<meta property="og:title" content="GuitarZero: learn guitar through the songs you love">
+<meta property="og:description" content="Loop the hard bars. Speed up when they are clean.">
+<meta property="og:url" content="https://guitarzero.app/">
+<meta property="og:image" content="https://guitarzero.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The GuitarZero mascot, an orange guitar pick, above six strings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1 100 100'%3E%3Cpath d='M50 96C45 96 41.6 93.2 38.6 88.6C27 71 8 50 8 32C8 15 25 6 50 6S92 15 92 32C92 50 73 71 61.4 88.6C58.4 93.2 55 96 50 96Z' fill='%23FE7802'/%3E%3Cg transform='translate(50 43) scale(1.2) translate(-50 -43)' fill='%23090F15'%3E%3Crect x='28.5' y='32' width='13' height='22' rx='6.5'/%3E%3Crect x='58.5' y='32' width='13' height='22' rx='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: Nunito; src: url(nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; }
+  :root {
+    --bg: #ffffff; --bg-soft: #f6f8fb; --text: #414f5c; --strong: #2c3843; --muted: #566572; --line: #dce3ea;
+    --brand: #fe7802; --brand-lip: #d96604; --brand-text: #b15203; --brand-tint: #fef6f2; --on-brand: #090f15;
+    --glow: rgb(254 120 2 / .16); --string: #c3ced7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f171e; --bg-soft: #131d25; --text: #dce3ea; --strong: #f6f8fb; --muted: #aebac4; --line: #2c3843;
+      --brand-lip: #b15203; --brand-text: #feb68e; --brand-tint: #473732; --glow: rgb(254 120 2 / .22); --string: #414f5c;
+    }
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 600 18px/1.5 Nunito, ui-rounded, system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 900; color: var(--strong); text-decoration: none; letter-spacing: -0.01em; }
+  .brand svg { width: 34px; height: 34px; }
+
+  .button {
+    display: inline-block; padding: 14px 28px; border-radius: 16px; background: var(--brand); color: var(--on-brand);
+    font-weight: 900; font-size: 18px; text-decoration: none; text-transform: uppercase; letter-spacing: .04em;
+    box-shadow: 0 4px 0 var(--brand-lip); transition: transform .08s, box-shadow .08s;
+  }
+  .button:hover { filter: brightness(1.05); }
+  .button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--brand-lip); }
+  .button.small { padding: 10px 18px; font-size: 15px; border-radius: 14px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; padding-top: 48px; padding-bottom: 32px; }
+  .hero .pick { justify-self: center; width: min(100%, 300px); filter: drop-shadow(0 20px 40px var(--glow)); animation: bob 4s ease-in-out infinite; }
+  .hero h1 { margin: 0 0 16px; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; font-weight: 900; letter-spacing: -0.025em; color: var(--strong); }
+  .hero p { margin: 0 0 28px; font-size: 21px; color: var(--muted); max-width: 30em; }
+  .hero small { display: block; margin-top: 18px; font-size: 15px; color: var(--muted); }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero .pick { animation: none; } .button { transition: none; } }
+
+  .strings { display: block; width: 100%; height: 120px; }
+  .strings line { stroke: var(--string); stroke-linecap: round; }
+  .strings path { stroke: var(--brand); fill: none; stroke-width: 4; }
+
+  section { padding-top: 56px; padding-bottom: 16px; }
+  h2 { margin: 0 0 28px; font-size: 32px; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; color: var(--strong); text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .card { background: var(--bg-soft); border: 2px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card h3 { margin: 12px 0 6px; font-size: 21px; font-weight: 900; color: var(--strong); }
+  .card p { margin: 0; color: var(--muted); font-size: 17px; }
+  .step { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-tint); color: var(--brand-text); font-weight: 900; font-size: 20px; }
+
+  .cta { text-align: center; padding-top: 64px; padding-bottom: 72px; }
+  .cta p { margin: 0 0 24px; color: var(--muted); }
+
+  footer { border-top: 2px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding-top: 24px; padding-bottom: 32px; font-size: 15px; color: var(--muted); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a { font-weight: 800; text-decoration: none; }
+  footer a:hover { color: var(--brand-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 16px; text-align: center; }
+    .hero .pick { width: 180px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .grid { grid-template-columns: 1fr; }
+    header .button { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./" aria-label="GuitarZero home">
+    <svg viewBox="0 1 100 100" aria-hidden="true"><path d="M50 96C45 96 41.6 93.2 38.6 88.6C27 71 8 50 8 32C8 15 25 6 50 6S92 15 92 32C92 50 73 71 61.4 88.6C58.4 93.2 55 96 50 96Z" fill="#fe7802"/><rect x="28.5" y="32" width="13" height="22" rx="6.5" fill="#090f15"/><rect x="58.5" y="32" width="13" height="22" rx="6.5" fill="#090f15"/></svg>
+    GuitarZero
+  </a>
+  <a class="button small" href="app/">Open the app</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <svg class="pick" viewBox="0 1 100 100" role="img" aria-label="The GuitarZero mascot, a smiling orange guitar pick">
+      <path d="M50 96C45 96 41.6 93.2 38.6 88.6C27 71 8 50 8 32C8 15 25 6 50 6S92 15 92 32C92 50 73 71 61.4 88.6C58.4 93.2 55 96 50 96Z" fill="#fe7802"/>
+      <g fill="none" stroke="#090f15" stroke-width="6.5" stroke-linecap="round"><path d="M28 47Q35 35 42 47"/><path d="M58 47Q65 35 72 47"/></g>
+    </svg>
+    <div>
+      <h1>Learn guitar through the songs you love</h1>
+      <p>Pick a song and loop the bars you find hard. GuitarZero listens to your guitar, and the tempo rises when you play them clean.</p>
+      <a class="button" href="app/">Start playing</a>
+      <small>Free and open source. Runs in Chrome on a Mac.</small>
+    </div>
+  </div>
+
+  <svg class="strings" viewBox="0 40 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" x2="1200" y1="70" y2="70" stroke-width="2"/><line x1="0" x2="1200" y1="92" y2="92" stroke-width="2.5"/>
+    <line x1="0" x2="1200" y1="114" y2="114" stroke-width="3"/><line x1="0" x2="1200" y1="158" y2="158" stroke-width="4.5"/>
+    <line x1="0" x2="1200" y1="180" y2="180" stroke-width="5"/>
+    <path d="M0 136 C 150 136, 220 126, 295 136 S 440 146, 600 136 L 1200 136"/>
+  </svg>
+
+  <section class="wrap" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="grid">
+      <li class="card"><span class="step">1</span><h3>Pick a song</h3><p>Start from a song you know, with a short course for the first chords.</p></li>
+      <li class="card"><span class="step">2</span><h3>Loop the hard bars</h3><p>Choose the bars that trip you up and play them again and again, slowly.</p></li>
+      <li class="card"><span class="step">3</span><h3>Speed up when clean</h3><p>After clean laps the tempo rises, until you play the song at full speed.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="why">
+    <h2 id="why">Made to help you practise</h2>
+    <ul class="grid">
+      <li class="card"><h3>It hears you</h3><p>The microphone recognises the chords and notes you play, as you play them.</p></li>
+      <li class="card"><h3>Your data stays yours</h3><p>Sound and camera are processed in your browser. Sharing anything with us is your choice. No ads, no tracking.</p></li>
+      <li class="card"><h3>Free and open</h3><p>The code is open source. Songs are text files you can add and change.</p></li>
+    </ul>
+  </section>
+
+  <div class="wrap cta">
+    <h2>Ready to play?</h2>
+    <p>Grab your guitar and open the app. No account needed.</p>
+    <a class="button" href="app/">Start playing</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 GuitarZero</span>
+    <nav aria-label="Footer">
+      <a href="app/privacy.html">Privacy policy</a>
+      <a href="app/rights.html">Songs and rights</a>
+      <a href="https://github.com/Andrealic/guitarzero-app">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

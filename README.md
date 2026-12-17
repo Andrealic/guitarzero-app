@@ -21,7 +21,7 @@ Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if
 
 ### Put it online
 
-Every push to `main` publishes the app on GitHub Pages, through `.github/workflows/pages.yml`. To turn it on in your own copy, open the repository's Settings → Pages and set Source to "GitHub Actions". `npm run build` makes the same site in `dist/`, which any static host can serve. Progress is saved in the browser, so the online copy starts from zero.
+Every push to `main` publishes the app on GitHub Pages, through `.github/workflows/pages.yml`. To turn it on in your own copy, open the repository's Settings → Pages and set Source to "GitHub Actions". `npm run build` makes the same site in `dist/`, which any static host can serve: the landing page from `site/` at the root, and the app in `app/`. `npm run preview` serves it. The public copy is at [guitarzero.app](https://guitarzero.app). Progress is saved in the browser, so the online copy starts from zero.
 
 ## Read the score
 
