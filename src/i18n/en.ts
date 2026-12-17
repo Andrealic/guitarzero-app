@@ -16,7 +16,7 @@ const levels: Record<Level, string> = { Beginner: 'Beginner', Easy: 'Easy', Inte
 export const en = {
   language: 'Language',
   theme: 'Theme',
-  themes: { system: 'Same as the Mac', light: 'Light', dark: 'Dark' },
+  themes: { system: 'System', light: 'Light', dark: 'Dark' },
   speeds,
   levels,
   demo: 'Demo',
@@ -35,7 +35,7 @@ export const en = {
   spaceKey: 'Space',
   privacy: 'Privacy policy',
 
-  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', tune: 'Tune guitar', intro: 'Replay the intro' },
+  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', tune: 'Tune guitar' },
 
   missing: {
     lesson: 'This lesson does not exist',
