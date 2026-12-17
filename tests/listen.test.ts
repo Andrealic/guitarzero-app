@@ -50,26 +50,26 @@ test('Goertzel finds the right semitone at any capture rate', () => {
   }
 });
 
-test('the right chord is accepted at least 9 times out of 10', () => {
-  const next = random(11);
-  for (const piece of [...SONGS, ...DRILLS]) {
-    for (const { id } of piece.arrangements) {
-      const cues = buildCues(buildTimeline(piece, id));
-      const matcher = new CueMatcher(cues, piece.capo);
-      let right = 0;
-      let total = 0;
-      for (const cue of new Map(cues.map((c) => [cueId(c), c])).values()) {
-        for (const rate of [22050, 48000]) {
-          for (let i = 0; i < 5; i++) {
-            const frame = strum(cue, piece.capo, rate, next);
-            total++;
-            if (matcher.listen(frame, rate, cue, rms(frame), 0.005).match) right++;
-          }
-        }
+/** Every arrangement of every song and exercise, so a failure names the one that broke. */
+const ARRANGEMENTS = [...SONGS, ...DRILLS].flatMap((piece) => piece.arrangements.map(({ id }) => ({ name: `${piece.id}/${id}`, piece, id })));
+
+test.each(ARRANGEMENTS)('$name: the right chord is accepted at least 9 times out of 10', ({ name, piece, id }) => {
+  // Seeded by name: the sounds of one arrangement do not depend on the others.
+  const next = random([...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 2147483646, 11) + 1);
+  const cues = buildCues(buildTimeline(piece, id));
+  const matcher = new CueMatcher(cues, piece.capo);
+  let right = 0;
+  let total = 0;
+  for (const cue of new Map(cues.map((c) => [cueId(c), c])).values()) {
+    for (const rate of [22050, 48000]) {
+      for (let i = 0; i < 5; i++) {
+        const frame = strum(cue, piece.capo, rate, next);
+        total++;
+        if (matcher.listen(frame, rate, cue, rms(frame), 0.005).match) right++;
       }
-      assert.ok(right / total >= 0.9, `${piece.id}/${id}: ${right}/${total}`);
     }
   }
+  assert.ok(right / total >= 0.9, `${right}/${total}`);
 });
 
 test('a different Wonderwall chord is mostly rejected', () => {
