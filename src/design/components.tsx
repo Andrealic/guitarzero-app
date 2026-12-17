@@ -193,6 +193,8 @@ type FlameProps = {
   lit?: boolean;
   /** 0 to 1: today's goal, as a ring around the flame. No ring without it. */
   goal?: number;
+  /** Lights up with a burst once, as it becomes lit or appears lit: for the moment today's goal is met. */
+  ignite?: boolean;
   /** In pixels. Without it, the flame takes its size from CSS. */
   size?: number;
   className?: string;
@@ -205,12 +207,12 @@ type FlameProps = {
  * ui-flame-outer (from tier 4), ui-flame-body with ui-flame-shade (from tier 2), ui-flame-inner, ui-flame-core (from tier 3).
  * Around it, ui-flame-sparkle from tier 4.
  */
-export function Flame({ tier, lit = false, goal, size, className, children }: FlameProps) {
+export function Flame({ tier, lit = false, goal, ignite, size, className, children }: FlameProps) {
   const clip = useId();
   // A long streak takes smaller type, so it stays on the flame.
   const digits = typeof children === 'number' || typeof children === 'string' ? Math.min(4, String(children).length) : undefined;
   return (
-    <span className={join('ui-flame', className)} data-tier={tier} data-lit={(lit && tier > 0) || undefined} data-digits={digits} style={size ? { width: size, height: size } : undefined}>
+    <span className={join('ui-flame', className)} data-tier={tier} data-lit={(lit && tier > 0) || undefined} data-ignite={ignite || undefined} data-digits={digits} style={size ? { width: size, height: size } : undefined}>
       {goal !== undefined && (
         <svg className="ui-flame-ring" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx={50} cy={50} r={46} pathLength={1} />

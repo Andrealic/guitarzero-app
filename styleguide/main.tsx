@@ -1,6 +1,7 @@
 import '@fontsource-variable/nunito';
 import '@/design/index.css';
-// The app's motion, so the mascot moves here as it does in the app.
+// The app's styles and motion, so the mascot and the goal moment look here as they do in the app.
+import '@/ui/styles.css';
 import '@/ui/motion.css';
 import './styleguide.css';
 import { StrictMode } from 'react';
