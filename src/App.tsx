@@ -21,15 +21,13 @@ import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
 import { Icon } from './ui/Icon';
 import { Intro } from './ui/Intro';
-import { LanguagePicker } from './ui/LanguagePicker';
 import { Mascot } from './ui/Mascot';
 import { calm } from './ui/motion';
+import { ProfileMenu } from './ui/ProfileMenu';
 import { StreakLink } from './ui/Streak';
-import { ThemePicker } from './ui/ThemePicker';
 
-const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup'], ['account', 'user']] as const;
-/** The account page only exists when the build has Supabase settings. */
-const MENU = NAV.filter(([id]) => id !== 'account' || accountsOn);
+/** The two things the app is for. Progress is the streak, the tuner a button, the rest is under the profile. */
+const MENU = [['songs', 'songs'], ['course', 'course']] as const;
 /** Screens without their own menu entry light up the one they belong to. */
 const PARENT: Record<string, string> = { song: 'songs', shapes: 'songs', lesson: 'course' };
 
@@ -68,7 +66,7 @@ export function App() {
   // The page waits under the intro and comes in when it leaves.
   return (
     <div className={intro === 'playing' ? 'app waiting' : 'app'}>
-      <Pages onLogo={() => {
+      <Pages onIntro={() => {
         if (calm()) return;
         setIntro('playing');
         // Together with the mascot's strum in the intro.
@@ -79,7 +77,7 @@ export function App() {
   );
 }
 
-function Pages({ onLogo }: { onLogo: () => void }) {
+function Pages({ onIntro }: { onIntro: () => void }) {
   const route = useRoute();
   const { onboarded } = useStore();
   const { language, t } = useText();
@@ -98,13 +96,16 @@ function Pages({ onLogo }: { onLogo: () => void }) {
   return (
     <div className="shell">
       <nav className="side" aria-label={t.nav.label}>
-        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Mascot size={34} /><span>Plectrum</span></button>
-        <StreakLink />
-        {/* On a phone the pages become a bar at the bottom; the rest stays at the top. */}
+        <a className="brand" href="#/" title={t.nav.home}><Mascot size={34} /><span>Plectrum</span></a>
+        <StreakLink current={current === 'progress'} />
+        {/* On a phone the two pages become a bar at the bottom; the rest stays at the top. */}
         <div className="side-links">
-          {MENU.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
+          {MENU.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={26} /><span>{t.nav[id]}</span></a>)}
         </div>
-        <div className="side-end"><ThemePicker /><LanguagePicker /></div>
+        <div className="side-end">
+          <a className="ui-nav-item tune" href="#/tuner" title={t.nav.tune} aria-current={current === 'tuner' ? 'page' : undefined}><Icon name="tuner" size={22} /><span>{t.nav.tune}</span></a>
+          <ProfileMenu key={path} current={current} onIntro={onIntro} />
+        </div>
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>
     </div>
