@@ -11,6 +11,8 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
   "id": "my-song",
   "title": "My Song",
   "artist": "Me",
+  "genre": "folk",
+  "year": 2024,
   "summary": "Two chords · 4/4 · no capo",
   "level": "Beginner",
   "view": "chords",
@@ -34,6 +36,10 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
   ]
 }
 ```
+
+`genre` and `year` feed the filters of the Songs page. `genre` is `rock`, `indie`, `pop` or `folk`; the list is `GENRES` in `src/music/types.ts`, and a new genre also needs its name under `genres` in the language files. `year` is the year of the recording the arrangement follows: leave it out for a traditional song.
+
+Write chords, not melodies. A riff or a vocal line that makes the song recognisable is the part most likely to belong to someone: keep it out of `notes`. Sections, chords and strumming are fine.
 
 ### Bars
 

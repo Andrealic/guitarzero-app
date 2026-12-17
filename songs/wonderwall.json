@@ -2,6 +2,8 @@
   "id": "wonderwall",
   "title": "Wonderwall",
   "artist": "Oasis",
+  "genre": "rock",
+  "year": 1995,
   "summary": {"en": "Five open chords · 4/4 · capo 2", "it": "Cinque accordi aperti · 4/4 · capotasto mobile al 2"},
   "level": "Easy",
   "view": "chords",
@@ -122,6 +124,15 @@
       "arrangement": "simple",
       "sections": ["pre", "chorus"],
       "speed": ["slow", "full"]
+    },
+    {
+      "id": "chorus-strum",
+      "kind": "loop",
+      "title": {"en": "Pre-chorus and chorus, full strumming", "it": "Pre-ritornello e ritornello, ritmica completa"},
+      "subtitle": {"en": "The same pattern as the verse", "it": "Lo stesso pattern della strofa"},
+      "arrangement": "full",
+      "sections": ["pre", "chorus"],
+      "speed": ["medium", "full"]
     },
     {"id": "full", "kind": "full", "title": {"en": "The whole song", "it": "La canzone intera"}, "subtitle": {"en": "Verse, pre-chorus and chorus", "it": "Strofa, pre-ritornello e ritornello"}, "arrangement": "full", "speed": ["medium", "full"]}
   ],

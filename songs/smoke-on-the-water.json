@@ -2,6 +2,8 @@
   "id": "smoke-on-the-water",
   "title": "Smoke on the Water",
   "artist": "Deep Purple",
+  "genre": "rock",
+  "year": 1972,
   "summary": {"en": "Riff in G minor · 4/4 · no capo", "it": "Riff in Sol minore · 4/4 · senza capotasto mobile"},
   "level": "Beginner",
   "view": "tab",

@@ -76,6 +76,7 @@ html, body, #root { height: 100%; }
 /* Songs */
 .song-head { gap: var(--space-6); }
 .search { flex: 0 1 340px; }
+.song-filters .ui-select { flex: 0 1 200px; }
 .song-card { position: relative; }
 /* The button reaches over the whole card; the heart lies above it. */
 .song-card > button:first-child::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }

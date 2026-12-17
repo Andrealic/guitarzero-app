@@ -72,6 +72,9 @@ export interface Trouble {
 
 export type Level = 'Beginner' | 'Easy' | 'Intermediate';
 
+export const GENRES = ['rock', 'indie', 'pop', 'folk'] as const;
+export type Genre = (typeof GENRES)[number];
+
 export interface Piece {
   id: string;
   kind: 'song' | 'drill';
@@ -84,6 +87,10 @@ export interface Piece {
   /** Which lane the practice screen shows. */
   view: 'tab' | 'chords';
   level: Level;
+  /** Songs only, for the filters of the Songs screen. */
+  genre?: Genre;
+  /** Year of the recording the arrangement follows. Traditional songs have none. */
+  year?: number;
   colors: [string, string];
   arrangements: Arrangement[];
   sections: SectionSpec[];
