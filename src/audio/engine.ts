@@ -92,6 +92,17 @@ export async function previewNotes(midis: number[], gap = 0.03): Promise<void> {
   buffers.forEach((b, i) => playBuffer(b, at + i * gap, 0.6, 2));
 }
 
+/** A goal reached: a G major chord picked upwards, quietly. */
+const CHEER = [55, 59, 62, 67];
+
+export async function playCheer(): Promise<void> {
+  const { ctx } = audio();
+  const buffers = CHEER.map(pluckBuffer);
+  await ctx.resume();
+  const at = ctx.currentTime + 0.05;
+  buffers.forEach((b, i) => playBuffer(b, at + i * 0.08, 0.3, 2));
+}
+
 export interface PlayOptions {
   timeline: Timeline;
   spec: LoopSpec;

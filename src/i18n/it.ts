@@ -30,6 +30,7 @@ export const it: Text = {
   freePlay: 'Esecuzione libera',
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
+  privacy: 'Informativa sulla privacy',
 
   nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra', intro: 'Rivedi l’intro' },
 
@@ -267,6 +268,13 @@ export const it: Text = {
     signedIn: (email: string) => `Accesso fatto come ${email}`,
     signedInBody: 'I tuoi progressi sono salvati nel tuo account e su questo Mac. Camera e microfono non escono mai da questo Mac.',
     signOut: 'Esci',
+    deleteTitle: 'Elimina account',
+    deleteBody: 'Elimina per sempre il tuo account e i progressi salvati lì. I progressi salvati in questo browser restano.',
+    delete: 'Elimina account',
+    deleting: 'Eliminazione…',
+    deleteConfirm: 'Eliminare il tuo account? I progressi salvati nel tuo account Plectrum spariscono per sempre e non si possono recuperare. I progressi salvati in questo browser restano: cancellando i dati del sito spariscono.',
+    deleteFailed: 'Non è stato possibile eliminare l’account. Controlla la connessione e riprova.',
+    deleted: 'Il tuo account è stato eliminato. I progressi salvati in questo browser sono ancora qui.',
   },
 
   camera: {
@@ -398,6 +406,13 @@ export const it: Text = {
     best: 'Velocità migliore',
     again: 'Suona di nuovo',
     next: 'Continua',
+  },
+
+  goal: {
+    grows: (days) => `Il fuoco cresce: ${count(days, 'giorno', 'giorni')} di fila`,
+    blue: (days) => `Il fuoco diventa blu: ${count(days, 'giorno', 'giorni')} di fila`,
+    again: (days, blue) => (blue ? `Ancora ${count(days, 'giorno', 'giorni')} e diventa blu` : `Ancora ${count(days, 'giorno', 'giorni')} e cresce di nuovo`),
+    keep: 'Tienilo acceso ogni giorno',
   },
 
   review: {

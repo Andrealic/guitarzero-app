@@ -6,6 +6,7 @@ import { go } from '@/router';
 import { nextStep, pieceProgress } from '@/state/progress';
 import { useStore } from '@/state/store';
 import { SongDisc } from '@/ui/SongDisc';
+import { PrivacyLink } from '@/ui/PrivacyLink';
 import { useToday } from '@/ui/Streak';
 import { Strings } from '@/ui/Strings';
 import { CoachChat } from './CoachChat';
@@ -59,6 +60,7 @@ export function Home() {
         </div>
         <CoachChat context={{ language, resume, suggested: song, minutesToday, goalMinutes: s.goalMinutes }} />
       </div>
+      <PrivacyLink className="ui-caption center" />
     </div>
   );
 }

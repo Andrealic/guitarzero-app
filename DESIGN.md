@@ -114,7 +114,7 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-stars` | `Stars` | |
 | `ui-stat` | `Stat` | `data-tone` |
 | `ui-stats` | `Stats` | One row of stats: labels line up, and so do the numbers |
-| `ui-flame` | `Flame` | `data-tier`: 0 to 5 · `data-lit` · a ring with `goal`. See Streak flame below |
+| `ui-flame` | `Flame` | `data-tier`: 0 to 5 · `data-lit` · `data-ignite` · a ring with `goal`. See Streak flame below |
 | `ui-popover` | | |
 | `ui-nav-item` | | `aria-current="page"` |
 
@@ -128,14 +128,14 @@ Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark 
 | --- | --- | --- |
 | Under 24px | Favicons and other tiny marks | Bigger eyes |
 | 24 to 55px | The logo beside the name: 34px in the sidebar. The coach: 40px in the chat, 48px over a lap review | Plain eyes |
-| 56px and up | The welcome screen, celebrations, the coach while it looks at a lap | A light in each eye |
+| 56px and up | The welcome screen, celebrations (112px in the goal moment), the coach while it looks at a lap | A light in each eye |
 
 | Mood | When | Eyes | Moves |
 | --- | --- | --- | --- |
 | `neutral` | The logo, and waiting | Open, looking at you | Blinks |
 | `happy` | Something went well, like a clean lap | Closed, like ^ ^ | Bobs |
 | `listening` | The app hears you play, or the coach works on an answer | Looking aside, leaning in | Sways |
-| `cheering` | A goal reached | Squeezed shut, like > < | Jumps |
+| `cheering` | A goal reached: the moment for today's goal | Squeezed shut, like > < | Jumps |
 | `encouraging` | After a miss: a lap to try again | Smiling, head tilted | Nods |
 
 - It stands for Plectrum itself: the logo, the welcome, the intro, and the moments when the app speaks to you. It is not decoration for cards or buttons.
@@ -176,6 +176,23 @@ The streak is a flame, flat and round like the rest of the interface. `Flame` in
 - Each part is a layer with a class, so CSS can colour, size and animate it. `ui-flame-fire` holds all that burns and takes its size from the tier, with `scale`. Inside it are `ui-flame-outer`, `ui-flame-body` with `ui-flame-shade`, `ui-flame-inner` and `ui-flame-core`. `ui-flame-sparkle` lies around it.
 - `motion.css` moves it: a gentle flicker while lit, each layer at its own pace; a spring when the tier changes; the ring as it fills. All of it stops for people who ask for less movement, and nothing draws in a loop.
 - Without `size`, it takes its size from CSS, as in the legend of the symbols.
+- With `ignite`, it lights up once with a burst, as it becomes lit or appears lit: it grows from its belly with a spring and flashes bright, light bursts around it in its own colour, and the number rolls in. It is for the goal moment below, and the menu after it. Elsewhere a flame that is lit simply flickers.
+
+## Goal moment
+
+Meeting the daily goal is a moment of its own. `GoalPanel` in `src/practice` draws it, and `goalMoment` in `src/state/progress.ts` decides when it comes.
+
+- **When.** At the end of the session that met today's goal, before its results: never in the middle of a lap. If that session ended earlier, for example when the loop changed, the moment waits for the end of the practice. It comes once a day. The day is remembered in this browser only, so a reload or a later session does not repeat it. A session that finds the goal already met, for example with sessions from another browser, brings none.
+- **What it shows.** The streak flame with its ring, and the mascot cheering beside it, at 112px with its sparkles. Under them, three lines: "Today's goal is done", the days in a row, and what comes next. Its one button goes on to the results. On a phone the flame and the mascot are drawn smaller, with the mascot never under 96px for its sparkles; on a phone held sideways the words go beside them.
+- **A new tier is bigger.** At 3, 7, 15 and 30 days in a row the flame is drawn larger, at 232px instead of 176px. The words say what changed, such as "Your fire grows: 7 days in a row", then how many days are left to the next tier. At 30 the fire burns blue, and the words ask to keep it lit.
+- **How it moves.** About two seconds in all:
+  1. The ring closes from where today's goal stood before the session.
+  2. The old number rolls away.
+  3. The flame lights up (`ignite`) and starts to flicker, and confetti flies from it.
+  4. The mascot changes from `neutral` to `cheering` and jumps.
+  5. The words rise in, and a quiet G major chord is picked upwards, with the guitar sound of the app.
+- **Less movement.** For people who ask for it, the moment shows at once in its final state: lit, with the new number and the mascot cheering, all still and without confetti. The chord still plays.
+- **Afterwards.** The flame in the menu lights up once, the next time it is drawn. Only the moment does this, not a flame that becomes lit for another reason, such as sessions from another browser.
 
 ## Rules
 

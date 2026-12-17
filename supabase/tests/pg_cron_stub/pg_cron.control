@@ -1,0 +1,6 @@
+# A stand-in for pg_cron, only for supabase/tests/delete_inactive_accounts.sql.
+# It records jobs in cron.job and never runs them.
+comment = 'Test stand-in for pg_cron'
+default_version = '1.0'
+relocatable = false
+schema = pg_catalog
