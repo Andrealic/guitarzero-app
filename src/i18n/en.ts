@@ -403,6 +403,13 @@ export const en = {
     next: 'Continue',
   },
 
+  goal: {
+    grows: (days: number) => `Your fire grows: ${count(days, 'day')} in a row`,
+    blue: (days: number) => `Your fire burns blue: ${count(days, 'day')} in a row`,
+    again: (days: number, blue: boolean) => (blue ? `${count(days, 'more day')} and it burns blue` : `${count(days, 'more day')} and it grows again`),
+    keep: 'Keep it lit every day',
+  },
+
   review: {
     loading: (lap: number) => `Looking back at lap ${lap}`,
     place: (lap: number, bar: number) => `Lap ${lap} · bar ${bar}`,

@@ -400,6 +400,13 @@ export const it: Text = {
     next: 'Continua',
   },
 
+  goal: {
+    grows: (days) => `Il fuoco cresce: ${count(days, 'giorno', 'giorni')} di fila`,
+    blue: (days) => `Il fuoco diventa blu: ${count(days, 'giorno', 'giorni')} di fila`,
+    again: (days, blue) => (blue ? `Ancora ${count(days, 'giorno', 'giorni')} e diventa blu` : `Ancora ${count(days, 'giorno', 'giorni')} e cresce di nuovo`),
+    keep: 'Tienilo acceso ogni giorno',
+  },
+
   review: {
     loading: (lap) => `Rivedo il giro ${lap}`,
     place: (lap, bar) => `Giro ${lap} · battuta ${bar}`,

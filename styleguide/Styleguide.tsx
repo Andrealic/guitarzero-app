@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Badge, Button, Callout, Card, CardButton, Chip, Field, Flame, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
+import { GoalPanel } from '@/practice/GoalPanel';
+import type { GoalMoment } from '@/state/progress';
 import { Icon } from '@/ui/Icon';
 import { Mascot } from '@/ui/Mascot';
 import { MOODS, type Mood } from '@/ui/mascotShape';
@@ -34,6 +36,12 @@ const COACH: { moment: string; size: number; mood: Mood }[] = [
   { moment: 'Looking at a lap', size: 56, mood: 'listening' },
   { moment: 'Clean lap', size: 48, mood: 'happy' },
   { moment: 'Try again', size: 48, mood: 'encouraging' },
+];
+/** Made-up days for the goal moment: an ordinary day, a new tier, and the blue fire. */
+const MOMENTS: { label: string; moment: GoalMoment }[] = [
+  { label: '2 days', moment: { day: '', from: 1, to: 2, share: 0.7, grew: false } },
+  { label: 'New tier: 7 days', moment: { day: '', from: 6, to: 7, share: 0.4, grew: true } },
+  { label: 'Blue: 30 days', moment: { day: '', from: 29, to: 30, share: 0.85, grew: true } },
 ];
 const ROLES = [...SURFACES, ...TEXTS, 'on-fill', 'focus', ...INSTRUMENT, ...FLAME, ...TONES.flatMap((t) => [t, `${t}-lip`, `${t}-tint`, `${t}-border`, `${t}-text`])];
 
@@ -193,6 +201,11 @@ function Pane({ scheme }: { scheme: Scheme }) {
           <small>Waiting</small>{TIERS.map(({ tier, days }) => <Flame key={tier} tier={tier} goal={0.4} size={88}>{days}</Flame>)}
           <small>Small</small>{TIERS.map(({ tier }) => <Flame key={tier} tier={tier} lit size={40} />)}
         </div>
+        <Ignite />
+      </Section>
+
+      <Section title="Goal moment" body="When a session meets today's goal, once a day and before the results: the ring closes, the old number leaves, and the flame lights up as the mascot cheers. A new tier draws it larger. With less movement it shows at once, lit and still, without confetti. DESIGN.md describes it.">
+        <GoalReplay />
       </Section>
 
       <Section title="Containers" body="A card when things belong together. Tinted cards carry a tone; cards that do one thing are buttons.">
@@ -233,6 +246,37 @@ function Section({ title, body, children }: { title: string; body?: string; chil
 
 function Swatch({ role, hex }: { role: string; hex: string }) {
   return <div className="sg-swatch"><i style={{ background: `var(--color-${role})` }} /><code>{role}</code><small>{hex}</small></div>;
+}
+
+/** Each tier lighting up, as in the goal moment and in the menu after it. */
+function Ignite() {
+  const [take, setTake] = useState(0);
+  return (
+    <>
+      <div className="sg-row"><h3>Lighting up</h3><Button size="sm" variant="secondary" icon="loop" onClick={() => setTake((n) => n + 1)}>Replay</Button></div>
+      <div className="sg-flames">
+        <small>Ignite</small>{TIERS.map(({ tier, days }) => <Flame key={`${tier}/${take}`} tier={tier} lit ignite goal={tier ? 1 : 0.4} size={88}>{days}</Flame>)}
+      </div>
+    </>
+  );
+}
+
+/** The whole moment, played on demand: it throws confetti and picks a chord. */
+function GoalReplay() {
+  const [pick, setPick] = useState(0);
+  const [take, setTake] = useState(0);
+  const play = () => setTake((n) => n + 1);
+  return (
+    <>
+      <div className="sg-row">
+        <Segmented label="Day" value={pick} onChange={(i) => { setPick(i); play(); }} options={MOMENTS.map(({ label }, i) => ({ value: i, label }))} />
+        <Button icon="play" onClick={play}>Play the moment</Button>
+      </div>
+      <div className="sg-goal">
+        {take ? <GoalPanel key={take} moment={MOMENTS[pick].moment} onContinue={play} /> : <span className="ui-caption">Press Play to see it, with sound.</span>}
+      </div>
+    </>
+  );
 }
 
 function Choices() {
