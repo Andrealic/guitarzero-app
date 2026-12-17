@@ -254,3 +254,17 @@ html, body, #root { height: 100%; }
   .content { padding: var(--space-8) var(--space-6) var(--space-12); }
 }
 @media (max-height: 640px) { .hints { display: none; } }
+
+/* Microphone level: the needle and the zone it is in. */
+.level-meter { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
+.level-track { position: relative; height: 12px; overflow: hidden; border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-track) var(--quiet), var(--color-success-tint) var(--quiet) var(--loud), var(--color-danger-tint) var(--loud)); }
+.level-fill { height: 100%; width: 0; border-radius: inherit; background: var(--color-text-subtle); }
+.level-meter[data-zone='good'] .level-fill { background: var(--color-success); }
+.level-meter[data-zone='loud'] .level-fill { background: var(--color-danger); }
+.level-zone { display: none; font-weight: var(--weight-bold); }
+.level-meter[data-zone='quiet'] .level-zone[data-for='quiet'] { display: inline; color: var(--color-text-muted); }
+.level-meter[data-zone='good'] .level-zone[data-for='good'] { display: inline; color: var(--color-success-text); }
+.level-meter[data-zone='loud'] .level-zone[data-for='loud'] { display: inline; color: var(--color-danger-text); }
+
+/* Advice about the setup, at the foot of the stage while playing: the chord name stays in view. */
+.advice { position: absolute; bottom: var(--space-4); left: 50%; z-index: 2; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); box-shadow: var(--shadow-float); }
