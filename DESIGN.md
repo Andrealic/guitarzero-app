@@ -22,6 +22,7 @@ Everything lives in `src/design`. To see it all, run `npm start` and open `http:
 | `motion.css` | How the components move, and the switch for people who ask for less movement |
 | `index.css` | Imports the four files above in order |
 | `components.tsx` | The same components for React |
+| `Select.tsx` | The select: a menu to pick one choice, drawn here instead of by the system |
 | `theme.ts` | The theme choice, and colours for canvases |
 | `contrast.ts` | WCAG contrast, used by the test and the style guide |
 
@@ -106,7 +107,8 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-list` | | rows in a card, divided by lines |
 | `ui-progress` | `Progress` | `data-tone` · sm, lg |
 | `ui-switch` | `Switch` | |
-| `ui-field`, `ui-select`, `ui-search` | `Field`, `Select`, `SearchField` | |
+| `ui-field`, `ui-search` | `Field`, `SearchField` | |
+| `ui-select`, `ui-listbox` | `Select` | `data-variant`: field, row. See Select below |
 | `ui-badge` | `Badge` | `data-tone` |
 | `ui-callout` | `Callout` | `data-tone` |
 | `ui-kbd` | `Kbd` | |
@@ -119,6 +121,20 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 | `ui-nav-item` | | `aria-current="page"` |
 
 Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-number`.
+
+## Select
+
+Plectrum never shows the system's own menu: it looks different on every system and in no way like the app. `Select` draws its own.
+
+- **Two looks.** `field` (the default) is a field in a form, such as the camera and microphone on the Camera & mic page. `row` is an entry of a menu, with an `icon`, such as the language and the theme in the profile menu and on the welcome screen.
+- **The list** floats over everything, in the top layer, so no card or menu around it cuts it off. It is a raised surface: `--color-surface-raised`, `--color-border`, `--shadow-float`, `--radius-lg`. It opens below its button, or above it when there is more room there, never past the edges of the window, and scrolls past 320px. It is at least as wide as its button.
+- **Entries** are `--control-md` tall, easy to press on a phone. The one under the pointer or the keys takes `--color-surface-hover`. The chosen one is selection blue, `--color-info-text`, with a tick. An entry that can't be picked takes `--color-text-subtle`.
+- **Keys.** It follows the select-only combobox of the WAI-ARIA practices. The focus stays on the button; the list names the active entry. Closed: arrows, Enter and Space open it, Home and End open it at either end, a letter opens it at the first entry with that letter. Open: arrows, Home, End, Page up and Page down move; Enter picks; Space picks unless you are typing; letters jump, and the same letter again goes to the next match; Escape closes only the list, not a menu around it; Tab closes it and moves on.
+- **Pointer.** A click outside closes it. Pressing an entry keeps the focus on the button.
+- **Moves.** The list unfolds from the side of its button, and the arrow turns over. Both stop for people who ask for less movement.
+- **Words.** It holds none: `label` (read out), `title` and the labels of the options come from the language files. An option in another language, such as a language's own name, says so with `lang`.
+
+It needs no tokens of its own.
 
 ## Mascot
 

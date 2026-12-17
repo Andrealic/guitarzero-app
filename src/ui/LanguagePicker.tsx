@@ -1,15 +1,11 @@
+import { Select } from '@/design/components';
 import { LANGUAGE_IDS, LANGUAGES, useText, type Language } from '@/i18n';
 import { actions } from '@/state/store';
-import { Icon } from './Icon';
+
+/** Each language in its own words. */
+const OPTIONS = LANGUAGE_IDS.map((id) => ({ value: id, label: LANGUAGES[id], lang: id }));
 
 export function LanguagePicker() {
   const { language, t } = useText();
-  return (
-    <label className="picker" title={t.language}>
-      <Icon name="globe" />
-      <select aria-label={t.language} value={language} onChange={(e) => actions.set({ language: e.target.value as Language })}>
-        {LANGUAGE_IDS.map((id) => <option key={id} value={id} lang={id}>{LANGUAGES[id]}</option>)}
-      </select>
-    </label>
-  );
+  return <Select<Language> variant="row" icon="globe" label={t.language} title={t.language} options={OPTIONS} value={language} onChange={(id) => actions.set({ language: id })} />;
 }
