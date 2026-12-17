@@ -5,6 +5,8 @@
  */
 
 html, body, #root { height: 100%; }
+/* The visible height on a phone, without the browser's bars. */
+#root { height: 100dvh; }
 
 /* Helpers */
 .accent { color: var(--color-brand-text); }
@@ -21,9 +23,10 @@ html, body, #root { height: 100%; }
 /* Shell */
 /* The visible page; the intro lies over it. */
 .app { height: 100%; }
-.shell { display: grid; grid-template-columns: 236px 1fr; height: 100%; }
+.shell { display: grid; grid-template-columns: 236px 1fr; height: 100%; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 .side { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-4); overflow-y: auto; border-right: var(--border) solid var(--color-border); background: var(--color-bg); }
 .brand { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3) var(--space-5); color: var(--color-text-strong); font: var(--weight-black) 26px/1 var(--font-sans); letter-spacing: var(--tracking-tight); }
+.side-links { display: flex; flex-direction: column; gap: var(--space-1); }
 .side-end { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; padding-top: var(--space-4); }
 /* A menu inside a menu entry: language and theme */
 .picker { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: 0 var(--space-3); border: var(--border) solid transparent; border-radius: var(--radius-md); color: var(--color-text-muted); font: var(--type-caption); font-weight: var(--weight-bold); }
@@ -38,7 +41,7 @@ html, body, #root { height: 100%; }
 .content { max-width: 1080px; margin: 0 auto; padding: var(--space-10) var(--space-10) var(--space-16); display: flex; flex-direction: column; gap: var(--space-6); }
 .content.narrow { max-width: 680px; }
 .columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-4); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); }
 
 /* Streak: the flame with the days on it, today's goal as a ring around it. The flame is ui-flame, from the design system. */
 .streak {
@@ -64,6 +67,7 @@ html, body, #root { height: 100%; }
 .emblem .comet { stroke-dasharray: 0.05 0.95; }
 
 /* Songs */
+.song-head { gap: var(--space-6); }
 .search { flex: 0 1 340px; }
 .song-card { position: relative; }
 /* The button reaches over the whole card; the heart lies above it. */
@@ -106,8 +110,10 @@ html, body, #root { height: 100%; }
 .said > .ui-caption { align-self: center; }
 
 /* Practice */
-.practice { height: 100%; padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-bg); }
-.toolbar { display: flex; align-items: center; gap: var(--space-2); }
+.practice { height: 100%; padding: var(--space-4) max(var(--space-5), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-5), env(safe-area-inset-left)); display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-bg); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+/* The title keeps some room; in a narrow window the last controls go to a second row. */
+.toolbar > .grow { flex-basis: 160px; }
 .toolbar h3, .toolbar .ui-caption { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .group { display: flex; align-items: center; gap: var(--space-2); }
 .stage { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-3); }
@@ -197,7 +203,7 @@ html, body, #root { height: 100%; }
 .drawing .ui-flame { width: auto; height: 100%; aspect-ratio: 1; }
 .symbol-detail { position: sticky; top: 0; }
 .symbol-detail .drawing { height: 150px; padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
-.keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-3) var(--space-8); }
+.keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-3) var(--space-8); }
 .keys > div { display: flex; align-items: center; gap: var(--space-3); }
 .keys dt { display: flex; gap: var(--space-1); min-width: 84px; }
 .keys dd { margin: 0; color: var(--color-text); }
@@ -250,7 +256,7 @@ html, body, #root { height: 100%; }
   .side .picker { justify-content: center; }
   .side .picker select { position: absolute; inset: 0; opacity: 0; }
   .brand, .side a { justify-content: center; padding-left: 0; padding-right: 0; }
-  .columns, .two { grid-template-columns: 1fr; }
+  .columns, .two { grid-template-columns: minmax(0, 1fr); }
   .content { padding: var(--space-8) var(--space-6) var(--space-12); }
 }
 @media (max-height: 640px) { .hints { display: none; } }
@@ -268,3 +274,67 @@ html, body, #root { height: 100%; }
 
 /* Advice about the setup, at the foot of the stage while playing: the chord name stays in view. */
 .advice { position: absolute; bottom: var(--space-4); left: 50%; z-index: 2; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); box-shadow: var(--shadow-float); }
+
+/* A phone on its side: the stage keeps a height, and the screen scrolls if it must. */
+@media (max-height: 500px) {
+  .practice { height: auto; min-height: 100%; padding-top: var(--space-3); gap: var(--space-2); }
+  .stage { flex: 1 0 220px; }
+  .toolbar .ui-segmented small { display: none; }
+  .now { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+}
+/* Keys mean nothing on a touch screen. */
+@media (pointer: coarse) { .hints, .practice button > .ui-kbd { display: none; } }
+
+/* Phones: the pages in a bar at the bottom, the logo, streak and pickers in a bar at the top. */
+@media (max-width: 640px) {
+  .shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .side { flex-direction: row; align-items: center; gap: var(--space-2); padding: max(var(--space-2), env(safe-area-inset-top)) var(--space-3) var(--space-2); overflow: visible; border-right: 0; border-bottom: var(--border) solid var(--color-border); }
+  .brand { gap: var(--space-2); padding: 0; font-size: 22px; }
+  .brand span { display: inline; }
+  .streak { flex-direction: row; margin: 0; padding: var(--space-1); border-radius: var(--radius-pill); }
+  .streak > span:not(.ui-flame) { display: none; }
+  .streak .streak-ball { zoom: 0.4; }
+  .side-end { flex-direction: row; margin: 0 0 0 auto; padding: 0; }
+  .side .picker { width: var(--control-md); padding: 0; }
+  .side-links {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--layer-sticky);
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1);
+    padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right)) max(var(--space-2), env(safe-area-inset-bottom)) max(var(--space-2), env(safe-area-inset-left));
+    border-top: var(--border) solid var(--color-border); background: var(--color-bg);
+  }
+  .side-links .ui-nav-item { min-height: var(--control-md); }
+  /* Room for the bar at the bottom. */
+  .page { padding-bottom: calc(var(--control-md) + var(--space-4) + env(safe-area-inset-bottom)); }
+  .content { padding: var(--space-6) var(--space-4) var(--space-10); gap: var(--space-5); }
+  .hero { height: 120px; }
+  .week { gap: var(--space-1); }
+  .day { width: 36px; height: 36px; }
+  .song-head { flex-wrap: wrap; gap: var(--space-4); }
+  .song-head > .disc { zoom: 0.64; }
+  .song-head > .grow { flex: 1 1 160px; }
+
+  /* Practice: the title on top, the controls under it, the neck above the chord. */
+  .practice { padding-top: max(var(--space-3), env(safe-area-inset-top)); padding-left: var(--space-3); padding-right: var(--space-3); gap: var(--space-2); }
+  /* Rows: leave, title, help and pause; speed and sounds; mic, camera and loop. */
+  .toolbar { flex-wrap: wrap; row-gap: 0; }
+  .toolbar > * { order: 4; }
+  .toolbar > :first-child, .toolbar > .grow, .toolbar > [data-tour='help'], .toolbar > .pause { order: 0; }
+  .toolbar > [data-tour='speed'], .toolbar > [data-tour='sounds'] { order: 2; }
+  /* Line breaks between the rows. */
+  .toolbar::before, .toolbar::after { content: ''; flex-basis: 100%; height: var(--space-2); }
+  .toolbar::before { order: 1; }
+  .toolbar::after { order: 3; }
+  .toolbar > .grow { flex-basis: 0; }
+  .toolbar > [data-tour='loop'] { flex: 1 1 auto; }
+  .toolbar .ui-segmented { flex: 1 1 0; }
+  .toolbar .ui-segmented > button { flex: 1; min-width: 0; padding-inline: var(--space-1); }
+  .toolbar .ui-segmented small { white-space: nowrap; }
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-2); }
+  .now { gap: var(--space-2); padding: var(--space-4); }
+  .now .next { font-size: 24px; }
+  .prompt { flex-wrap: wrap; justify-content: center; gap: var(--space-3); width: max-content; padding: var(--space-3) var(--space-4); border-radius: var(--radius-xl); text-align: center; }
+  .count span { width: 96px; height: 96px; font-size: 52px; }
+  .overlay { gap: var(--space-4); padding: var(--space-4); }
+  .overlay .row { flex-wrap: wrap; justify-content: center; }
+  .full .row { justify-content: center; }
+}

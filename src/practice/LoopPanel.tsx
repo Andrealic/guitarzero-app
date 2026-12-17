@@ -37,7 +37,7 @@ export function LoopPanel({ piece, timeline, settings, target, onClose, onApply 
 
   return (
     <Card padding="lg" style={{ flex: 1, minHeight: 0, overflowY: 'auto', gap: 24 }}>
-      <div className="row between"><h1>{t.title}</h1><div className="row"><Button variant="ghost" onClick={onClose}>{t.cancel}</Button><Button onClick={() => onApply(draft)}>{t.apply(draft.startBar + 1, draft.endBar + 1)}</Button></div></div>
+      <div className="row between wrap"><h1>{t.title}</h1><div className="row wrap"><Button variant="ghost" onClick={onClose}>{t.cancel}</Button><Button onClick={() => onApply(draft)}>{t.apply(draft.startBar + 1, draft.endBar + 1)}</Button></div></div>
       <div className="two">
         <div className="stack">
           <h3>{t.bars}</h3>

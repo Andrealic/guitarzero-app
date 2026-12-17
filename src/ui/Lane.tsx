@@ -1,12 +1,15 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useText } from '@/i18n';
 import { STRING_NAMES } from '@/music/theory';
 import type { Timeline, TimelineEvent } from '@/music/types';
 import type { Signal } from '@/practice/signal';
+import { useMedia } from './useMedia';
 
 /** Pixels per beat. Raise it to spread the score out. */
 const PPB = 96;
+/** Where the playhead stands, from the left. A narrow lane keeps it closer to the edge, to leave room for what comes. */
 const PLAYHEAD = 210;
+const playheadIn = (width: number) => Math.round(Math.min(PLAYHEAD, width * 0.28));
 
 const TabNote = memo(function TabNote({ e, active, y, r }: { e: TimelineEvent; active: boolean; y: number[]; r: number }) {
   return e.notes.map((n) => (
@@ -43,19 +46,30 @@ export function Lane({ timeline, view, beat, activeBeat, loop, onSeek, onRelease
     drag.current = null;
     onRelease();
   };
+  const lane = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const [playhead, setPlayhead] = useState(PLAYHEAD);
+  useEffect(() => {
+    const el = lane.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => setPlayhead(playheadIn(el.clientWidth)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => beat.subscribe((b) => {
-    if (track.current) track.current.style.transform = `translate3d(${PLAYHEAD - b * PPB}px, 0, 0)`;
-  }), [beat]);
+    if (track.current) track.current.style.transform = `translate3d(${playhead - b * PPB}px, 0, 0)`;
+  }), [beat, playhead]);
 
   const tab = view === 'tab';
-  const height = tab ? 206 : 132;
+  // A phone on its side: a lower score leaves room for the chord.
+  const short = useMedia('(max-height: 500px)');
+  const height = tab ? (short ? 150 : 206) : (short ? 100 : 132);
   const gap = (height - 34 - 20) / 5;
   // Tablature puts the high E string on top.
   const y = STRING_NAMES.map((_, s) => 34 + (5 - s) * gap);
 
   return (
-    <div className="lane" style={{ height }}
+    <div ref={lane} className="lane" style={{ height }}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -78,7 +92,7 @@ export function Lane({ timeline, view, beat, activeBeat, loop, onSeek, onRelease
           ? <TabNote key={e.beat} e={e} active={e.beat === activeBeat} y={y} r={Math.min(14, gap * 0.48)} />
           : <Strum key={e.beat} e={e} active={e.beat === activeBeat} top={height - 44} />)}
       </div>
-      <div className="playhead" style={{ left: PLAYHEAD - 1 }} />
+      <div className="playhead" style={{ left: playhead - 1 }} />
       {tab && <div className="names">{y.map((top, s) => <span key={top} style={{ top }}>{s === 5 ? 'e' : STRING_NAMES[s]}</span>)}</div>}
     </div>
   );
