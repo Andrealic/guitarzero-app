@@ -1,10 +1,11 @@
 import { coach, type LapReview } from '@/coach';
-import { Avatar, Badge, Button, Callout, Stat, Stats } from '@/design/components';
+import { Badge, Button, Callout, Stat, Stats } from '@/design/components';
 import { useText } from '@/i18n';
 import type { Cue } from '@/music/cues';
 import { speedAt } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import { Fretboard } from '@/ui/Fretboard';
+import { Mascot } from '@/ui/Mascot';
 
 interface Props {
   review: LapReview | null;
@@ -13,15 +14,17 @@ interface Props {
   tempo: number;
   /** The numbers come from the microphone. */
   measured: boolean;
+  /** The lap was rated clean, by the player or from what the microphone heard. The coach's mood follows it, not the numbers. */
+  clean: boolean;
   cue: Cue | undefined;
   last: boolean;
   onNext: () => void;
   onFocus: () => void;
 }
 
-export function ReviewPanel({ review, lap, totalLaps, tempo, measured, cue, last, onNext, onFocus }: Props) {
+export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cue, last, onNext, onFocus }: Props) {
   const { t: { review: t, demo } } = useText();
-  if (!review) return <div className="full" role="status"><Avatar size={56} /><h2>{t.loading(lap)}</h2></div>;
+  if (!review) return <div className="full" role="status"><Mascot size={56} mood="listening" /><h2>{t.loading(lap)}</h2></div>;
   const weak = review.metrics.some((m) => m.warn);
   const states = STRING_NAMES.map((_, s) => (weak && s === review.focus.string ? ('muted' as const) : ('ok' as const)));
   return (
@@ -32,7 +35,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, measured, cue, last
         <Callout tone={weak ? 'danger' : 'success'} icon={weak ? 'alert' : 'check'}>{review.focus.note[0].toUpperCase() + review.focus.note.slice(1)}</Callout>
       </div>
       <div className="stack" style={{ gap: 18 }}>
-        <div className="row"><Avatar size={48} /><div><h3>{t.title(lap, totalLaps)}</h3>{coach.demo && <span className="ui-caption">{measured ? t.measured : t.sample}</span>}</div></div>
+        <div className="row"><Mascot size={48} mood={clean ? 'happy' : 'encouraging'} /><div><h3>{t.title(lap, totalLaps)}</h3>{coach.demo && <span className="ui-caption">{measured ? t.measured : t.sample}</span>}</div></div>
         <h1>{review.headline}</h1>
         <p><b className="accent">{t.tryThis}</b> {review.tryThis}</p>
         <p><b className="good">{t.goingWell}</b> {review.goingWell}</p>

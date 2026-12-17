@@ -236,12 +236,6 @@
   color: var(--color-text); font: var(--type-micro); white-space: nowrap;
 }
 
-/* Avatar of the coach */
-.ui-avatar {
-  display: grid; place-items: center; flex-shrink: 0; border-radius: 50%;
-  background: var(--color-coach); color: var(--color-on-fill); box-shadow: 0 var(--lip-sm) 0 var(--color-coach-lip);
-}
-
 /* Node: one step of a path. Done, next, still to do, or locked. */
 .ui-node {
   --fill: var(--color-surface);

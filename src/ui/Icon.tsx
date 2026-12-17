@@ -49,12 +49,3 @@ export function Icon({ name, size = 20, color = 'currentColor', fill = false, wi
     </svg>
   );
 }
-
-export function Pick({ size = 26, color = 'var(--color-brand)', lines }: { size?: number; color?: string; lines?: string }) {
-  return (
-    <svg width={size} height={size * 1.1} viewBox="0 0 40 44" aria-hidden="true">
-      <path d="M20 42C9 31 2 21 2 12 2 5 10 2 20 2s18 3 18 10c0 9-7 19-18 30z" fill={color} />
-      {lines && <path d="M13 13h14M13 19h14M13 25h14" stroke={lines} strokeWidth={3} strokeLinecap="round" />}
-    </svg>
-  );
-}
