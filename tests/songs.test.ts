@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { buildTimeline } from '../src/music/build';
+import { buildTimeline, strumBar } from '../src/music/build';
 import { SONG_ERRORS, SONGS } from '../src/music/catalog';
 import { CHORDS } from '../src/music/chords';
 import { parseNotes, parseSong } from '../src/music/parseSong';
 import { speedPercent } from '../src/music/speeds';
 import { CLEAN_TO_SPEED_UP, nextTempo } from '../src/state/progress';
+import { filterChoices, matches, NO_FILTER, usesBarre } from '../src/music/filters';
 
 const minimal = () => ({
   id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
@@ -90,4 +91,23 @@ test('clean laps take every song step from its start to its goal', () => {
     }
     assert.equal(tempo, s.targetTempo, s.id);
   }
+});
+
+test('songs can be filtered by genre, level, decade and barre chords', () => {
+  const song = (extra: object) => parseSong({ ...minimal(), ...extra }, 'songs/test.json');
+  const rock90 = song({ genre: 'rock', year: 1994 });
+  const folk = song({ genre: 'folk', level: 'Beginner' });
+  const barre = song({ year: 2007 });
+  barre.sections[0].bars.main[0] = strumBar('D...D...D...D...', ['F']);
+  assert.ok(matches(rock90, { ...NO_FILTER, genre: 'rock', decade: 1990 }));
+  assert.ok(!matches(folk, { ...NO_FILTER, genre: 'rock' }));
+  assert.ok(!matches(folk, { ...NO_FILTER, decade: 1990 }), 'a song without a year fits no decade');
+  assert.ok(matches(folk, { ...NO_FILTER, level: 'Beginner', noBarre: true }));
+  assert.ok(usesBarre(barre) && !matches(barre, { ...NO_FILTER, noBarre: true }));
+  assert.deepEqual(filterChoices([rock90, folk, barre]), { genres: ['rock', 'folk'], levels: ['Beginner', 'Easy'], decades: [1990, 2000] });
+  assert.match(errorOf((s) => { (s as Record<string, unknown>).genre = 'jazz'; }), /genre: expected one of: rock, indie, pop, folk/);
+});
+
+test('every song in the library has a genre', () => {
+  for (const s of SONGS) assert.ok(s.genre, s.id);
 });
