@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PracticeEngine } from '@/audio/engine';
 import { coach, type LapReview } from '@/coach';
+import type { LapInput as AstraLap } from '@/coach/astra/review';
+import { LapTake } from '@/listen/lapTake';
 import { useText, type Text } from '@/i18n';
 import { SessionRecorder } from '@/data/recorder';
 import { savingSessions, shareNow } from '@/account/share';
@@ -86,6 +88,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const score = useRef<LapScore | null>(null);
   const clipWatch = useMemo(() => new ClipWatch(), []);
   const shiftDetector = useMemo(() => new ShiftDetector(matcher), [matcher]);
+  /** The sound of the last laps, in memory only, for an analysis the player asks for. */
+  const [lapTake] = useState(() => new LapTake());
   const [advice, setAdvice] = useState<Advice | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   /** What the screen shows for a song beat: the cue, the beat dots and the sounding note. */
@@ -305,6 +309,23 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     release();
   }, [beat, release, seek, timeline.beatsPerBar]);
 
+  /** What an analysis with Astra would get for the last lap. Null when its sound is not in memory. */
+  const astraLap = useCallback((): AstraLap | null => {
+    const lap = lapsRef.current.at(-1);
+    const sound = lap ? lapTake.take(lap.lap) : null;
+    if (!lap || !sound) return null;
+    const start = settings.startBar * timeline.beatsPerBar;
+    const end = (settings.endBar + 1) * timeline.beatsPerBar;
+    const inside = cues.filter((c) => c.beat >= start - 1e-3 && c.beat < end - 1e-3);
+    // A chord that started before the loop still sounds at its start.
+    const before = cues[cueIndexAt(cues, start)];
+    const loopCues = before && before.beat < start - 1e-3 ? [{ ...before, beat: start }, ...inside] : inside;
+    return {
+      language, title: piece.title[language], artist: piece.artist, capo: piece.capo, bpm: piece.bpm, tempo: lap.tempo,
+      beatsPerBar: timeline.beatsPerBar, startBar: settings.startBar + 1, endBar: settings.endBar + 1, cues: loopCues, heard: lap.heard, sound,
+    };
+  }, [cues, lapTake, language, piece, settings.endBar, settings.startBar, timeline.beatsPerBar]);
+
   const runReview = useCallback(async (lap: LapLog, rating: Rating) => {
     const result = await coach.reviewLap({ language, piece, startBar: settings.startBar, endBar: settings.endBar, lap: lap.lap + 1, tempo: lap.tempo, rating, heard: lap.heard });
     setReview(result);
@@ -373,6 +394,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       saved.current = false;
       clock.reset();
       updateLaps([]);
+      lapTake.clear();
     } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
     pausedAt.current = null;
     score.current = null;
@@ -383,7 +405,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setLive(describe(first, 'idle'));
     beat.set(first);
     setPhase('idle');
-  }, [beat, clock, describe, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
+  }, [beat, clock, describe, engine, lapTake, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
 
   useEffect(() => engine.setMix({ metronome, guide }), [engine, metronome, guide]);
 
@@ -434,6 +456,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       clock.frame(Date.now() / 1000, sounding);
       // The guide guitar on the speakers is not the player: its sound is not kept.
       record?.sound(Date.now(), frame, rate, HOP_SECONDS, sounding, !guideRef.current || getState().headphones);
+      lapTake.frame(at.lap, heardBeat, frame, rate, HOP_SECONDS, !guideRef.current || getState().headphones);
       let first: Heard | null = null;
       for (const [i, index] of options.entries()) {
         // A cue already recognised only needs work while it is on screen.
@@ -470,7 +493,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       setStrings(null);
       setCueHit(false);
     };
-  }, [clipWatch, clock, cues, engine, listening, matcher, onFrame, phase, piece.bpm, piece.capo, shiftDetector]);
+  }, [clipWatch, clock, cues, engine, lapTake, listening, matcher, onFrame, phase, piece.bpm, piece.capo, shiftDetector]);
 
   // What was heard before the loop or the microphone changed says nothing about now.
   useEffect(() => {
@@ -502,7 +525,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   }, [engine]);
 
   return {
-    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice,
+    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice, astraLap,
     mic, check, micLevel,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
     start, pause: stopPlaying, toggle, seek, release, move: moveBy, previousBar, rate, finish, applySettings,

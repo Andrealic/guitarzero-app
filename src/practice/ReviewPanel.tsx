@@ -6,6 +6,8 @@ import { speedAt } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import { Fretboard } from '@/ui/Fretboard';
 import { Mascot } from '@/ui/Mascot';
+import type { LapInput } from '@/coach/astra/review';
+import { AstraPanel } from './AstraPanel';
 
 interface Props {
   review: LapReview | null;
@@ -20,9 +22,11 @@ interface Props {
   last: boolean;
   onNext: () => void;
   onFocus: () => void;
+  /** The last lap as GPT-6.3 Astra would get it, for an analysis the player asks for. */
+  astraLap: () => LapInput | null;
 }
 
-export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cue, last, onNext, onFocus }: Props) {
+export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cue, last, onNext, onFocus, astraLap }: Props) {
   const { t: { review: t, demo } } = useText();
   if (!review) return <div className="full" role="status"><Mascot size={56} mood="listening" /><h2>{t.loading(lap)}</h2></div>;
   const weak = review.metrics.some((m) => m.warn);
@@ -41,6 +45,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cu
         <p><b className="good">{t.goingWell}</b> {review.goingWell}</p>
         <Stats>{review.metrics.map((m) => <Stat key={m.label} tone={m.warn ? 'danger' : 'info'} label={m.label} value={m.value} />)}</Stats>
         <div className="row wrap"><Button onClick={onNext}>{last ? t.results : t.nextLap(lap + 1, speedAt(tempo))}</Button><Button variant="secondary" onClick={onFocus}>{t.onlyBar(review.focus.bar + 1)}</Button></div>
+        <AstraPanel getLap={astraLap} />
       </div>
     </div>
   );
