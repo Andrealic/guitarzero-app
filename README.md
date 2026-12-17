@@ -4,6 +4,8 @@ Learn guitar one song at a time, on your Mac. Pick a song, loop the hard bars, a
 
 Free, open source, and made to be changed: songs are text files, and everything runs on your computer.
 
+What happens to your data, with or without an account, is in the [privacy policy](https://andrealic.github.io/plectrum-app/privacy.html) (`public/privacy.html`).
+
 ## Start
 
 You need [Node](https://nodejs.org) 22.12 or newer (20.19 also works) and Chrome.

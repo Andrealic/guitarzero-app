@@ -30,6 +30,7 @@ export const it: Text = {
   freePlay: 'Esecuzione libera',
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
+  privacy: 'Informativa sulla privacy',
 
   nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', intro: 'Rivedi l’intro' },
 
