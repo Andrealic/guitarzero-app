@@ -12,7 +12,7 @@ function Picker({ label, devices, value, onChange }: { label: string; devices: D
   const { t } = useText();
   const known = value === null || devices.some((d) => d.id === value);
   const options = [
-    { value: '', label: t.setup.macDefault },
+    { value: '', label: t.setup.systemDefault },
     ...(known ? [] : [{ value: 'gone', label: t.setup.gone, disabled: true }]),
     ...devices.map((d, i) => ({ value: d.id, label: d.label || t.setup.device(i + 1) })),
   ];

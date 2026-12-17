@@ -224,7 +224,7 @@ export const en = {
     mirror: 'Flip the picture like a mirror',
     microphone: 'Microphone',
     useMicrophone: 'Use this microphone',
-    macDefault: 'Mac default',
+    systemDefault: 'System default',
     gone: 'Not connected right now',
     device: (n: number) => `Device ${n}`,
     denied: 'The browser is not allowed to use the microphone. Allow it from the icon next to the address, then try again.',
