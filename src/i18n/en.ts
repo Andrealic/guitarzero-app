@@ -34,7 +34,7 @@ export const en = {
   exercise: 'Exercise',
   spaceKey: 'Space',
 
-  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', intro: 'Play the intro again' },
+  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', tune: 'Tune guitar', intro: 'Replay the intro' },
 
   missing: {
     lesson: 'This lesson does not exist',

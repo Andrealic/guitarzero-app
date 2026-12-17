@@ -26,8 +26,22 @@ html, body, #root { height: 100%; }
 .shell { display: grid; grid-template-columns: 236px 1fr; height: 100%; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 .side { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-6) var(--space-4); overflow-y: auto; border-right: var(--border) solid var(--color-border); background: var(--color-bg); }
 .brand { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3) var(--space-5); color: var(--color-text-strong); font: var(--weight-black) 26px/1 var(--font-sans); letter-spacing: var(--tracking-tight); }
+.brand:hover { text-decoration: none; }
+/* Songs and course: the two things the app is for, so the biggest entries. */
 .side-links { display: flex; flex-direction: column; gap: var(--space-1); }
+.side-links .ui-nav-item { min-height: var(--control-lg); font: var(--type-subheading); }
 .side-end { display: flex; flex-direction: column; gap: var(--space-1); margin-top: auto; padding-top: var(--space-4); }
+.side-end .tune:not([aria-current]) { border-color: var(--color-border); }
+/* The settings: one entry, with a menu over the page. */
+.profile { position: relative; display: flex; flex-direction: column; }
+.profile-button { width: 100%; }
+.profile-button[aria-expanded='true'] { background: var(--color-surface-hover); color: var(--color-text-strong); }
+.profile-button[data-here] { border-color: var(--color-info-border); background: var(--color-info-tint); color: var(--color-info-text); }
+.profile-menu {
+  position: absolute; left: 0; bottom: calc(100% + var(--space-2)); z-index: var(--layer-sticky); width: 100%;
+  display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2);
+}
+.profile-menu hr { margin: var(--space-1) 0; border: 0; border-top: var(--border) solid var(--color-border); }
 /* A menu inside a menu entry: language and theme */
 .picker { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: 0 var(--space-3); border: var(--border) solid transparent; border-radius: var(--radius-md); color: var(--color-text-muted); font: var(--type-caption); font-weight: var(--weight-bold); }
 .picker:hover { background: var(--color-surface-hover); color: var(--color-text-strong); }
@@ -50,6 +64,7 @@ html, body, #root { height: 100%; }
   color: var(--color-text); text-align: center; text-decoration: none;
 }
 .streak:hover { text-decoration: none; filter: brightness(1.03); }
+.streak[aria-current='page'] { outline: 3px solid var(--color-info-border); outline-offset: 2px; }
 .streak:active { transform: translateY(var(--lip-md)); box-shadow: 0 0 0 var(--color-reward-border); }
 .streak strong, .streak small { display: block; }
 .streak strong { font: var(--type-subheading); color: var(--color-text-strong); }
@@ -248,14 +263,14 @@ html, body, #root { height: 100%; }
   .symbols { grid-template-columns: 1fr; }
   .symbol-detail { order: -1; }
   .shell { grid-template-columns: 76px 1fr; }
-  .side { padding: var(--space-5) var(--space-2); }
-  .side a > span:not(.ui-flame), .brand span { display: none; }
+  /* Nothing to scroll in the rail, and the profile menu reaches over the page. */
+  .side { padding: var(--space-5) var(--space-2); overflow: visible; }
+  .profile-menu { width: 240px; }
+  .side > a > span:not(.ui-flame), .side-links a > span, .side-end > a > span, .profile-button > span { display: none; }
   .streak { padding: var(--space-2) 0; }
   .side .streak-ball { zoom: 0.46; }
   .hero > .ui-caption { display: none; }
-  .side .picker { justify-content: center; }
-  .side .picker select { position: absolute; inset: 0; opacity: 0; }
-  .brand, .side a { justify-content: center; padding-left: 0; padding-right: 0; }
+  .brand, .side-links a, .side-end > a, .profile-button { justify-content: center; padding-left: 0; padding-right: 0; }
   .columns, .two { grid-template-columns: minmax(0, 1fr); }
   .content { padding: var(--space-8) var(--space-6) var(--space-12); }
 }
@@ -295,14 +310,16 @@ html, body, #root { height: 100%; }
   .streak > span:not(.ui-flame) { display: none; }
   .streak .streak-ball { zoom: 0.4; }
   .side-end { flex-direction: row; margin: 0 0 0 auto; padding: 0; }
-  .side .picker { width: var(--control-md); padding: 0; }
+  .side-end > a, .profile-button { width: var(--control-md); min-height: var(--control-md); }
+  .profile-menu { top: calc(100% + var(--space-2)); bottom: auto; left: auto; right: 0; width: min(260px, calc(100vw - 2 * var(--space-3))); }
   .side-links {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--layer-sticky);
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1);
     padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right)) max(var(--space-2), env(safe-area-inset-bottom)) max(var(--space-2), env(safe-area-inset-left));
     border-top: var(--border) solid var(--color-border); background: var(--color-bg);
   }
-  .side-links .ui-nav-item { min-height: var(--control-md); }
+  .side-links .ui-nav-item { min-height: var(--control-md); flex-direction: row; gap: var(--space-2); }
+  .side-links a > span { display: inline; }
   /* Room for the bar at the bottom. */
   .page { padding-bottom: calc(var(--control-md) + var(--space-4) + env(safe-area-inset-bottom)); }
   .content { padding: var(--space-6) var(--space-4) var(--space-10); gap: var(--space-5); }

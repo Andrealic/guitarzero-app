@@ -31,7 +31,7 @@ export const it: Text = {
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
 
-  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', intro: 'Rivedi l’intro' },
+  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra', intro: 'Rivedi l’intro' },
 
   missing: {
     lesson: 'Questa lezione non esiste',
