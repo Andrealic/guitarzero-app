@@ -130,3 +130,90 @@ export function nextFlame(days: number): { missing: number; blue: boolean } | nu
 
 /** The flame burns bright once today's goal is met. Before that a streak waits, dimmer. */
 export const flameLit = ({ days, share }: Today) => days > 0 && share >= 1;
+
+/**
+ * The part of the app state that follows the user between browsers when they
+ * sign in. Devices, theme and language stay with each browser.
+ */
+export interface Saved {
+  steps: StepMap;
+  lessons: Record<string, boolean>;
+  sessions: SessionLog[];
+  favorites: string[];
+  level: number;
+  goalMinutes: number;
+  lastPieceId: string | null;
+  /** When each choice last changed, in ms. For each one, the side that changed it last wins. */
+  choicesAt: ChoiceTimes;
+}
+
+/** Choices that follow the account. Each one is dated on its own: a new browser that never touched the favorites must not empty them. */
+export const CHOICES = ['favorites', 'level', 'goalMinutes', 'lastPieceId'] as const;
+export type Choice = (typeof CHOICES)[number];
+export type ChoiceTimes = Partial<Record<Choice, number>>;
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+function readSession(v: unknown): SessionLog | null {
+  if (!isObject(v)) return null;
+  const { day, at, pieceId, stepId, seconds, laps, clean, bestTempo } = v;
+  if (typeof day !== 'string' || typeof pieceId !== 'string' || typeof stepId !== 'string') return null;
+  if (![at, seconds, laps, clean, bestTempo].every(isNumber)) return null;
+  return { day, at, pieceId, stepId, seconds, laps, clean, bestTempo } as SessionLog;
+}
+
+/** A saved document from elsewhere, with anything unexpected left out. */
+export function readSaved(v: unknown): Saved {
+  const o = isObject(v) ? v : {};
+  const steps: StepMap = {};
+  if (isObject(o.steps)) {
+    for (const [key, s] of Object.entries(o.steps)) if (isObject(s) && isNumber(s.stars) && isNumber(s.bestTempo)) steps[key] = { stars: s.stars, bestTempo: s.bestTempo };
+  }
+  const lessons: Record<string, boolean> = {};
+  if (isObject(o.lessons)) for (const [key, done] of Object.entries(o.lessons)) if (done === true) lessons[key] = true;
+  return {
+    steps,
+    lessons,
+    sessions: Array.isArray(o.sessions) ? o.sessions.map(readSession).filter((s) => s !== null) : [],
+    favorites: Array.isArray(o.favorites) ? o.favorites.filter((f) => typeof f === 'string') : [],
+    level: isNumber(o.level) ? o.level : 0,
+    goalMinutes: isNumber(o.goalMinutes) ? o.goalMinutes : 10,
+    lastPieceId: typeof o.lastPieceId === 'string' ? o.lastPieceId : null,
+    choicesAt: isObject(o.choicesAt) ? Object.fromEntries(CHOICES.flatMap((c) => (isObject(o.choicesAt) && isNumber(o.choicesAt[c]) ? [[c, o.choicesAt[c]]] : []))) : {},
+  };
+}
+
+const sorted = <T>(record: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+const sessionKey = (s: SessionLog) => `${s.at}/${s.pieceId}/${s.stepId}`;
+
+/**
+ * Joins two copies of the progress, so nothing done on either side is lost:
+ * the best stars and speed of each step, every finished lesson, every session
+ * once. Each choice comes from the side that changed it last.
+ * The result does not depend on the order of the two, and has a fixed key order.
+ */
+export function mergeSaved(a: Saved, b: Saved): Saved {
+  const steps: StepMap = { ...a.steps };
+  for (const [key, s] of Object.entries(b.steps)) steps[key] = mergeStep(steps[key], s);
+  const sessions = new Map<string, SessionLog>();
+  for (const s of [...a.sessions, ...b.sessions]) if (!sessions.has(sessionKey(s))) sessions.set(sessionKey(s), s);
+  const sides = { favorites: a, level: a, goalMinutes: a, lastPieceId: a } satisfies Record<Choice, Saved>;
+  const choicesAt: ChoiceTimes = {};
+  for (const c of CHOICES) {
+    const [ta, tb] = [a.choicesAt[c] ?? 0, b.choicesAt[c] ?? 0];
+    // On a tie the larger value wins, so both sides end up with the same.
+    if (tb > ta || (tb === ta && JSON.stringify(b[c]) > JSON.stringify(a[c]))) sides[c] = b;
+    if (Math.max(ta, tb) > 0) choicesAt[c] = Math.max(ta, tb);
+  }
+  return {
+    steps: sorted(steps),
+    lessons: sorted({ ...a.lessons, ...b.lessons }),
+    sessions: [...sessions.values()].sort((x, y) => x.at - y.at || (sessionKey(x) < sessionKey(y) ? -1 : 1)),
+    favorites: sides.favorites.favorites,
+    level: sides.level.level,
+    goalMinutes: sides.goalMinutes.goalMinutes,
+    lastPieceId: sides.lastPieceId.lastPieceId,
+    choicesAt: sorted(choicesAt),
+  };
+}

@@ -1,6 +1,6 @@
 # Working on Plectrum
 
-A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, no server.
+A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
 
 - Run `npm run check` before you finish. It runs the type check, the linter and the tests.
 - To add or fix a song, edit only `songs/*.json`. The format is in `CUSTOMIZE.md`. Do not add lyrics or copy a published transcription.
@@ -18,3 +18,4 @@ A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, 
 - Text is plain and short, in sentence case. Errors about song files stay in English: they are for whoever edits the files.
 - Camera and microphone data stay on the user's computer. Ask before adding anything that sends data out.
 - Session records are described in `DATA.md`, and their report is for developers, in English. A change to the record's meaning raises `SCHEMA_VERSION`; the record carries everything needed to judge it again.
+- Supabase calls go in one module, `src/account/`. Only the anon key goes in the client, never `service_role`. Schema changes go in `supabase/migrations/`, and every user table has RLS and explicit grants. Code that needs a secret goes in an Edge Function.

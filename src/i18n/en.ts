@@ -34,7 +34,7 @@ export const en = {
   exercise: 'Exercise',
   spaceKey: 'Space',
 
-  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', intro: 'Play the intro again' },
+  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', intro: 'Play the intro again' },
 
   missing: {
     lesson: 'This lesson does not exist',
@@ -245,6 +245,31 @@ export const en = {
       'the iPhone is close, locked and still, or connected with a cable.',
     ],
     phoneMic: 'With an iPhone microphone, open the microphone menu in the Mac menu bar and choose Standard. Voice Isolation removes the guitar.',
+  },
+
+  account: {
+    title: 'Account',
+    body: 'An account is optional. With one, your progress follows you to another Mac or browser. It also stays saved on this Mac.',
+    loading: 'Checking your account…',
+    email: 'Email',
+    send: 'Send login link',
+    sending: 'Sending…',
+    linkBody: 'No password: we email you a link. The first time, the link also creates your account.',
+    sentTitle: 'Check your email',
+    sent: (email: string) => `We sent a link to ${email}. Open it on this Mac, in this browser.`,
+    sendAgain: 'Send again',
+    otherEmail: 'Use another email',
+    invalid: 'This email address does not look right.',
+    wait: 'Too many links in a short time. Wait a few minutes and try again.',
+    failed: 'The link could not be sent. Check your connection and try again.',
+    linkFailed: 'Sign-in did not finish. Try again. An email link works only once and for a short time.',
+    continueWith: (name: string) => `Continue with ${name}`,
+    providerFailed: 'Could not open the sign-in page. Check your connection and try again.',
+    or: 'Or with your email',
+    providers: { apple: 'Apple', google: 'Google', github: 'GitHub' },
+    signedIn: (email: string) => `Signed in as ${email}`,
+    signedInBody: 'Your progress is saved in your account and on this Mac. Camera and microphone never leave this Mac.',
+    signOut: 'Sign out',
   },
 
   camera: {
