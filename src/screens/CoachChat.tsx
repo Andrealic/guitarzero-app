@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { capture } from '@/analytics';
 import { coach, type CoachContext, type CoachReply } from '@/coach';
 import { Badge, Button, Chip, Field, IconButton } from '@/design/components';
 import { useText } from '@/i18n';
@@ -24,6 +25,7 @@ export function CoachChat({ context }: { context: CoachContext }) {
     setText('');
     setMessages((m) => [...m, { from: 'me', text: message }]);
     setBusy(true);
+    capture('coach_message_sent', { from_suggestion: coach.suggestions(context.language).includes(message), message_length: message.length });
     const reply = await coach.reply(message, context);
     setMessages((m) => [...m, { from: 'coach', ...reply }]);
     setBusy(false);

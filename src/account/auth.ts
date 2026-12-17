@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { capture, log, posthog } from '@/analytics';
 import { settings, supabase } from './supabase';
 
 export type Account =
@@ -34,6 +35,23 @@ function takeLinkError(): boolean {
   return failed;
 }
 
+/** The user PostHog was last told about in this page, so a repeated session event does not identify again. */
+let identifiedId: string | null = null;
+
+/** Tells PostHog who is signed in, and forgets them on sign-out. Does nothing when PostHog did not start. */
+function syncAnalytics(user: { id: string; email: string } | null) {
+  if (!posthog.__loaded) return;
+  if (user) {
+    if (identifiedId === user.id) return;
+    if (identifiedId) posthog.reset();
+    posthog.identify(user.id, user.email ? { email: user.email } : undefined);
+    identifiedId = user.id;
+  } else if (identifiedId) {
+    posthog.reset();
+    identifiedId = null;
+  }
+}
+
 if (supabase) {
   let first = true;
   // Called with INITIAL_SESSION once the client has read the URL and the saved session.
@@ -41,6 +59,7 @@ if (supabase) {
   supabase.auth.onAuthStateChange((_event, session) => {
     const failed = first && !session && takeLinkError();
     first = false;
+    syncAnalytics(session ? { id: session.user.id, email: session.user.email ?? '' } : null);
     set(session ? { status: 'in', id: session.user.id, email: session.user.email ?? '' } : { status: 'out', failed });
   });
 }
@@ -52,10 +71,14 @@ const returnAddress = () => `${window.location.origin}${window.location.pathname
 export async function sendLoginLink(email: string): Promise<SendResult> {
   if (!supabase) return 'failed';
   const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: returnAddress() } });
-  if (!error) return 'sent';
+  if (!error) {
+    capture('login_link_requested');
+    return 'sent';
+  }
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') return 'wait';
   if (error.code === 'email_address_invalid' || error.code === 'validation_failed') return 'invalid';
   console.warn('Could not send the login link', error);
+  log.warn('login link could not be sent', { error_code: error.code, status: error.status });
   return 'failed';
 }
 
@@ -80,13 +103,17 @@ export async function enabledProviders(): Promise<Provider[]> {
 export async function signInWith(provider: Provider): Promise<boolean> {
   if (!supabase) return false;
   const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: returnAddress() } });
-  if (error) console.warn(`Could not start sign-in with ${provider}`, error);
+  if (error) {
+    console.warn(`Could not start sign-in with ${provider}`, error);
+    log.warn('social sign-in could not start', { provider, error_code: error.code, status: error.status });
+  } else capture('social_sign_in_started', { provider });
   return !error;
 }
 
 /** Signs out on this Mac only. Progress saved here stays. */
 export async function signOut(): Promise<void> {
   if (!supabase) return;
+  capture('user_signed_out');
   const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) console.warn('Could not sign out', error);
 }
@@ -100,8 +127,10 @@ export async function deleteAccount(): Promise<boolean> {
   const { error } = await supabase.rpc('delete_account');
   if (error) {
     console.warn('Could not delete the account', error);
+    log.warn('account deletion failed', { error_code: error.code });
     return false;
   }
+  capture('account_deleted');
   // The local session goes first, so this works even though the account is already gone.
   await signOut();
   return true;

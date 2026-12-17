@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { capture } from '@/analytics';
 import { setConsent, useConsent } from '@/account/share';
 import { clearSessions, downloadSessions, listSessions } from '@/data/journal';
 import { KEEP_SOUND } from '@/data/retention';
@@ -27,6 +28,7 @@ export function YourData() {
 
   const erase = () => {
     if (!window.confirm(t.data.confirm)) return;
+    capture('session_records_erased', { count });
     clearSessions().then(refresh, (e: unknown) => console.warn('Could not delete the session records', e));
   };
 
@@ -41,7 +43,7 @@ export function YourData() {
       {failed ? <p className="ui-caption">{t.data.failed}</p> : count !== null && <span className="ui-caption">{t.data.count(count)}</span>}
       {import.meta.env.DEV && <span className="ui-caption">{t.data.folder}</span>}
       <div className="row wrap" style={{ gap: 8 }}>
-        <Button variant="secondary" icon="download" disabled={!count} onClick={() => void downloadSessions(`guitarzero-sessions-${dayKey(new Date())}.jsonl`)}>{t.data.download}</Button>
+        <Button variant="secondary" icon="download" disabled={!count} onClick={() => { capture('session_records_downloaded', { count }); void downloadSessions(`guitarzero-sessions-${dayKey(new Date())}.jsonl`); }}>{t.data.download}</Button>
         <Button variant="ghost" disabled={!count} onClick={erase}>{t.data.erase}</Button>
       </div>
       <Sharing />
@@ -60,7 +62,10 @@ function Sharing() {
     setFailed(false);
     // Only what is recorded can be saved: the record and its sound.
     if (next) actions.set({ record: true, recordSound: true });
-    void setConsent(next).then((ok) => setFailed(!ok));
+    void setConsent(next).then((ok) => {
+      setFailed(!ok);
+      if (ok) capture('session_sharing_changed', { enabled: next });
+    });
   };
   return (
     <>
