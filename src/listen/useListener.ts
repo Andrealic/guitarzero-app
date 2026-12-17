@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MicDeniedError, startMic } from '@/audio/mic';
 import { rms } from '@/audio/pitch';
+import { Signal } from '@/practice/signal';
 import { getState } from '@/state/store';
+import { isClipped, peakOf } from './level';
 import { DEFAULT_GATE, MicCheck, type MicResult, type MicStage } from './micCheck';
 import { PcmBuffer } from './pcmBuffer';
 
@@ -9,7 +11,8 @@ const FRAME_SECONDS = 0.186;
 export const HOP_SECONDS = 0.093;
 
 export type MicState = 'off' | 'starting' | 'on' | 'denied' | 'failed';
-export type FrameHandler = (frame: Float32Array, sampleRate: number, level: number, gate: number) => void;
+/** `clipped`: the frame hit the ceiling of the converter. */
+export type FrameHandler = (frame: Float32Array, sampleRate: number, level: number, gate: number, clipped: boolean) => void;
 
 /** The check is asked once per visit and microphone; the room rarely changes in between. */
 let lastCheck: MicResult | null = null;
@@ -23,36 +26,39 @@ export function useListener() {
   const checking = useRef<MicCheck | null>(null);
   const release = useRef<(() => void) | null>(null);
   const session = useRef(0);
+  /** Loudness of the last frame, for a meter. Changes without a React render. */
+  const [level] = useState(() => new Signal(0));
 
   const stop = useCallback(() => {
     session.current++;
     release.current?.();
     release.current = null;
     checking.current = null;
+    level.set(0);
     setCheck(null);
     setMic((m) => (m === 'on' || m === 'starting' ? 'off' : m));
-  }, []);
+  }, [level]);
 
   const start = useCallback(async (): Promise<boolean> => {
     if (release.current) return true;
     const id = ++session.current;
     setMic('starting');
     const buffer = new PcmBuffer(FRAME_SECONDS, HOP_SECONDS, (frame, rate) => {
-      const level = rms(frame);
+      const loudness = rms(frame);
+      const clipped = isClipped(frame);
+      level.set(loudness);
       const current = checking.current;
       if (current) {
-        let peak = 0;
-        for (let i = 0; i < frame.length; i++) peak = Math.max(peak, Math.abs(frame[i]));
-        current.push(level, peak, HOP_SECONDS);
+        current.push(loudness, peakOf(frame), HOP_SECONDS, clipped);
         if (current.result) {
           lastCheck = current.result;
           checkedMic = getState().micId;
           checking.current = null;
         }
-        setCheck({ stage: current.stage, progress: current.progress, level, result: current.result });
+        setCheck({ stage: current.stage, progress: current.progress, level: loudness, result: current.result });
         return;
       }
-      handler.current?.(frame, rate, level, lastCheck?.gate ?? DEFAULT_GATE);
+      handler.current?.(frame, rate, loudness, lastCheck?.gate ?? DEFAULT_GATE, clipped);
     });
     try {
       const stopMic = await startMic(getState().micId, (packet, rate) => buffer.push(packet, rate));
@@ -68,7 +74,7 @@ export function useListener() {
       if (!(e instanceof MicDeniedError)) console.warn('Microphone failed', e);
       return false;
     }
-  }, []);
+  }, [level]);
 
   /**
    * For when the window is hidden. A microphone still waiting for permission is
@@ -99,7 +105,7 @@ export function useListener() {
 
   useEffect(() => stop, [stop]);
 
-  return { mic, check, start, stop, suspend, runCheck, closeCheck, onFrame, checked };
+  return { mic, check, level, start, stop, suspend, runCheck, closeCheck, onFrame, checked };
 }
 
 export type Listener = ReturnType<typeof useListener>;
