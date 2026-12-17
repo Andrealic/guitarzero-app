@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy policy · Plectrum</title>
+<style>
+  /* A page on its own, with no JavaScript. The colours copy the app's roles in src/design/tokens.css. */
+  :root {
+    --bg: #ffffff; --text: #414f5c; --strong: #2c3843; --muted: #566572; --link: #0462a3; --line: #dce3ea;
+    --todo-bg: #fff8e1; --todo-text: #876602; --todo-line: #ffe07a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f171e; --text: #dce3ea; --strong: #f6f8fb; --muted: #aebac4; --link: #6fbaff; --line: #2c3843;
+      --todo-bg: #444336; --todo-text: #ffd447; --todo-line: #876602;
+    }
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 600 16px/1.5 ui-rounded, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; color: var(--strong); }
+  h2 { margin: 32px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 900; color: var(--strong); }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--link); font-weight: 800; text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .top { display: flex; gap: 16px; justify-content: space-between; margin-bottom: 32px; font-size: 14px; }
+  .date { color: var(--muted); font-size: 14px; font-weight: 700; }
+  .part + .part { margin-top: 64px; padding-top: 40px; border-top: 2px solid var(--line); }
+  /* Text still to be filled in. Easy to see, so it cannot go online by mistake. */
+  mark { padding: 0 4px; border: 2px solid var(--todo-line); border-radius: 6px; background: var(--todo-bg); color: var(--todo-text); font-weight: 800; }
+  @media (max-width: 480px) {
+    main { padding: 24px 16px 40px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="./">Plectrum</a>
+    <span><a href="#en" hreflang="en">English</a> · <a href="#it" lang="it" hreflang="it">Italiano</a></span>
+  </nav>
+
+  <article class="part" id="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="date">Effective date: 17 December 2026</p>
+
+    <h2>Who we are</h2>
+    <p>Plectrum is a free, open-source guitar app that runs in your browser. Its code is on <a href="https://github.com/Andrealic/plectrum-app">GitHub</a>.</p>
+    <p>The data controller is <mark>[DATA CONTROLLER]</mark>. For anything about your data, write to <mark>[PRIVACY EMAIL]</mark>.</p>
+
+    <h2>Without an account</h2>
+    <p>Everything stays in your browser, on your device. None of it is sent to us.</p>
+    <ul>
+      <li>Progress and settings are saved in the browser's local storage (localStorage).</li>
+      <li>Detailed practice records are saved in the browser's database (IndexedDB). They hold the loop, the laps, your ratings, and what the microphone recognised moment by moment, as numbers. They hold no sound.</li>
+      <li>Practice records are on by default. You can turn them off, download them or delete them on the Progress page.</li>
+    </ul>
+
+    <h2>Microphone and camera</h2>
+    <p>The app uses the microphone to recognise the chords you play, and the camera to show your hands. Both are processed only in your browser. No sound or picture is recorded or sent.</p>
+
+    <h2>With an account</h2>
+    <p>An account is optional. Sign-in and storage are provided by Supabase. With an account we keep:</p>
+    <ul>
+      <li>Your email address. You sign in with a link we send by email.</li>
+      <li>If you sign in with Google, also the name and profile picture that Google shares with us.</li>
+      <li>Your progress, synced to the account as one document: the steps and lessons you completed, the practice log (day, time, song, step, duration, laps, clean laps, best speed), favourite songs, level, daily goal, the last song you played, and when you made these choices.</li>
+    </ul>
+    <p>Supabase keeps a session token in your browser, to keep you signed in.</p>
+    <p>Practice records, the devices you chose, the microphone and the camera never leave your browser.</p>
+
+    <h2>Who else handles data</h2>
+    <ul>
+      <li>GitHub Pages hosts the site. It may log technical data, such as your IP address.</li>
+      <li>Supabase provides sign-in and the database. Our project is in the region <mark>[SUPABASE REGION]</mark>.</li>
+      <li>Google, only when you choose to sign in with Google.</li>
+    </ul>
+    <p>There are no analytics, no advertising and no trackers. We do not sell your data. The fonts are part of the app, not loaded from other sites.</p>
+
+    <h2>Why we use data, and on what basis</h2>
+    <ul>
+      <li>Your account and its data: to give you the account and the sync you asked for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
+      <li>The providers' technical logs: for security. The legal basis is legitimate interest (GDPR, art. 6(1)(f)).</li>
+    </ul>
+
+    <h2>Transfers outside Europe</h2>
+    <p>Some providers may process data outside the European Economic Area. Where they do, they rely on the safeguards the GDPR requires, such as the EU standard contractual clauses.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Account data: until you delete the account.</li>
+      <li>An account not used for 24 months is deleted automatically, with its synced progress.</li>
+      <li>Data in your browser: until you clear it.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see your data, correct it, delete it, or receive it in a format you can take elsewhere. You can also object to how it is used.</p>
+    <p>To delete your account, use the "Delete account" button in the Account screen. For everything else, write to <mark>[PRIVACY EMAIL]</mark>.</p>
+    <p>You can also complain to a supervisory authority. In Italy it is the <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+    <h2>Age</h2>
+    <p>Accounts are for people aged 14 or older. Anyone can use the app without an account.</p>
+
+    <h2>Changes</h2>
+    <p>When this policy changes, the date at the top changes too. We announce important changes in the app.</p>
+
+    <h2>Contact</h2>
+    <p><mark>[DATA CONTROLLER]</mark>, <mark>[PRIVACY EMAIL]</mark>.</p>
+  </article>
+
+  <article class="part" id="it" lang="it">
+    <h1>Informativa sulla privacy</h1>
+    <p class="date">In vigore dal 17 dicembre 2026</p>
+
+    <h2>Chi siamo</h2>
+    <p>Plectrum è un’app per chitarra gratuita e open source che funziona nel browser. Il codice è su <a href="https://github.com/Andrealic/plectrum-app">GitHub</a>.</p>
+    <p>Il titolare del trattamento è <mark>[TITOLARE DEL TRATTAMENTO]</mark>. Per qualsiasi domanda sui tuoi dati, scrivi a <mark>[EMAIL PRIVACY]</mark>.</p>
+
+    <h2>Senza account</h2>
+    <p>Tutto resta nel tuo browser, sul tuo dispositivo. Niente viene inviato a noi.</p>
+    <ul>
+      <li>Progressi e impostazioni sono salvati nella memoria locale del browser (localStorage).</li>
+      <li>Le registrazioni dettagliate degli esercizi sono salvate nel database del browser (IndexedDB). Contengono il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto momento per momento, sotto forma di numeri. Non contengono suoni.</li>
+      <li>Le registrazioni degli esercizi sono attive in partenza. Puoi spegnerle, scaricarle o cancellarle dalla pagina Progressi.</li>
+    </ul>
+
+    <h2>Microfono e camera</h2>
+    <p>L’app usa il microfono per riconoscere gli accordi che suoni e la camera per mostrarti le mani. Entrambi sono elaborati solo nel tuo browser. Nessun suono o immagine viene registrato o inviato.</p>
+
+    <h2>Con un account</h2>
+    <p>L’account è facoltativo. Accesso e archiviazione sono forniti da Supabase. Con un account conserviamo:</p>
+    <ul>
+      <li>Il tuo indirizzo email. Accedi con un link che ti mandiamo per email.</li>
+      <li>Se accedi con Google, anche il nome e l’immagine del profilo che Google ci condivide.</li>
+      <li>I tuoi progressi, sincronizzati con l’account come un unico documento: i passi e le lezioni completati, il diario degli esercizi (giorno, ora, canzone, passo, durata, giri, giri puliti, velocità migliore), le canzoni preferite, il livello, l’obiettivo giornaliero, l’ultima canzone suonata e quando hai fatto queste scelte.</li>
+    </ul>
+    <p>Supabase conserva nel tuo browser un token di sessione, per tenerti collegato.</p>
+    <p>Le registrazioni degli esercizi, i dispositivi che hai scelto, il microfono e la camera non lasciano mai il tuo browser.</p>
+
+    <h2>Chi altro tratta i dati</h2>
+    <ul>
+      <li>GitHub Pages ospita il sito. Può registrare dati tecnici, come il tuo indirizzo IP.</li>
+      <li>Supabase fornisce l’accesso e il database. Il nostro progetto si trova nella regione <mark>[REGIONE SUPABASE]</mark>.</li>
+      <li>Google, solo se scegli di accedere con Google.</li>
+    </ul>
+    <p>Non ci sono statistiche di utilizzo, pubblicità o tracciamenti. Non vendiamo i tuoi dati. I caratteri fanno parte dell’app e non sono caricati da altri siti.</p>
+
+    <h2>Perché usiamo i dati, e su quale base</h2>
+    <ul>
+      <li>Il tuo account e i suoi dati: per darti l’account e la sincronizzazione che hai chiesto. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
+      <li>I registri tecnici dei fornitori: per la sicurezza. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f).</li>
+    </ul>
+
+    <h2>Trasferimenti fuori dall’Europa</h2>
+    <p>Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. Quando lo fanno, si basano sulle garanzie richieste dal GDPR, come le clausole contrattuali tipo dell’Unione europea.</p>
+
+    <h2>Per quanto tempo li conserviamo</h2>
+    <ul>
+      <li>Dati dell’account: finché non cancelli l’account.</li>
+      <li>Un account non usato per 24 mesi viene cancellato automaticamente, insieme ai progressi sincronizzati.</li>
+      <li>Dati nel browser: finché non li cancelli.</li>
+    </ul>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere di vedere i tuoi dati, correggerli, cancellarli o riceverli in un formato da portare altrove. Puoi anche opporti al modo in cui sono usati.</p>
+    <p>Per cancellare l’account usa il pulsante "Elimina account" nella schermata Account. Per tutto il resto scrivi a <mark>[EMAIL PRIVACY]</mark>.</p>
+    <p>Puoi anche presentare reclamo a un’autorità di controllo. In Italia è il <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+
+    <h2>Età</h2>
+    <p>Gli account sono per persone dai 14 anni in su. Chiunque può usare l’app senza account.</p>
+
+    <h2>Modifiche</h2>
+    <p>Quando questa informativa cambia, cambia anche la data in alto. Le modifiche importanti sono annunciate nell’app.</p>
+
+    <h2>Contatti</h2>
+    <p><mark>[TITOLARE DEL TRATTAMENTO]</mark>, <mark>[EMAIL PRIVACY]</mark>.</p>
+    <p><a href="#en" hreflang="en" lang="en">English</a></p>
+  </article>
+</main>
+</body>
+</html>

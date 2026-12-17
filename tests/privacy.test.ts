@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'vitest';
+
+const page = readFileSync('public/privacy.html', 'utf8');
+
+/** One language part of the page: the article with that lang. */
+function part(lang: string): string {
+  const found = page.match(new RegExp(`<article[^>]*\\blang="${lang}"[^>]*>([\\s\\S]*?)</article>`));
+  assert.ok(found, `no part with lang="${lang}"`);
+  return found[1];
+}
+
+/** Text still to be filled in. Each must stay until someone replaces it on purpose, in both languages. */
+const PLACEHOLDERS = {
+  en: ['[DATA CONTROLLER]', '[PRIVACY EMAIL]', '[SUPABASE REGION]'],
+  it: ['[TITOLARE DEL TRATTAMENTO]', '[EMAIL PRIVACY]', '[REGIONE SUPABASE]'],
+};
+
+test('the privacy page works without JavaScript', () => {
+  assert.doesNotMatch(page, /<script/i);
+  assert.doesNotMatch(page, /\son[a-z]+\s*=/i);
+});
+
+test('the privacy page has an English and an Italian part', () => {
+  assert.match(part('en'), /<h1>Privacy policy<\/h1>/);
+  assert.match(part('it'), /<h1>Informativa sulla privacy<\/h1>/);
+  assert.match(page, /href="#it"/);
+  assert.match(page, /href="#en"/);
+});
+
+test('the privacy page keeps every placeholder in both languages', () => {
+  for (const [lang, names] of Object.entries(PLACEHOLDERS)) for (const name of names) assert.ok(part(lang).includes(name), `${lang}: ${name}`);
+});
+
+test('the privacy page states the retention, the delete button and the authority', () => {
+  for (const [lang, words] of Object.entries({ en: ['24 months', '"Delete account"'], it: ['24 mesi', '"Elimina account"'] })) {
+    const text = part(lang);
+    for (const w of [...words, 'Garante per la protezione dei dati personali']) assert.ok(text.includes(w), `${lang}: ${w}`);
+  }
+});

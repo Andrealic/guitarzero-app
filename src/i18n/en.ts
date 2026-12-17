@@ -33,6 +33,7 @@ export const en = {
   freePlay: 'Free play',
   exercise: 'Exercise',
   spaceKey: 'Space',
+  privacy: 'Privacy policy',
 
   nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', intro: 'Play the intro again' },
 
