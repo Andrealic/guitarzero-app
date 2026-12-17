@@ -267,6 +267,13 @@ export const it: Text = {
     signedIn: (email: string) => `Accesso fatto come ${email}`,
     signedInBody: 'I tuoi progressi sono salvati nel tuo account e su questo Mac. Camera e microfono non escono mai da questo Mac.',
     signOut: 'Esci',
+    deleteTitle: 'Elimina account',
+    deleteBody: 'Elimina per sempre il tuo account e i progressi salvati lì. I progressi salvati in questo browser restano.',
+    delete: 'Elimina account',
+    deleting: 'Eliminazione…',
+    deleteConfirm: 'Eliminare il tuo account? I progressi salvati nel tuo account Plectrum spariscono per sempre e non si possono recuperare. I progressi salvati in questo browser restano: cancellando i dati del sito spariscono.',
+    deleteFailed: 'Non è stato possibile eliminare l’account. Controlla la connessione e riprova.',
+    deleted: 'Il tuo account è stato eliminato. I progressi salvati in questo browser sono ancora qui.',
   },
 
   camera: {

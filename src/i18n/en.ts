@@ -270,6 +270,13 @@ export const en = {
     signedIn: (email: string) => `Signed in as ${email}`,
     signedInBody: 'Your progress is saved in your account and on this Mac. Camera and microphone never leave this Mac.',
     signOut: 'Sign out',
+    deleteTitle: 'Delete account',
+    deleteBody: 'Deletes your account and the progress saved in it, for good. Progress saved in this browser stays.',
+    delete: 'Delete account',
+    deleting: 'Deleting…',
+    deleteConfirm: 'Delete your account? The progress saved in your Plectrum account goes away for good, and cannot be brought back. The progress saved in this browser stays: clearing the site data erases it.',
+    deleteFailed: 'The account could not be deleted. Check your connection and try again.',
+    deleted: 'Your account is deleted. Progress saved in this browser is still here.',
   },
 
   camera: {
