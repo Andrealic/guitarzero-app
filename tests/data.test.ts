@@ -113,7 +113,8 @@ test('JSON Lines go out and come back, and bad lines are reported', () => {
   assert.deepEqual(fromJson(JSON.stringify(a)).records.map((r) => r.id), ['a']);
   const broken = fromJson(`${JSON.stringify(a)}\n{nope\n${JSON.stringify({ ...a, version: 9 })}\n`);
   assert.equal(broken.records.length, 1);
-  assert.deepEqual(broken.errors, ['line 2: not JSON', 'line 3: version 9 is not supported, expected 1']);
+  assert.deepEqual(broken.errors, ['line 2: not JSON', 'line 3: version 9 is not supported, expected 1 or 2']);
+  assert.equal(invalidRecord({ ...a, version: 1 }), null);
   assert.match(invalidRecord({ ...a, id: '../../etc' }) ?? '', /id must be/);
   assert.match(invalidRecord({ ...a, frames: { ...a.frames!, t: [] } }) ?? '', /frame columns/);
   assert.deepEqual(toJsonLines([]), '');

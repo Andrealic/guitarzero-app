@@ -10,7 +10,10 @@ import type { Rating } from '@/state/progress';
  * one line of a JSON Lines file.
  */
 export const SCHEMA = 'plectrum.session';
-export const SCHEMA_VERSION = 1;
+/** 2: `seconds` counts only the time the microphone heard the guitar. In 1 it counted the song running. */
+export const SCHEMA_VERSION = 2;
+/** Versions still read. Version 1 has the same fields. */
+export const READ_VERSIONS: readonly number[] = [1, SCHEMA_VERSION];
 
 /** Where the dev server takes a copy of each record, on the same computer. */
 export const MIRROR_PATH = '/__plectrum/data/sessions';
@@ -19,7 +22,7 @@ export type RatedBy = 'player' | 'heard';
 
 export interface SessionRecord {
   schema: typeof SCHEMA;
-  version: typeof SCHEMA_VERSION;
+  version: 1 | typeof SCHEMA_VERSION;
   /** Random, unique. Also the file name of the copy on disk. */
   id: string;
   /** Version of the app that recorded it. */
@@ -168,7 +171,7 @@ export function invalidRecord(value: unknown): string | null {
   if (!value || typeof value !== 'object') return 'not an object';
   const r = value as Partial<SessionRecord>;
   if (r.schema !== SCHEMA) return `schema is not "${SCHEMA}"`;
-  if (r.version !== SCHEMA_VERSION) return `version ${String(r.version)} is not supported, expected ${SCHEMA_VERSION}`;
+  if (!READ_VERSIONS.includes(r.version as number)) return `version ${String(r.version)} is not supported, expected ${READ_VERSIONS.join(' or ')}`;
   if (typeof r.id !== 'string' || !/^[\w-]{1,64}$/.test(r.id)) return 'id must be letters, digits, - or _';
   if (typeof r.startedAt !== 'number' || !r.piece || !r.loop || !Array.isArray(r.cues) || !Array.isArray(r.laps) || !Array.isArray(r.events)) return 'missing fields';
   if (r.frames) {

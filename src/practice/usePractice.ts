@@ -8,6 +8,7 @@ import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/li
 import { ClipWatch } from '@/listen/level';
 import { CueMatcher, MATCH_TUNING, type Heard } from '@/listen/matcher';
 import { ShiftDetector, shiftAdvice, type ShiftAdvice } from '@/listen/transpose';
+import { PlayClock } from '@/listen/playClock';
 import { HOP_SECONDS, useListener } from '@/listen/useListener';
 import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
@@ -96,7 +97,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const [engine] = useState(() => new PracticeEngine());
   const tempoRef = useRef(tempo);
   const lapsRef = useRef<LapLog[]>([]);
-  const seconds = useRef(0);
+  /** Time the microphone heard the guitar. A song running on its own, a listen step or a closed microphone count nothing. */
+  const [clock] = useState(() => new PlayClock());
   const saved = useRef(false);
   /** Song beat to pick up from. Null = start of the lap, with its count-in. */
   const pausedAt = useRef<number | null>(null);
@@ -124,19 +126,19 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const save = useCallback(() => {
     const record = recorder.current;
     recorder.current = null;
-    if (saved.current || (seconds.current < 3 && lapsRef.current.length === 0)) return;
+    if (saved.current || (clock.seconds < 3 && lapsRef.current.length === 0)) return;
     saved.current = true;
     const clean = lapsRef.current.filter((l) => l.rating === 'clean');
     const bestTempo = Math.max(0, ...clean.map((l) => l.tempo));
     const now = new Date();
-    const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(seconds.current), laps: lapsRef.current.length, clean: clean.length, bestTempo };
+    const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(clock.seconds), laps: lapsRef.current.length, clean: clean.length, bestTempo };
     const before = getState();
     actions.logSession(session);
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
     const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
-    if (record && getState().record) keepSession(record.finish(Date.now(), seconds.current, stars)).catch((e: unknown) => console.warn('Could not keep the session record', e));
-  }, [listen, piece.id, step]);
+    if (record && getState().record) keepSession(record.finish(Date.now(), clock.seconds, stars)).catch((e: unknown) => console.warn('Could not keep the session record', e));
+  }, [clock, listen, piece.id, step]);
 
   const finish = useCallback(() => {
     engine.stop();
@@ -339,7 +341,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (moved && lapsRef.current.length) {
       save();
       saved.current = false;
-      seconds.current = 0;
+      clock.reset();
       updateLaps([]);
     } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
     pausedAt.current = null;
@@ -351,7 +353,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setLive(describe(first, 'idle'));
     beat.set(first);
     setPhase('idle');
-  }, [beat, describe, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
+  }, [beat, clock, describe, engine, lastLapDone, save, settings, timeline.beatsPerBar, updateLaps]);
 
   useEffect(() => engine.setMix({ metronome, guide }), [engine, metronome, guide]);
 
@@ -360,12 +362,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (phase !== 'playing') return;
     let frame = 0;
     let key = '';
-    let last = Date.now();
     const update = () => {
       frame = requestAnimationFrame(update);
-      const now = Date.now();
-      seconds.current += Math.min(1, (now - last) / 1000);
-      last = now;
       const at = engine.position();
       if (!at || at.phase === 'done') return;
       beat.set(at.beat);
@@ -390,7 +388,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     onFrame((frame, rate, level, gate, clipped) => {
       const at = engine.position();
       const lap = score.current;
-      if (!at || !lap || at.phase !== 'play') return;
+      if (!at || !lap || at.phase !== 'play') return clock.pause();
       const perSecond = (piece.bpm * tempoRef.current) / 6000;
       const heardBeat = at.beat - MIC_LATENCY * perSecond;
       const options = lap.candidates(heardBeat, GRACE * perSecond);
@@ -398,6 +396,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       // One analysis per frame, judged against each cue that may be sounding.
       // Quiet frames are only analysed to be recorded.
       const notes = level >= gate || record ? matcher.analyse(frame, rate) : null;
+      clock.frame(Date.now() / 1000, matcher.sounds(notes, level, gate));
       let first: Heard | null = null;
       for (const [i, index] of options.entries()) {
         // A cue already recognised only needs work while it is on screen.
@@ -429,10 +428,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     });
     return () => {
       onFrame(null);
+      clock.pause();
       setStrings(null);
       setCueHit(false);
     };
-  }, [clipWatch, cues, engine, listening, matcher, onFrame, phase, piece.bpm, piece.capo, shiftDetector]);
+  }, [clipWatch, clock, cues, engine, listening, matcher, onFrame, phase, piece.bpm, piece.capo, shiftDetector]);
 
   // What was heard before the loop or the microphone changed says nothing about now.
   useEffect(() => {
