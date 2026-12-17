@@ -31,7 +31,7 @@ export const it: Text = {
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
 
-  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', intro: 'Rivedi l’intro' },
+  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', intro: 'Rivedi l’intro' },
 
   missing: {
     lesson: 'Questa lezione non esiste',
@@ -242,6 +242,31 @@ export const it: Text = {
       'l’iPhone è vicino, bloccato e fermo, oppure collegato con un cavo.',
     ],
     phoneMic: 'Con il microfono dell’iPhone, apri il menu del microfono nella barra dei menu del Mac e scegli Standard. Isolamento vocale elimina la chitarra.',
+  },
+
+  account: {
+    title: 'Account',
+    body: 'L’account è facoltativo. Con un account i tuoi progressi ti seguono su un altro Mac o browser. Restano salvati anche su questo Mac.',
+    loading: 'Controllo il tuo account…',
+    email: 'Email',
+    send: 'Invia link di accesso',
+    sending: 'Invio…',
+    linkBody: 'Nessuna password: ti mandiamo un link via email. La prima volta il link crea anche l’account.',
+    sentTitle: 'Controlla la tua email',
+    sent: (email: string) => `Abbiamo mandato un link a ${email}. Aprilo su questo Mac, in questo browser.`,
+    sendAgain: 'Invia di nuovo',
+    otherEmail: 'Usa un’altra email',
+    invalid: 'Questo indirizzo email non sembra corretto.',
+    wait: 'Troppi link in poco tempo. Aspetta qualche minuto e riprova.',
+    failed: 'Non è stato possibile inviare il link. Controlla la connessione e riprova.',
+    linkFailed: 'L’accesso non è andato a buon fine. Riprova. Un link via email funziona una sola volta e per poco tempo.',
+    continueWith: (name: string) => `Continua con ${name}`,
+    providerFailed: 'Non è stato possibile aprire la pagina di accesso. Controlla la connessione e riprova.',
+    or: 'Oppure con la tua email',
+    providers: { apple: 'Apple', google: 'Google', github: 'GitHub' },
+    signedIn: (email: string) => `Accesso fatto come ${email}`,
+    signedInBody: 'I tuoi progressi sono salvati nel tuo account e su questo Mac. Camera e microfono non escono mai da questo Mac.',
+    signOut: 'Esci',
   },
 
   camera: {
