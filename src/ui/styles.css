@@ -306,6 +306,8 @@ html, body, #root { height: 100%; }
   .stage { flex: 1 0 220px; }
   .toolbar .ui-segmented small { display: none; }
   .now { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+  /* Start and the question after a lap: as wide as their words, up to the width of the stage. Placed from the middle, the bar would get only half of it, and its words would wrap into a narrow column. */
+  .prompt { width: max-content; }
 }
 /* Keys mean nothing on a touch screen. */
 @media (pointer: coarse) { .hints, .practice button > .ui-kbd { display: none; } }
