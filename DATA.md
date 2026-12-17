@@ -65,7 +65,7 @@ The types are in `src/data/model.ts`; this is the outline. Times inside a record
 
 ```text
 schema        "plectrum.session"
-version       1
+version       2 (1 is still read)
 id            random, also the file name
 app           version of Plectrum that recorded it
 startedAt, endedAt, day, language
@@ -74,7 +74,9 @@ loop          startBar, endBar, startBeat, endBeat, laps (null = until clean), r
 cues[]        every change of the arrangement: beat, label, notes (string and fret)
 tuning        match, margin, standOut, cleanShare, grace, latency in use
 audio         sampleRate, frameSize, hopSeconds; null if the microphone stayed off
-seconds       seconds played, as counted for the streak
+seconds       seconds played, as counted for the streak: only while the microphone heard the guitar,
+              with up to 4 s of silence after a note. 0 with the microphone off or in a listen step.
+              Version 1 counted the time the song ran, played or not
 laps[]        lap, tempo, endedAt, rating, ratedBy ("player" or "heard"),
               heard: hits, total, missed labels, recognised cue indexes
 events[]      play, pause, seek, tempo, loop changes, each with its time t

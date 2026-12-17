@@ -85,16 +85,22 @@ export class CueMatcher {
     return this.analyser.analyse(frame, sampleRate);
   }
 
+  /** A note sounds, whichever it is: loud enough, with a pitch that stands out. A click or a noise does not. */
+  sounds(magnitudes: readonly number[] | null, level: number, gate: number): boolean {
+    if (!magnitudes || level < gate) return false;
+    const peak = Math.max(...magnitudes);
+    const median = [...magnitudes].sort((a, b) => a - b)[magnitudes.length >> 1];
+    return peak >= median * this.tuning.standOut;
+  }
+
   /**
    * Compares the magnitudes of a frame with what should be sounding. Null
    * magnitudes are a frame that was not analysed. A recorded session is judged
    * again after `prepare`, with the rate and size of its frames.
    */
   judge(magnitudes: readonly number[] | null, expected: Cue, level: number, gate: number): Heard {
-    if (!magnitudes || level < gate) return SILENT();
+    if (!magnitudes || !this.sounds(magnitudes, level, gate)) return SILENT();
     const peak = Math.max(...magnitudes);
-    const median = [...magnitudes].sort((a, b) => a - b)[magnitudes.length >> 1];
-    if (peak < median * this.tuning.standOut) return SILENT();
     const heard = this.vector(magnitudes);
     const id = cueId(expected);
     let similarity = 0;
