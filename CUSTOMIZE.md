@@ -83,7 +83,9 @@ To add a language:
 
 ## Change the look
 
-Colours and fonts are at the top of `src/ui/styles.css`. Animations are in `src/ui/motion.css`.
+Colours, fonts, spacing and the shapes of buttons and cards come from the design system in `src/design`, with a light and a dark theme. `DESIGN.md` explains it, and `npm run dev` shows every piece at http://localhost:5273/styleguide/. To change the orange, change the `--orange-*` steps in `src/design/tokens.css`: the whole app follows, in both themes.
+
+The layout of the screens is in `src/ui/styles.css`. Animations are in `src/ui/motion.css`.
 
 - The intro is `src/ui/Intro.tsx`, with its timings at the top. To switch it off, remove `<Intro …/>` from `src/App.tsx`.
 - The fire of the streak is a small shader in `src/ui/Fireball.tsx`. How strongly it burns is `heat` in `src/state/progress.ts`.

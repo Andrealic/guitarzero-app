@@ -20,7 +20,7 @@ const TEXTS = ['text-strong', 'text', 'text-muted', 'text-subtle'];
 const INSTRUMENT = ['wood', 'nut', 'fret', 'string', 'inlay', 'finger'];
 const HUES = ['orange', 'gold', 'green', 'blue', 'purple', 'red'];
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-const SLATE = [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000];
+const SLATE = [0, 50, 100, 200, 300, 350, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000];
 const ROLES = [...SURFACES, ...TEXTS, 'on-fill', 'focus', ...INSTRUMENT, ...TONES.flatMap((t) => [t, `${t}-lip`, `${t}-tint`, `${t}-border`, `${t}-text`])];
 
 export function Styleguide() {

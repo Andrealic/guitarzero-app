@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 export function LanguagePicker() {
   const { language, t } = useText();
   return (
-    <label className="language" title={t.language}>
+    <label className="picker" title={t.language}>
       <Icon name="globe" />
       <select aria-label={t.language} value={language} onChange={(e) => actions.set({ language: e.target.value as Language })}>
         {LANGUAGE_IDS.map((id) => <option key={id} value={id} lang={id}>{LANGUAGES[id]}</option>)}

@@ -1,8 +1,22 @@
+import type { Rgba } from '@/design/contrast';
+import { mix, rgb, tokenRgb } from './paint';
+
+export interface StringColors {
+  /** A string at rest. */
+  rest: Rgba;
+  /** A string that swings, and its glow. */
+  plucked: Rgba;
+}
+
+/** The colours of the strings in the theme on screen. */
+export const stringColors = (): StringColors => ({ rest: tokenRgb('--color-border-strong'), plucked: tokenRgb('--color-brand') });
+
 /** Six strings drawn on a canvas. Plucked, they swing and settle. Used by the intro and by the playable strings. */
 export class StringSet {
   private plucks = Array.from({ length: 6 }, () => ({ at: -10, size: 0, x: 0.5 }));
 
-  constructor(private readonly top: number, private readonly gap: number) {}
+  /** Change `colors` when the theme changes. */
+  constructor(private readonly top: number, private readonly gap: number, public colors: StringColors) {}
 
   y = (string: number) => this.top + string * this.gap;
 
@@ -16,6 +30,7 @@ export class StringSet {
   /** `reach` grows from 0 to 1 while the strings appear, from the middle outwards. */
   draw(ctx: CanvasRenderingContext2D, width: number, time: number, reach = 1) {
     const half = (width / 2) * reach;
+    const { rest, plucked } = this.colors;
     this.plucks.forEach((p, s) => {
       const age = time - p.at;
       const swing = p.size * Math.exp(-age * 2.1);
@@ -32,14 +47,14 @@ export class StringSet {
       };
       const glow = Math.min(1, swing / 6);
       if (glow > 0.03) {
-        ctx.strokeStyle = `rgb(242 120 60 / ${0.35 * glow})`;
+        ctx.strokeStyle = rgb(plucked, 0.3 * glow);
         ctx.lineWidth = 9;
         trace();
         ctx.stroke();
       }
-      ctx.strokeStyle = `rgb(${233 + 22 * glow} ${216 - 30 * glow} ${200 - 70 * glow} / ${0.38 + 0.6 * glow})`;
+      ctx.strokeStyle = rgb(mix(rest, plucked, glow));
       // The low E is the thickest.
-      ctx.lineWidth = 2.3 - s * 0.26;
+      ctx.lineWidth = 2.4 - s * 0.26;
       trace();
       ctx.stroke();
     });

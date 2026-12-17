@@ -29,13 +29,13 @@ export function Fretboard({ cue, states }: { cue: Cue | undefined; states?: Stri
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t.practice.neck(cue ? `${cueLabel(t, cue.label)} ${cueStrings(t, cue)}`.trim() : '')}>
-      <rect x={left} y={top} width={width - left} height={height - top - bottom} fill="var(--wood)" />
-      {first === 1 && <rect x={left - 3} y={top} width={6} height={height - top - bottom} fill="var(--nut)" />}
+      <rect x={left} y={top} width={width - left} height={height - top - bottom} fill="var(--color-wood)" />
+      {first === 1 && <rect x={left - 3} y={top} width={6} height={height - top - bottom} fill="var(--color-nut)" />}
       {Array.from({ length: FRETS }, (_, i) => (
         <g key={i}>
-          <rect x={left + (i + 1) * cell - 1.5} y={top} width={3} height={height - top - bottom} fill="var(--fret)" />
-          {[3, 5, 7, 9].includes(first + i) && <circle cx={left + (i + 0.5) * cell} cy={y(2.5)} r={4} fill="var(--line)" />}
-          <text x={left + (i + 0.5) * cell} y={height - 6} fontSize={12} fontWeight={800} fill="var(--text-4)" textAnchor="middle">{first + i}</text>
+          <rect x={left + (i + 1) * cell - 1.5} y={top} width={3} height={height - top - bottom} fill="var(--color-fret)" />
+          {[3, 5, 7, 9].includes(first + i) && <circle cx={left + (i + 0.5) * cell} cy={y(2.5)} r={4.5} fill="var(--color-inlay)" />}
+          <text x={left + (i + 0.5) * cell} y={height - 6} fontSize={12} fontWeight={900} fill="var(--color-text-muted)" textAnchor="middle">{first + i}</text>
         </g>
       ))}
       {STRING_NAMES.map((name, s) => {
@@ -43,20 +43,20 @@ export function Fretboard({ cue, states }: { cue: Cue | undefined; states?: Stri
         const skipped = cue && !cue.notes.some((n) => n.s === s);
         return (
           <g key={s} opacity={skipped ? 0.45 : 1}>
-            <line x1={left} x2={width} y1={y(s)} y2={y(s)} stroke={state === 'muted' ? 'var(--red)' : 'var(--string)'} strokeWidth={2.6 - s * 0.3} />
+            <line x1={left} x2={width} y1={y(s)} y2={y(s)} stroke={state === 'muted' ? 'var(--color-danger)' : 'var(--color-string)'} strokeWidth={state === 'muted' ? 3.2 : 2.6 - s * 0.3} />
             {skipped && cue?.chord
-              ? <path d={`M8 ${y(s) - 4}l8 8M16 ${y(s) - 4}l-8 8`} stroke="var(--text-4)" strokeWidth={1.8} strokeLinecap="round" />
-              : <text x={12} y={y(s) + 5} fontSize={14} fontWeight={800} fill="var(--text-2)" textAnchor="middle">{name}</text>}
+              ? <path d={`M8 ${y(s) - 4}l8 8M16 ${y(s) - 4}l-8 8`} stroke="var(--color-text-muted)" strokeWidth={2} strokeLinecap="round" />
+              : <text x={12} y={y(s) + 5} fontSize={14} fontWeight={900} fill="var(--color-text)" textAnchor="middle">{name}</text>}
           </g>
         );
       })}
       {cue?.notes.map((n) => {
-        if (n.f === 0) return <circle key={n.s} cx={left - 13} cy={y(n.s)} r={4} stroke="var(--accent-soft)" strokeWidth={1.8} fill="none" />;
+        if (n.f === 0) return <circle key={n.s} cx={left - 13} cy={y(n.s)} r={4.5} stroke="var(--color-brand-text)" strokeWidth={2.2} fill="none" />;
         const finger = chord ? chord.fingers[n.s] : riffFinger(n.f);
         return (
           <g key={n.s}>
-            <circle cx={x(n.f)} cy={y(n.s)} r={r} fill="var(--blue)" />
-            <text x={x(n.f)} y={y(n.s) + 5} fontSize={15} fontWeight={800} fill="var(--bg)" textAnchor="middle">{finger}</text>
+            <circle cx={x(n.f)} cy={y(n.s)} r={r} fill="var(--color-finger)" />
+            <text x={x(n.f)} y={y(n.s) + 5} fontSize={15} fontWeight={900} fill="var(--color-on-fill)" textAnchor="middle">{finger}</text>
           </g>
         );
       })}

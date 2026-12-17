@@ -42,6 +42,7 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 - Chord and note recognition, with a short microphone check
 - A six-unit course, a tuner, a metronome and a guide guitar
 - English and Italian: the app follows your browser, and you can change language at the bottom of the menu
+- A light and a dark theme: the app follows your Mac, and you can pick one at the bottom of the menu
 - Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
 
 The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video and sound never leave your Mac.

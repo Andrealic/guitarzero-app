@@ -1,10 +1,10 @@
+import { Button, Card } from '@/design/components';
 import { useText } from '@/i18n';
 import { findPiece } from '@/music/catalog';
 import { COURSE, lessonKey } from '@/music/course';
 import { go } from '@/router';
 import { actions } from '@/state/store';
 import { ChordDiagram } from '@/ui/ChordDiagram';
-import { Button } from '@/ui/kit';
 import { Missing } from './Missing';
 
 export function Lesson({ unitId, lessonId }: { unitId: string; lessonId: string }) {
@@ -21,10 +21,10 @@ export function Lesson({ unitId, lessonId }: { unitId: string; lessonId: string 
   };
   return (
     <div className="content narrow">
-      <div className="stack tight"><span className="eyebrow accent">{say(unit.title)}</span><h1>{say(lesson.title)}</h1>{lesson.kind !== 'read' && <p>{say(lesson.body)}</p>}</div>
-      {lesson.kind === 'read' && lesson.cards.map((c) => <div key={c.title.en} className="card"><h3>{say(c.title)}</h3><p>{say(c.body)}</p></div>)}
-      {chords.length > 0 && <div className="row" style={{ alignItems: 'stretch' }}>{chords.map((c) => <div key={c} className="card grow" style={{ alignItems: 'center' }}><h2>{c}</h2><ChordDiagram name={c} width={150} /></div>)}</div>}
-      <div className="row"><Button big onClick={start}>{t.course.start[lesson.kind]}</Button><Button kind="quiet" onClick={() => go('course')}>{t.missing.back.course}</Button></div>
+      <div className="stack tight"><span className="ui-eyebrow accent">{say(unit.title)}</span><h1>{say(lesson.title)}</h1>{lesson.kind !== 'read' && <p>{say(lesson.body)}</p>}</div>
+      {lesson.kind === 'read' && lesson.cards.map((c) => <Card key={c.title.en}><h3>{say(c.title)}</h3><p>{say(c.body)}</p></Card>)}
+      {chords.length > 0 && <div className="row" style={{ alignItems: 'stretch' }}>{chords.map((c) => <Card key={c} className="grow" style={{ alignItems: 'center' }}><h2>{c}</h2><ChordDiagram name={c} width={150} /></Card>)}</div>}
+      <div className="row"><Button size="lg" onClick={start}>{t.course.start[lesson.kind]}</Button><Button variant="ghost" onClick={() => go('course')}>{t.missing.back.course}</Button></div>
     </div>
   );
 }

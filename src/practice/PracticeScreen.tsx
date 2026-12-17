@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { StringState } from '@/coach';
+import { Button, Card, IconButton, Kbd, Segmented } from '@/design/components';
 import { useText } from '@/i18n';
 import { cueLabel, cueStrings } from '@/i18n/cueText';
 import { findPiece } from '@/music/catalog';
@@ -14,7 +15,6 @@ import { Camera } from '@/ui/Camera';
 import { ChordDiagram } from '@/ui/ChordDiagram';
 import { Fretboard } from '@/ui/Fretboard';
 import { Icon } from '@/ui/Icon';
-import { Button, RoundButton } from '@/ui/kit';
 import { Lane } from '@/ui/Lane';
 import { throwSparks } from '@/ui/sparks';
 import { groupsFor } from '@/ui/symbols';
@@ -100,7 +100,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const hearing = playing && p.live.phase === 'play' && p.listening;
   const hit = hearing && p.cueHit;
   useEffect(() => {
-    if (hit) throwSparks(screen.current?.querySelector('.playhead') ?? null, 'mint');
+    if (hit) throwSparks(screen.current?.querySelector('.playhead') ?? null, 'success');
   }, [hit]);
 
   const openTour = () => {
@@ -141,10 +141,10 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   if (showLegend) {
     return (
       <main className="practice">
-        <div className="card" style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: 26, gap: 20 }}>
+        <Card padding="lg" style={{ flex: 1, minHeight: 0, overflowY: 'auto', gap: 20 }}>
           <div className="row between"><div><h1>{t.practice.legendTitle}</h1><p>{t.practice.legendBody}</p></div><Button onClick={() => setShowLegend(false)}>{t.practice.legendClose}</Button></div>
           <SymbolGuide groups={groupsFor(piece.view)} />
-        </div>
+        </Card>
       </main>
     );
   }
@@ -180,23 +180,22 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   return (
     <main className="practice" ref={screen}>
       <div className="toolbar">
-        <RoundButton icon="close" label={t.practice.leave} onClick={leave} />
-        <div className="grow" style={{ paddingLeft: 8 }}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="small">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
-        <div className="speed" data-tour="speed" role="radiogroup" aria-label={t.practice.speed} title={t.practice.speedHint}>
-          {SPEEDS.map((x) => <button key={x.id} type="button" role="radio" aria-checked={p.tempo === x.percent} onClick={() => p.setTempo(x.percent)}>{t.speeds[x.id]}<small>{Math.round((piece.bpm * x.percent) / 100)} BPM</small></button>)}
-        </div>
+        <IconButton icon="close" label={t.practice.leave} onClick={leave} />
+        <div className="grow" style={{ paddingLeft: 8 }}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="ui-caption">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
+        <Segmented data-tour="speed" title={t.practice.speedHint} label={t.practice.speed} value={p.tempo} onChange={p.setTempo}
+          options={SPEEDS.map((x) => ({ value: x.percent, label: t.speeds[x.id], hint: `${Math.round((piece.bpm * x.percent) / 100)} BPM` }))} />
         <div className="group" data-tour="sounds">
-          <RoundButton icon="metronome" label={t.practice.metronome(p.metronome)} on={p.metronome} onClick={p.toggleMetronome} />
-          <RoundButton icon="sound" label={t.practice.guitar(p.guide)} on={p.guide} onClick={p.toggleGuide} />
+          <IconButton icon="metronome" label={t.practice.metronome(p.metronome)} pressed={p.metronome} onClick={p.toggleMetronome} />
+          <IconButton icon="sound" label={t.practice.guitar(p.guide)} pressed={p.guide} onClick={p.toggleGuide} />
         </div>
-        {!p.listen && <RoundButton data-tour="mic" icon="mic" label={t.practice.listening(p.listening)} on={p.listening} onClick={p.toggleListening} />}
-        <RoundButton data-tour="camera" icon="camera" label={t.practice.camera(camera)} on={camera} onClick={() => setCamera(!camera)} />
+        {!p.listen && <IconButton data-tour="mic" icon="mic" label={t.practice.listening(p.listening)} pressed={p.listening} onClick={p.toggleListening} />}
+        <IconButton data-tour="camera" icon="camera" label={t.practice.camera(camera)} pressed={camera} onClick={() => setCamera(!camera)} />
         <div className="group" data-tour="help">
-          <RoundButton icon="help" label={t.practice.legend} disabled={p.phase === 'rate'} onClick={openLegend} />
-          <button type="button" className="tour-button" title={t.tour.again} aria-label={t.tour.again} disabled={!canMove} onClick={openTour}><Icon name="course" size={18} /><span>{t.tour.button}</span></button>
+          <IconButton icon="help" label={t.practice.legend} disabled={p.phase === 'rate'} onClick={openLegend} />
+          <Button className="tour-button" variant="secondary" title={t.tour.again} aria-label={t.tour.again} disabled={!canMove} onClick={openTour}><Icon name="course" size={18} /><span>{t.tour.button}</span></Button>
         </div>
-        <button type="button" className="loop-button" data-tour="loop" aria-label={t.practice.loopSettings(lapText)} onClick={openLoop}><Icon name="loop" size={17} />{lapText}</button>
-        {playing && <RoundButton icon="pause" label={t.practice.pause} solid onClick={p.pause} />}
+        <Button variant="secondary" icon="loop" data-tour="loop" aria-label={t.practice.loopSettings(lapText)} onClick={openLoop}>{lapText}</Button>
+        {playing && <IconButton icon="pause" label={t.practice.pause} variant="primary" onClick={p.pause} />}
       </div>
 
       <div className="stage">
@@ -205,11 +204,11 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         <div className={hit ? 'panel now hit' : 'panel now'} data-tour="now">
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div>
-              <span className="eyebrow">{countingIn ? t.practice.ready : hit ? t.practice.gotIt : t.practice.now}</span>
+              <span className="ui-eyebrow">{countingIn ? t.practice.ready : hit ? t.practice.gotIt : t.practice.now}</span>
               <div key={`${index}/${label}`} className={label.length > 3 ? 'label long' : 'label'}>{label}</div>
-              {!cue.chord && <span className="small">{cueStrings(t, cue)}</span>}
+              {!cue.chord && <span className="ui-caption">{cueStrings(t, cue)}</span>}
             </div>
-            <div style={{ textAlign: 'right' }}><span className="eyebrow">{t.practice.next}</span><div className="next">{cueLabel(t, next.label)}</div></div>
+            <div style={{ textAlign: 'right' }}><span className="ui-eyebrow">{t.practice.next}</span><div className="next">{cueLabel(t, next.label)}</div></div>
           </div>
           <div className="beats" aria-hidden="true">{Array.from({ length: perBar }, (_, i) => <i key={i} className={(countingIn ? i < p.live.countBeat : i <= p.live.beatInBar) ? 'on' : undefined} />)}</div>
           <div className="diagram">{cue.chord && <ChordDiagram name={cue.chord} width={180} />}</div>
@@ -220,17 +219,17 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         {asking && (
           <div className="overlay">
             <h1>{p.heard && p.heard.hits > 0 ? t.practice.heard(p.pendingLap! + 1, p.heard.hits, p.heard.total) : t.practice.howWas(p.pendingLap! + 1)}</h1>
-            <div className="row"><Button big kind="mint" onClick={(e) => { throwSparks(e.currentTarget, 'mint', 34); p.rate('clean'); }}><kbd>1</kbd>{t.practice.clean}</Button><Button big kind="outline" onClick={() => p.rate('retry')}><kbd>2</kbd>{t.tryAgain}</Button></div>
+            <div className="row"><Button size="lg" variant="success" onClick={(e) => { throwSparks(e.currentTarget, 'success', 34); p.rate('clean'); }}><Kbd>1</Kbd>{t.practice.clean}</Button><Button size="lg" variant="secondary" onClick={() => p.rate('retry')}><Kbd>2</Kbd>{t.tryAgain}</Button></div>
             {countingIn && <p>{t.practice.countdown(p.suggestion, perBar - p.live.countBeat + 1)}</p>}
           </div>
         )}
         {(waiting || p.phase === 'loading') && (
           <div className="prompt" data-tour="start">
-            <p role="status" style={{ color: p.error ? 'var(--red-soft)' : undefined }}>
+            <p role="status" className={p.error ? 'danger' : undefined}>
               {p.phase === 'loading' ? t.practice.loading : p.error ? t.practice.errors[p.error] : p.phase === 'paused' ? t.practice.stopped : p.listen ? t.practice.justListen : t.practice.countIn(piece.capo)}
             </p>
-            {p.phase === 'paused' && <Button kind="outline" onClick={p.previousBar}><kbd>B</kbd>{t.practice.previousBar}</Button>}
-            {waiting && p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button kind="outline" onClick={p.finish}>{t.practice.finish}</Button>}
+            {p.phase === 'paused' && <Button variant="secondary" onClick={p.previousBar}><Kbd>B</Kbd>{t.practice.previousBar}</Button>}
+            {waiting && p.phase === 'paused' && p.laps.length > 0 && !p.listen && <Button variant="secondary" onClick={p.finish}>{t.practice.finish}</Button>}
             {waiting && <Button icon="play" onClick={() => void p.start()}>{p.phase === 'paused' ? t.practice.resume : p.listen ? t.practice.listen : t.practice.start}</Button>}
           </div>
         )}
@@ -240,7 +239,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
         <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       </div>
-      <div className="hints">{hints.map(([keys, text]) => <span key={text}>{keys.map((k) => <kbd key={k}>{k}</kbd>)}{text}</span>)}</div>
+      <div className="hints">{hints.map(([keys, text]) => <span key={text}>{keys.map((k) => <Kbd key={k}>{k}</Kbd>)}{text}</span>)}</div>
       {tour && <PracticeTour practice={p} onClose={() => setTour(false)} />}
     </main>
   );

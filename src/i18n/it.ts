@@ -12,6 +12,8 @@ const speeds: Record<SpeedId, string> = { slow: 'Lenta', medium: 'Media', full: 
  */
 export const it: Text = {
   language: 'Lingua',
+  theme: 'Tema',
+  themes: { system: 'Come il Mac', light: 'Chiaro', dark: 'Scuro' },
   speeds,
   levels: { Beginner: 'Principiante', Easy: 'Facile', Intermediate: 'Intermedio' },
   demo: 'Demo',

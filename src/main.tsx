@@ -1,5 +1,5 @@
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/nunito';
+import './design/index.css';
 import './ui/styles.css';
 import './ui/motion.css';
 import { StrictMode } from 'react';

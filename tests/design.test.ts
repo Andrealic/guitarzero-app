@@ -47,10 +47,12 @@ const PAIRS: [string, string, number][] = [
     [`${tone}-text`, 'surface', 4.5],
     [`${tone}-text`, `${tone}-tint`, 4.5],
     ['text', `${tone}-tint`, 4.5],
+    ['text-muted', `${tone}-tint`, 4.5],
     ['text-strong', `${tone}-tint`, 7],
   ] as [string, string, number][]),
-  // Neutral badges
+  // Neutral badges, and the days of the week
   ['text-muted', 'track', 4.5],
+  ['text', 'track', 7],
   ['focus', 'bg', 3],
   ['focus', 'surface', 3],
 ];
@@ -84,4 +86,12 @@ test('every var() names a custom property that exists', () => {
   // A name that ends in a dash is finished in code, as in `var(--color-${tone})`.
   const missing = sources.flatMap(([f, text]) => [...text.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((n) => !n.endsWith('-') && !names.has(n)).map((n) => `${f}: ${n}`));
   assert.deepEqual([...new Set(missing)], []);
+});
+
+test('the interface takes its colours from the tokens', () => {
+  // Song artwork brings its own colours from the song files. Everything drawn by the app uses a colour role.
+  const files = ['src/App.tsx', ...['src/ui', 'src/screens', 'src/practice', 'src/design'].flatMap((dir) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map((f) => `${dir}/${f}`))]
+    .filter((f) => /\.(css|tsx?)$/.test(f) && f !== 'src/design/tokens.css');
+  const written = files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*[\d.]/gi)].map((m) => `${f}: ${m[0]}`));
+  assert.deepEqual(written, []);
 });
