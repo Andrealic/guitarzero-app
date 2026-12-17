@@ -91,6 +91,22 @@ export async function signOut(): Promise<void> {
   if (error) console.warn('Could not sign out', error);
 }
 
+/**
+ * Deletes the signed-in account and its progress for good, then signs out here.
+ * Progress saved in this browser stays. False when the account could not be deleted.
+ */
+export async function deleteAccount(): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('delete_account');
+  if (error) {
+    console.warn('Could not delete the account', error);
+    return false;
+  }
+  // The local session goes first, so this works even though the account is already gone.
+  await signOut();
+  return true;
+}
+
 export const subscribeAccount = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
