@@ -30,14 +30,14 @@ interface Template {
 export const cueId = (cue: Cue) => cue.notes.map((n) => `${n.s}:${n.f}`).join(' ');
 
 /** Compresses loudness so one ringing string does not hide the others. */
-function normalise(magnitudes: number[]): number[] {
+function normalise(magnitudes: readonly number[]): number[] {
   const v = magnitudes.map(Math.sqrt);
   const length = Math.hypot(...v) || 1;
   return v.map((x) => x / length);
 }
 
 /** Folds the semitones into 12 pitch classes: robust to strumming and strings left out. */
-function chroma(magnitudes: number[]): number[] {
+function chroma(magnitudes: readonly number[]): number[] {
   const out = Array<number>(12).fill(0);
   magnitudes.forEach((m, i) => (out[(LOW_MIDI + i) % 12] += m));
   return normalise(out);
@@ -45,25 +45,49 @@ function chroma(magnitudes: number[]): number[] {
 
 const dot = (a: number[], b: number[]) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
+/** Thresholds of the matcher. Changeable to replay a recorded session with other values. */
+export interface MatchTuning {
+  match: number;
+  margin: number;
+  standOut: number;
+}
+
+export const MATCH_TUNING: MatchTuning = { match: MATCH, margin: MARGIN, standOut: STAND_OUT };
+
 export class CueMatcher {
   private readonly analyser = new NoteAnalyser();
   private templates: Template[] = [];
   private rate = 0;
   private size = 0;
   private readonly vocabulary: Map<string, Cue>;
+  private readonly tuning: MatchTuning;
 
-  constructor(cues: Cue[], private readonly capo: number) {
+  constructor(cues: Cue[], private readonly capo: number, tuning: Partial<MatchTuning> = {}) {
     this.vocabulary = new Map(cues.map((c) => [cueId(c), c]));
+    this.tuning = { ...MATCH_TUNING, ...tuning };
   }
 
   /** Compares a frame with what should be sounding. */
   listen(frame: Float32Array, sampleRate: number, expected: Cue, level: number, gate: number): Heard {
-    if (level < gate) return SILENT();
+    return level < gate ? SILENT() : this.judge(this.analyse(frame, sampleRate), expected, level, gate);
+  }
+
+  /** One magnitude per semitone, from LOW_MIDI up. Analyse a frame once, then judge it against each cue. */
+  analyse(frame: Float32Array, sampleRate: number): number[] {
     this.prepare(sampleRate, frame.length);
-    const magnitudes = this.analyser.analyse(frame, sampleRate);
+    return this.analyser.analyse(frame, sampleRate);
+  }
+
+  /**
+   * Compares the magnitudes of a frame with what should be sounding. Null
+   * magnitudes are a frame that was not analysed. A recorded session is judged
+   * again after `prepare`, with the rate and size of its frames.
+   */
+  judge(magnitudes: readonly number[] | null, expected: Cue, level: number, gate: number): Heard {
+    if (!magnitudes || level < gate) return SILENT();
     const peak = Math.max(...magnitudes);
     const median = [...magnitudes].sort((a, b) => a - b)[magnitudes.length >> 1];
-    if (peak < median * STAND_OUT) return SILENT();
+    if (peak < median * this.tuning.standOut) return SILENT();
     const heard = this.vector(magnitudes);
     const id = cueId(expected);
     let similarity = 0;
@@ -78,16 +102,16 @@ export class CueMatcher {
       const m = magnitudes[fretToMidi(n, this.capo) - LOW_MIDI];
       strings[n.s] = m !== undefined && m > peak * 0.12;
     }
-    return { sounding: true, match: similarity >= MATCH && similarity >= best - MARGIN, similarity, strings };
+    return { sounding: true, match: similarity >= this.tuning.match && similarity >= best - this.tuning.margin, similarity, strings };
   }
 
   /** Half pitch classes, half exact notes: the second half tells a G from an Em7. */
-  private vector(magnitudes: number[]): number[] {
+  private vector(magnitudes: readonly number[]): number[] {
     return [...chroma(magnitudes), ...normalise(magnitudes)].map((x) => x * Math.SQRT1_2);
   }
 
   /** Templates go through the same analysis as the microphone, so they share its blur. */
-  private prepare(rate: number, size: number) {
+  prepare(rate: number, size: number) {
     if (rate === this.rate && size === this.size) return;
     this.rate = rate;
     this.size = size;

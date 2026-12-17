@@ -48,6 +48,11 @@ export class LapScore {
     return this.hits.has(index);
   }
 
+  /** Indexes of the cues recognised so far in this lap. */
+  recognised(): number[] {
+    return [...this.hits].sort((a, b) => a - b);
+  }
+
   /** Summary of the lap. Clears the score for the next one. */
   finish(): LapHeard {
     const inLoop = this.cues.flatMap((c, i) => (c.beat >= this.startBeat - 1e-6 && c.beat < this.endBeat - 1e-6 ? [i] : []));
@@ -61,7 +66,7 @@ export class LapScore {
 }
 
 /** No suggestion when nothing was heard: the player may not have been playing. */
-export function suggestRating(heard: LapHeard | null): Rating | null {
+export function suggestRating(heard: LapHeard | null, cleanShare = CLEAN_SHARE): Rating | null {
   if (!heard || heard.hits === 0) return null;
-  return heard.hits / heard.total >= CLEAN_SHARE ? 'clean' : 'retry';
+  return heard.hits / heard.total >= cleanShare ? 'clean' : 'retry';
 }

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PracticeEngine } from '@/audio/engine';
 import { coach, type LapReview } from '@/coach';
 import { useText, type Text } from '@/i18n';
-import { GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
-import { CueMatcher } from '@/listen/matcher';
+import { SessionRecorder } from '@/data/recorder';
+import { keepSession } from '@/data/journal';
+import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
+import { CueMatcher, MATCH_TUNING, type Heard } from '@/listen/matcher';
 import { HOP_SECONDS, useListener } from '@/listen/useListener';
 import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
@@ -11,7 +13,7 @@ import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
 import { SPEEDS, speedIndex } from '@/music/speeds';
 import { dayKey, nextTempo, starsFor, type Rating } from '@/state/progress';
-import { actions, useStore } from '@/state/store';
+import { actions, getState, useStore } from '@/state/store';
 import { Signal } from './signal';
 
 export type CoachMode = 'lap' | 'mistake' | 'end';
@@ -40,6 +42,8 @@ const RESUME_LEAD = 2;
 const MIC_LATENCY = 0.15;
 /** How long to wait after the last move before the music starts again. */
 const SEEK_SETTLE_MS = 350;
+
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 /** Runs one practice session: transport, lap ratings, tempo ramp and coach. */
 export function usePractice(piece: Piece, step: Step | null, arrangement: string) {
@@ -88,6 +92,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const pausedAt = useRef<number | null>(null);
   /** Goes up on every pause, so a start still waiting for the microphone gives up. */
   const pauses = useRef(0);
+  /** The detailed record of this session, when the player keeps one. */
+  const recorder = useRef<SessionRecorder | null>(null);
 
   const updateLaps = useCallback((next: LapLog[]) => {
     lapsRef.current = next;
@@ -97,20 +103,22 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const setTempo = useCallback((next: number) => {
     tempoRef.current = next;
     setTempoState(next);
+    recorder.current?.event(Date.now(), { type: 'tempo', tempo: next });
     engine.setBpm((piece.bpm * next) / 100);
   }, [engine, piece.bpm]);
 
   /** Saves practice time and stars. Safe to call more than once. */
   const save = useCallback(() => {
+    const record = recorder.current;
+    recorder.current = null;
     if (saved.current || (seconds.current < 3 && lapsRef.current.length === 0)) return;
     saved.current = true;
     const clean = lapsRef.current.filter((l) => l.rating === 'clean');
     const bestTempo = Math.max(0, ...clean.map((l) => l.tempo));
     actions.logSession({ day: dayKey(new Date()), at: Date.now(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(seconds.current), laps: lapsRef.current.length, clean: clean.length, bestTempo });
-    if (step) {
-      const stars = listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
-      if (stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
-    }
+    const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
+    if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
+    if (record && getState().record) keepSession(record.finish(Date.now(), seconds.current, stars)).catch((e: unknown) => console.warn('Could not keep the session record', e));
   }, [listen, piece.id, step]);
 
   const finish = useCallback(() => {
@@ -127,13 +135,26 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setPhase('loading');
     // Stopping or moving within a lap keeps the changes already recognised.
     score.current = withMic ? score.current ?? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
+    if (!recorder.current && getState().record) {
+      recorder.current = new SessionRecorder({
+        id: newId(), app: __APP_VERSION__, day: dayKey(new Date()), language,
+        piece: { id: piece.id, stepId: step?.id ?? 'free', stepKind: step?.kind ?? null, arrangement, capo: piece.capo, bpm: piece.bpm, beatsPerBar: timeline.beatsPerBar, targetTempo: target },
+        loop: { startBar: settings.startBar, endBar: settings.endBar, startBeat: spec.startBeat, endBeat: spec.endBeat, laps: Number.isFinite(settings.laps) ? settings.laps : null, ramp: settings.ramp, coachMode: settings.coachMode },
+        cues,
+        tuning: { ...MATCH_TUNING, cleanShare: CLEAN_SHARE, grace: GRACE, latency: MIC_LATENCY },
+      }, Date.now());
+    }
+    recorder.current?.event(Date.now(), { type: 'play', tempo: tempoRef.current, fromBeat: pausedAt.current ?? spec.startBeat, microphone: withMic, guide, metronome });
     try {
       const started = await engine.start({
         timeline, spec, capo: piece.capo, bpm: (piece.bpm * tempoRef.current) / 100, metronome, guide,
         fromBeat: transportBeat(spec, lapsRef.current.length, pausedAt.current), lead: pausedAt.current === null || listen ? 0 : RESUME_LEAD,
         onLap: (lap) => {
           pausedAt.current = null;
-          updateLaps([...lapsRef.current, { lap, tempo: tempoRef.current, rating: null, heard: score.current?.finish() ?? null }]);
+          const recognised = score.current?.recognised() ?? [];
+          const heard = score.current?.finish() ?? null;
+          recorder.current?.lap(Date.now(), lap, tempoRef.current, heard && { ...heard, recognised });
+          updateLaps([...lapsRef.current, { lap, tempo: tempoRef.current, rating: null, heard }]);
           if (listen) return;
           setPendingLap(lap);
           if (settings.coachMode === 'lap' || lap + 1 >= spec.laps) {
@@ -149,7 +170,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       setError('sound');
       setPhase('idle');
     }
-  }, [cues, engine, finish, guide, listen, metronome, piece, settings, timeline, updateLaps]);
+  }, [arrangement, cues, engine, finish, guide, language, listen, metronome, piece, settings, step, target, timeline, updateLaps]);
 
   /** Opens the microphone first, with a short check the first time. */
   const start = useCallback(async () => {
@@ -182,6 +203,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const at = engine.position();
     // Stopping during the clicks keeps the point they were leading to.
     if (at?.phase === 'play') pausedAt.current = at.beat;
+    if (at) recorder.current?.event(Date.now(), { type: 'pause', beat: at.phase === 'play' ? at.beat : null });
     engine.stop();
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
   }, [engine]);
@@ -214,6 +236,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const release = useCallback(() => {
     window.clearTimeout(resumeTimer.current);
     beat.set(pausedAt.current ?? settings.startBar * timeline.beatsPerBar);
+    recorder.current?.event(Date.now(), { type: 'seek', beat: pausedAt.current ?? settings.startBar * timeline.beatsPerBar });
     if (!wasPlaying.current) return;
     resumeTimer.current = window.setTimeout(() => {
       wasPlaying.current = false;
@@ -260,6 +283,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const next = lapsRef.current.map((l) => (l.lap === pendingLap ? { ...l, rating } : l));
     updateLaps(next);
     setPendingLap(null);
+    recorder.current?.rate(pendingLap, rating, 'player');
     const lap = next[pendingLap];
     const reachedTarget = rating === 'clean' && lap.tempo >= target;
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
@@ -281,6 +305,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (!lap || lap.rating) return;
     const rating = suggestRating(lap.heard);
     if (!rating) return;
+    recorder.current?.rate(lap.lap, rating, 'heard');
     updateLaps(lapsRef.current.map((l) => (l === lap ? { ...l, rating } : l)));
     if (settings.ramp) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
   }, [setTempo, settings.ramp, target, updateLaps]);
@@ -294,7 +319,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       saved.current = false;
       seconds.current = 0;
       updateLaps([]);
-    }
+    } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
     pausedAt.current = null;
     score.current = null;
     setSettings(next);
@@ -346,18 +371,28 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       const perSecond = (piece.bpm * tempoRef.current) / 6000;
       const heardBeat = at.beat - MIC_LATENCY * perSecond;
       const options = lap.candidates(heardBeat, GRACE * perSecond);
-      options.forEach((index, i) => {
+      const record = recorder.current;
+      // One analysis per frame, judged against each cue that may be sounding.
+      // Quiet frames are only analysed to be recorded.
+      const notes = level >= gate || record ? matcher.analyse(frame, rate) : null;
+      let first: Heard | null = null;
+      for (const [i, index] of options.entries()) {
         // A cue already recognised only needs work while it is on screen.
-        if (i > 0 && lap.has(index)) return;
-        const result = matcher.listen(frame, rate, cues[index], level, gate);
+        if (i > 0 && lap.has(index)) continue;
+        const result = matcher.judge(notes, cues[index], level, gate);
         if (result.match) lap.vote(index, 1 / (perSecond * HOP_SECONDS));
-        if (i > 0) return;
+        if (i > 0) continue;
+        first = result;
         const key = `${index}|${lap.has(index)}|${result.strings.join()}`;
-        if (key === shown) return;
+        if (key === shown) continue;
         shown = key;
         setCueHit(lap.has(index));
         setStrings(result.strings);
-      });
+      }
+      record?.frame(Date.now(), {
+        lap: lapsRef.current.length, tempo: tempoRef.current, beat: heardBeat, level, gate,
+        cue: options[0] ?? -1, similarity: first?.similarity ?? 0, match: first?.match ?? false, notes,
+      }, { sampleRate: rate, frameSize: frame.length, hopSeconds: HOP_SECONDS });
     });
     return () => {
       onFrame(null);
