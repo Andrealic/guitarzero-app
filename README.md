@@ -17,6 +17,10 @@ npm start
 
 Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if you want to see your hands.
 
+### Put it online
+
+Every push to `main` publishes the app on GitHub Pages, through `.github/workflows/pages.yml`. To turn it on in your own copy, open the repository's Settings → Pages and set Source to "GitHub Actions". `npm run build` makes the same site in `dist/`, which any static host can serve. Progress is saved in the browser, so the online copy starts from zero.
+
 ## Read the score
 
 The first song you open starts with a short tour of the screen. The **Tutorial** button, or **T**, starts it again.
