@@ -54,6 +54,13 @@ export interface MatchTuning {
 
 export const MATCH_TUNING: MatchTuning = { match: MATCH, margin: MARGIN, standOut: STAND_OUT };
 
+/**
+ * Template vectors already made, by chord, capo, rate and frame size. Songs
+ * share most chords, so a song opened later, a replay or a test reuses them:
+ * making one costs as much as analysing a few hundred frames.
+ */
+const madeTemplates = new Map<string, number[]>();
+
 export class CueMatcher {
   private readonly analyser = new NoteAnalyser();
   private templates: Template[] = [];
@@ -116,6 +123,9 @@ export class CueMatcher {
     this.rate = rate;
     this.size = size;
     this.templates = [...this.vocabulary].map(([id, cue]) => {
+      const key = `${id}|${this.capo}|${rate}|${size}`;
+      const made = madeTemplates.get(key);
+      if (made) return { id, vector: made };
       const frame = new Float32Array(size);
       cue.notes.forEach((n, k) => {
         const f0 = midiToFreq(fretToMidi(n, this.capo));
@@ -126,7 +136,9 @@ export class CueMatcher {
           for (let i = 0; i < size; i++) frame[i] += 0.1 * gain * Math.sin(step * i + k * 1.7 + p);
         });
       });
-      return { id, vector: this.vector(this.analyser.analyse(frame, rate)) };
+      const vector = this.vector(this.analyser.analyse(frame, rate));
+      madeTemplates.set(key, vector);
+      return { id, vector };
     });
   }
 }
