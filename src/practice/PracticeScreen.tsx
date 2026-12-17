@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { StringState } from '@/coach';
-import { Button, Card, IconButton, Kbd, Segmented } from '@/design/components';
+import { Button, Callout, Card, IconButton, Kbd, Segmented } from '@/design/components';
 import { useText } from '@/i18n';
 import { cueLabel, cueStrings } from '@/i18n/cueText';
 import { findPiece } from '@/music/catalog';
@@ -148,7 +148,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
       </main>
     );
   }
-  if (p.check) return <main className="practice"><MicCheckPanel check={p.check} onRetry={p.retryCheck} onContinue={p.closeCheck} onOff={p.playWithoutMic} /></main>;
+  if (p.check) return <main className="practice"><MicCheckPanel check={p.check} level={p.micLevel} onRetry={p.retryCheck} onContinue={p.closeCheck} onOff={p.playWithoutMic} /></main>;
 
   if (reviewing) {
     const bar = p.review?.focus.bar ?? p.settings.startBar;
@@ -171,6 +171,8 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const states = hearing ? STRING_NAMES.map((_, s): StringState => (!cue.notes.some((n) => n.s === s) ? 'skip' : p.strings?.[s] ? 'ok' : 'wait')) : undefined;
   const range = t.practice.range(p.settings.startBar + 1, p.settings.endBar + 1);
   const lapText = p.listen ? range : `${range} · ${t.practice.lap(Math.min(p.laps.length + 1, p.settings.laps), p.settings.laps)}`;
+  const a = t.practice.advice;
+  const advice = !p.advice ? null : p.advice.kind === 'loud' ? a.loud : p.advice.kind === 'capo' ? a.capo(p.advice.actual, p.advice.wanted) : a.tuning(p.advice.semitones);
   const h = t.practice.hints;
   const hints: [string[], string][] = [
     [[t.spaceKey], h.play], [['←', '→'], h.move], [['B'], h.bar], [['↑', '↓'], h.speed], [['L'], h.loop], [['M'], h.metronome],
@@ -215,6 +217,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           {piece.view === 'chords' && <div className="strings">{STRING_NAMES.map((n, i) => <span key={i} className={states?.[i]}>{n}{states?.[i] === 'ok' ? ' ✓' : states?.[i] === 'skip' ? ' –' : ''}</span>)}</div>}
         </div>
 
+        {advice && !asking && <Callout className="advice" role="alert" tone={p.advice?.kind === 'loud' ? 'danger' : 'info'} icon="alert" title={advice.title}>{advice.body}</Callout>}
         {countingIn && !asking && <div className="count"><span key={p.live.countBeat}>{p.live.countBeat}</span></div>}
         {asking && (
           <div className="overlay">

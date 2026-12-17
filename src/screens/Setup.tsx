@@ -5,6 +5,7 @@ import { useText } from '@/i18n';
 import { useListener } from '@/listen/useListener';
 import { actions, useStore } from '@/state/store';
 import { Camera } from '@/ui/Camera';
+import { LevelMeter } from '@/ui/LevelMeter';
 import { Icon } from '@/ui/Icon';
 
 function Picker({ label, devices, value, onChange }: { label: string; devices: Device[]; value: string | null; onChange: (id: string | null) => void }) {
@@ -28,7 +29,7 @@ export function DeviceSetup() {
   const { cameraId, micId, mirror, headphones } = useStore();
   const { cameras, mics, refresh } = useDevices();
   const [cameraOn, setCameraOn] = useState(false);
-  const { mic, check, start, stop, runCheck } = useListener();
+  const { mic, check, level, start, stop, runCheck } = useListener();
   const names = useCallback(() => void refresh(), [refresh]);
 
   useEffect(() => stop, [micId, stop]);
@@ -55,13 +56,15 @@ export function DeviceSetup() {
       <Card padding="lg">
         <h3>{t.setup.microphone}</h3>
         <Picker label={t.setup.useMicrophone} devices={mics} value={micId} onChange={(id) => actions.set({ micId: id })} />
+        <p className="ui-caption">{t.setup.checkBody}</p>
+        {mic === 'on' && <LevelMeter level={level} />}
         {check && (
           <div className="stack" role="status">
             <div>
               <h3 className={verdict === 'good' ? 'good' : 'accent'}>{message.title}</h3>
               <p>{message.body}</p>
             </div>
-            {!verdict && <><Progress value={check.progress} /><Progress tone="success" value={check.level * 8} /></>}
+            {!verdict && <Progress value={check.progress} />}
           </div>
         )}
         {mic === 'denied' && <p>{t.setup.denied}</p>}

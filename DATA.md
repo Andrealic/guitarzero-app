@@ -23,7 +23,7 @@ Stars, streak and time played live elsewhere (`src/state/store.ts`, localStorage
 npm run data
 ```
 
-prints a report on everything in `data/sessions`: time, laps, how often player and microphone agree, the changes recognised least, and sessions that deserve a look. Pass files or folders to read others, such as a download:
+prints a report on everything in `data/sessions`: time, laps, how often player and microphone agree, the changes recognised least, and sessions that deserve a look: a silent or distorting microphone, chords all heard a few semitones off (capo or tuning), player and microphone disagreeing, a fragile threshold. Pass files or folders to read others, such as a download:
 
 ```sh
 npm run data -- ~/Downloads/plectrum-sessions-2026-12-17.jsonl
@@ -80,7 +80,8 @@ laps[]        lap, tempo, endedAt, rating, ratedBy ("player" or "heard"),
 events[]      play, pause, seek, tempo, loop changes, each with its time t
 frames        null, or columns of equal length, one row per microphone frame (about 11 a second):
               t, lap, tempo, beat (latency taken away), level, gate, cue (index on screen),
-              similarity, match (0/1), notes (37 magnitudes, E2 to E5, or null)
+              similarity, match (0/1), notes (37 magnitudes, E2 to E5, or null),
+              clipped (0/1, the frame hit the converter's ceiling; missing in older records)
 outcome       clean laps, best clean tempo, stars
 ```
 
