@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { deleteAccount, enabledProviders, sendLoginLink, signInWith, signOut, useAccount, type Provider, type SendResult } from '@/account/auth';
 import { Button, Callout, Card, Field } from '@/design/components';
 import { useText } from '@/i18n';
+import { PrivacyLink } from '@/ui/PrivacyLink';
 import googleLogo from '@/assets/google.svg';
 
 /** Official provider marks. They keep their own colours, as each provider asks. */
@@ -81,6 +82,7 @@ function SignIn({ linkFailed }: { linkFailed: boolean }) {
         {problem && <Callout tone="danger" icon="alert" role="alert">{problem}</Callout>}
         <div><Button type="submit" icon="send" disabled={sending || !email.trim()}>{sending ? t.account.sending : t.account.send}</Button></div>
       </form>
+      <PrivacyLink />
     </Card>
   );
 }
@@ -129,6 +131,7 @@ export function Account() {
             <h3>{t.account.signedIn(account.email)}</h3>
             <p>{t.account.signedInBody}</p>
             <div><Button variant="secondary" onClick={() => void signOut()}>{t.account.signOut}</Button></div>
+            <PrivacyLink />
           </Card>
           <DeleteAccount onDeleted={() => setDeleted(true)} />
         </>
