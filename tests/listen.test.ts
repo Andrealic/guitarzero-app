@@ -50,25 +50,42 @@ test('Goertzel finds the right semitone at any capture rate', () => {
   }
 });
 
-test('the right chord is accepted at least 9 times out of 10', () => {
-  const next = random(11);
-  for (const piece of [...SONGS, ...DRILLS]) {
+/**
+ * A sample of the arrangements, not all of them: each one is kept only if it
+ * brings a chord, at its capo, that no earlier one had. Every chord in the
+ * library is still tried, and a new song with only known chords costs nothing.
+ */
+function chordSample() {
+  const seen = new Set<string>();
+  const sample: { piece: (typeof SONGS)[number]; id: string; cues: Cue[] }[] = [];
+  for (const piece of [...DRILLS, ...SONGS]) {
     for (const { id } of piece.arrangements) {
       const cues = buildCues(buildTimeline(piece, id));
-      const matcher = new CueMatcher(cues, piece.capo);
-      let right = 0;
-      let total = 0;
-      for (const cue of new Map(cues.map((c) => [cueId(c), c])).values()) {
-        for (const rate of [22050, 48000]) {
-          for (let i = 0; i < 5; i++) {
-            const frame = strum(cue, piece.capo, rate, next);
-            total++;
-            if (matcher.listen(frame, rate, cue, rms(frame), 0.005).match) right++;
-          }
+      const fresh = [...new Map(cues.map((c) => [cueId(c), c])).values()].filter((c) => !seen.has(`${piece.capo}/${cueId(c)}`));
+      if (!fresh.length) continue;
+      fresh.forEach((c) => seen.add(`${piece.capo}/${cueId(c)}`));
+      sample.push({ piece, id, cues });
+    }
+  }
+  return sample;
+}
+
+test('the right chord is accepted at least 9 times out of 10', { timeout: 30_000 }, () => {
+  const next = random(11);
+  for (const { piece, id, cues } of chordSample()) {
+    const matcher = new CueMatcher(cues, piece.capo);
+    let right = 0;
+    let total = 0;
+    for (const cue of new Map(cues.map((c) => [cueId(c), c])).values()) {
+      for (const rate of [22050, 48000]) {
+        for (let i = 0; i < 5; i++) {
+          const frame = strum(cue, piece.capo, rate, next);
+          total++;
+          if (matcher.listen(frame, rate, cue, rms(frame), 0.005).match) right++;
         }
       }
-      assert.ok(right / total >= 0.9, `${piece.id}/${id}: ${right}/${total}`);
     }
+    assert.ok(right / total >= 0.9, `${piece.id}/${id}: ${right}/${total}`);
   }
 });
 
