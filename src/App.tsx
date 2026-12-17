@@ -17,9 +17,10 @@ import { Songs } from './screens/Songs';
 import { Tuner } from './screens/Tuner';
 import { Welcome } from './screens/Welcome';
 import { useStore } from './state/store';
-import { Icon, Pick } from './ui/Icon';
+import { Icon } from './ui/Icon';
 import { Intro } from './ui/Intro';
 import { LanguagePicker } from './ui/LanguagePicker';
+import { Mascot } from './ui/Mascot';
 import { calm } from './ui/motion';
 import { StreakLink } from './ui/Streak';
 import { ThemePicker } from './ui/ThemePicker';
@@ -65,7 +66,7 @@ export function App() {
       <Pages onLogo={() => {
         if (calm()) return;
         setIntro('playing');
-        // Together with the pick in the intro.
+        // Together with the mascot's strum in the intro.
         window.setTimeout(() => void previewNotes([...OPEN_STRINGS], 0.06), 600);
       }} />
       {intro && <Intro leaving={intro === 'leaving'} onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
@@ -92,7 +93,7 @@ function Pages({ onLogo }: { onLogo: () => void }) {
   return (
     <div className="shell">
       <nav className="side" aria-label={t.nav.label}>
-        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Pick lines="var(--color-on-fill)" color="var(--color-brand)" size={30} /><span>Plectrum</span></button>
+        <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Mascot size={34} /><span>Plectrum</span></button>
         <StreakLink />
         {NAV.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
         <div className="side-end"><ThemePicker /><LanguagePicker /></div>

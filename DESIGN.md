@@ -119,6 +119,30 @@ Each one is a CSS class, and a React component in `components.tsx`. Variants are
 
 Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-number`.
 
+## Mascot
+
+Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark eyes in both themes. `Mascot` in `src/ui/Mascot.tsx` draws it with colour roles. Its shape is plain numbers in `src/ui/mascotShape.ts`, shared with the intro and the favicons, so they stay one character.
+
+| Size | Where | How it is drawn |
+| --- | --- | --- |
+| Under 24px | Favicons and other tiny marks | Bigger eyes |
+| 24 to 55px | The logo beside the name: 34px in the sidebar | Plain eyes |
+| 56px and up | The welcome screen, celebrations, the coach | A light in each eye |
+
+| Mood | When | Eyes | Moves |
+| --- | --- | --- | --- |
+| `neutral` | The logo, and waiting | Open, looking at you | Blinks |
+| `happy` | Something went well | Closed, like ^ ^ | Bobs |
+| `listening` | The app hears you play | Looking aside, leaning in | Sways |
+| `cheering` | A goal reached | Squeezed shut, like > < | Jumps |
+| `encouraging` | After a miss | Smiling, head tilted | Nods |
+
+- It stands for Plectrum itself: the logo, the welcome, the intro, and the moments when the app speaks to you. It is not decoration for cards or buttons.
+- Keep it orange with dark eyes. Don't recolour it, outline it or set it on orange.
+- `idle`, on by default, makes it blink and move as its mood asks. Turn it off where something else moves, or for a second mascot in the same view. `motion.css` stills it for people who ask for less movement.
+- `extras` adds sparkles, sound waves or the loop around it, outside its box: for 96px and up, with room around.
+- A mood follows something that really happened. It never stands in for a measurement.
+
 ## Rules
 
 - One primary button per view: the next thing to do.
@@ -136,3 +160,4 @@ Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-numb
 - no component uses the palette directly;
 - every `var()` names a custom property that exists;
 - the interface writes no colour by hand: no hex, `rgb()`, `hsl()` or `oklch()` outside `tokens.css`. Song artwork brings its own colours from the song files.
+- the favicons draw the mascot's pick, in the brand colours.

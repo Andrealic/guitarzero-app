@@ -33,6 +33,9 @@ code { font: 700 12px/1.3 ui-monospace, 'SF Mono', Menlo, monospace; color: var(
 .sg-stack { display: flex; flex-direction: column; gap: var(--space-3); }
 .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-4); align-items: start; }
 
+.sg-mascots { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8) var(--space-12); padding: var(--space-6) var(--space-6) 0; }
+.sg-mascots figure { margin: 0; display: grid; justify-items: center; gap: var(--space-3); }
+
 .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--space-3); }
 .sg-swatch { display: flex; flex-direction: column; gap: 2px; }
 .sg-swatch i { height: 52px; margin-bottom: var(--space-1); border-radius: var(--radius-md); border: var(--border) solid var(--color-border); }

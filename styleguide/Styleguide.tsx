@@ -2,7 +2,9 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Avatar, Badge, Button, Callout, Card, CardButton, Chip, Field, IconButton, Kbd, Option, Progress, SearchField, Segmented, Select, Stars, Stat, Stats, StepNode, Switch, type NodeState, type Tone } from '@/design/components';
 import { contrast, parseColor, toHex } from '@/design/contrast';
 import { applyTheme, readColor, type Scheme } from '@/design/theme';
-import { Icon, Pick } from '@/ui/Icon';
+import { Icon } from '@/ui/Icon';
+import { Mascot } from '@/ui/Mascot';
+import { MOODS } from '@/ui/mascotShape';
 import { SongDisc } from '@/ui/SongDisc';
 
 /*
@@ -30,7 +32,7 @@ export function Styleguide() {
   return (
     <>
       <header className="sg-top">
-        <a className="sg-brand" href="../"><Pick lines="var(--color-on-fill)" color="var(--color-brand)" size={26} /><span>Plectrum</span></a>
+        <a className="sg-brand" href="../"><Mascot size={30} /><span>Plectrum</span></a>
         <span className="sg-title">Design system</span>
         <Segmented label="Theme" value={mode} onChange={setMode} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'both', label: 'Side by side' }]} />
       </header>
@@ -188,6 +190,11 @@ function Pane({ scheme }: { scheme: Scheme }) {
       <Section title="Small pieces">
         <div className="sg-row"><span className="sg-keys"><Kbd>Space</Kbd> play <Kbd>←</Kbd><Kbd>→</Kbd> move <Kbd>B</Kbd> back a bar</span></div>
         <div className="sg-row"><Avatar /><Avatar size={56} /><div className="ui-popover sg-popover"><h3>The score</h3><p>The notes come from the right. Play each one as it reaches the line.</p><div className="sg-row" style={{ justifyContent: 'flex-end' }}><Button variant="ghost" size="sm">Back</Button><Button size="sm">Next</Button></div></div></div>
+      </Section>
+
+      <Section title="Mascot" body="Plectrum itself: the logo, and a character with moods. Its eyes carry the mood. Small sizes get bigger eyes, large ones a light in each eye.">
+        <div className="sg-mascots">{[16, 24, 34, 56, 96].map((size) => <figure key={size}><Mascot size={size} /><figcaption><code>{size}</code></figcaption></figure>)}</div>
+        <div className="sg-mascots">{MOODS.map((mood) => <figure key={mood}><Mascot size={96} mood={mood} extras /><figcaption><code>{mood}</code></figcaption></figure>)}</div>
       </Section>
 
       <Section title="Patterns" body="How the pieces come together on real screens.">
