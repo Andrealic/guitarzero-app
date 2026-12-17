@@ -1,6 +1,6 @@
 # Design system
 
-Plectrum should feel like a game you want to come back to: bright, round, and easy to press. The look takes its cue from playful learning apps such as Duolingo, with a palette and shapes of its own.
+GuitarZero should feel like a game you want to come back to: bright, round, and easy to press. The look takes its cue from playful learning apps such as Duolingo, with a palette and shapes of its own.
 
 Everything lives in `src/design`. To see it all, run `npm start` and open `http://localhost:5273/styleguide/`. The page shows every token and component in the light theme, the dark theme, or both side by side, with the contrast of each colour pair.
 
@@ -34,7 +34,7 @@ Each colour role holds both values: `--color-bg: light-dark(white, navy)`. The b
 
 Canvases can't read CSS, so `readColor('--color-brand')` returns the colour as drawn now, and `onSchemeChange` says when to read it again. `useScheme()` gives the current theme to React. In the app, `src/ui/paint.ts` turns a token into numbers a canvas can mix.
 
-In Plectrum the choice is in the profile menu, under the language, and saved with the rest of the progress. A small script in `index.html` applies it before the page draws, so a dark page never flashes white.
+In GuitarZero the choice is in the profile menu, under the language, and saved with the rest of the progress. A small script in `index.html` applies it before the page draws, so a dark page never flashes white.
 
 ## Tokens
 
@@ -124,7 +124,7 @@ Text classes from `base.css`: `ui-display`, `ui-caption`, `ui-eyebrow`, `ui-numb
 
 ## Select
 
-Plectrum never shows the system's own menu: it looks different on every system and in no way like the app. `Select` draws its own.
+GuitarZero never shows the system's own menu: it looks different on every system and in no way like the app. `Select` draws its own.
 
 - **Two looks.** `field` (the default) is a field in a form, such as the camera and microphone on the Camera & mic page. `row` is an entry of a menu, with an `icon`, such as the language and the theme in the profile menu and on the welcome screen.
 - **The list** floats over everything, in the top layer, so no card or menu around it cuts it off. It is a raised surface: `--color-surface-raised`, `--color-border`, `--shadow-float`, `--radius-lg`. It opens below its button, or above it when there is more room there, never past the edges of the window, and scrolls past 320px. It is at least as wide as its button.
@@ -138,7 +138,7 @@ It needs no tokens of its own.
 
 ## Mascot
 
-Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark eyes in both themes. `Mascot` in `src/ui/Mascot.tsx` draws it with colour roles. Its shape is plain numbers in `src/ui/mascotShape.ts`, shared with the intro and the favicons, so they stay one character.
+GuitarZero's mascot is also its logo: a pick with two pill eyes, orange with dark eyes in both themes. `Mascot` in `src/ui/Mascot.tsx` draws it with colour roles. Its shape is plain numbers in `src/ui/mascotShape.ts`, shared with the intro and the favicons, so they stay one character.
 
 | Size | Where | How it is drawn |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ Plectrum's mascot is also its logo: a pick with two pill eyes, orange with dark 
 | `cheering` | A goal reached: the moment for today's goal | Squeezed shut, like > < | Jumps |
 | `encouraging` | After a miss: a lap to try again | Smiling, head tilted | Nods |
 
-- It stands for Plectrum itself: the logo, the welcome, the intro, and the moments when the app speaks to you. It is not decoration for cards or buttons.
+- It stands for GuitarZero itself: the logo, the welcome, the intro, and the moments when the app speaks to you. It is not decoration for cards or buttons.
 - Keep it orange with dark eyes. Don't recolour it, outline it or set it on orange.
 - `idle`, on by default, makes it blink and move as its mood asks. Turn it off where something else moves, or for a second mascot in the same view. `motion.css` stills it for people who ask for less movement.
 - `extras` adds sparkles, sound waves or the loop around it, outside its box: for 96px and up, with room around.

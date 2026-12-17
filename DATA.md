@@ -1,6 +1,6 @@
 # Session data
 
-Plectrum can keep a detailed record of every practice session: the loop, each lap, who rated it, and what the microphone recognised, moment by moment. It is there so you can study real playing: tune the recognition, try a new matching idea on sessions you already played, or look for patterns in how you practise.
+GuitarZero can keep a detailed record of every practice session: the loop, each lap, who rated it, and what the microphone recognised, moment by moment. It is there so you can study real playing: tune the recognition, try a new matching idea on sessions you already played, or look for patterns in how you practise.
 
 No picture is ever kept. The sound is kept only if you turn on **Keep the sound too**, and only while you play. Records stay on your computer unless you share them (see [Sharing sessions](#sharing-sessions)) or move them yourself.
 
@@ -28,7 +28,7 @@ npm run data
 prints a report on everything in `data/sessions`: time, laps, how often player and microphone agree, the changes recognised least, and sessions that deserve a look: a silent or distorting microphone, chords all heard a few semitones off (capo or tuning), player and microphone disagreeing, a fragile threshold. Pass files or folders to read others, such as a download:
 
 ```sh
-npm run data -- ~/Downloads/plectrum-sessions-2026-12-17.jsonl
+npm run data -- ~/Downloads/guitarzero-sessions-2026-12-17.jsonl
 ```
 
 `--json` prints the same report as JSON, for a dashboard or an assistant.
@@ -51,7 +51,7 @@ A `.jsonl` file has one session per line and loads as it is:
 
 ```python
 import pandas as pd
-sessions = pd.read_json('plectrum-sessions.jsonl', lines=True)
+sessions = pd.read_json('guitarzero-sessions.jsonl', lines=True)
 ```
 
 ```sql
@@ -69,7 +69,7 @@ The types are in `src/data/model.ts`; this is the outline. Times inside a record
 schema        "plectrum.session"
 version       2 (1 is still read)
 id            random, also the file name
-app           version of Plectrum that recorded it
+app           version of GuitarZero that recorded it
 startedAt, endedAt, day, language
 piece         id, stepId ("free" outside the steps), stepKind, arrangement, capo, bpm, beatsPerBar, targetTempo
 loop          startBar, endBar, startBeat, endBeat, laps (null = until clean), ramp, coachMode
@@ -112,7 +112,7 @@ Add fields freely: readers ignore what they do not know. To rename, remove or ch
 
 ## Sharing sessions
 
-A signed-in player can save their sessions with the Plectrum team to improve chord recognition, with the switch **Save my sessions and their sound to improve chord recognition** on the Progress page. It is off unless they turn it on. One switch covers the record and its sound: turning it on also keeps the sound in the browser. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/account/share.ts` is its date.
+A signed-in player can save their sessions with the GuitarZero team to improve chord recognition, with the switch **Save my sessions and their sound to improve chord recognition** on the Progress page. It is off unless they turn it on. One switch covers the record and its sound: turning it on also keeps the sound in the browser. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/account/share.ts` is its date.
 
 | What | Where |
 | --- | --- |

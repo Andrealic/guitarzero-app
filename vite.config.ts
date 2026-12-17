@@ -6,7 +6,7 @@ import { dataMirror } from './tools/dataMirror.ts';
 
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-// Plectrum is tested in Chrome, so open it there when it is installed.
+// GuitarZero is tested in Chrome, so open it there when it is installed.
 if (process.platform === 'darwin' && !process.env.BROWSER && existsSync('/Applications/Google Chrome.app')) {
   process.env.BROWSER = 'google chrome';
 }

@@ -9,6 +9,7 @@ import type { Rating } from '@/state/progress';
  * file or the matcher change. Plain JSON, no class instances, so it travels as
  * one line of a JSON Lines file.
  */
+// Named after the app's first name, Plectrum. Kept as it is: saved and shared sessions carry it.
 export const SCHEMA = 'plectrum.session';
 /** 2: `seconds` counts only the time the microphone heard the guitar. In 1 it counted the song running. */
 export const SCHEMA_VERSION = 2;

@@ -35,7 +35,7 @@ export function Welcome() {
             {/* The mascot in the middle of its orbit, as tall as the old pick */}
             <g transform="translate(87 93.5)"><Mascot size={146} /></g>
           </svg>
-          <div className="row brand" style={{ padding: 0 }}><Mascot size={34} idle={false} />Plectrum</div>
+          <div className="row brand" style={{ padding: 0 }}><Mascot size={34} idle={false} />GuitarZero</div>
           <h1 className="ui-display" style={{ maxWidth: 760 }}>{t.title}</h1>
           <p style={{ maxWidth: 520, fontSize: 18 }}>{t.body}</p>
           <Button size="lg" onClick={() => setStep(1)}>{t.start}</Button>

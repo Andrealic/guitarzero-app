@@ -10,6 +10,7 @@ import { zip } from './zip';
  * `data/sessions/` in the project folder, by the dev server on the same
  * machine (see tools/dataMirror.ts).
  */
+// Named after the app's first name, Plectrum. Kept as it is: a new name would lose the saved sessions.
 const DB = 'plectrum-data';
 const SESSIONS = 'sessions';
 const SUMMARIES = 'summaries';

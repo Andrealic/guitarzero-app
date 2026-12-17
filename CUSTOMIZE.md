@@ -1,4 +1,4 @@
-# Make Plectrum yours
+# Make GuitarZero yours
 
 Keep `npm start` running while you edit: the page updates as you save. Run `npm run check` at the end. It checks the code and every song.
 

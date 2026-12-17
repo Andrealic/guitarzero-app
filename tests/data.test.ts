@@ -171,7 +171,7 @@ test('retention deletes the oldest sessions and drops the frames and sound of ol
 });
 
 test('the dev server writes records from the app to the data folder', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'plectrum-'));
+  const root = mkdtempSync(join(tmpdir(), 'guitarzero-'));
   type Handler = (req: PassThrough & { method: string; headers: Record<string, string> }, res: Response) => void;
   type Response = { statusCode: number; ended: Promise<string>; setHeader: () => void; end: (body: string) => void; writableEnded: boolean };
   let handler: Handler | null = null;
@@ -224,7 +224,7 @@ test('npm run data reports on files and replays them with other thresholds', () 
   assert.ok(parsed.replay.hitsAfter < parsed.replay.hitsBefore);
   assert.throws(() => parseArgs(['--match', 'x']), /--match needs a number/);
   assert.throws(() => parseArgs(['--nope']), /Unknown option --nope/);
-  if (process.env.PLECTRUM_SAMPLE) writeFileSync(process.env.PLECTRUM_SAMPLE, toJsonLines([a]));
+  if (process.env.GUITARZERO_SAMPLE) writeFileSync(process.env.GUITARZERO_SAMPLE, toJsonLines([a]));
 });
 
 test('the report finds a missing capo and a distorting microphone in the frames', () => {

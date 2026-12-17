@@ -39,7 +39,7 @@ export const en = {
   rights: {
     link: 'Songs and rights',
     title: 'The songs belong to their authors',
-    body: 'Titles, songs and artist names belong to their authors and publishers. Plectrum claims no rights over them and is not affiliated with any artist. The app holds simplified chord arrangements to practise, with no lyrics and no recordings.',
+    body: 'Titles, songs and artist names belong to their authors and publishers. GuitarZero claims no rights over them and is not affiliated with any artist. The app holds simplified chord arrangements to practise, with no lyrics and no recordings.',
     ok: 'Got it',
   },
 
@@ -190,12 +190,12 @@ export const en = {
 
   data: {
     title: 'Your data',
-    body: 'Plectrum can keep a record of each session in this browser: laps, ratings and what the microphone recognised, moment by moment. Nothing leaves this Mac unless you choose to share it.',
+    body: 'GuitarZero can keep a record of each session in this browser: laps, ratings and what the microphone recognised, moment by moment. Nothing leaves this Mac unless you choose to share it.',
     keep: 'Keep a record of each session',
     keepSound: 'Keep the sound too, only while you play',
     soundNote: (n: number) => `The sound takes about 3 MB for each minute you play. The newest ${count(n, 'session')} keep it.`,
-    shareTitle: 'Help improve Plectrum',
-    shareBody: 'Save your session records and their sound with the Plectrum team, to make the app better at hearing chords. The sound is kept only while you play. This is separate from the coach. Only sessions from now on are saved. You can turn this off at any time.',
+    shareTitle: 'Help improve GuitarZero',
+    shareBody: 'Save your session records and their sound with the GuitarZero team, to make the app better at hearing chords. The sound is kept only while you play. This is separate from the coach. Only sessions from now on are saved. You can turn this off at any time.',
     shareSessions: 'Save my sessions and their sound to improve chord recognition',
     shareSoundNote: 'The sound can include voices and other noises in the room.',
     shareFailed: 'Your choice was not saved. Try again.',
@@ -204,7 +204,7 @@ export const en = {
     download: 'Download',
     erase: 'Delete records',
     confirm: 'Delete every session record in this browser? Your progress, stars and streak stay.',
-    failed: 'This browser does not let Plectrum keep records here.',
+    failed: 'This browser does not let GuitarZero keep records here.',
   },
 
   guide: {
@@ -249,7 +249,7 @@ export const en = {
 
   setup: {
     title: 'Camera & mic',
-    body: 'Choose what Plectrum uses to see and hear you.',
+    body: 'Choose what GuitarZero uses to see and hear you.',
     camera: 'Camera',
     cameraBody: 'A mirror for your hands while you play. The picture stays on this Mac.',
     cameraOn: 'Turn on camera',
@@ -308,7 +308,7 @@ export const en = {
     deleteBody: 'Deletes your account and the progress saved in it, for good. Progress saved in this browser stays.',
     delete: 'Delete account',
     deleting: 'Deleting…',
-    deleteConfirm: 'Delete your account? The progress saved in your Plectrum account goes away for good, and cannot be brought back. The progress saved in this browser stays: clearing the site data erases it.',
+    deleteConfirm: 'Delete your account? The progress saved in your GuitarZero account goes away for good, and cannot be brought back. The progress saved in this browser stays: clearing the site data erases it.',
     deleteFailed: 'The account could not be deleted. Check your connection and try again.',
     deleted: 'Your account is deleted. Progress saved in this browser is still here.',
   },
