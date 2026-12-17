@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { previewNotes } from '@/audio/engine';
 import { OPEN_STRINGS } from '@/music/theory';
 import { calm, fitCanvas } from './motion';
-import { StringSet } from './strings';
+import { StringSet } from './stringSet';
 
 /** Strings to play with: they swing under the pointer, and sound while the button is down. */
 export function Strings({ height }: { height: number }) {

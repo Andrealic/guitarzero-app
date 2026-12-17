@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { fitCanvas } from './motion';
 import { burst, drawSparks, type Spark } from './sparks';
-import { StringSet } from './strings';
+import { StringSet } from './stringSet';
 
 /** Seconds. The strings appear, the pick strums them, settles in the middle, and the page comes in. */
 const STRUM = [0.55, 1] as const;
