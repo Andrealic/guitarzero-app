@@ -1,0 +1,377 @@
+{
+  "id": "mardy-bum",
+  "title": "Mardy Bum",
+  "artist": "Arctic Monkeys",
+  "summary": {
+    "en": "Six chords · 4/4 · no capo",
+    "it": "Sei accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 112,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#FFD08A",
+    "#4A2E08"
+  ],
+  "shapes": {
+    "F#m": {
+      "frets": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The Gm shape, one fret down.",
+        "it": "La forma di Gm, un tasto più indietro."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "full": "D...D.DU.UDUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": {
+        "en": "Listen to the intro",
+        "it": "Ascolta l’intro"
+      },
+      "subtitle": {
+        "en": "Hear how it goes",
+        "it": "Senti come va"
+      },
+      "arrangement": "full",
+      "sections": [
+        "intro"
+      ],
+      "speed": [
+        "full",
+        "full"
+      ]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": {
+        "en": "The chords",
+        "it": "Gli accordi"
+      },
+      "subtitle": "G, F#m, Em, A, D, Bm",
+      "arrangement": "simple",
+      "sections": [
+        "intro"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ],
+      "shapes": [
+        "G",
+        "F#m",
+        "Em",
+        "A",
+        "D",
+        "Bm"
+      ]
+    },
+    {
+      "id": "intro-slow",
+      "kind": "loop",
+      "title": {
+        "en": "Intro, one strum per beat",
+        "it": "Intro, una pennata per battito"
+      },
+      "subtitle": {
+        "en": "Slowly at first",
+        "it": "Prima piano"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "intro"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "strum",
+      "kind": "loop",
+      "title": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      },
+      "subtitle": {
+        "en": "Down and up",
+        "it": "Giù e su"
+      },
+      "arrangement": "full",
+      "sections": [
+        "intro"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "chorus",
+      "kind": "loop",
+      "title": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "subtitle": {
+        "en": "One strum per beat",
+        "it": "Una pennata per battito"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "chorus"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "subtitle": {
+        "en": "Every part, in order",
+        "it": "Tutte le parti, in ordine"
+      },
+      "arrangement": "full",
+      "speed": [
+        "medium",
+        "full"
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "E",
+      "chord": "F#m",
+      "label": {
+        "en": "the change from G to F#m",
+        "it": "il cambio da G a F#m"
+      },
+      "cause": {
+        "en": "an open chord turns into a barre in one beat",
+        "it": "un accordo aperto diventa un barré in un battito"
+      },
+      "fix": {
+        "en": "practise G to F#m alone, at the slow speed, before the rest",
+        "it": "prova da solo il cambio da G a F#m, alla velocità lenta, prima del resto"
+      }
+    }
+  ]
+}

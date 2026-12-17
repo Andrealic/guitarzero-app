@@ -1,0 +1,197 @@
+{
+  "id": "seven-nation-army",
+  "title": "Seven Nation Army",
+  "artist": "The White Stripes",
+  "summary": {
+    "en": "Riff on one string · 4/4 · no capo",
+    "it": "Riff su una corda · 4/4 · senza capotasto mobile"
+  },
+  "level": "Beginner",
+  "view": "tab",
+  "bpm": 124,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#FF6B6B",
+    "#3A0A0A"
+  ],
+  "arrangements": [
+    {
+      "id": "single",
+      "label": {
+        "en": "One string",
+        "it": "Una corda"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "riff",
+      "name": "Riff",
+      "bars": {
+        "single": [
+          {
+            "notes": [
+              [
+                0,
+                1.5,
+                "A7"
+              ],
+              [
+                1.5,
+                0.5,
+                "A7"
+              ],
+              [
+                2,
+                0.75,
+                "A10"
+              ],
+              [
+                2.75,
+                0.75,
+                "A7"
+              ],
+              [
+                3.5,
+                0.5,
+                "A5"
+              ]
+            ]
+          },
+          {
+            "notes": [
+              [
+                0,
+                2,
+                "A3"
+              ],
+              [
+                2,
+                2,
+                "A2"
+              ]
+            ]
+          },
+          {
+            "notes": [
+              [
+                0,
+                1.5,
+                "A7"
+              ],
+              [
+                1.5,
+                0.5,
+                "A7"
+              ],
+              [
+                2,
+                0.75,
+                "A10"
+              ],
+              [
+                2.75,
+                0.75,
+                "A7"
+              ],
+              [
+                3.5,
+                0.5,
+                "A5"
+              ]
+            ]
+          },
+          {
+            "notes": [
+              [
+                0,
+                2,
+                "A3"
+              ],
+              [
+                2,
+                2,
+                "A2"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": {
+        "en": "Listen to the riff",
+        "it": "Ascolta il riff"
+      },
+      "subtitle": {
+        "en": "All on the A string",
+        "it": "Tutto sulla corda A"
+      },
+      "arrangement": "single",
+      "speed": [
+        "full",
+        "full"
+      ]
+    },
+    {
+      "id": "riff-slow",
+      "kind": "loop",
+      "title": {
+        "en": "The riff, slowly",
+        "it": "Il riff, piano"
+      },
+      "subtitle": {
+        "en": "Two bars, twice",
+        "it": "Due battute, due volte"
+      },
+      "arrangement": "single",
+      "sections": [
+        "riff"
+      ],
+      "speed": [
+        "slow",
+        "medium"
+      ]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": {
+        "en": "The whole riff",
+        "it": "Il riff intero"
+      },
+      "subtitle": {
+        "en": "Up to full speed",
+        "it": "Fino alla velocità piena"
+      },
+      "arrangement": "single",
+      "speed": [
+        "medium",
+        "full"
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 1,
+      "string": "A",
+      "label": {
+        "en": "the jump from the seventh to the tenth fret",
+        "it": "il salto dal settimo al decimo tasto"
+      },
+      "cause": {
+        "en": "the hand moves too late and the note is short",
+        "it": "la mano si sposta tardi e la nota è corta"
+      },
+      "fix": {
+        "en": "play the seventh fret with the index and the tenth with the little finger, without moving the hand",
+        "it": "suona il settimo tasto con l’indice e il decimo con il mignolo, senza spostare la mano"
+      }
+    }
+  ]
+}
