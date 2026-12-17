@@ -1,7 +1,6 @@
 import { useId, type CSSProperties } from 'react';
-import { Pick } from './Icon';
 
-/** Generated artwork. The app does not use original covers. */
+/** Generated artwork: a record in the colours of the song. The app does not use original covers. */
 export function SongDisc({ colors, size = 120, spin = false }: { colors: [string, string]; size?: number; spin?: boolean }) {
   const id = useId();
   return (
@@ -16,8 +15,10 @@ export function SongDisc({ colors, size = 120, spin = false }: { colors: [string
         </defs>
         <circle cx={60} cy={60} r={57} fill={`url(#${id})`} stroke={colors[0]} strokeWidth={3} />
         {[28, 36, 44].map((r) => <circle key={r} cx={60} cy={60} r={r} fill="none" stroke="var(--color-on-fill)" strokeOpacity={0.2} strokeWidth={1.2} />)}
+        {/* The label in the middle, and the hole */}
+        <circle cx={60} cy={60} r={17} fill={colors[0]} />
+        <circle cx={60} cy={60} r={3.5} fill={colors[1]} />
       </svg>
-      <Pick size={size * 0.34} color="var(--color-on-art)" lines={size > 70 ? colors[1] : undefined} />
     </div>
   );
 }

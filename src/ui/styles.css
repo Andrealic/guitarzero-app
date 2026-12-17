@@ -79,9 +79,8 @@ html, body, #root { height: 100%; }
 /* The button reaches over the whole card; the heart lies above it. */
 .song-card > button:first-child::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .song-card > .like { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 1; }
-.disc { position: relative; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; box-shadow: 0 0 46px -10px var(--shine); }
-.disc > * { grid-area: 1 / 1; }
-.disc > :last-child { position: relative; }
+.disc { position: relative; flex-shrink: 0; border-radius: 50%; box-shadow: 0 0 46px -10px var(--shine); }
+.disc > svg { display: block; }
 
 /* Progress */
 .day { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--color-track); color: var(--color-text); font: var(--type-caption); font-weight: var(--weight-black); }
