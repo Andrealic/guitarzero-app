@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Scheme } from '@/design/theme';
 import type { Language } from '@/i18n/language';
-import { mergeStep, stepKey, type SessionLog, type StepMap } from './progress';
+import { CHOICES, mergeStep, stepKey, type ChoiceTimes, type Saved, type SessionLog, type StepMap } from './progress';
 
 const KEY = 'plectrum/v1';
 
@@ -28,12 +28,14 @@ export interface AppState {
   headphones: boolean;
   /** Keep a detailed record of each session in this browser, for the player to download and study. */
   record: boolean;
+  /** When each choice that follows the account last changed: see `Saved`. */
+  choicesAt: ChoiceTimes;
 }
 
 const initial: AppState = {
   language: null, theme: null,
   onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
-  micId: null, cameraId: null, mirror: true, headphones: false, record: true,
+  micId: null, cameraId: null, mirror: true, headphones: false, record: true, choicesAt: {},
 };
 
 function load(): AppState {
@@ -49,7 +51,10 @@ let state = load();
 const listeners = new Set<() => void>();
 
 function set(patch: Partial<AppState>) {
-  state = { ...state, ...patch };
+  // Changing a choice dates it, so the newest wins when two browsers meet. Progress from the account brings its own dates.
+  const chosen = 'choicesAt' in patch ? [] : CHOICES.filter((key) => key in patch && JSON.stringify(patch[key]) !== JSON.stringify(state[key]));
+  const choicesAt = chosen.length ? { ...state.choicesAt, ...Object.fromEntries(chosen.map((key) => [key, Date.now()])) } : state.choicesAt;
+  state = { ...state, ...patch, ...(chosen.length ? { choicesAt } : {}) };
   listeners.forEach((l) => l());
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
@@ -58,13 +63,16 @@ function set(patch: Partial<AppState>) {
   }
 }
 
-const subscribe = (l: () => void) => {
+export const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
 
 export const useStore = (): AppState => useSyncExternalStore(subscribe, () => state);
 export const getState = () => state;
+
+/** What follows the user to another browser when they sign in. */
+export const pickSaved = ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt }: AppState): Saved => ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt });
 
 export const actions = {
   set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'lastPieceId'>>) => set(patch),
@@ -75,4 +83,6 @@ export const actions = {
     set({ steps: { ...state.steps, [key]: mergeStep(state.steps[key], { stars, bestTempo }) } });
   },
   logSession: (s: SessionLog) => set({ sessions: [...state.sessions, s] }),
+  /** Progress merged with the copy in the account. */
+  receive: (saved: Saved) => set(saved),
 };

@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { previewNotes } from './audio/engine';
 import { applyTheme, isScheme, readColor, useScheme } from './design/theme';
+import { accountsOn } from './account/auth';
 import { useText } from '@/i18n';
 import { OPEN_STRINGS } from '@/music/theory';
 import { PracticeScreen } from './practice/PracticeScreen';
 import { useRoute } from './router';
+import { Account } from './screens/Account';
 import { Course } from './screens/Course';
 import { Guide } from './screens/Guide';
 import { Home } from './screens/Home';
@@ -25,7 +27,9 @@ import { calm } from './ui/motion';
 import { StreakLink } from './ui/Streak';
 import { ThemePicker } from './ui/ThemePicker';
 
-const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup']] as const;
+const NAV = [['home', 'home'], ['songs', 'songs'], ['course', 'course'], ['tuner', 'tuner'], ['progress', 'progress'], ['guide', 'help'], ['setup', 'setup'], ['account', 'user']] as const;
+/** The account page only exists when the build has Supabase settings. */
+const MENU = NAV.filter(([id]) => id !== 'account' || accountsOn);
 /** Screens without their own menu entry light up the one they belong to. */
 const PARENT: Record<string, string> = { song: 'songs', shapes: 'songs', lesson: 'course' };
 
@@ -40,6 +44,7 @@ function screen([name, a, b]: string[]) {
     case 'progress': return <Progress />;
     case 'guide': return <Guide />;
     case 'setup': return <Setup />;
+    case 'account': return accountsOn ? <Account /> : <Home />;
     default: return <Home />;
   }
 }
@@ -95,7 +100,7 @@ function Pages({ onLogo }: { onLogo: () => void }) {
       <nav className="side" aria-label={t.nav.label}>
         <button type="button" className="brand" title={t.nav.intro} onClick={onLogo}><Mascot size={34} /><span>Plectrum</span></button>
         <StreakLink />
-        {NAV.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
+        {MENU.map(([id, icon]) => <a key={id} className="ui-nav-item" href={`#/${id}`} title={t.nav[id]} aria-current={id === current ? 'page' : undefined}><Icon name={icon} size={22} /><span>{t.nav[id]}</span></a>)}
         <div className="side-end"><ThemePicker /><LanguagePicker /></div>
       </nav>
       <main className="page" ref={page}>{screen(route)}</main>

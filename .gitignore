@@ -3,5 +3,8 @@ dist/
 *.log
 .DS_Store
 .env*
+!.env.example
 # Session records written by the dev server. Yours alone: see DATA.md.
 /data/
+# Debug recordings of older versions. They now go outside the project.
+/recordings/
