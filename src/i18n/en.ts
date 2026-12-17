@@ -1,5 +1,5 @@
 import type { SpeedId } from '@/music/speeds';
-import type { Level } from '@/music/types';
+import type { Genre, Level } from '@/music/types';
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const onOff = (on: boolean) => (on ? 'on' : 'off');
@@ -7,6 +7,7 @@ const bars = (from: number, to: number) => (from === to ? `bar ${from}` : `bars 
 
 const speeds: Record<SpeedId, string> = { slow: 'Slow', medium: 'Medium', full: 'Full' };
 const levels: Record<Level, string> = { Beginner: 'Beginner', Easy: 'Easy', Intermediate: 'Intermediate' };
+const genres: Record<Genre, string> = { rock: 'Rock', indie: 'Indie', pop: 'Pop', folk: 'Folk' };
 
 /**
  * All the interface text in English. Its shape is the model for the other
@@ -19,6 +20,7 @@ export const en = {
   themes: { system: 'System', light: 'Light', dark: 'Dark' },
   speeds,
   levels,
+  genres,
   demo: 'Demo',
   coach: 'Coach',
   minutes: (n: number) => `${n} min`,
@@ -123,6 +125,17 @@ export const en = {
     all: 'All',
     favourites: 'Favourites',
     noMatch: (query: string) => `No song matches “${query}”.`,
+    noFit: 'No song fits these filters.',
+    genre: 'Genre',
+    anyGenre: 'All genres',
+    level: 'Level',
+    anyLevel: 'All levels',
+    decade: 'Decade',
+    anyDecade: 'All decades',
+    decadeName: (decade: number) => `${decade}s`,
+    noBarre: 'No barre chords',
+    clear: 'Clear filters',
+    shown: (n: number, total: number) => `${n} of ${count(total, 'song')}`,
     noFavourites: 'Use the heart on a song to keep it here.',
     empty: 'The songs folder is empty.',
     addYours: 'Add your own: put a file in the “songs” folder of the project. CUSTOMIZE.md explains the format.',

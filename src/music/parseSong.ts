@@ -2,6 +2,7 @@ import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_IDS, sameText, type Localized } 
 import { pulseBar, strumBar } from './build';
 import { SPEEDS, speedPercent } from './speeds';
 import { addChord, chordNotes, CHORDS } from './chords';
+import { GENRES } from './types';
 import type { Arrangement, BarSpec, FrettedNote, Level, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
 
 /**
@@ -160,6 +161,8 @@ export function parseSong(input: unknown, file: string): Piece {
     id, kind: 'song', title: words(song.title, `${file}, title`), artist: text(song.artist, `${file}, artist`), summary: words(song.summary, `${file}, summary`),
     bpm: number(song.bpm, `${file}, bpm`, 30, 260), beatsPerBar, capo: number(song.capo ?? 0, `${file}, capo`, 0, 11),
     view: oneOf(song.view, ['tab', 'chords'] as const, `${file}, view`), level: oneOf(song.level, LEVELS, `${file}, level`),
+    genre: song.genre === undefined ? undefined : oneOf(song.genre, GENRES, `${file}, genre`),
+    year: song.year === undefined ? undefined : number(song.year, `${file}, year`, 1000, 2100),
     colors: [colors[0], colors[1] ?? colors[0]], arrangements, sections, steps, troubles,
   };
 }
