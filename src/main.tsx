@@ -7,7 +7,9 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { startSharing } from './account/share';
 import { startSync } from './account/sync';
+import { startAnalytics } from './analytics';
 
 startSync();
 startSharing();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+void startAnalytics();

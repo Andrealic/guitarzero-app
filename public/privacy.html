@@ -55,11 +55,20 @@
     <p>The data controller is <mark>[DATA CONTROLLER]</mark>. For anything about your data, write to <mark>[PRIVACY EMAIL]</mark>.</p>
 
     <h2>Without an account</h2>
-    <p>Everything stays in your browser, on your device. None of it is sent to us.</p>
+    <p>Your progress and your practice records stay in your browser, on your device. None of it is sent to us.</p>
     <ul>
       <li>Progress and settings are saved in the browser's local storage (localStorage).</li>
       <li>Detailed practice records are saved in the browser's database (IndexedDB). They hold the loop, the laps, your ratings, and what the microphone recognised moment by moment, as numbers. They hold no sound, unless you turn on "Keep the sound too": then they also keep the sound of each session as WAV files, only while you play.</li>
       <li>Practice records are on by default. You can turn them off, download them or delete them on the Progress page.</li>
+    </ul>
+
+    <h2>Usage statistics</h2>
+    <p>On guitarzero.app we count visits and practice sessions with PostHog, to see which pages and songs are used and where the app needs work. The count is anonymous.</p>
+    <ul>
+      <li>What we collect: the pages and screens you open, the links you click on the home page, and, when a practice session ends, the song, the step, its length, the number of laps, the clean laps and the best tempo. PostHog also records technical data, such as browser, device type, country and the site you came from.</li>
+      <li>What we never collect: sound, camera, the text you write, your email or your account. Statistics are not linked to your account.</li>
+      <li>No cookies: nothing is saved in your browser for statistics, so we cannot recognise you when you come back. There are no session recordings.</li>
+      <li>If your browser sends "Do Not Track", nothing is counted.</li>
     </ul>
 
     <h2>Microphone and camera</h2>
@@ -99,14 +108,16 @@
       <li>Supabase provides sign-in and the database. Our project is in the European Union, in Ireland (AWS eu-west-1).</li>
       <li>Google, only when you choose to sign in with Google.</li>
       <li>OpenAI and Google (Gemini), for the coach's answers, only when you use the coach.</li>
+      <li>PostHog, for the anonymous usage statistics. We use its European cloud, in the European Union (Frankfurt, Germany).</li>
     </ul>
-    <p>There are no analytics, no advertising and no trackers. We do not sell your data. The fonts are part of the app, not loaded from other sites.</p>
+    <p>There is no advertising and no tracking across sites. We do not sell your data. The fonts and the statistics library are part of the site, not loaded from other sites.</p>
 
     <h2>Why we use data, and on what basis</h2>
     <ul>
       <li>Your account and its data: to give you the account and the sync you asked for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
       <li>The coach's answers: to give you the service you ask for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
       <li>Sessions saved to improve GuitarZero, and their sound: your consent (GDPR, art. 6(1)(a)). You can withdraw it at any time by turning the switch off. Using the app and the coach never depends on it.</li>
+      <li>Anonymous usage statistics: to understand how the app is used and improve it. The legal basis is legitimate interest (GDPR, art. 6(1)(f)). You can object at any time by turning on "Do Not Track" in your browser.</li>
       <li>The providers' technical logs: for security. The legal basis is legitimate interest (GDPR, art. 6(1)(f)).</li>
     </ul>
 
@@ -120,6 +131,7 @@
       <li>Data sent to the coach's providers: only as long as they need to answer, and at most as their agreement with us allows.</li>
       <li>Sessions saved to improve GuitarZero, and their sound: until you ask us to delete them, or until the account is deleted. Their files are removed without undue delay, and within one month at most, after the account is deleted (GDPR, art. 12(3) and 17).</li>
       <li>Data in your browser: until you clear it. The sound is kept for the newest 10 sessions only.</li>
+      <li>Usage statistics: for as long as PostHog keeps events under our plan, and at most 7 years.</li>
     </ul>
 
     <h2>Your rights</h2>
@@ -146,11 +158,20 @@
     <p>Il titolare del trattamento è <mark>[TITOLARE DEL TRATTAMENTO]</mark>. Per qualsiasi domanda sui tuoi dati, scrivi a <mark>[EMAIL PRIVACY]</mark>.</p>
 
     <h2>Senza account</h2>
-    <p>Tutto resta nel tuo browser, sul tuo dispositivo. Niente viene inviato a noi.</p>
+    <p>I tuoi progressi e le registrazioni degli esercizi restano nel tuo browser, sul tuo dispositivo. Niente di tutto ciò viene inviato a noi.</p>
     <ul>
       <li>Progressi e impostazioni sono salvati nella memoria locale del browser (localStorage).</li>
       <li>Le registrazioni dettagliate degli esercizi sono salvate nel database del browser (IndexedDB). Contengono il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto momento per momento, sotto forma di numeri. Non contengono suoni, a meno che tu non attivi "Tieni anche il suono": in quel caso conservano anche il suono di ogni sessione come file WAV, solo mentre suoni.</li>
       <li>Le registrazioni degli esercizi sono attive in partenza. Puoi spegnerle, scaricarle o cancellarle dalla pagina Progressi.</li>
+    </ul>
+
+    <h2>Statistiche di utilizzo</h2>
+    <p>Su guitarzero.app contiamo le visite e le sessioni di esercizio con PostHog, per capire quali pagine e canzoni si usano e dove l’app va migliorata. Il conteggio è anonimo.</p>
+    <ul>
+      <li>Cosa raccogliamo: le pagine e le schermate che apri, i link che clicchi nella home page e, alla fine di una sessione di esercizio, la canzone, il passo, la durata, il numero di giri, i giri puliti e il tempo migliore. PostHog registra anche dati tecnici, come browser, tipo di dispositivo, paese e il sito da cui arrivi.</li>
+      <li>Cosa non raccogliamo mai: suono, camera, il testo che scrivi, la tua email o il tuo account. Le statistiche non sono collegate al tuo account.</li>
+      <li>Niente cookie: per le statistiche non salviamo nulla nel tuo browser, quindi non possiamo riconoscerti quando torni. Non ci sono registrazioni delle sessioni di navigazione.</li>
+      <li>Se il tuo browser invia "Do Not Track", non viene contato niente.</li>
     </ul>
 
     <h2>Microfono e camera</h2>
@@ -190,14 +211,16 @@
       <li>Supabase fornisce l’accesso e il database. Il nostro progetto si trova nell’Unione europea, in Irlanda (AWS eu-west-1).</li>
       <li>Google, solo se scegli di accedere con Google.</li>
       <li>OpenAI e Google (Gemini), per le risposte del coach, solo quando usi il coach.</li>
+      <li>PostHog, per le statistiche di utilizzo anonime. Usiamo il suo cloud europeo, nell’Unione europea (Francoforte, Germania).</li>
     </ul>
-    <p>Non ci sono statistiche di utilizzo, pubblicità o tracciamenti. Non vendiamo i tuoi dati. I caratteri fanno parte dell’app e non sono caricati da altri siti.</p>
+    <p>Non c’è pubblicità e nessun tracciamento tra siti diversi. Non vendiamo i tuoi dati. I caratteri e la libreria delle statistiche fanno parte del sito e non sono caricati da altri siti.</p>
 
     <h2>Perché usiamo i dati, e su quale base</h2>
     <ul>
       <li>Il tuo account e i suoi dati: per darti l’account e la sincronizzazione che hai chiesto. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
       <li>Le risposte del coach: per darti il servizio che chiedi. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
       <li>Le sessioni salvate per migliorare GuitarZero, e il loro suono: il tuo consenso (GDPR, art. 6, par. 1, lett. a). Puoi revocarlo quando vuoi spegnendo l’interruttore. L’uso dell’app e del coach non dipende mai da questo.</li>
+      <li>Le statistiche di utilizzo anonime: per capire come si usa l’app e migliorarla. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f). Puoi opporti in qualsiasi momento attivando "Do Not Track" nel tuo browser.</li>
       <li>I registri tecnici dei fornitori: per la sicurezza. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f).</li>
     </ul>
 
@@ -211,6 +234,7 @@
       <li>Dati inviati ai fornitori del coach: solo per il tempo che serve a rispondere, e al massimo quanto consente il loro accordo con noi.</li>
       <li>Sessioni salvate per migliorare GuitarZero, e il loro suono: finché non ci chiedi di cancellarle, o finché l’account non viene cancellato. I loro file vengono rimossi senza ingiustificato ritardo, e al più tardi entro un mese, dopo la cancellazione dell’account (GDPR, artt. 12, par. 3, e 17).</li>
       <li>Dati nel browser: finché non li cancelli. Il suono resta solo per le 10 sessioni più recenti.</li>
+      <li>Statistiche di utilizzo: per il tempo in cui PostHog conserva gli eventi secondo il nostro piano, e al massimo 7 anni.</li>
     </ul>
 
     <h2>I tuoi diritti</h2>

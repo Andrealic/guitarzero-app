@@ -4,6 +4,7 @@ import { coach, type LapReview } from '@/coach';
 import { useText, type Text } from '@/i18n';
 import { SessionRecorder } from '@/data/recorder';
 import { savingSessions, shareNow } from '@/account/share';
+import { trackSession } from '@/analytics';
 import { keepSession } from '@/data/journal';
 import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
 import { ClipWatch } from '@/listen/level';
@@ -141,6 +142,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(clock.seconds), laps: lapsRef.current.length, clean: clean.length, bestTempo };
     const before = getState();
     actions.logSession(session);
+    trackSession({ pieceId: piece.id, stepId: session.stepId, listen, seconds: session.seconds, laps: session.laps, clean: session.clean, bestTempo });
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
     const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
