@@ -1,0 +1,371 @@
+{
+  "id": "do-i-wanna-know",
+  "title": "Do I Wanna Know?",
+  "artist": "Arctic Monkeys",
+  "summary": {
+    "en": "Four chords · 4/4 · no capo",
+    "it": "Quattro accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 85,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#8A8AA0",
+    "#101018"
+  ],
+  "shapes": {
+    "Gm": {
+      "frets": [
+        3,
+        5,
+        5,
+        3,
+        3,
+        3
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "Index across the third fret, ring and little finger two frets up.",
+        "it": "Indice di traverso al terzo tasto, anulare e mignolo due tasti più avanti."
+      }
+    },
+    "Eb": {
+      "frets": [
+        -1,
+        6,
+        8,
+        8,
+        8,
+        6
+      ],
+      "fingers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "The B shape on the sixth fret.",
+        "it": "La forma di B al sesto tasto."
+      }
+    },
+    "Cm": {
+      "frets": [
+        -1,
+        3,
+        5,
+        5,
+        4,
+        3
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "The C shape of the barre, with the middle finger one fret back.",
+        "it": "La forma di Do col barré, con il medio un tasto indietro."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "full": "D...D.DU.UDUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Gm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Eb"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Gm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Eb"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pre",
+      "name": {
+        "en": "Pre-chorus",
+        "it": "Pre-ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Eb"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Gm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Gm"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Eb"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Gm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Gm"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "listen",
+      "title": {
+        "en": "Listen to the verse",
+        "it": "Ascolta la strofa"
+      },
+      "subtitle": {
+        "en": "Hear how it goes",
+        "it": "Senti come va"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "full",
+        "full"
+      ]
+    },
+    {
+      "id": "shapes",
+      "kind": "shapes",
+      "title": {
+        "en": "The chords",
+        "it": "Gli accordi"
+      },
+      "subtitle": "Gm, Eb, Cm, D",
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ],
+      "shapes": [
+        "Gm",
+        "Eb",
+        "Cm",
+        "D"
+      ]
+    },
+    {
+      "id": "verse-slow",
+      "kind": "loop",
+      "title": {
+        "en": "Verse, one strum per beat",
+        "it": "Strofa, una pennata per battito"
+      },
+      "subtitle": {
+        "en": "Slowly at first",
+        "it": "Prima piano"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "strum",
+      "kind": "loop",
+      "title": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      },
+      "subtitle": {
+        "en": "Down and up",
+        "it": "Giù e su"
+      },
+      "arrangement": "full",
+      "sections": [
+        "verse"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "pre",
+      "kind": "loop",
+      "title": {
+        "en": "Pre-chorus",
+        "it": "Pre-ritornello"
+      },
+      "subtitle": {
+        "en": "One strum per beat",
+        "it": "Una pennata per battito"
+      },
+      "arrangement": "simple",
+      "sections": [
+        "pre"
+      ],
+      "speed": [
+        "slow",
+        "full"
+      ]
+    },
+    {
+      "id": "full",
+      "kind": "full",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "subtitle": {
+        "en": "Every part, in order",
+        "it": "Tutte le parti, in ordine"
+      },
+      "arrangement": "full",
+      "speed": [
+        "medium",
+        "full"
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "A",
+      "chord": "Eb",
+      "label": {
+        "en": "the change from Gm to Eb",
+        "it": "il cambio da Gm a Eb"
+      },
+      "cause": {
+        "en": "the hand jumps from the third to the sixth fret and changes strings",
+        "it": "la mano salta dal terzo al sesto tasto e cambia corde"
+      },
+      "fix": {
+        "en": "slide the index along the A string as a guide",
+        "it": "fai scivolare l’indice lungo la corda A come guida"
+      }
+    }
+  ]
+}
