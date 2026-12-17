@@ -3,8 +3,8 @@ import { Button, Chip, Option, Progress } from '@/design/components';
 import { useText } from '@/i18n';
 import { go } from '@/router';
 import { actions, useStore } from '@/state/store';
-import { Pick } from '@/ui/Icon';
 import { LanguagePicker } from '@/ui/LanguagePicker';
+import { Mascot } from '@/ui/Mascot';
 import { Strings } from '@/ui/Strings';
 import { ThemePicker } from '@/ui/ThemePicker';
 import { DeviceSetup } from './Setup';
@@ -32,10 +32,10 @@ export function Welcome() {
             <circle cx={160} cy={150} r={130} fill="url(#glow)" />
             <ellipse cx={160} cy={150} rx={138} ry={52} fill="none" stroke="var(--color-brand)" strokeWidth={3} transform="rotate(-22 160 150)" />
             <ellipse className="comet" cx={160} cy={150} rx={138} ry={52} pathLength={1} fill="none" stroke="var(--color-reward)" strokeWidth={5} strokeLinecap="round" transform="rotate(-22 160 150)" />
-            <path d="M160 232C124 196 101 163 101 134 101 111 127 101 160 101s59 10 59 33c0 29-23 62-59 98z" fill="var(--color-brand)" />
-            <path d="M137 135h46M137 154h46M137 173h46" stroke="var(--color-on-fill)" strokeWidth={7} strokeLinecap="round" />
+            {/* The mascot in the middle of its orbit, as tall as the old pick */}
+            <g transform="translate(87 93.5)"><Mascot size={146} /></g>
           </svg>
-          <div className="row brand" style={{ padding: 0 }}><Pick lines="var(--color-on-fill)" color="var(--color-brand)" size={30} />Plectrum</div>
+          <div className="row brand" style={{ padding: 0 }}><Mascot size={34} idle={false} />Plectrum</div>
           <h1 className="ui-display" style={{ maxWidth: 760 }}>{t.title}</h1>
           <p style={{ maxWidth: 520, fontSize: 18 }}>{t.body}</p>
           <Button size="lg" onClick={() => setStep(1)}>{t.start}</Button>

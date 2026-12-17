@@ -10,6 +10,11 @@
 @keyframes orbit { to { stroke-dashoffset: -1; } }
 @keyframes breathe { 50% { opacity: 0.6; } }
 @keyframes letter { from { opacity: 0; transform: translateY(0.5em) rotate(8deg); filter: blur(6px); } }
+@keyframes mascot-blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
+@keyframes mascot-bob { 50% { transform: translateY(-4px); } }
+@keyframes mascot-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes mascot-hop { 0%, 60%, 100% { transform: translateY(0) scale(1, 1); } 10% { transform: scale(1.08, 0.9); } 25% { transform: translateY(-14px) scale(0.95, 1.06); } 38% { transform: translateY(-15px); } 50% { transform: scale(1.06, 0.92); } }
+@keyframes mascot-nod { 0%, 55%, 100% { transform: rotate(0); } 68% { transform: rotate(7deg); } 82% { transform: rotate(-2deg); } }
 
 /* Pages come in piece by piece. They wait while the intro is on. */
 .content > * { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -28,6 +33,14 @@
 /* Small things. The components of the design system move by themselves: src/design/motion.css. */
 .brand svg { transition: transform var(--duration-slow) var(--ease-bounce); }
 .brand:hover svg { transform: rotate(-18deg) scale(1.1); }
+/* The mascot blinks now and then, and moves as its mood asks: src/ui/Mascot.tsx. Its lengths are in a box of 100. */
+.mascot-body, .mascot-eyes { transform-box: fill-box; transform-origin: 50% 100%; }
+.mascot-eyes { transform-origin: 50% 50%; }
+.mascot[data-idle]:is([data-mood='neutral'], [data-mood='listening'], [data-mood='encouraging']) .mascot-eyes { animation: mascot-blink 6s 1.5s infinite; }
+.mascot[data-idle][data-mood='happy'] .mascot-body { animation: mascot-bob 1.4s var(--ease-standard) infinite; }
+.mascot[data-idle][data-mood='listening'] .mascot-body { animation: mascot-sway 2.4s ease-in-out infinite; }
+.mascot[data-idle][data-mood='cheering'] .mascot-body { animation: mascot-hop 1.6s var(--ease-out) infinite; }
+.mascot[data-idle][data-mood='encouraging'] .mascot-body { animation: mascot-nod 3.2s var(--ease-standard) infinite; }
 .picker { transition: background-color var(--duration-fast), color var(--duration-fast); }
 .streak, .bars button, .symbol-grid button { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard), background-color var(--duration-fast), border-color var(--duration-fast), filter var(--duration-fast); }
 .streak-ball .done { transition: stroke-dasharray 1s var(--ease-out); }

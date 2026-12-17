@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'vitest';
 import { contrast, parseColor, type Rgba } from '../src/design/contrast';
+import { PICK_PATH } from '../src/ui/mascotShape';
 
 type Scheme = 'light' | 'dark';
 
@@ -94,4 +95,15 @@ test('the interface takes its colours from the tokens', () => {
     .filter((f) => /\.(css|tsx?)$/.test(f) && f !== 'src/design/tokens.css');
   const written = files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*[\d.]/gi)].map((m) => `${f}: ${m[0]}`));
   assert.deepEqual(written, []);
+});
+
+test('the favicons draw the mascot, in the brand colours', () => {
+  // A favicon cannot read the tokens, so it writes their colours out: they must stay the same.
+  for (const file of ['index.html', 'styleguide/index.html']) {
+    const href = /<link rel="icon" href="data:image\/svg\+xml,([^"]+)"/.exec(readFileSync(file, 'utf8'))?.[1];
+    assert.ok(href, `${file} has no drawn favicon`);
+    const svg = decodeURIComponent(href).toLowerCase();
+    assert.ok(svg.includes(PICK_PATH.toLowerCase()), `${file}: the favicon is not the mascot's pick`);
+    for (const role of ['brand', 'on-fill']) assert.ok(svg.includes(resolve(`--color-${role}`, 'light').toLowerCase()), `${file}: the favicon has no --color-${role}`);
+  }
 });

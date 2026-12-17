@@ -1,17 +1,62 @@
 import { useEffect, useRef } from 'react';
+import { EYE, GLINT, HAPPY_EYES, HEIGHT, LINE, PICK_PATH, TIP } from './mascotShape';
 import { fitCanvas } from './motion';
 import { rgb, tokenRgb } from './paint';
 import { burst, drawSparks, type Spark } from './sparks';
 import { stringColors, StringSet } from './stringSet';
 
-/** Seconds. The strings appear, the pick strums them, settles in the middle, and the page comes in. */
+/** Seconds. The strings appear, the mascot strums them with its eyes shut, settles in the middle, looks up and blinks, and the page comes in. */
 const STRUM = [0.55, 1] as const;
 const SETTLED = 1.6;
+const BLINK = [2.05, 2.2] as const;
 const LEAVE = 2.55;
 const FADE_MS = 450;
 
-const PICK = 'M0 49C-36 13-59-20-59-49-59-72-33-82 0-82s59 10 59 33c0 29-23 62-59 98z';
-const BARS = 'M-23-48h46M-23-29h46M-23-10h46';
+/** The mascot is drawn with its tip at 0 49, 131 tall. */
+const TALL = 131;
+
+type Colors = Record<'brand' | 'ink' | 'light', ReturnType<typeof tokenRgb>>;
+
+function drawMascot(ctx: CanvasRenderingContext2D, body: Path2D, eyes: 'shut' | 'open' | number, c: Colors) {
+  const k = TALL / HEIGHT;
+  ctx.translate(0, 49);
+  ctx.scale(k, k);
+  ctx.translate(-TIP.x, -TIP.y);
+  ctx.fillStyle = rgb(c.brand);
+  ctx.fill(body);
+  ctx.fillStyle = rgb(c.ink);
+  ctx.strokeStyle = rgb(c.ink);
+  if (eyes === 'shut') {
+    // ^ ^, enjoying the strum
+    ctx.lineWidth = LINE;
+    ctx.lineCap = 'round';
+    for (const d of HAPPY_EYES) ctx.stroke(new Path2D(d));
+    return;
+  }
+  // Open, or closing by this much in a blink
+  const open = eyes === 'open' ? 1 : Math.max(0.1, eyes);
+  for (const x of [EYE.left, EYE.right]) {
+    const h = EYE.height * open;
+    ctx.beginPath();
+    ctx.roundRect(x - EYE.width / 2, EYE.y - h / 2, EYE.width, h, Math.min(EYE.width, h) / 2);
+    ctx.fill();
+  }
+  if (open < 1) return;
+  ctx.fillStyle = rgb(c.light);
+  for (const x of [EYE.left, EYE.right]) {
+    ctx.beginPath();
+    ctx.arc(x + GLINT.dx, EYE.y + GLINT.dy, GLINT.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/** Shut while strumming, open once settled, then one blink: how open, from 1 down to closed and back. */
+function eyesAt(time: number): 'shut' | 'open' | number {
+  if (time < SETTLED) return 'shut';
+  if (time < BLINK[0] || time > BLINK[1]) return 'open';
+  const half = (BLINK[1] - BLINK[0]) / 2;
+  return Math.abs(time - BLINK[0] - half) / half;
+}
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const part = (time: number, from: number, to: number) => clamp((time - from) / (to - from));
@@ -49,8 +94,8 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
     const gap = Math.min(34, height / 22);
     const middle = height * 0.42;
     const strings = new StringSet(middle - gap * 2.5, gap, stringColors());
-    const [brand, ink, comet] = (['--color-brand', '--color-on-fill', '--color-reward'] as const).map(tokenRgb);
-    const [pick, bars] = [new Path2D(PICK), new Path2D(BARS)];
+    const [brand, ink, light, comet] = (['--color-brand', '--color-on-fill', '--color-on-art', '--color-reward'] as const).map(tokenRgb);
+    const body = new Path2D(PICK_PATH);
     let sparks: Spark[] = [];
     let struck = 0;
     let started = 0;
@@ -90,12 +135,7 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
         ctx.rotate(-0.35 * (1 - back));
         ctx.scale(scale, scale);
         ctx.globalAlpha = part(time, STRUM[0] - 0.1, STRUM[0] + 0.05);
-        ctx.fillStyle = rgb(brand);
-        ctx.fill(pick);
-        ctx.strokeStyle = rgb(ink);
-        ctx.lineWidth = 7;
-        ctx.lineCap = 'round';
-        ctx.stroke(bars);
+        drawMascot(ctx, body, eyesAt(time), { brand, ink, light });
         ctx.restore();
       }
 
