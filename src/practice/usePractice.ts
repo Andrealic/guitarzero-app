@@ -5,7 +5,9 @@ import { useText, type Text } from '@/i18n';
 import { SessionRecorder } from '@/data/recorder';
 import { keepSession } from '@/data/journal';
 import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
+import { ClipWatch } from '@/listen/level';
 import { CueMatcher, MATCH_TUNING, type Heard } from '@/listen/matcher';
+import { ShiftDetector, shiftAdvice, type ShiftAdvice } from '@/listen/transpose';
 import { HOP_SECONDS, useListener } from '@/listen/useListener';
 import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
@@ -27,6 +29,11 @@ export interface LoopSettings {
   ramp: boolean;
   coachMode: CoachMode;
 }
+
+/** Something about the setup that keeps the app from hearing the player, found while they play. */
+export type Advice = { kind: 'loud' } | ShiftAdvice;
+
+const adviceKey = (a: Advice | null) => (a ? Object.values(a).join('/') : '');
 
 export interface LapLog {
   lap: number;
@@ -66,9 +73,12 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const [guide, setGuide] = useState(listen);
   const [strings, setStrings] = useState<boolean[] | null>(null);
   const [cueHit, setCueHit] = useState(false);
-  const { mic, check, start: openMic, stop: closeMic, suspend: suspendMic, runCheck, closeCheck, onFrame, checked: micChecked } = useListener();
+  const { mic, check, level: micLevel, start: openMic, stop: closeMic, suspend: suspendMic, runCheck, closeCheck, onFrame, checked: micChecked } = useListener();
   const matcher = useMemo(() => new CueMatcher(cues, piece.capo), [cues, piece.capo]);
   const score = useRef<LapScore | null>(null);
+  const clipWatch = useMemo(() => new ClipWatch(), []);
+  const shiftDetector = useMemo(() => new ShiftDetector(matcher), [matcher]);
+  const [advice, setAdvice] = useState<Advice | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   /** What the screen shows for a song beat: the cue, the beat dots and the sounding note. */
   const describe = useCallback((songBeat: number, phase: 'idle' | 'countIn' | 'play', countBeat = 0) => {
@@ -364,7 +374,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   useEffect(() => {
     if (phase !== 'playing' || !listening) return;
     let shown = '';
-    onFrame((frame, rate, level, gate) => {
+    let shownAdvice = '';
+    onFrame((frame, rate, level, gate, clipped) => {
       const at = engine.position();
       const lap = score.current;
       if (!at || !lap || at.phase !== 'play') return;
@@ -391,15 +402,32 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       }
       record?.frame(Date.now(), {
         lap: lapsRef.current.length, tempo: tempoRef.current, beat: heardBeat, level, gate,
-        cue: options[0] ?? -1, similarity: first?.similarity ?? 0, match: first?.match ?? false, notes,
+        cue: options[0] ?? -1, similarity: first?.similarity ?? 0, match: first?.match ?? false, notes, clipped,
       }, { sampleRate: rate, frameSize: frame.length, hopSeconds: HOP_SECONDS });
+      // Distortion first: while it lasts, nothing else can be judged.
+      const loud = clipWatch.push(clipped);
+      const expected = options[0];
+      const shift = expected === undefined ? shiftDetector.verdict() : shiftDetector.push(notes, expected, cues[expected], level, gate, !!first?.match);
+      const next: Advice | null = loud ? { kind: 'loud' } : shift !== null ? shiftAdvice(shift, piece.capo) : null;
+      const key = adviceKey(next);
+      if (key !== shownAdvice) {
+        shownAdvice = key;
+        setAdvice(next);
+      }
     });
     return () => {
       onFrame(null);
       setStrings(null);
       setCueHit(false);
     };
-  }, [cues, engine, listening, matcher, onFrame, phase, piece.bpm]);
+  }, [clipWatch, cues, engine, listening, matcher, onFrame, phase, piece.bpm, piece.capo, shiftDetector]);
+
+  // What was heard before the loop or the microphone changed says nothing about now.
+  useEffect(() => {
+    clipWatch.reset();
+    shiftDetector.reset();
+    setAdvice(null);
+  }, [clipWatch, shiftDetector, listening, settings.startBar, settings.endBar]);
 
   useEffect(() => {
     // A hidden tab stops drawing and slows its timers, so playing on would drift.
@@ -424,8 +452,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   }, [engine]);
 
   return {
-    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit,
-    mic, check,
+    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice,
+    mic, check, micLevel,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
     start, pause: stopPlaying, toggle, seek, release, move: moveBy, previousBar, rate, finish, applySettings,
     toggleMetronome: () => setMetronome((m) => !m),

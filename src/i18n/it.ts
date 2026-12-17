@@ -227,6 +227,9 @@ export const it: Text = {
     failed: 'Il microfono non si è avviato. Scegline un altro o riprova.',
     check: 'Prova il microfono',
     checkAgain: 'Ripeti la prova',
+    checkBody: 'La prova ascolta la stanza, poi qualche pennata: la chitarra deve distinguersi dal rumore senza distorcere.',
+    level: 'Livello del microfono',
+    zones: { quiet: 'Troppo basso', good: 'Buono', loud: 'Troppo alto' },
     headphones: 'Suono con le cuffie. La chitarra guida può restare accesa mentre l’app ascolta.',
     phone: 'Usa il tuo iPhone',
     phoneReady: (name) => `${name} è disponibile`,
@@ -250,12 +253,12 @@ export const it: Text = {
   },
 
   micCheck: {
-    room: { title: 'Fai silenzio per un momento', body: 'Ascolto la stanza.' },
-    play: { title: 'Ora suona qualche pennata', body: 'Un accordo qualsiasi o le corde a vuoto, al volume che usi di solito.' },
-    good: { title: 'Tutto a posto', body: 'Sento bene la tua chitarra.' },
+    room: { title: 'Fai silenzio per un momento', body: 'Ascolto la stanza, per distinguere la chitarra dal rumore di fondo.' },
+    play: { title: 'Ora suona qualche pennata', body: 'Un accordo qualsiasi o le corde a vuoto, forte come quando suoni sul serio. Controllo che la chitarra si senta abbastanza, ma non così forte da distorcere.' },
+    good: { title: 'Tutto a posto', body: 'La chitarra si distingue dalla stanza e non distorce.' },
     noisy: { title: 'La stanza è rumorosa', body: 'Il rumore di fondo è quasi forte quanto la chitarra. Spostati in un posto più silenzioso o avvicina il microfono.' },
     quiet: { title: 'La chitarra si sente poco', body: 'Avvicina il microfono, a circa mezzo metro, senza niente che lo copra.' },
-    loud: { title: 'Il suono è troppo forte', body: 'Il suono distorce. Allontana un po’ il microfono o abbassa il livello di ingresso nelle impostazioni audio del Mac.' },
+    loud: { title: 'Il suono è troppo forte', body: 'Il suono distorce, o sta per farlo, e un accordo distorto non viene riconosciuto. Allontana un po’ il microfono o abbassa il livello di ingresso nelle impostazioni audio del Mac.' },
     silent: { title: 'Nessun suono', body: 'Questo microfono non manda nulla. Scegline un altro o controlla le impostazioni audio del Mac.' },
     start: 'Inizia a suonare',
     anyway: 'Suona lo stesso',
@@ -312,6 +315,17 @@ export const it: Text = {
     resume: 'Riprendi',
     listen: 'Ascolta',
     start: 'Inizia',
+    advice: {
+      loud: { title: 'Il microfono distorce', body: 'Così gli accordi si riconoscono male. Allontana il microfono o abbassa il livello di ingresso nelle impostazioni audio del Mac.' },
+      capo: (actual, wanted) => ({
+        title: 'Controlla il capotasto',
+        body: wanted === 0 ? `Sembra che ci sia un capotasto al tasto ${actual}. Questa canzone si suona senza.` : actual === 0 ? `Sembra che manchi il capotasto. Questa canzone lo vuole al tasto ${wanted}.` : `Sembra che il capotasto sia al tasto ${actual}. Questa canzone lo vuole al tasto ${wanted}.`,
+      }),
+      tuning: (semitones) => ({
+        title: 'Controlla l’accordatura',
+        body: `Ogni accordo suona ${count(Math.abs(semitones), 'semitono', 'semitoni')} più ${semitones < 0 ? 'basso' : 'alto'} del dovuto. Accorda la chitarra con l’accordatore.`,
+      }),
+    },
     errors: {
       sound: 'L’audio non si è avviato. Ricarica la pagina e riprova.',
       microphone: 'Il microfono non è disponibile, quindi è accesa la chitarra guida. Controlla il permesso del browser, poi riprova il pulsante del microfono.',
