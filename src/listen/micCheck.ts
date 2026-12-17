@@ -71,7 +71,8 @@ export class MicCheck {
     const level = this.loud.length ? this.loud.reduce((a, b) => a + b, 0) / this.loud.length : 0;
     // Too loud is checked before the rest: a distorted guitar is not recognised, even in a quiet room.
     const tooLoud = this.peak >= HEADROOM || level > LOUD_LEVEL || (this.loud.length > 0 && this.clipped / this.loud.length >= CLIPPED_SHARE);
-    const verdict: MicVerdict = noise < 1e-7 && level === 0 ? 'silent' : noise > 0.03 ? 'noisy' : level === 0 ? 'quiet' : tooLoud ? 'loud' : level < noise * 4 ? 'noisy' : level < QUIET_LEVEL ? 'quiet' : 'good';
+    // A high input volume also lifts the room, so a hot input must not pass for a noisy room: the advice would be the opposite.
+    const verdict: MicVerdict = noise < 1e-7 && level === 0 ? 'silent' : level > 0 && tooLoud ? 'loud' : noise > 0.03 ? 'noisy' : level === 0 ? 'quiet' : level < noise * 4 ? 'noisy' : level < QUIET_LEVEL ? 'quiet' : 'good';
     this.result = { verdict, gate: this.gate() };
     this.stage = 'done';
     this.progress = 1;
