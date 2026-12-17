@@ -16,7 +16,7 @@ const LIMIT = 32 * 1024 * 1024;
  */
 export function dataMirror(folder = 'data/sessions'): Plugin {
   return {
-    name: 'plectrum-data-mirror',
+    name: 'guitarzero-data-mirror',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use(MIRROR_PATH, (req, res) => {

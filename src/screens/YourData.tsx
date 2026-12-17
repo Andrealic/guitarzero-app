@@ -41,7 +41,7 @@ export function YourData() {
       {failed ? <p className="ui-caption">{t.data.failed}</p> : count !== null && <span className="ui-caption">{t.data.count(count)}</span>}
       {import.meta.env.DEV && <span className="ui-caption">{t.data.folder}</span>}
       <div className="row wrap" style={{ gap: 8 }}>
-        <Button variant="secondary" icon="download" disabled={!count} onClick={() => void downloadSessions(`plectrum-sessions-${dayKey(new Date())}.jsonl`)}>{t.data.download}</Button>
+        <Button variant="secondary" icon="download" disabled={!count} onClick={() => void downloadSessions(`guitarzero-sessions-${dayKey(new Date())}.jsonl`)}>{t.data.download}</Button>
         <Button variant="ghost" disabled={!count} onClick={erase}>{t.data.erase}</Button>
       </div>
       <Sharing />
@@ -49,7 +49,7 @@ export function YourData() {
   );
 }
 
-/** Saving sessions, with their sound, with the Plectrum team: only for a signed-in player, off unless they turn it on. */
+/** Saving sessions, with their sound, with the GuitarZero team: only for a signed-in player, off unless they turn it on. */
 function Sharing() {
   const { t } = useText();
   const consent = useConsent();

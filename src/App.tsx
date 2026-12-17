@@ -91,7 +91,7 @@ function Pages() {
   return (
     <div className="shell">
       <nav className="side" aria-label={t.nav.label}>
-        <a className="brand" href="#/" title={t.nav.home}><Mascot size={34} /><span>Plectrum</span></a>
+        <a className="brand" href="#/" title={t.nav.home}><Mascot size={34} /><span>GuitarZero</span></a>
         <StreakLink current={current === 'progress'} />
         {/* On a phone the two pages become a bar at the bottom; the rest stays at the top. */}
         <div className="side-links">

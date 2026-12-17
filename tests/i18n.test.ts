@@ -70,7 +70,7 @@ test('the songs in the repository are translated', () => {
 });
 
 const SPOKEN_PROPS = ['label', 'title', 'body', 'aria-label', 'placeholder', 'alt'];
-const SAME_EVERYWHERE = /^(Plectrum|BPM|Hz)$/;
+const SAME_EVERYWHERE = /^(GuitarZero|BPM|Hz)$/;
 
 /** Words written straight into a component, as text, in a condition or in a spoken attribute. */
 function loose(file: string): string[] {

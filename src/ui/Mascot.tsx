@@ -11,7 +11,7 @@ interface Props {
   idle?: boolean;
   /** Sparkles, sound waves or the loop around it, for 96px and up. They lie outside its box, like its jumps: leave room around it. */
   extras?: boolean;
-  /** What a screen reader says. Without it the mascot is decoration, as next to the name Plectrum. */
+  /** What a screen reader says. Without it the mascot is decoration, as next to the name GuitarZero. */
   label?: string;
   className?: string;
 }
@@ -19,7 +19,7 @@ interface Props {
 const INK = 'var(--color-on-fill)';
 const LIGHT = 'var(--color-on-art)';
 
-/** Plectrum's mascot, and its logo: a pick with two pill eyes. DESIGN.md says where it goes. */
+/** GuitarZero's mascot, and its logo: a pick with two pill eyes. DESIGN.md says where it goes. */
 export function Mascot({ size = 32, mood = 'neutral', idle = true, extras = false, label, className }: Props) {
   return (
     <svg

@@ -1,18 +1,18 @@
-# Plectrum
+# GuitarZero
 
 Learn guitar one song at a time, on your Mac. Pick a song, loop the hard bars, and let the tempo rise when they are clean. The app listens through the microphone and recognises the chords you play.
 
 Free, open source, and made to be changed: songs are text files, and everything runs on your computer.
 
-What happens to your data, with or without an account, is in the [privacy policy](https://andrealic.github.io/plectrum-app/privacy.html) (`public/privacy.html`).
+What happens to your data, with or without an account, is in the [privacy policy](https://guitarzero.app/app/privacy.html) (`public/privacy.html`).
 
 ## Start
 
 You need [Node](https://nodejs.org) 22.12 or newer (20.19 also works) and Chrome.
 
 ```sh
-git clone https://github.com/Andrealic/plectrum-app.git
-cd plectrum-app
+git clone https://github.com/Andrealic/guitarzero-app.git
+cd guitarzero-app
 npm install
 npm start
 ```
@@ -37,7 +37,7 @@ macOS does this by itself with Continuity Camera. There is nothing to install.
 
 1. Use macOS 13 or later and iOS 16 or later, with the same Apple Account on both.
 2. Keep the iPhone close, locked and still, or connect it with a cable.
-3. In Plectrum open **Camera & mic** and pick the iPhone from the lists.
+3. In GuitarZero open **Camera & mic** and pick the iPhone from the lists.
 
 If it does not show up, check that Continuity Camera is on in the iPhone settings under General, AirPlay & Handoff. With the iPhone microphone, choose **Standard** from the microphone menu in the Mac menu bar: Voice Isolation removes the guitar.
 

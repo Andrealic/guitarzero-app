@@ -178,7 +178,7 @@ export function Intro({ leaving, onLeave, onDone }: Props) {
   return (
     <div className={leaving ? 'intro leaving' : 'intro'} aria-hidden="true">
       <canvas ref={canvas} />
-      <div className="word">{[...'Plectrum'].map((letter, i) => <span key={i} style={{ animationDelay: `${1.35 + i * 0.05}s` }}>{letter}</span>)}</div>
+      <div className="word">{[...'GuitarZero'].map((letter, i) => <span key={i} style={{ animationDelay: `${1.35 + i * 0.05}s` }}>{letter}</span>)}</div>
     </div>
   );
 }

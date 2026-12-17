@@ -35,7 +35,7 @@ export const it: Text = {
   rights: {
     link: 'Canzoni e diritti',
     title: 'Le canzoni sono dei loro autori',
-    body: 'Titoli, canzoni e nomi degli artisti appartengono ai loro autori ed editori. Plectrum non rivendica alcun diritto su di essi e non è affiliato a nessun artista. L’app contiene arrangiamenti di accordi semplificati per esercitarsi, senza testi e senza registrazioni.',
+    body: 'Titoli, canzoni e nomi degli artisti appartengono ai loro autori ed editori. GuitarZero non rivendica alcun diritto su di essi e non è affiliato a nessun artista. L’app contiene arrangiamenti di accordi semplificati per esercitarsi, senza testi e senza registrazioni.',
     ok: 'Ho capito',
   },
 
@@ -186,12 +186,12 @@ export const it: Text = {
 
   data: {
     title: 'I tuoi dati',
-    body: 'Plectrum può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Niente lascia questo Mac, a meno che tu non scelga di condividerlo.',
+    body: 'GuitarZero può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Niente lascia questo Mac, a meno che tu non scelga di condividerlo.',
     keep: 'Registra ogni sessione',
     keepSound: 'Tieni anche il suono, solo mentre suoni',
     soundNote: (n) => `Il suono occupa circa 3 MB per ogni minuto in cui suoni. Lo tengono le ${count(n, 'sessione più recente', 'sessioni più recenti')}.`,
-    shareTitle: 'Aiuta a migliorare Plectrum',
-    shareBody: 'Salva le registrazioni delle tue sessioni e il loro suono presso il team di Plectrum, per aiutare l’app a riconoscere meglio gli accordi. Il suono viene tenuto solo mentre suoni. È separato dal coach. Vengono salvate solo le sessioni da adesso in poi. Puoi disattivarlo quando vuoi.',
+    shareTitle: 'Aiuta a migliorare GuitarZero',
+    shareBody: 'Salva le registrazioni delle tue sessioni e il loro suono presso il team di GuitarZero, per aiutare l’app a riconoscere meglio gli accordi. Il suono viene tenuto solo mentre suoni. È separato dal coach. Vengono salvate solo le sessioni da adesso in poi. Puoi disattivarlo quando vuoi.',
     shareSessions: 'Salva le mie sessioni e il loro suono per migliorare il riconoscimento degli accordi',
     shareSoundNote: 'Il suono può contenere voci e altri rumori della stanza.',
     shareFailed: 'La scelta non è stata salvata. Riprova.',
@@ -200,7 +200,7 @@ export const it: Text = {
     download: 'Scarica',
     erase: 'Cancella le registrazioni',
     confirm: 'Cancellare tutte le registrazioni delle sessioni in questo browser? Progressi, stelle e serie restano.',
-    failed: 'Questo browser non permette a Plectrum di tenere registrazioni qui.',
+    failed: 'Questo browser non permette a GuitarZero di tenere registrazioni qui.',
   },
 
   guide: {
@@ -245,7 +245,7 @@ export const it: Text = {
 
   setup: {
     title: 'Camera e microfono',
-    body: 'Scegli che cosa usa Plectrum per vederti e sentirti.',
+    body: 'Scegli che cosa usa GuitarZero per vederti e sentirti.',
     camera: 'Camera',
     cameraBody: 'Uno specchio per le tue mani mentre suoni. L’immagine resta su questo Mac.',
     cameraOn: 'Accendi la camera',
@@ -304,7 +304,7 @@ export const it: Text = {
     deleteBody: 'Elimina per sempre il tuo account e i progressi salvati lì. I progressi salvati in questo browser restano.',
     delete: 'Elimina account',
     deleting: 'Eliminazione…',
-    deleteConfirm: 'Eliminare il tuo account? I progressi salvati nel tuo account Plectrum spariscono per sempre e non si possono recuperare. I progressi salvati in questo browser restano: cancellando i dati del sito spariscono.',
+    deleteConfirm: 'Eliminare il tuo account? I progressi salvati nel tuo account GuitarZero spariscono per sempre e non si possono recuperare. I progressi salvati in questo browser restano: cancellando i dati del sito spariscono.',
     deleteFailed: 'Non è stato possibile eliminare l’account. Controlla la connessione e riprova.',
     deleted: 'Il tuo account è stato eliminato. I progressi salvati in questo browser sono ancora qui.',
   },

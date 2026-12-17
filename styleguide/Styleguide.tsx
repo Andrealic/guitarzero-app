@@ -17,7 +17,7 @@ import { SongDisc } from '@/ui/SongDisc';
 type Mode = Scheme | 'both';
 const TONES: Tone[] = ['brand', 'success', 'danger', 'info', 'reward', 'coach'];
 const TONE_USE: Record<Tone, string> = {
-  brand: 'Plectrum, and the next thing to do', success: 'Clean laps, in tune, done', danger: 'Mistakes and errors',
+  brand: 'GuitarZero, and the next thing to do', success: 'Clean laps, in tune, done', danger: 'Mistakes and errors',
   info: 'Selection, links, fingers', reward: 'Stars and daily goals', coach: 'The coach and its demo',
 };
 const SURFACES = ['bg', 'bg-subtle', 'surface', 'surface-raised', 'surface-hover', 'surface-sunken', 'track', 'border', 'border-strong'];
@@ -51,13 +51,13 @@ export function Styleguide() {
   return (
     <>
       <header className="sg-top">
-        <a className="sg-brand" href="../"><Mascot size={30} /><span>Plectrum</span></a>
+        <a className="sg-brand" href="../"><Mascot size={30} /><span>GuitarZero</span></a>
         <span className="sg-title">Design system</span>
         <Segmented label="Theme" value={mode} onChange={setMode} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'both', label: 'Side by side' }]} />
       </header>
       <section className="sg-intro">
         <h1 className="ui-display">Bright, round and easy to press</h1>
-        <p>Plectrum&apos;s interface takes its cue from playful learning apps: flat, saturated colour that always means the same thing, rounded type, and chunky controls that stand on a solid lip and sink when pressed. Everything here is drawn by the real tokens and components in <code>src/design</code>. <code>DESIGN.md</code> explains how to use them.</p>
+        <p>GuitarZero&apos;s interface takes its cue from playful learning apps: flat, saturated colour that always means the same thing, rounded type, and chunky controls that stand on a solid lip and sink when pressed. Everything here is drawn by the real tokens and components in <code>src/design</code>. <code>DESIGN.md</code> explains how to use them.</p>
         <ol className="sg-principles">
           <li><b>One colour, one meaning.</b> Orange acts, green confirms, red warns, blue selects, gold rewards, purple is the coach.</li>
           <li><b>Press, don&apos;t hover.</b> What can be pressed stands on a lip and goes down when pressed.</li>
@@ -227,7 +227,7 @@ function Pane({ scheme }: { scheme: Scheme }) {
         <div className="sg-row"><div className="ui-popover sg-popover"><h3>The score</h3><p>The notes come from the right. Play each one as it reaches the line.</p><div className="sg-row" style={{ justifyContent: 'flex-end' }}><Button variant="ghost" size="sm">Back</Button><Button size="sm">Next</Button></div></div></div>
       </Section>
 
-      <Section title="Mascot" body="Plectrum itself: the logo, the coach, and a character with moods. Its eyes carry the mood. Small sizes get bigger eyes, large ones a light in each eye. The last row is the coach, in the chat and over a lap.">
+      <Section title="Mascot" body="GuitarZero itself: the logo, the coach, and a character with moods. Its eyes carry the mood. Small sizes get bigger eyes, large ones a light in each eye. The last row is the coach, in the chat and over a lap.">
         <div className="sg-mascots">{[16, 24, 34, 56, 96].map((size) => <figure key={size}><Mascot size={size} /><figcaption><code>{size}</code></figcaption></figure>)}</div>
         <div className="sg-mascots">{MOODS.map((mood) => <figure key={mood}><Mascot size={96} mood={mood} extras /><figcaption><code>{mood}</code></figcaption></figure>)}</div>
         <div className="sg-mascots">{COACH.map(({ moment, size, mood }) => <figure key={moment}><Mascot size={size} mood={mood} idle={false} /><figcaption>{moment} <code>{size}</code></figcaption></figure>)}</div>

@@ -1,4 +1,4 @@
-# Working on Plectrum
+# Working on GuitarZero
 
 A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
 

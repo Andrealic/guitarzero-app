@@ -2,10 +2,10 @@
 -- Not part of `npm run check`. It never touches the real Supabase project.
 --
 -- From the root of the repository:
---   docker run --rm -d --name plectrum-sql-test -e POSTGRES_HOST_AUTH_METHOD=trust -v "$PWD/supabase:/supabase:ro" postgres:16
+--   docker run --rm -d --name guitarzero-sql-test -e POSTGRES_HOST_AUTH_METHOD=trust -v "$PWD/supabase:/supabase:ro" postgres:16
 --   sleep 3   # until the server accepts connections
---   docker exec plectrum-sql-test psql -U postgres -v ON_ERROR_STOP=1 -f /supabase/tests/session_sharing.sql
---   docker stop plectrum-sql-test
+--   docker exec guitarzero-sql-test psql -U postgres -v ON_ERROR_STOP=1 -f /supabase/tests/session_sharing.sql
+--   docker stop guitarzero-sql-test
 --
 -- Run it on an empty database. Every check raises an error when it fails, so psql stops with a non-zero exit code.
 -- The last line printed is "session_sharing: all checks passed".

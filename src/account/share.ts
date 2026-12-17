@@ -6,7 +6,7 @@ import { getAccount, subscribeAccount } from './auth';
 import { supabase } from './supabase';
 
 /**
- * Sharing practice sessions with the Plectrum team, only with the player's
+ * Sharing practice sessions with the GuitarZero team, only with the player's
  * consent (issue #19, DATA.md). Off unless they turn it on. One choice
  * covers the record and its sound: the sound is what the recognition is
  * tuned on. Sessions go to the private bucket `sessions` through the

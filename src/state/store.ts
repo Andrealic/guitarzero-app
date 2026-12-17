@@ -3,6 +3,7 @@ import type { Scheme } from '@/design/theme';
 import type { Language } from '@/i18n/language';
 import { CHOICES, mergeStep, stepKey, type ChoiceTimes, type Saved, type SessionLog, type StepMap } from './progress';
 
+// Named after the app's first name, Plectrum. Kept as it is: a new key would lose everyone's saved progress.
 const KEY = 'plectrum/v1';
 
 export interface AppState {

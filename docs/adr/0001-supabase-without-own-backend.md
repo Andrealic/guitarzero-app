@@ -5,7 +5,7 @@
 
 ## Context
 
-Plectrum is a static React, TypeScript and Vite app that runs in the browser. It has no server. Progress and settings live in the client (`src/state`).
+GuitarZero is a static React, TypeScript and Vite app that runs in the browser. It has no server. Progress and settings live in the client (`src/state`).
 
 We want login and per-user data (progress, songs, sessions) for a first public release, and we want to ship it quickly. The app is open source, so anyone who clones it should be able to run it against their own Supabase project.
 

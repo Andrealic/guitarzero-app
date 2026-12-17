@@ -1,5 +1,5 @@
 /*
- * Plectrum design tokens: every colour, size and timing of the interface.
+ * GuitarZero design tokens: every colour, size and timing of the interface.
  *
  * Two layers:
  *   - The palette (--orange-500) is raw colour. Use it only in this file.
@@ -67,7 +67,7 @@
 
   /*
    * Tones. One meaning each, everywhere:
-   * brand = the main action and Plectrum itself, success = clean and in tune, danger = mistakes and errors,
+   * brand = the main action and GuitarZero itself, success = clean and in tune, danger = mistakes and errors,
    * info = selection, links and fingers, reward = stars and goals, coach = the coach and its demo.
    * Each has a fill, a lip (the solid edge under a raised fill), a tint, a border for tinted boxes, and a text colour.
    */
