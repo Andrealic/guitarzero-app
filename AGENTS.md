@@ -4,7 +4,7 @@ A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, 
 
 - Run `npm run check` before you finish. It runs the type check, the linter and the tests.
 - To add or fix a song, edit only `songs/*.json`. The format is in `CUSTOMIZE.md`. Do not add lyrics or copy a published transcription.
-- `src/music`, `src/listen` and `src/state/progress.ts` are plain logic. Keep React and browser APIs out of them, so they stay testable.
+- `src/music`, `src/listen`, `src/data` (but `journal.ts`) and `src/state/progress.ts` are plain logic. Keep React and browser APIs out of them, so they stay testable.
 - `src/practice/usePractice.ts` runs a practice session. `PracticeScreen.tsx` only draws it.
 - The song position lives in a `Signal`, updated every frame without a React render. Move it with `seek` and `release`, not directly.
 - The guide guitar and the microphone are not on together unless the user has headphones: the app would score its own speaker.
@@ -17,3 +17,4 @@ A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, 
 - A sentence with a number or a name is one function in the language file. Do not join pieces of sentences.
 - Text is plain and short, in sentence case. Errors about song files stay in English: they are for whoever edits the files.
 - Camera and microphone data stay on the user's computer. Ask before adding anything that sends data out.
+- Session records are described in `DATA.md`, and their report is for developers, in English. A change to the record's meaning raises `SCHEMA_VERSION`; the record carries everything needed to judge it again.

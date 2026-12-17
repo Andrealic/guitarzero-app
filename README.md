@@ -48,6 +48,7 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 - English and Italian: the app follows your browser, and you can change language at the bottom of the menu
 - A light and a dark theme: the app follows your Mac, and you can pick one at the bottom of the menu
 - Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
+- A detailed record of each session, kept on your computer, to download and study with `npm run data`
 
 The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video and sound never leave your Mac.
 
@@ -55,7 +56,7 @@ Made for classical guitar. Electric is coming later.
 
 ## Change it
 
-[CUSTOMIZE.md](CUSTOMIZE.md) explains how to add a song, change the colours, add a language, and tune the recognition. [DESIGN.md](DESIGN.md) describes the design system: colours, type and components, in a light and a dark theme. While the app runs, `http://localhost:5273/styleguide/` shows them all. If you use Claude Code or another assistant, open it in this folder and ask: the project has instructions for it.
+[CUSTOMIZE.md](CUSTOMIZE.md) explains how to add a song, change the colours, add a language, and tune the recognition. [DATA.md](DATA.md) describes the session records and how to study them. [DESIGN.md](DESIGN.md) describes the design system: colours, type and components, in a light and a dark theme. While the app runs, `http://localhost:5273/styleguide/` shows them all. If you use Claude Code or another assistant, open it in this folder and ask: the project has instructions for it.
 
 ## Songs and rights
 

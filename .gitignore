@@ -3,3 +3,5 @@ dist/
 *.log
 .DS_Store
 .env*
+# Session records written by the dev server. Yours alone: see DATA.md.
+data/

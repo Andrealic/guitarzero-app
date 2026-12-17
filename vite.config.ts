@@ -1,7 +1,10 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { dataMirror } from './tools/dataMirror.ts';
+
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // Plectrum is tested in Chrome, so open it there when it is installed.
 if (process.platform === 'darwin' && !process.env.BROWSER && existsSync('/Applications/Google Chrome.app')) {
@@ -9,7 +12,8 @@ if (process.platform === 'darwin' && !process.env.BROWSER && existsSync('/Applic
 }
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dataMirror()],
+  define: { __APP_VERSION__: JSON.stringify(version) },
   // Relative paths: the build also works from a subfolder or inside another app.
   base: './',
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },

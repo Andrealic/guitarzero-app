@@ -26,12 +26,14 @@ export interface AppState {
   mirror: boolean;
   /** With headphones the guide guitar cannot leak into the microphone. */
   headphones: boolean;
+  /** Keep a detailed record of each session in this browser, for the player to download and study. */
+  record: boolean;
 }
 
 const initial: AppState = {
   language: null, theme: null,
   onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], lastPieceId: null,
-  micId: null, cameraId: null, mirror: true, headphones: false,
+  micId: null, cameraId: null, mirror: true, headphones: false, record: true,
 };
 
 function load(): AppState {
@@ -65,7 +67,7 @@ export const useStore = (): AppState => useSyncExternalStore(subscribe, () => st
 export const getState = () => state;
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'lastPieceId'>>) => set(patch),
+  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'lastPieceId'>>) => set(patch),
   toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
   completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {
