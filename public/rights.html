@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Songs and rights · Plectrum</title>
+<style>
+  /* A page on its own, with no JavaScript, like privacy.html. The colours copy the app's roles in src/design/tokens.css. */
+  :root {
+    --bg: #ffffff; --text: #414f5c; --strong: #2c3843; --muted: #566572; --link: #0462a3; --line: #dce3ea;
+    --todo-bg: #fff8e1; --todo-text: #876602; --todo-line: #ffe07a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f171e; --text: #dce3ea; --strong: #f6f8fb; --muted: #aebac4; --link: #6fbaff; --line: #2c3843;
+      --todo-bg: #444336; --todo-text: #ffd447; --todo-line: #876602;
+    }
+  }
+  *, ::before, ::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 600 16px/1.5 ui-rounded, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -0.02em; color: var(--strong); }
+  h2 { margin: 32px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 900; color: var(--strong); }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--link); font-weight: 800; text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .top { display: flex; gap: 16px; justify-content: space-between; margin-bottom: 32px; font-size: 14px; }
+  .date { color: var(--muted); font-size: 14px; font-weight: 700; }
+  .part + .part { margin-top: 64px; padding-top: 40px; border-top: 2px solid var(--line); }
+  /* Text still to be filled in. Easy to see, so it cannot go online by mistake. */
+  mark { padding: 0 4px; border: 2px solid var(--todo-line); border-radius: 6px; background: var(--todo-bg); color: var(--todo-text); font-weight: 800; }
+  @media (max-width: 480px) {
+    main { padding: 24px 16px 40px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a href="./">Plectrum</a>
+    <span><a href="#en" hreflang="en">English</a> · <a href="#it" lang="it" hreflang="it">Italiano</a></span>
+  </nav>
+
+  <article class="part" id="en" lang="en">
+    <h1>Songs and rights</h1>
+    <p class="date">Last updated: 17 December 2026</p>
+
+    <h2>The songs belong to their authors</h2>
+    <p>The songs in Plectrum, their titles and the names of the artists belong to their authors, performers and publishers. We claim no rights over them.</p>
+    <p>Plectrum is not affiliated with, sponsored or endorsed by any artist, band, label or publisher. Their names appear only to say which song you are practising.</p>
+
+    <h2>What the app contains</h2>
+    <ul>
+      <li>Simplified chord arrangements, written by us to practise: the chords in order, a strumming pattern, the steps and the tips.</li>
+      <li>No lyrics, no recordings and no sheet music. The guide guitar is a sound made by the app itself.</li>
+      <li>Some chord names come from <a href="https://www.hooktheory.com/theorytab">Hooktheory TheoryTab</a>, a database of chord progressions written by its community. Bars, strumming and tips are ours.</li>
+      <li>Some songs are traditional and in the public domain, such as Amazing Grace and The House of the Rising Sun.</li>
+    </ul>
+
+    <h2>Why they are here</h2>
+    <p>Plectrum is a free, open-source project for learning the guitar. Nothing in it is sold, and it makes no money from the songs. The songs are there to learn to play them, and to make you want to listen to the originals.</p>
+
+    <h2>Songs you add yourself</h2>
+    <p>Anyone can add songs to their own copy of the app. Whoever adds a song is responsible for having the right to use it.</p>
+
+    <h2>Are you a rights holder?</h2>
+    <p>If you own the rights to a song in Plectrum and do not want it here, tell us and we will remove it promptly. Write to <mark>[RIGHTS EMAIL]</mark> or <a href="https://github.com/Andrealic/plectrum-app/issues/new">open an issue on GitHub</a>, with the name of the song.</p>
+
+    <h2>The code</h2>
+    <p>The code of Plectrum is released under the <a href="https://github.com/Andrealic/plectrum-app/blob/main/LICENSE">MIT licence</a>. The licence covers our code and our texts, not the songs.</p>
+    <p><a href="#it" lang="it" hreflang="it">Italiano</a></p>
+  </article>
+
+  <article class="part" id="it" lang="it">
+    <h1>Canzoni e diritti</h1>
+    <p class="date">Ultimo aggiornamento: 17 dicembre 2026</p>
+
+    <h2>Le canzoni sono dei loro autori</h2>
+    <p>Le canzoni in Plectrum, i loro titoli e i nomi degli artisti appartengono ai rispettivi autori, interpreti ed editori. Non rivendichiamo alcun diritto su di esse.</p>
+    <p>Plectrum non è affiliato, sponsorizzato o approvato da nessun artista, band, etichetta o editore. I loro nomi compaiono solo per dire quale canzone stai suonando.</p>
+
+    <h2>Cosa contiene l’app</h2>
+    <ul>
+      <li>Arrangiamenti di accordi semplificati, scritti da noi per esercitarsi: gli accordi in ordine, una ritmica, i passi e i consigli.</li>
+      <li>Nessun testo, nessuna registrazione e nessuno spartito. La chitarra guida è un suono creato dall’app.</li>
+      <li>I nomi degli accordi di alcune canzoni vengono da <a href="https://www.hooktheory.com/theorytab">Hooktheory TheoryTab</a>, un archivio di giri di accordi scritto dalla sua comunità. Battute, ritmica e consigli sono nostri.</li>
+      <li>Alcune canzoni sono tradizionali e di pubblico dominio, come Amazing Grace e The House of the Rising Sun.</li>
+    </ul>
+
+    <h2>Perché ci sono</h2>
+    <p>Plectrum è un progetto gratuito e open source per imparare la chitarra. Non vende niente e non guadagna dalle canzoni. Le canzoni servono a imparare a suonarle, e a far venire voglia di ascoltare gli originali.</p>
+
+    <h2>Le canzoni che aggiungi tu</h2>
+    <p>Chiunque può aggiungere canzoni alla propria copia dell’app. Chi aggiunge una canzone è responsabile di avere il diritto di usarla.</p>
+
+    <h2>Hai i diritti su una canzone?</h2>
+    <p>Se hai i diritti su una canzone presente in Plectrum e non vuoi che ci sia, scrivici e la toglieremo subito. Scrivi a <mark>[EMAIL DIRITTI]</mark> oppure <a href="https://github.com/Andrealic/plectrum-app/issues/new">apri una issue su GitHub</a>, con il nome della canzone.</p>
+
+    <h2>Il codice</h2>
+    <p>Il codice di Plectrum è distribuito con <a href="https://github.com/Andrealic/plectrum-app/blob/main/LICENSE">licenza MIT</a>. La licenza riguarda il nostro codice e i nostri testi, non le canzoni.</p>
+    <p><a href="#en" hreflang="en" lang="en">English</a></p>
+  </article>
+</main>
+</body>
+</html>

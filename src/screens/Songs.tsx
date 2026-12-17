@@ -9,6 +9,7 @@ import { pieceProgress } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
+import { RightsLink } from '@/ui/RightsLink';
 
 const CHOICES = filterChoices(SONGS);
 /** Kept while the app is open, so the list looks the same when you come back from a song. */
@@ -62,6 +63,7 @@ export function Songs() {
       </div>
       {list.length === 0 && <p>{q ? t.songs.noMatch(query.trim()) : onlyFavorites && !filtered ? t.songs.noFavourites : filtered ? t.songs.noFit : t.songs.empty}</p>}
       <p className="ui-caption">{t.songs.addYours}</p>
+      <RightsLink />
     </div>
   );
 }

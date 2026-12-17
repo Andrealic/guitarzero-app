@@ -32,6 +32,12 @@ export const it: Text = {
   exercise: 'Esercizio',
   spaceKey: 'Spazio',
   privacy: 'Informativa sulla privacy',
+  rights: {
+    link: 'Canzoni e diritti',
+    title: 'Le canzoni sono dei loro autori',
+    body: 'Titoli, canzoni e nomi degli artisti appartengono ai loro autori ed editori. Plectrum non rivendica alcun diritto su di essi e non è affiliato a nessun artista. L’app contiene arrangiamenti di accordi semplificati per esercitarsi, senza testi e senza registrazioni.',
+    ok: 'Ho capito',
+  },
 
   nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra' },
 

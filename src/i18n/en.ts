@@ -36,6 +36,12 @@ export const en = {
   exercise: 'Exercise',
   spaceKey: 'Space',
   privacy: 'Privacy policy',
+  rights: {
+    link: 'Songs and rights',
+    title: 'The songs belong to their authors',
+    body: 'Titles, songs and artist names belong to their authors and publishers. Plectrum claims no rights over them and is not affiliated with any artist. The app holds simplified chord arrangements to practise, with no lyrics and no recordings.',
+    ok: 'Got it',
+  },
 
   nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', tune: 'Tune guitar' },
 
