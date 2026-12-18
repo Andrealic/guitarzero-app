@@ -5,7 +5,7 @@ import type { Cue } from '@/music/cues';
 import { speedAt } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import { Fretboard } from '@/ui/Fretboard';
-import { Mascot } from '@/ui/Mascot';
+import { CoachFace } from '@/ui/CoachFace';
 
 interface Props {
   review: LapReview | null;
@@ -24,7 +24,7 @@ interface Props {
 
 export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cue, last, onNext, onFocus }: Props) {
   const { t: { review: t, demo } } = useText();
-  if (!review) return <div className="full" role="status"><Mascot size={56} mood="listening" /><h2>{t.loading(lap)}</h2></div>;
+  if (!review) return <div className="full" role="status"><CoachFace size={56} mood="listening" /><h2>{t.loading(lap)}</h2></div>;
   const weak = review.metrics.some((m) => m.warn);
   const states = STRING_NAMES.map((_, s) => (weak && s === review.focus.string ? ('muted' as const) : ('ok' as const)));
   return (
@@ -35,7 +35,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, measured, clean, cu
         <Callout tone={weak ? 'danger' : 'success'} icon={weak ? 'alert' : 'check'}>{review.focus.note[0].toUpperCase() + review.focus.note.slice(1)}</Callout>
       </div>
       <div className="stack" style={{ gap: 18 }}>
-        <div className="row"><Mascot size={48} mood={clean ? 'happy' : 'encouraging'} /><div><h3>{t.title(lap, totalLaps)}</h3>{coach.demo && <span className="ui-caption">{measured ? t.measured : t.sample}</span>}</div></div>
+        <div className="row"><CoachFace size={48} mood={clean ? 'happy' : 'encouraging'} /><div><h3>{t.title(lap, totalLaps)}</h3>{coach.demo && <span className="ui-caption">{measured ? t.measured : t.sample}</span>}</div></div>
         <h1>{review.headline}</h1>
         <p><b className="accent">{t.tryThis}</b> {review.tryThis}</p>
         <p><b className="good">{t.goingWell}</b> {review.goingWell}</p>

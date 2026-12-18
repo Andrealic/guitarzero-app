@@ -85,6 +85,16 @@ html, body, #root { height: 100%; }
 .emblem { pointer-events: none; position: relative; }
 .emblem .comet { stroke-dasharray: 0.05 0.95; }
 
+/* Empty states: the mascot over soft shapes, then the words. src/ui/EmptyState.tsx */
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; }
+.empty-state > p { max-width: 42ch; color: var(--color-text-muted); }
+.empty-art { position: relative; width: 160px; height: 120px; }
+.empty-art > svg { display: block; }
+.empty-art > .empty-mascot { position: absolute; left: 46px; top: 34px; }
+
+/* The coach: the mascot on a purple disc. src/ui/CoachFace.tsx */
+.coach-face { display: inline-grid; place-items: center; justify-self: center; flex-shrink: 0; border: var(--border) solid var(--color-coach-border); border-radius: 50%; background: var(--color-coach-tint); }
+
 /* Songs */
 .song-head { gap: var(--space-6); }
 .search { flex: 0 1 340px; }
@@ -138,8 +148,8 @@ html, body, #root { height: 100%; }
 .chat .log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-3); }
 .bubble { padding: var(--space-3) var(--space-4); border: var(--border) solid var(--color-border); border-radius: var(--radius-xs) var(--radius-lg) var(--radius-lg); background: var(--color-bg-subtle); color: var(--color-text-strong); }
 .bubble.me { align-self: flex-end; max-width: 85%; border-color: var(--color-info-border); border-radius: var(--radius-lg) var(--radius-xs) var(--radius-lg) var(--radius-lg); background: var(--color-info-tint); }
-/* What the coach says. Its mascot, 40px in CoachChat.tsx, sits beside the latest only; the others line up after it. */
-.said { display: grid; grid-template-columns: var(--space-10) minmax(0, 1fr); align-items: start; gap: var(--space-3); }
+/* What the coach says. Its mascot, 34px on its disc in CoachChat.tsx, sits beside the latest only; the others line up after it. */
+.said { display: grid; grid-template-columns: var(--space-12) minmax(0, 1fr); align-items: start; gap: var(--space-3); }
 .said > :last-child { grid-column: 2; }
 .said > .ui-caption { align-self: center; }
 
