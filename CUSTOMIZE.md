@@ -37,6 +37,8 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
 }
 ```
 
+`colors` is optional: two colours, the first bright and the second dark, like `["#FFB08A", "#7A2E12"]`. They paint the song's record, and the first one tints its card, its page and the top of the practice screen. Without them the song is orange.
+
 `genre` and `year` feed the filters of the Songs page. `genre` is `rock`, `indie`, `pop` or `folk`; the list is `GENRES` in `src/music/types.ts`, and a new genre also needs its name under `genres` in the language files. `year` is the year of the recording the arrangement follows: leave it out for a traditional song.
 
 Write chords, not melodies. A riff or a vocal line that makes the song recognisable is the part most likely to belong to someone: keep it out of `notes`. Sections, chords and strumming are fine.

@@ -43,6 +43,10 @@ There are two layers.
 - **The palette** (`--orange-500`, `--slate-900` and so on) is made in OKLCH, so a step has the same lightness in every hue. Step 950 is the tint for dark surfaces. Only `tokens.css` uses the palette. A test fails if a component does.
 - **The roles** (`--color-*`) say what a colour is for. Components use only these.
 
+### Song tint
+
+Each song brings its own colour from its file, set as `--song` on its card, its page head and the title on the practice screen. `--song-wash` and `--song-edge` in `tokens.css` say how much of it is mixed in. It is a wash that fades before the text and never carries a meaning, so it needs no contrast pair.
+
 ### Colour roles
 
 | Role | For |

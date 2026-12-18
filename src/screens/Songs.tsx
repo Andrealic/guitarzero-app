@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Button, Callout, Card, Chip, IconButton, Progress, SearchField, Select } from '@/design/components';
 import { useText } from '@/i18n';
 import { SONG_ERRORS, SONGS } from '@/music/catalog';
@@ -47,7 +47,7 @@ export function Songs() {
           const liked = favorites.includes(s.id);
           return (
             // The song opens from anywhere on the card; the heart lies above.
-            <Card key={s.id} className="song-card" data-interactive="">
+            <Card key={s.id} className="song-card" data-interactive="" style={{ '--song': s.colors[0] } as CSSProperties}>
               <button type="button" className="row" style={{ gap: 16 }} onClick={() => go(`song/${s.id}`)}>
                 <SongDisc colors={s.colors} size={76} />
                 <span className="grow" style={{ paddingRight: 44 }}>
