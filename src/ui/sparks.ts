@@ -4,6 +4,7 @@ import { calm, fitCanvas } from './motion';
 /** The colour tokens of each kind. */
 const TONES = {
   ember: ['--color-reward', '--color-brand', '--color-brand-lip', '--color-reward-lip'],
+  reward: ['--color-reward', '--color-reward-lip', '--color-reward-border'],
   success: ['--color-success', '--color-success-lip', '--color-success-border'],
   confetti: ['--color-brand', '--color-success', '--color-info', '--color-reward', '--color-coach', '--color-danger'],
 } as const satisfies Record<string, readonly `--${string}`[]>;

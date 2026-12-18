@@ -53,6 +53,7 @@ export const SYMBOLS: SymbolInfo[] = [
   { id: 'loop', group: 'screen', drawing: <Box><rect x={26} y={10} width={68} height={50} fill="var(--color-brand-tint)" /><rect x={24} y={10} width={4} height={50} fill="var(--color-brand)" /><rect x={92} y={10} width={4} height={50} fill="var(--color-brand)" /><Label x={60} y={40} size={13} color="var(--color-brand-text)">1 – 4</Label></Box> },
   { id: 'beats', group: 'screen', drawing: <Box>{[0, 1, 2, 3].map((i) => <circle key={i} cx={27 + i * 22} cy={35} r={8} fill={i < 3 ? 'var(--color-brand)' : 'var(--color-track)'} />)}</Box> },
   { id: 'hit', group: 'screen', drawing: <Box><rect x={14} y={8} width={92} height={54} rx={10} fill="var(--color-success-tint)" stroke="var(--color-success)" strokeWidth={2} /><GotIt /><Label x={60} y={51} size={20} color="var(--color-brand-text)">Em7</Label></Box> },
+  { id: 'songRing', group: 'screen', drawing: <Box><circle cx={60} cy={35} r={26} fill="none" stroke="var(--color-track)" strokeWidth={7} /><circle cx={60} cy={35} r={26} fill="none" stroke="var(--color-success)" strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray="0.66 1" transform="rotate(-90 60 35)" /><circle cx={60} cy={35} r={15} fill="var(--color-text-muted)" /><circle cx={60} cy={35} r={3} fill="var(--color-surface)" /></Box> },
   { id: 'stars', group: 'screen', drawing: <Stars n={2} size={28} /> },
   { id: 'flame', group: 'screen', drawing: <Flame tier={3} lit goal={1}>7</Flame> },
 

@@ -1,4 +1,5 @@
 import { Button, Card, CardButton, Chip, Flame, Progress as Bar } from '@/design/components';
+import { EmptyState } from '@/ui/EmptyState';
 import { useText } from '@/i18n';
 import { findPiece, SONGS } from '@/music/catalog';
 import { speedAt } from '@/music/speeds';
@@ -51,7 +52,7 @@ export function Progress() {
         </div>
         <div className="stack">
           <h2>{t.progress.sessions}</h2>
-          {recent.length === 0 ? <Card><p>{t.progress.empty}</p><div><Button onClick={() => go('songs')}>{t.progress.choose}</Button></div></Card> : (
+          {recent.length === 0 ? <Card><EmptyState action={<Button onClick={() => go('songs')}>{t.progress.choose}</Button>}>{t.progress.empty}</EmptyState></Card> : (
             <Card padding="lg" style={{ gap: 16 }}>
               {recent.map((x) => {
                 const step = stepOf(x.pieceId, x.stepId);

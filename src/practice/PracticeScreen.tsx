@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { LapSummaryBar } from './LapSummary';
 import type { StringState } from '@/coach';
 import { Button, Callout, Card, IconButton, Kbd, Segmented } from '@/design/components';
 import { useText } from '@/i18n';
@@ -188,7 +189,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     <main className="practice" ref={screen}>
       <div className="toolbar">
         <IconButton icon="close" label={t.practice.leave} onClick={leave} />
-        <div className="grow" style={{ paddingLeft: 8 }}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="ui-caption">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
+        <div className="grow song-title" style={{ '--song': piece.colors[0] } as CSSProperties}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="ui-caption">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
         <Segmented data-tour="speed" title={t.practice.speedHint} label={t.practice.speed} value={p.tempo} onChange={p.setTempo}
           options={SPEEDS.map((x) => ({ value: x.percent, label: t.speeds[x.id], hint: `${Math.round((piece.bpm * x.percent) / 100)} BPM` }))} />
         <div className="group" data-tour="sounds">
@@ -207,7 +208,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
 
       <div className="stage">
         {/* The camera takes the place of the neck: hands need a wide picture. */}
-        {camera ? <Camera /> : <div className="panel neck" data-tour="neck"><Fretboard cue={cue} states={states} /></div>}
+        {camera ? <Camera /> : <div className={hit ? 'panel neck hit' : 'panel neck'} data-tour="neck"><Fretboard cue={cue} states={states} /></div>}
         <div className={hit ? 'panel now hit' : 'panel now'} data-tour="now">
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div>
@@ -222,6 +223,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           {piece.view === 'chords' && <div className="strings">{STRING_NAMES.map((n, i) => <span key={i} className={states?.[i]}>{n}{states?.[i] === 'ok' ? ' ✓' : states?.[i] === 'skip' ? ' –' : ''}</span>)}</div>}
         </div>
 
+        {p.lapSummary && !asking && <LapSummaryBar key={`${p.lapSummary.lap}/${p.lapSummary.rating}`} summary={p.lapSummary} bpm={piece.bpm} />}
         {advice && !asking && <Callout className="advice" role="alert" tone={p.advice?.kind === 'loud' ? 'danger' : 'info'} icon="alert" title={advice.title}>{advice.body}</Callout>}
         {countingIn && <div className="count"><span key={p.live.countBeat}>{p.live.countBeat}</span></div>}
         {question === 'cover' && (
@@ -249,7 +251,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         )}
       </div>
 
-      <div className="score" data-tour="score">
+      <div className={hit ? 'score hit' : 'score'} data-tour="score">
         <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
         <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       </div>

@@ -3,7 +3,7 @@ import { useText } from '@/i18n';
 import { cueLabel } from '@/i18n/cueText';
 import { speedAt } from '@/music/speeds';
 import { Fretboard } from '@/ui/Fretboard';
-import { Mascot } from '@/ui/Mascot';
+import { CoachFace } from '@/ui/CoachFace';
 import { AiReviewPanel } from './AiReviewPanel';
 import type { LapReview } from './lapReview';
 import type { AiReviewLap } from './usePractice';
@@ -33,7 +33,7 @@ export function ReviewPanel({ review, lap, totalLaps, tempo, last, onNext, onFoc
         {trouble && <Callout tone="info">{say(trouble.cause)}</Callout>}
       </div>
       <div className="stack" style={{ gap: 18 }}>
-        <div className="row"><Mascot size={48} mood={review.clean ? 'happy' : 'encouraging'} /><h3>{r.title(lap, totalLaps)}</h3></div>
+        <div className="row"><CoachFace size={48} mood={review.clean ? 'happy' : 'encouraging'} /><h3>{r.title(lap, totalLaps)}</h3></div>
         <h1>{heard ? r.heard(heard.hits, heard.total) : r.done(lap)}</h1>
         {!heard && <p>{r.noMic}</p>}
         {trouble && <p><b className="accent">{r.tryThis}</b> {say(trouble.fix)}</p>}
