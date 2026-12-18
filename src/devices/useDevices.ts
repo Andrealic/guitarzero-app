@@ -8,7 +8,7 @@ export interface Device {
 }
 
 const toDevices = (all: MediaDeviceInfo[], kind: MediaDeviceKind): Device[] =>
-  // Chrome also lists a "default" copy of one device. Our own "Mac default" option covers it.
+  // Chrome also lists a "default" copy of one device. Our own "System default" option covers it.
   all.filter((d) => d.kind === kind && d.deviceId && d.deviceId !== 'default').map((d) => ({ id: d.deviceId, label: d.label, isPhone: /iphone/i.test(d.label) }));
 
 /** Cameras and microphones, kept up to date when an iPhone comes and goes. Names appear after permission. */
