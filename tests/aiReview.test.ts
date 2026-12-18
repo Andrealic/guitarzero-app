@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { LAP_RATE, LapTake, secondsAt } from '../src/listen/lapTake';
+import { LAP_RATE, LapTake, MAX_LAP_SECONDS, secondsAt, type LapSound } from '../src/listen/lapTake';
+import { barRange, buildTimeline } from '../src/music/build';
+import { DRILLS, SONGS } from '../src/music/catalog';
+import { buildCues } from '../src/music/cues';
 import type { Cue } from '../src/music/cues';
 import type { Trouble } from '../src/music/types';
-import { freeOn, lapRequest, MAX_CUES, type LapForAnalysis } from '../src/practice/lapRequest';
+import { freeOn, lapRequest, loopCues, MAX_CUES, type LapForAnalysis } from '../src/practice/lapRequest';
+import { readLapRequest } from '../supabase/functions/_shared/lapReview';
 import { lapReview } from '../src/practice/lapReview';
 
 const RATE = 48000;
@@ -67,6 +71,38 @@ test('a lap request keeps at most 64 changes, and single notes have no chord sha
   const request = lapRequest({ ...lap, cues });
   assert.equal(request.cues.length, MAX_CUES);
   assert.equal(request.cues[0].frets, undefined);
+});
+
+/** The sound of a lap played from `startBeat` at `bpm`, one block every 0.1 s, cut at the longest lap kept. */
+function playedLap(startBeat: number, endBeat: number, bpm: number): LapSound {
+  const beats: number[] = [];
+  for (let b = startBeat; b < endBeat && beats.length < MAX_LAP_SECONDS * 10; b += (bpm / 60) * 0.1) beats.push(b);
+  return { lap: 0, sampleRate: LAP_RATE, samples: new Int16Array(0), beats, blockSize: LAP_RATE / 10, silenced: false };
+}
+
+test('the server accepts the lap request of every step of every song and drill', () => {
+  const pieces = [...SONGS, ...DRILLS];
+  assert.ok(pieces.length > 0);
+  let checked = 0;
+  for (const piece of pieces) {
+    for (const step of piece.steps) {
+      const timeline = buildTimeline(piece, step.arrangement);
+      const [startBar, endBar] = barRange(timeline, step.sections);
+      for (const tempo of new Set([step.startTempo, step.targetTempo])) {
+        for (const language of ['en', 'it'] as const) {
+          const sound = playedLap(startBar * timeline.beatsPerBar, (endBar + 1) * timeline.beatsPerBar, (piece.bpm * tempo) / 100);
+          const request = lapRequest({
+            language, title: piece.title[language], artist: piece.artist, capo: piece.capo, bpm: piece.bpm, tempo, beatsPerBar: timeline.beatsPerBar,
+            startBar, endBar, cues: loopCues(buildCues(timeline), startBar, endBar, timeline.beatsPerBar), heard: { hits: 1, total: 2, missed: ['G'] }, sound,
+          });
+          // As it travels: JSON, then the server's check.
+          assert.notEqual(readLapRequest(JSON.parse(JSON.stringify(request))), null, `${piece.id}/${step.id} at ${tempo}% (${language})`);
+          checked++;
+        }
+      }
+    }
+  }
+  assert.ok(checked > pieces.length);
 });
 
 test('the free period runs to the end of its last day', () => {

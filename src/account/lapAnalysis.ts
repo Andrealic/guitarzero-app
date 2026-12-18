@@ -33,13 +33,15 @@ async function call<T>(body: object): Promise<T> {
   if (!supabase) throw new AnalysisError('signin');
   const { data, error } = await supabase.functions.invoke<T>(FUNCTION, { body });
   if (!error && data) return data;
+  if (!error) throw new AnalysisError('failed');
   if (error instanceof FunctionsHttpError) {
     const answer: unknown = await (error.context as Response).json().catch(() => null);
     const code = (answer as { error?: unknown } | null)?.error;
     throw new AnalysisError(isCode(code) ? code : 'failed');
   }
+  // The network or the relay, not the function: try again later, as in the chat.
   console.warn('The lap analysis could not be reached', error);
-  throw new AnalysisError('failed');
+  throw new AnalysisError('busy');
 }
 
 /** Analyses the player has left today. */
@@ -63,6 +65,8 @@ export async function analyseLap(request: LapRequest, wav: Uint8Array, seconds: 
   const { error: uploadError } = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, blob, { contentType: 'audio/wav', upsert: true });
   if (uploadError) {
     console.warn('The lap sound could not be uploaded', uploadError);
+    // The job would count toward today's analyses until it expires.
+    await call({ action: 'cancel', jobId: start.jobId }).catch((e: unknown) => console.warn('Could not cancel the lap analysis', e));
     throw new AnalysisError('failed');
   }
   await call<{ jobId: string }>({ action: 'run', jobId: start.jobId, lap: request });

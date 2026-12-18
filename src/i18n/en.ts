@@ -121,6 +121,8 @@ export const en = {
     resumeSong: (left: number, song: string) => `${left > 0 ? `${count(left, 'more minute')} and today's goal is done.` : "Today's goal is done. Anything you play now is extra."} Pick up ${song} where you left it.`,
     keepGoing: 'Keep going',
     suggestions: ['Suggest a song', 'A string buzzes', 'How fast should I go?', 'Where does the capo go?'],
+    ai: 'AI',
+    aiNote: 'The coach answers with AI. It can be wrong.',
     offTopic: "I'm the GuitarZero coach: I can help with your practice, songs, chords and technique, or with using the app. Ask me something about your guitar.",
     invite: {
       title: 'Create an account to talk with the coach',

@@ -19,7 +19,7 @@ import type { Piece, Step } from '@/music/types';
 import { SPEEDS, speedIndex } from '@/music/speeds';
 import { dayKey, goalMoment, nextTempo, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
 import { actions, getState, useStore } from '@/state/store';
-import { lapRequest, lapSeconds, type LapRequest } from './lapRequest';
+import { lapRequest, lapSeconds, loopCues, type LapRequest } from './lapRequest';
 import { lapReview, type LapReview } from './lapReview';
 import { Signal } from './signal';
 
@@ -331,15 +331,9 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const lap = lapsRef.current.at(-1);
     const sound = lap ? lapTake.take(lap.lap) : null;
     if (!lap || !sound) return null;
-    const start = settings.startBar * timeline.beatsPerBar;
-    const end = (settings.endBar + 1) * timeline.beatsPerBar;
-    const inside = cues.filter((c) => c.beat >= start - 1e-3 && c.beat < end - 1e-3);
-    // A chord that started before the loop still sounds at its start.
-    const before = cues[cueIndexAt(cues, start)];
-    const loopCues = before && before.beat < start - 1e-3 ? [{ ...before, beat: start }, ...inside] : inside;
     const request = lapRequest({
-      language, title: piece.title[language], artist: piece.artist, capo: piece.capo, bpm: piece.bpm, tempo: lap.tempo,
-      beatsPerBar: timeline.beatsPerBar, startBar: settings.startBar, endBar: settings.endBar, cues: loopCues, heard: lap.heard, sound,
+      language, title: piece.title[language], artist: piece.artist, capo: piece.capo, bpm: piece.bpm, tempo: lap.tempo, beatsPerBar: timeline.beatsPerBar,
+      startBar: settings.startBar, endBar: settings.endBar, cues: loopCues(cues, settings.startBar, settings.endBar, timeline.beatsPerBar), heard: lap.heard, sound,
     });
     return { request, samples: sound.samples, sampleRate: sound.sampleRate, seconds: lapSeconds(sound) };
   }, [cues, lapTake, language, piece, settings.endBar, settings.startBar, timeline.beatsPerBar]);

@@ -113,6 +113,8 @@ export const it: Text = {
     resumeSong: (left, song) => `${left > 0 ? `Ancora ${count(left, 'minuto', 'minuti')} e l’obiettivo di oggi è raggiunto.` : 'L’obiettivo di oggi è raggiunto. Quello che suoni adesso è in più.'} Riprendi ${song} da dove eri rimasto.`,
     keepGoing: 'Continua',
     suggestions: ['Consigliami una canzone', 'Una corda frigge', 'A che velocità vado?', 'Dove va il capotasto?'],
+    ai: 'AI',
+    aiNote: 'Il coach risponde con l’AI. Può sbagliare.',
     offTopic: 'Sono il coach di GuitarZero: posso aiutarti con l’esercizio, le canzoni, gli accordi e la tecnica, o a usare l’app. Chiedimi qualcosa sulla tua chitarra.',
     invite: {
       title: 'Crea un account per parlare con il coach',

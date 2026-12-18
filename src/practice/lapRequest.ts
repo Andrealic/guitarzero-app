@@ -2,7 +2,7 @@ import type { Language } from '@/i18n/language';
 import type { LapHeard } from '@/listen/lapScore';
 import { MAX_LAP_SECONDS, secondsAt, type LapSound } from '@/listen/lapTake';
 import { CHORDS } from '@/music/chords';
-import type { Cue } from '@/music/cues';
+import { cueIndexAt, type Cue } from '@/music/cues';
 import { MAX_CUES, type LapCue as LapRequestCue, type LapRequest } from '../../supabase/functions/_shared/lapReview.ts';
 
 /**
@@ -35,6 +35,15 @@ export interface LapForAnalysis {
   cues: Cue[];
   heard: LapHeard | null;
   sound: LapSound;
+}
+
+/** The changes of the loop, bars `startBar` to `endBar` counted from 0. A chord that started before the loop still sounds at its start. */
+export function loopCues(cues: Cue[], startBar: number, endBar: number, beatsPerBar: number): Cue[] {
+  const start = startBar * beatsPerBar;
+  const end = (endBar + 1) * beatsPerBar;
+  const inside = cues.filter((c) => c.beat >= start - 1e-3 && c.beat < end - 1e-3);
+  const before = cues[cueIndexAt(cues, start)];
+  return before && before.beat < start - 1e-3 ? [{ ...before, beat: start }, ...inside] : inside;
 }
 
 /** The request for one lap: only the changes its sound reaches, at most `MAX_CUES`. */

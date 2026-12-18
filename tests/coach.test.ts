@@ -85,6 +85,17 @@ test('the launch badge names the last free day in each language', () => {
   assert.ok(!freePeriod(new Date('2027-01-03T00:00:00Z')));
 });
 
+/** Every string of the interface text, with the source of every function that writes one. */
+function allText(value: unknown): string {
+  if (typeof value === 'string' || typeof value === 'function') return String(value);
+  if (value && typeof value === 'object') return Object.values(value).map(allText).join('\n');
+  return '';
+}
+
 test('no interface text names the model or its provider', () => {
-  for (const texts of Object.values(TEXTS)) assert.doesNotMatch(JSON.stringify(texts.chat) + JSON.stringify(texts.launch), /astra|gpt|openai|\$|dollar/i);
+  for (const texts of Object.values(TEXTS)) {
+    assert.doesNotMatch(allText(texts), /astra|gpt|openai/i);
+    // No price either, where the AI is shown. Functions are left out here: their source has `${`.
+    assert.doesNotMatch(JSON.stringify([texts.chat, texts.launch, texts.aiReview]), /\$|dollar/i);
+  }
 });

@@ -120,7 +120,11 @@ export function CoachChat({ context }: { context: CoachContext }) {
   const mascot = <Mascot size={40} mood={busy ? 'listening' : 'neutral'} idle={false} />;
   return (
     <section className="ui-card chat" aria-label={t.coach}>
-      <div className="row between wrap"><h2>{t.coach}</h2>{freePeriod(new Date()) && <Badge tone="coach">{t.launch.freeUntil(FREE_UNTIL)}</Badge>}</div>
+      <div className="row between wrap">
+        <h2>{t.coach}</h2>
+        <span className="row" style={{ gap: 6 }}>{freePeriod(new Date()) && <Badge tone="reward">{t.launch.freeUntil(FREE_UNTIL)}</Badge>}<Badge tone="coach">{t.chat.ai}</Badge></span>
+      </div>
+      <p className="ui-caption">{t.chat.aiNote}</p>
       <div className="log" ref={log} aria-live="polite">
         {all.map((m, i) => m.from === 'me' ? <div key={i} className="bubble me">{m.text}</div> : (
           <div key={i} className="said">
