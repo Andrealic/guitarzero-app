@@ -11,11 +11,8 @@ function part(lang: string): string {
   return found[1];
 }
 
-/** Text still to be filled in. Each must stay until someone replaces it on purpose, in both languages. */
-const PLACEHOLDERS = {
-  en: ['[DATA CONTROLLER]', '[PRIVACY EMAIL]'],
-  it: ['[TITOLARE DEL TRATTAMENTO]', '[EMAIL PRIVACY]'],
-};
+/** The controller and the address to write to, in both languages. */
+const CONTACT = ['GuitarZero', 'mailto:infoguitarzero@gmail.com'];
 
 test('the privacy page works without JavaScript', () => {
   assert.doesNotMatch(page, /<script/i);
@@ -29,8 +26,12 @@ test('the privacy page has an English and an Italian part', () => {
   assert.match(page, /href="#en"/);
 });
 
-test('the privacy page keeps every placeholder in both languages', () => {
-  for (const [lang, names] of Object.entries(PLACEHOLDERS)) for (const name of names) assert.ok(part(lang).includes(name), `${lang}: ${name}`);
+test('the privacy page names the controller and its address in both languages, with no placeholder left', () => {
+  for (const lang of ['en', 'it']) {
+    const text = part(lang);
+    for (const w of CONTACT) assert.ok(text.includes(w), `${lang}: ${w}`);
+    assert.doesNotMatch(text, /<mark>\[/, `${lang}: placeholder left`);
+  }
 });
 
 test('the privacy page names the region and asks consent for sharing sessions and sound', () => {
