@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/account/auth';
-import { AnalysisError, analyseLap, analysisStatus, type Code } from '@/account/lapAnalysis';
+import { AnalysisError, analyseLap, analysisStatus, waitForAnalysis, type Code } from '@/account/lapAnalysis';
 import { FREE_UNTIL } from '@/coach/launch';
 import { encodeWav } from '@/data/wav';
 import { Badge, Button, Callout, Card } from '@/design/components';
@@ -35,6 +35,8 @@ export function AiReviewPanel({ getLap }: { getLap: () => AiReviewLap | null }) 
   const { policyAccepted: accepted } = useStore();
   const [state, setState] = useState<State>({ kind: 'idle' });
   const [left, setLeft] = useState<number | null>(null);
+  /** A job of this lap still running on the server after the wait ran out: the next try waits for it. */
+  const pending = useRef<string | null>(null);
   const signedIn = account.status === 'in';
   const consented = policyAccepted(accepted);
 
@@ -54,9 +56,12 @@ export function AiReviewPanel({ getLap }: { getLap: () => AiReviewLap | null }) 
   const run = async () => {
     setState({ kind: 'busy' });
     try {
-      const review = await analyseLap(lap.request, encodeWav(lap.samples, lap.sampleRate), lap.seconds);
+      const job = pending.current;
+      pending.current = null;
+      const review = job ? await waitForAnalysis(job) : await analyseLap(lap.request, encodeWav(lap.samples, lap.sampleRate), lap.seconds);
       setState({ kind: 'done', review });
     } catch (e) {
+      if (e instanceof AnalysisError && e.jobId) pending.current = e.jobId;
       if (!(e instanceof AnalysisError)) console.warn('The lap analysis failed', e);
       setState({ kind: 'error', code: e instanceof AnalysisError ? e.code : 'failed' });
     }
