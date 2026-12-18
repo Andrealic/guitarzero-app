@@ -13,8 +13,8 @@ export const FREE_UNTIL = '2027-01-02';
 /** Date of the privacy policy a player must have accepted to use the AI. The same as POLICY_VERSION in src/state/policy.ts. */
 export const POLICY_VERSION = '2026-12-19';
 
-/** The provider gets this long to answer. */
-const TIMEOUT_MS = 100_000;
+/** The provider gets this long to answer, unless the call asks for less. */
+export const TIMEOUT_MS = 100_000;
 const ENDPOINT = 'https://api.openai.com/v1/responses';
 
 export const refuse = (code: AiErrorCode) => reply(AI_ERROR_STATUS[code], { error: code });
@@ -52,42 +52,52 @@ export async function reserve(db: SupabaseClient, user: string, kind: 'chat' | '
   return { reservation: result.reservation, job: result.job, left: result.left };
 }
 
-/** One call to a model, for the ledger. */
-export interface Spent {
-  model: Model;
-  usage: Usage;
+/**
+ * One call to a model, for the ledger: its usage, or, when the provider may
+ * have charged without saying how much (a timeout, a lost connection), the
+ * most it could cost.
+ */
+export type Spent = { model: Model; usage: Usage } | { model: Model; worst: number };
+
+/** What a call cost the ledger, or null when nothing was charged. */
+export function spentOn(model: Model, answer: Answer, worst: number): Spent | null {
+  if (answer.usage) return { model, usage: answer.usage };
+  return 'unknown' in answer && answer.unknown ? { model, worst } : null;
 }
 
 /**
- * Closes a reservation: one `settle` row per call that has a usage, with
- * what it cost, or one `release` row when nothing was spent. Rows are only
- * ever added (public.ai_usage is a ledger).
+ * Closes a reservation through public.ai_close: one `settle` row per call
+ * that cost something, or a `release` when nothing was spent; `'worst'`
+ * settles the whole hold. Only the first close of a hold counts, so a late
+ * close after the job expired adds nothing. Rows are only ever added
+ * (public.ai_usage is a ledger).
  */
-export async function settle(db: SupabaseClient, user: string, kind: 'chat' | 'lap', reservation: number, spent: Spent[]): Promise<void> {
-  const rows = spent.length
-    ? spent.map((s) => ({
-        user_id: user, kind, entry: 'settle', reservation, model: s.model.id, micros: costMicros(s.model.price, s.usage),
-        input_tokens: s.usage.input_tokens, cached_tokens: s.usage.input_tokens_details?.cached_tokens ?? 0, output_tokens: s.usage.output_tokens,
-      }))
-    : [{ user_id: user, kind, entry: 'release', reservation, micros: 0 }];
-  const { error } = await db.from('ai_usage').insert(rows);
-  if (error) console.error('ai_usage', error.message);
+export async function settle(db: SupabaseClient, reservation: number, spent: Spent[] | 'worst'): Promise<void> {
+  const rows = spent === 'worst'
+    ? null
+    : spent.map((s) => 'usage' in s
+      ? { model: s.model.id, micros: costMicros(s.model.price, s.usage), input_tokens: s.usage.input_tokens, cached_tokens: s.usage.input_tokens_details?.cached_tokens ?? 0, output_tokens: s.usage.output_tokens }
+      : { model: s.model.id, micros: s.worst });
+  const { error } = await db.rpc('ai_close', { p_reservation: reservation, p_rows: rows });
+  if (error) console.error('ai_close', error.message);
 }
 
-export type Answer = { text: string; usage: Usage | null } | { error: 'busy' | 'failed'; usage: Usage | null };
+/** `unknown`: the request reached the provider, or may have, and no usage came back. */
+export type Answer = { text: string; usage: Usage | null; unknown?: true } | { error: 'busy' | 'failed'; usage: Usage | null; unknown?: true };
 
 /**
  * One call to the Responses API, with structured output when a schema is
- * given. Nothing is stored at the provider (`store: false`).
+ * given. Nothing is stored at the provider (`store: false`). Aborted after
+ * `timeoutMs`, TIMEOUT_MS at most.
  */
-export async function ask(model: Model, request: { instructions?: string; input: unknown; schema?: { name: string; schema: object } }): Promise<Answer> {
+export async function ask(model: Model, request: { instructions?: string; input: unknown; schema?: { name: string; schema: object }; timeoutMs?: number }): Promise<Answer> {
   const key = Deno.env.get('OPENAI_API_KEY');
   if (!key) {
     console.error('OPENAI_API_KEY is not set');
     return { error: 'failed', usage: null };
   }
   const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => abort.abort(), Math.min(TIMEOUT_MS, request.timeoutMs ?? TIMEOUT_MS));
   try {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
@@ -110,15 +120,18 @@ export async function ask(model: Model, request: { instructions?: string; input:
       console.error('provider', res.status, message.slice(0, 300));
       return { error: res.status === 429 || res.status >= 500 ? 'busy' : 'failed', usage };
     }
+    // An answer that went through but says nothing of its cost is charged at the most it could be.
+    const unknown = usage ? {} : { unknown: true as const };
     const out = outputText(body);
     if ('problem' in out) {
       console.error('provider answer', out.problem, (body as { status?: string } | null)?.status);
-      return { error: 'failed', usage };
+      return { error: 'failed', usage, ...unknown };
     }
-    return { text: out.text, usage };
+    return { text: out.text, usage, ...unknown };
   } catch (e) {
+    // Aborted or cut off: the provider may still have done, and charged, the work.
     console.error('provider call', String(e));
-    return { error: abort.signal.aborted ? 'busy' : 'failed', usage: null };
+    return { error: abort.signal.aborted ? 'busy' : 'failed', usage: null, unknown: true };
   } finally {
     clearTimeout(timer);
   }

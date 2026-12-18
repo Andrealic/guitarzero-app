@@ -1,4 +1,5 @@
--- Checks for 20261219090000_service_role_grants.sql and 20261219100000_ai_coach.sql (issue #89),
+-- Checks for 20261219090000_service_role_grants.sql, 20261219100000_ai_coach.sql and
+-- 20261219110000_ai_ledger_close.sql (issue #89),
 -- on a plain local Postgres. Not part of `npm run check`. It never touches the real Supabase project.
 --
 -- From the root of the repository:
@@ -28,6 +29,7 @@ create function auth.uid() returns uuid language sql stable as $$
 $$;
 create schema storage;
 create table storage.buckets (id text primary key, name text not null, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text, created_at timestamptz default now());
 grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
 -- Supabase gives anon and authenticated every privilege on new tables in public: the migrations must take them back.
@@ -38,11 +40,13 @@ alter default privileges in schema public grant all on tables to anon, authentic
 \ir ../migrations/20261218100000_consent_upsert.sql
 \ir ../migrations/20261219090000_service_role_grants.sql
 \ir ../migrations/20261219100000_ai_coach.sql
+\ir ../migrations/20261219110000_ai_ledger_close.sql
 
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-00000000000a'),
   ('00000000-0000-0000-0000-00000000000b'),
-  ('00000000-0000-0000-0000-00000000000c');
+  ('00000000-0000-0000-0000-00000000000c'),
+  ('00000000-0000-0000-0000-00000000000d');
 
 -- 1. The bucket is private, 10 MB, WAV only.
 do $$ begin
@@ -67,6 +71,12 @@ do $$ begin
   assert not has_function_privilege('authenticated', 'public.ai_reserve(uuid, text, bigint, real)', 'execute'), 'authenticated can execute ai_reserve';
   assert not has_function_privilege('authenticated', 'public.ai_laps_left(uuid)', 'execute'), 'authenticated can execute ai_laps_left';
   assert not has_function_privilege('authenticated', 'public.ai_spent(uuid)', 'execute'), 'authenticated can execute ai_spent';
+  assert not has_function_privilege('authenticated', 'public.ai_close(bigint, jsonb)', 'execute'), 'authenticated can execute ai_close';
+  assert not has_function_privilege('anon', 'public.ai_close(bigint, jsonb)', 'execute'), 'anon can execute ai_close';
+  assert not has_function_privilege('authenticated', 'public.ai_audio_leftovers()', 'execute'), 'authenticated can execute ai_audio_leftovers';
+  assert not has_function_privilege('authenticated', 'public.ai_expire_jobs(uuid)', 'execute'), 'authenticated can execute ai_expire_jobs';
+  assert has_function_privilege('service_role', 'public.ai_close(bigint, jsonb)', 'execute'), 'service_role cannot execute ai_close';
+  assert has_function_privilege('service_role', 'public.ai_audio_leftovers()', 'execute'), 'service_role cannot execute ai_audio_leftovers';
   assert has_function_privilege('service_role', 'public.ai_reserve(uuid, text, bigint, real)', 'execute'), 'service_role cannot execute ai_reserve';
   assert has_function_privilege('service_role', 'public.ai_laps_left(uuid)', 'execute'), 'service_role cannot execute ai_laps_left';
   assert (select prosecdef and proconfig = array['search_path=""'] from pg_proc where oid = 'public.ai_reserve(uuid, text, bigint, real)'::regprocedure), 'ai_reserve is not security definer with an empty search_path';
@@ -160,11 +170,14 @@ begin
   assert r->>'error' = 'spent', 'went over the cap: ' || r::text;
 end $$;
 reset role;
--- A hold nobody closed stops counting after an hour.
+-- A hold nobody closed keeps counting in full, however old: the worker may have died after the call.
 update public.ai_usage set created_at = now() - interval '2 hours' where user_id = '00000000-0000-0000-0000-00000000000b' and entry = 'reserve' and micros = 100000;
 set role service_role;
 do $$ begin
-  assert public.ai_reserve('00000000-0000-0000-0000-00000000000b', 'chat', 1) ? 'reservation', 'an old open hold still counts';
+  assert public.ai_reserve('00000000-0000-0000-0000-00000000000b', 'chat', 1)->>'error' = 'spent', 'an old open hold stopped counting';
+  -- Released, it stops counting.
+  assert public.ai_close((select id from public.ai_usage where user_id = '00000000-0000-0000-0000-00000000000b' and entry = 'reserve' and micros = 100000), '[]'::jsonb), 'the old hold did not close';
+  assert public.ai_reserve('00000000-0000-0000-0000-00000000000b', 'chat', 1) ? 'reservation', 'a released hold still counts';
 end $$;
 reset role;
 
@@ -254,7 +267,104 @@ exception when insufficient_privilege then null;
 end $$;
 reset role;
 
--- 12. Everything goes away with the user.
+-- 12. What the Edge Functions do on a job: run marks it running, the worker writes the result and
+-- closes the hold with what each call cost. A result too large for the table is refused.
+set role service_role;
+do $$
+declare r jsonb; j uuid; res bigint;
+begin
+  r := public.ai_reserve('00000000-0000-0000-0000-00000000000d', 'lap', 50000, 30);
+  j := (r->>'job')::uuid;
+  res := (r->>'reservation')::bigint;
+  update public.ai_jobs set status = 'running' where id = j and status = 'queued';
+  begin
+    update public.ai_jobs set status = 'done', result = jsonb_build_object('summary', repeat('x', 20000)) where id = j;
+    raise exception 'a result over the size limit was written';
+  exception when check_violation then null;
+  end;
+  update public.ai_jobs set status = 'done', result = '{"summary": "ok"}', model = 'm', prompt_version = 'lap-2' where id = j and status = 'running';
+  assert public.ai_close(res, '[{"model": "m", "micros": 1234, "input_tokens": 100, "cached_tokens": 0, "output_tokens": 10}]'::jsonb), 'the settle was refused';
+  -- A second close, or the same one again, adds nothing.
+  assert not public.ai_close(res, null), 'a hold was closed twice';
+  assert not public.ai_close(res, '[]'::jsonb), 'a hold was released after its settle';
+  -- The service role can also add a settle row itself.
+  r := public.ai_reserve('00000000-0000-0000-0000-00000000000d', 'chat', 10);
+  insert into public.ai_usage (user_id, kind, entry, reservation, model, micros) values ('00000000-0000-0000-0000-00000000000d', 'chat', 'settle', (r->>'reservation')::bigint, 'm', 7);
+end $$;
+reset role;
+do $$ begin
+  assert (select count(*) = 1 and sum(micros) = 1234 and bool_and(kind = 'lap' and user_id = '00000000-0000-0000-0000-00000000000d')
+          from public.ai_usage where entry <> 'reserve' and reservation = (select reservation from public.ai_jobs where user_id = '00000000-0000-0000-0000-00000000000d')), 'the lap hold is not closed once with its cost';
+  assert public.ai_spent('00000000-0000-0000-0000-00000000000d') = 1234 + 7, 'spent is not the sum of the settles';
+end $$;
+
+-- 13. A job running for 10 minutes fails, and its hold is settled in full: the model may have
+-- heard the lap. The close that the worker sends late adds nothing.
+set role service_role;
+do $$
+declare r jsonb;
+begin
+  r := public.ai_reserve('00000000-0000-0000-0000-00000000000d', 'lap', 50000, 30);
+  update public.ai_jobs set status = 'running' where id = (r->>'job')::uuid;
+end $$;
+reset role;
+alter table public.ai_jobs disable trigger ai_jobs_touch;
+update public.ai_jobs set updated_at = now() - interval '9 minutes' where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'running';
+alter table public.ai_jobs enable trigger ai_jobs_touch;
+do $$ begin
+  perform public.ai_laps_left('00000000-0000-0000-0000-00000000000d');
+  assert (select count(*) from public.ai_jobs where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'running') = 1, 'a job running for 9 minutes was expired';
+end $$;
+alter table public.ai_jobs disable trigger ai_jobs_touch;
+update public.ai_jobs set updated_at = now() - interval '11 minutes' where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'running';
+alter table public.ai_jobs enable trigger ai_jobs_touch;
+set role service_role;
+do $$ begin
+  assert public.ai_laps_left('00000000-0000-0000-0000-00000000000d') = 2, 'an expired running job still counts';
+end $$;
+reset role;
+do $$
+declare res bigint;
+begin
+  select reservation into res from public.ai_jobs where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'failed';
+  assert (select count(*) = 1 and bool_and(entry = 'settle' and micros = 50000) from public.ai_usage where reservation = res), 'the expired running job was not settled in full';
+  -- The worker comes back with the real cost: too late, nothing is added.
+  assert not public.ai_close(res, '[{"model": "m", "micros": 10}]'::jsonb), 'a late close was added after the expiry';
+  assert (select count(*) from public.ai_usage where reservation = res) = 1, 'the hold was closed twice';
+  assert public.ai_spent('00000000-0000-0000-0000-00000000000d') = 1234 + 7 + 50000, 'spent counts the expired job twice or not at all';
+end $$;
+
+-- 14. A job the worker closed, then expired (the status update was lost), is not counted again.
+set role service_role;
+do $$
+declare r jsonb;
+begin
+  r := public.ai_reserve('00000000-0000-0000-0000-00000000000d', 'lap', 50000, 30);
+  update public.ai_jobs set status = 'running' where id = (r->>'job')::uuid;
+  assert public.ai_close((r->>'reservation')::bigint, '[{"model": "m", "micros": 99}]'::jsonb), 'the worker could not close its hold';
+end $$;
+reset role;
+alter table public.ai_jobs disable trigger ai_jobs_touch;
+update public.ai_jobs set updated_at = now() - interval '11 minutes' where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'running';
+alter table public.ai_jobs enable trigger ai_jobs_touch;
+do $$ begin
+  perform public.ai_laps_left('00000000-0000-0000-0000-00000000000d');
+  assert not exists (select 1 from public.ai_jobs where user_id = '00000000-0000-0000-0000-00000000000d' and status = 'running'), 'the stale job is still running';
+  assert public.ai_spent('00000000-0000-0000-0000-00000000000d') = 1234 + 7 + 50000 + 99, 'a settled job was counted again when it expired';
+end $$;
+
+-- 15. Sound files older than an hour are listed for deletion, of every player, and nothing else.
+insert into storage.objects (bucket_id, name, created_at) values
+  ('coach-audio', '00000000-0000-0000-0000-00000000000c/old.wav', now() - interval '2 hours'),
+  ('coach-audio', '00000000-0000-0000-0000-00000000000d/new.wav', now() - interval '5 minutes'),
+  ('sessions', '00000000-0000-0000-0000-00000000000c/s-1/record.json', now() - interval '2 hours');
+set role service_role;
+do $$ begin
+  assert (select array_agg(n) from public.ai_audio_leftovers() n) = array['00000000-0000-0000-0000-00000000000c/old.wav'], 'ai_audio_leftovers lists the wrong files';
+end $$;
+reset role;
+
+-- 16. Everything goes away with the user.
 delete from auth.users where id = '00000000-0000-0000-0000-00000000000a';
 do $$ begin
   assert not exists (select 1 from public.coach_consent where user_id = '00000000-0000-0000-0000-00000000000a'), 'coach consent of a outlived a';

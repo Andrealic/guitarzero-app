@@ -97,7 +97,7 @@
     <ul>
       <li>The coach chat: we send your message, the last few messages of the conversation, and a summary of your practice: minutes played today and your daily goal, your streak and level, your last sessions (day, song, step, minutes, laps, clean laps, best tempo), the stars of each song, the chord changes the microphone recognised least, and your last lap. No sound.</li>
       <li>The advanced AI analysis: we send the sound of the lap you ask about (one lap, at most 90 seconds), the song, the chords and notes to play with the time each should sound, the tempo, and what the microphone recognised. The sound can include voices and other noises in the room.</li>
-      <li>How: both go from your browser to our server (Supabase Edge Functions) and from there to OpenAI. Your browser never talks to OpenAI. The sound of the lap waits in a private storage area of our Supabase project only until the analysis ends, and is deleted right after. If the analysis never starts, for example because the page was closed, the sound is deleted the next time you open the analysis, and at the latest with your account.</li>
+      <li>How: both go from your browser to our server (Supabase Edge Functions) and from there to OpenAI. Your browser never talks to OpenAI. The sound of the lap waits in a private storage area of our Supabase project only until the analysis ends, and is deleted right after. If the analysis never starts, for example because the page was closed, the sound is deleted by a regular cleanup, usually within an hour or two. If you delete your account in the meantime, it goes with your other files, within one month at most.</li>
       <li>Why: to give you the answer you asked for. Without sending it, the coach cannot answer.</li>
       <li>OpenAI processes the data on our behalf, as our processor, under a data processing agreement. We ask it not to store the requests, and it may not use them to train its models.</li>
       <li>What we keep: for each account, the number of messages and analyses and what each cost us, to apply the limits (30 messages an hour, 3 advanced analyses a day, and a total allowance per account); and the result of each analysis, the text the AI wrote, so the app can show it to you. Never your messages or the sound.</li>
@@ -133,7 +133,7 @@
       <li>Account data: until you delete the account.</li>
       <li>An account is deleted automatically, with its synced progress, after 24 months without a sign-in and without any progress saved to it.</li>
       <li>Data sent to OpenAI for the coach: only as long as it needs to answer, and at most as its agreement with us allows.</li>
-      <li>The sound of a lap sent for analysis: deleted from our storage as soon as the analysis ends.</li>
+      <li>The sound of a lap sent for analysis: deleted from our storage as soon as the analysis ends; if the analysis never starts, usually within an hour or two.</li>
       <li>The count of your use of the coach, and the results of your analyses: until the account is deleted.</li>
       <li>Sessions saved to improve GuitarZero, and their sound: until you ask us to delete them, or until the account is deleted. Their files are removed without undue delay, and within one month at most, after the account is deleted (GDPR, art. 12(3) and 17).</li>
       <li>Data in your browser: until you clear it. The sound is kept for the newest 10 sessions only.</li>
@@ -206,7 +206,7 @@
     <ul>
       <li>La chat con il coach: inviamo il tuo messaggio, gli ultimi messaggi della conversazione e un riepilogo dei tuoi esercizi: i minuti suonati oggi e il tuo obiettivo giornaliero, la serie di giorni e il livello, le ultime sessioni (giorno, canzone, passo, minuti, giri, giri puliti, tempo migliore), le stelle di ogni canzone, i cambi di accordo che il microfono ha riconosciuto meno e il tuo ultimo giro. Nessun suono.</li>
       <li>L’analisi avanzata con AI: inviamo il suono del giro che chiedi di analizzare (un giro, al massimo 90 secondi), la canzone, gli accordi e le note da suonare con il momento in cui ognuno dovrebbe suonare, il tempo e ciò che il microfono ha riconosciuto. Il suono può contenere voci e altri rumori della stanza.</li>
-      <li>Come: entrambi vanno dal tuo browser al nostro server (Supabase Edge Functions) e da lì a OpenAI. Il tuo browser non comunica mai con OpenAI. Il suono del giro resta in un’area di archiviazione privata del nostro progetto Supabase solo finché l’analisi non finisce, e viene cancellato subito dopo. Se l’analisi non parte, per esempio perché la pagina è stata chiusa, il suono viene cancellato la volta successiva che apri l’analisi, e al più tardi insieme al tuo account.</li>
+      <li>Come: entrambi vanno dal tuo browser al nostro server (Supabase Edge Functions) e da lì a OpenAI. Il tuo browser non comunica mai con OpenAI. Il suono del giro resta in un’area di archiviazione privata del nostro progetto Supabase solo finché l’analisi non finisce, e viene cancellato subito dopo. Se l’analisi non parte, per esempio perché la pagina è stata chiusa, il suono viene cancellato da una pulizia periodica, di solito entro un’ora o due. Se nel frattempo cancelli l’account, va via con gli altri tuoi file, al massimo entro un mese.</li>
       <li>Perché: per darti la risposta che hai chiesto. Senza inviarli, il coach non può rispondere.</li>
       <li>OpenAI tratta i dati per nostro conto, come nostro responsabile del trattamento, con un accordo sul trattamento dei dati. Le chiediamo di non conservare le richieste, e non può usarle per addestrare i suoi modelli.</li>
       <li>Cosa conserviamo: per ogni account, il numero di messaggi e di analisi e quanto ci è costato ciascuno, per applicare i limiti (30 messaggi all’ora, 3 analisi avanzate al giorno e un budget totale per account); e il risultato di ogni analisi, il testo scritto dall’AI, così l’app può mostrartelo. Mai i tuoi messaggi né il suono.</li>
@@ -242,7 +242,7 @@
       <li>Dati dell’account: finché non cancelli l’account.</li>
       <li>Un account viene cancellato automaticamente, insieme ai progressi sincronizzati, dopo 24 mesi senza accessi e senza progressi salvati.</li>
       <li>Dati inviati a OpenAI per il coach: solo per il tempo che serve a rispondere, e al massimo quanto consente il suo accordo con noi.</li>
-      <li>Il suono di un giro inviato per l’analisi: cancellato dal nostro archivio appena l’analisi finisce.</li>
+      <li>Il suono di un giro inviato per l’analisi: cancellato dal nostro archivio appena l’analisi finisce; se l’analisi non parte, di solito entro un’ora o due.</li>
       <li>Il conteggio del tuo uso del coach e i risultati delle tue analisi: finché l’account non viene cancellato.</li>
       <li>Sessioni salvate per migliorare GuitarZero, e il loro suono: finché non ci chiedi di cancellarle, o finché l’account non viene cancellato. I loro file vengono rimossi senza ingiustificato ritardo, e al più tardi entro un mese, dopo la cancellazione dell’account (GDPR, artt. 12, par. 3, e 17).</li>
       <li>Dati nel browser: finché non li cancelli. Il suono resta solo per le 10 sessioni più recenti.</li>

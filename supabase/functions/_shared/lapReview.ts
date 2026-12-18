@@ -210,10 +210,19 @@ export function lapPrompt(lap: LapRequest, seconds: number): string {
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 
+/** Longest summary, goingWell or tryNext, and longest heard or advice of a finding, in characters. They keep a result under the size ai_jobs accepts (20000 bytes). */
+export const REVIEW_TEXT_MAX = { line: 500, finding: 300 } as const;
+
+/** A text cut to `max` characters, never inside a character. */
+const cut = (text: string, max: number) => {
+  const chars = [...text.trim()];
+  return chars.length > max ? `${chars.slice(0, max - 1).join('').trimEnd()}…` : chars.join('');
+};
+
 /**
  * Checks an answer against the schema and the lap. Anything that does not fit
  * throws, so the screen never shows a made-up shape. Findings outside the loop
- * lose their bar, and at most five are kept.
+ * lose their bar, at most five are kept, and long texts are cut (REVIEW_TEXT_MAX).
  */
 export function parseReview(raw: unknown, startBar: number, endBar: number): AiReview {
   const o = raw as Record<string, unknown> | null;
@@ -222,7 +231,8 @@ export function parseReview(raw: unknown, startBar: number, endBar: number): AiR
     if (!f || !FINDING_KINDS.includes(f.kind as FindingKind) || !CONFIDENCES.includes(f.confidence as Confidence) || !isText(f.heard) || !isText(f.advice)) return [];
     const bar = int(f.bar, startBar, endBar);
     const string = int(f.string, 0, 5);
-    return [{ kind: f.kind as FindingKind, bar, string, confidence: f.confidence as Confidence, heard: f.heard, advice: f.advice }];
+    return [{ kind: f.kind as FindingKind, bar, string, confidence: f.confidence as Confidence, heard: cut(f.heard, REVIEW_TEXT_MAX.finding), advice: cut(f.advice, REVIEW_TEXT_MAX.finding) }];
   });
-  return { summary: o.summary, goingWell: o.goingWell, tryNext: o.tryNext, findings };
+  const line = (text: string) => cut(text, REVIEW_TEXT_MAX.line);
+  return { summary: line(o.summary), goingWell: line(o.goingWell), tryNext: line(o.tryNext), findings };
 }
