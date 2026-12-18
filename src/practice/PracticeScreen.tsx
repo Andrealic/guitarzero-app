@@ -213,7 +213,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
 
       <div className="stage">
         {/* The camera takes the place of the neck: hands need a wide picture. */}
-        {camera ? <Camera /> : <div className="panel neck" data-tour="neck"><Fretboard cue={cue} states={states} /></div>}
+        {camera ? <Camera /> : <div className={hit ? 'panel neck hit' : 'panel neck'} data-tour="neck"><Fretboard cue={cue} states={states} /></div>}
         <div className={hit ? 'panel now hit' : 'panel now'} data-tour="now">
           <div className="row between" style={{ alignItems: 'flex-start' }}>
             <div>
@@ -256,7 +256,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
         )}
       </div>
 
-      <div className="score" data-tour="score">
+      <div className={hit ? 'score hit' : 'score'} data-tour="score">
         <Lane timeline={p.timeline} view={piece.view} beat={p.beat} activeBeat={p.live.activeBeat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
         <Scrubber timeline={p.timeline} beat={p.beat} loop={[loopStart, loopEnd]} onSeek={canMove ? p.seek : noop} onRelease={canMove ? p.release : noop} />
       </div>
