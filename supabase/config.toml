@@ -1,0 +1,15 @@
+# Settings the Supabase CLI reads when it deploys or runs the functions. Anything not here keeps
+# the CLI's default; start-upload and finish-upload keep verify_jwt = true.
+project_id = "guitarzero-app"
+
+[edge_runtime]
+# One worker per function, kept alive for its background work (lap-analysis uses EdgeRuntime.waitUntil).
+policy = "per_worker"
+
+# The AI functions check the caller themselves (caller() in _shared/sharing.ts) and answer
+# { error: 'signin' } to anyone not signed in, which the app shows as an invite to sign in.
+[functions.coach-chat]
+verify_jwt = false
+
+[functions.lap-analysis]
+verify_jwt = false

@@ -9,6 +9,7 @@
 @keyframes beat { from { transform: scale(1.7); } }
 @keyframes spin { to { transform: rotate(1turn); } }
 @keyframes orbit { to { stroke-dashoffset: -1; } }
+@keyframes hit-glow { from { box-shadow: 0 0 0 var(--border) var(--color-success), 0 0 36px 6px color-mix(in oklab, var(--color-success) 55%, transparent); } }
 @keyframes breathe { 50% { opacity: 0.6; } }
 @keyframes letter { from { opacity: 0; transform: translateY(0.5em) rotate(8deg); filter: blur(6px); } }
 @keyframes mascot-blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
@@ -73,5 +74,19 @@
 
 .notice-scrim { animation: fade 0.25s ease-out; }
 .notice { animation: rise 0.35s ease-out; }
+
+/* The lap summary comes in from above; a tempo rise lands with a little bounce. */
+.lap-summary { animation: fade var(--duration-base) var(--ease-out) backwards; }
+.lap-summary .tempo-up { animation: pop var(--duration-slow) var(--ease-bounce) backwards; animation-delay: var(--duration-fast); }
+
+/* A chord heard right and in time: the neck and the score light up green for a moment. Once per chord. */
+.neck.hit, .score.hit > .lane { animation: hit-glow var(--duration-slow) var(--ease-out); }
+
+/* The song ring closes smoothly when stars come in. */
+.song-ring .arc { transition: stroke-dasharray var(--duration-slow) var(--ease-out), stroke var(--duration-base); }
+
+/* A stop on the song path goes down onto its lip when pressed. */
+.song-path .ui-node { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard); }
+.song-path button:active .ui-node { transform: translateY(var(--lip-lg)); box-shadow: 0 0 0 var(--edge); }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

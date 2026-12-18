@@ -89,6 +89,16 @@ html, body, #root { height: 100%; }
 .emblem { pointer-events: none; position: relative; }
 .emblem .comet { stroke-dasharray: 0.05 0.95; }
 
+/* Empty states: the mascot over soft shapes, then the words. src/ui/EmptyState.tsx */
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-6) var(--space-4); text-align: center; }
+.empty-state > p { max-width: 42ch; color: var(--color-text-muted); }
+.empty-art { position: relative; width: 160px; height: 120px; }
+.empty-art > svg { display: block; }
+.empty-art > .empty-mascot { position: absolute; left: 46px; top: 34px; }
+
+/* The coach: the mascot on a purple disc. src/ui/CoachFace.tsx */
+.coach-face { display: inline-grid; place-items: center; justify-self: center; flex-shrink: 0; border: var(--border) solid var(--color-coach-border); border-radius: 50%; background: var(--color-coach-tint); }
+
 /* Songs */
 .song-head { gap: var(--space-6); }
 .search { flex: 0 1 340px; }
@@ -97,6 +107,20 @@ html, body, #root { height: 100%; }
 /* The button reaches over the whole card; the heart lies above it. */
 .song-card > button:first-child::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .song-card > .like { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 1; }
+/* The song's own tint: a wash from the side of the disc, fading out before the text. */
+.song-card, .song-head, .song-title { --song-tint: color-mix(in oklab, var(--song, transparent) var(--song-wash), transparent); }
+.song-card { --edge: color-mix(in oklab, var(--song, transparent) var(--song-edge), var(--color-border)); background: linear-gradient(105deg, var(--song-tint), transparent 60%), var(--fill); }
+.song-head { padding: var(--space-5); border-radius: var(--radius-xl); background: linear-gradient(105deg, var(--song-tint), transparent 70%); }
+/* The steps of a song, as a path of stops. The line under each stop leads to the next one. */
+.song-path { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.song-path > li { position: relative; }
+.song-path > li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--space-2) + 30px); top: calc(var(--space-2) + 68px); bottom: calc(-1 * var(--space-4) - var(--space-2)); width: 8px; border-radius: var(--radius-pill); background: var(--color-track); }
+.song-path > li[data-state='done']:not(:last-child)::after { background: var(--color-success); }
+.song-path button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.song-path button:hover { background: var(--color-surface-hover); }
+.song-path .ui-node { position: relative; z-index: 1; }
+.song-ring { position: relative; display: grid; place-items: center; flex-shrink: 0; }
+.song-ring > svg { position: absolute; inset: 0; }
 .disc { position: relative; flex-shrink: 0; border-radius: 50%; box-shadow: 0 0 46px -10px var(--shine); }
 .disc > svg { display: block; }
 
@@ -128,8 +152,8 @@ html, body, #root { height: 100%; }
 .chat .log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-3); }
 .bubble { padding: var(--space-3) var(--space-4); border: var(--border) solid var(--color-border); border-radius: var(--radius-xs) var(--radius-lg) var(--radius-lg); background: var(--color-bg-subtle); color: var(--color-text-strong); }
 .bubble.me { align-self: flex-end; max-width: 85%; border-color: var(--color-info-border); border-radius: var(--radius-lg) var(--radius-xs) var(--radius-lg) var(--radius-lg); background: var(--color-info-tint); }
-/* What the coach says. Its mascot, 40px in CoachChat.tsx, sits beside the latest only; the others line up after it. */
-.said { display: grid; grid-template-columns: var(--space-10) minmax(0, 1fr); align-items: start; gap: var(--space-3); }
+/* What the coach says. Its mascot, 34px on its disc in CoachChat.tsx, sits beside the latest only; the others line up after it. */
+.said { display: grid; grid-template-columns: var(--space-12) minmax(0, 1fr); align-items: start; gap: var(--space-3); }
 .said > :last-child { grid-column: 2; }
 .said > .ui-caption { align-self: center; }
 
@@ -138,6 +162,7 @@ html, body, #root { height: 100%; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 /* The title keeps some room; in a narrow window the last controls go to a second row. */
 .toolbar > .grow { flex-basis: 160px; }
+.toolbar > .song-title { padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); background: linear-gradient(100deg, var(--song-tint), transparent 80%); }
 .toolbar h3, .toolbar .ui-caption { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .group { display: flex; align-items: center; gap: var(--space-2); }
 .stage { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-3); }
@@ -307,6 +332,10 @@ html, body, #root { height: 100%; }
 .level-meter[data-zone='loud'] .level-zone[data-for='loud'] { display: inline; color: var(--color-danger-text); }
 
 /* Advice about the setup, at the foot of the stage while playing: the chord name stays in view. */
+.lap-summary { position: absolute; top: var(--space-3); left: 50%; z-index: 2; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); max-width: calc(100% - 24px); padding: var(--space-2) var(--space-5); border: var(--border) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-raised); box-shadow: var(--shadow-float); color: var(--color-text); font: var(--type-caption); }
+.lap-summary[data-rating='clean'] > b { color: var(--color-success-text); }
+.lap-summary[data-rating='retry'] > b { color: var(--color-text-strong); }
+.lap-summary .tempo-up { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-reward); color: var(--color-on-fill); font-weight: var(--weight-black); }
 .advice { position: absolute; bottom: var(--space-4); left: 50%; z-index: 2; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); box-shadow: var(--shadow-float); }
 
 /* A phone on its side: the stage keeps a height, and the screen scrolls if it must. */
@@ -351,7 +380,7 @@ html, body, #root { height: 100%; }
   .week { gap: var(--space-1); }
   .day { width: 36px; height: 36px; }
   .song-head { flex-wrap: wrap; gap: var(--space-4); }
-  .song-head > .disc { zoom: 0.64; }
+  .song-head > .song-ring { zoom: 0.64; }
   .song-head > .grow { flex: 1 1 160px; }
 
   /* Practice: the title on top, the controls under it, the neck above the chord. */

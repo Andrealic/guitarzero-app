@@ -49,6 +49,18 @@ export function pieceProgress(piece: Piece, steps: StepMap): number {
   return done / piece.steps.length;
 }
 
+/**
+ * How close the player is to knowing a song, from 0 to 1: the one sign of progress drawn around its record.
+ * Listening and the chord shapes count once done; every other step counts its stars, out of three.
+ */
+export function songMastery(piece: Piece, steps: StepMap): number {
+  const score = piece.steps.reduce((sum, s) => {
+    const stars = steps[stepKey(piece.id, s.id)]?.stars ?? 0;
+    return sum + (s.kind === 'listen' || s.kind === 'shapes' ? (stars > 0 ? 1 : 0) : Math.min(3, stars) / 3);
+  }, 0);
+  return piece.steps.length ? score / piece.steps.length : 0;
+}
+
 export function nextStep(piece: Piece, steps: StepMap): Step {
   return piece.steps.find((s) => !steps[stepKey(piece.id, s.id)]?.stars) ?? piece.steps[piece.steps.length - 1];
 }

@@ -15,5 +15,9 @@
     "types": ["vite/client", "node"],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "styleguide", "tests", "tools", "vite.config.ts"]
+  "include": [
+    "src", "styleguide", "tests", "tools", "vite.config.ts",
+    "supabase/functions/_shared/aiRules.ts", "supabase/functions/_shared/coachChat.ts", "supabase/functions/_shared/lapReview.ts",
+    "supabase/functions/_shared/models.ts", "supabase/functions/_shared/wav.ts"
+  ]
 }

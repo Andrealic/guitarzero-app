@@ -48,7 +48,7 @@
 
   <article class="part" id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="date">Effective date: 18 December 2026</p>
+    <p class="date">Effective date: 19 December 2026</p>
 
     <h2>Who we are</h2>
     <p>GuitarZero is a free, open-source guitar app that runs in your browser. Its code is on <a href="https://github.com/Andrealic/guitarzero-app">GitHub</a>.</p>
@@ -72,7 +72,7 @@
     </ul>
 
     <h2>Microphone and camera</h2>
-    <p>The app uses the microphone to recognise the chords you play, and the camera to show your hands. Both are processed in your browser. No picture is recorded or sent. Sound is recorded only if you turn on "Keep the sound too" or "Save my sessions and their sound", only while you play, and sent only when you use the coach or choose to save it with us (see "The coach" and "Saving your sessions to improve GuitarZero").</p>
+    <p>The app uses the microphone to recognise the chords you play, and the camera to show your hands. Both are processed in your browser. No picture is recorded or sent. Sound is recorded only if you turn on "Keep the sound too" or "Save my sessions and their sound", only while you play. The app also keeps the sound of your last two laps in memory, until you leave the practice screen, so you can ask for their advanced AI analysis. Sound is sent only when you ask for that analysis or choose to save it with us (see "The coach" and "Saving your sessions to improve GuitarZero").</p>
 
     <h2>With an account</h2>
     <p>An account is optional. Sign-in and storage are provided by Supabase. With an account we keep:</p>
@@ -81,7 +81,7 @@
       <li>Your progress, synced to the account as one document: the steps and lessons you completed, the practice log (day, time, song, step, duration, laps, clean laps, best speed), favourite songs, level, daily goal, the last song you played, and when you made these choices. Also the version of this policy you accepted to use the coach, and when, so the app does not ask again in another browser.</li>
     </ul>
     <p>Supabase keeps a session token in your browser, to keep you signed in.</p>
-    <p>The devices you chose and the camera never leave your browser. Practice records and their sound leave it only when you use the coach or choose to save them with us.</p>
+    <p>The devices you chose and the camera never leave your browser. Practice records and their sound leave it only when you use the coach (a summary, or the sound of one lap) or choose to save them with us.</p>
 
     <h2>Saving your sessions to improve GuitarZero</h2>
     <p>With an account you can choose to save your practice sessions with us, to improve chord recognition: the switch "Save my sessions and their sound to improve chord recognition" on the Progress page. It is off unless you turn it on. It is separate from the coach: using the coach does not save your sessions with us.</p>
@@ -93,11 +93,15 @@
     </ul>
 
     <h2>The coach</h2>
-    <p>The coach answers with AI models from OpenAI and Google (Gemini). You can see the coach without accepting anything. The app asks you to accept this policy the first time you write to the coach or it is due to comment on a lap, and again when the policy changes. Nothing is sent before you accept.</p>
+    <p>The coach answers with AI models from OpenAI. It has two parts: the coach chat, and the advanced AI analysis of a lap. You can see both without an account, but to use them you need one. The app asks you to accept this policy the first time you use the coach, and again when the policy changes. Nothing is sent before you accept.</p>
     <ul>
-      <li>What we send: what you write to the coach, and the session it talks about: the song, the loop, the laps, your ratings and what the microphone recognised. If the session kept its sound, also the sound. Only what the answer needs.</li>
+      <li>The coach chat: we send your message, the last few messages of the conversation, and a summary of your practice: minutes played today and your daily goal, your streak and level, your last sessions (day, song, step, minutes, laps, clean laps, best tempo), the stars of each song, the chord changes the microphone recognised least, and your last lap. No sound.</li>
+      <li>The advanced AI analysis: we send the sound of the lap you ask about (one lap, at most 90 seconds), the song, the chords and notes to play with the time each should sound, the tempo, and what the microphone recognised. The sound can include voices and other noises in the room.</li>
+      <li>How: both go from your browser to our server (Supabase Edge Functions) and from there to OpenAI. Your browser never talks to OpenAI. The sound of the lap waits in a private storage area of our Supabase project only until the analysis ends, and is deleted right after. If the analysis never starts, for example because the page was closed, the sound is deleted by a regular cleanup, usually within an hour or two. If you delete your account in the meantime, it goes with your other files, within one month at most.</li>
       <li>Why: to give you the answer you asked for. Without sending it, the coach cannot answer.</li>
-      <li>The providers process the data on our behalf, under a data processing agreement. They may not use it to train their models.</li>
+      <li>OpenAI processes the data on our behalf, as our processor, under a data processing agreement. We ask it not to store the requests, and it may not use them to train its models.</li>
+      <li>What we keep: for each account, the number of messages and analyses and what each cost us, to apply the limits (30 messages an hour, 3 advanced analyses a day, and a total allowance per account); and the result of each analysis, the text the AI wrote, so the app can show it to you. Never your messages or the sound.</li>
+      <li>During the launch, until 2 January 2027, the coach is free.</li>
       <li>Using the coach does not save your sessions with us. That is a separate choice (see below).</li>
     </ul>
 
@@ -106,7 +110,7 @@
       <li>GitHub Pages hosts the site. It may log technical data, such as your IP address.</li>
       <li>Supabase provides sign-in and the database. Our project is in the European Union, in Ireland (AWS eu-west-1).</li>
       <li>Google, for sign-in. The sign-in button is loaded from Google's servers, only on the screens that show it. Google then receives technical data, such as your IP address, even if you do not sign in.</li>
-      <li>OpenAI and Google (Gemini), for the coach's answers, only when you use the coach.</li>
+      <li>OpenAI, for the coach's answers and the advanced AI analysis, only when you use them. Our server sends it the data, not your browser.</li>
       <li>PostHog, for the anonymous usage statistics. We use its European cloud, in the European Union (Frankfurt, Germany).</li>
     </ul>
     <p>There is no advertising and no tracking across sites. We do not sell your data. The fonts and the statistics library are part of the site, not loaded from other sites. Only the Google sign-in button comes from Google.</p>
@@ -114,20 +118,23 @@
     <h2>Why we use data, and on what basis</h2>
     <ul>
       <li>Your account and its data: to give you the account and the sync you asked for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
-      <li>The coach's answers: to give you the service you ask for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
+      <li>The coach's answers and analyses: to give you the service you ask for. The legal basis is a contract with you (GDPR, art. 6(1)(b)).</li>
+      <li>Counting each account's use of the coach: to keep the free coach within its limits and prevent abuse. The legal basis is legitimate interest (GDPR, art. 6(1)(f)).</li>
       <li>Sessions saved to improve GuitarZero, and their sound: your consent (GDPR, art. 6(1)(a)). You can withdraw it at any time by turning the switch off. Using the app and the coach never depends on it.</li>
       <li>Anonymous usage statistics: to understand how the app is used and improve it. The legal basis is legitimate interest (GDPR, art. 6(1)(f)). You can object at any time by turning on "Do Not Track" in your browser.</li>
       <li>The providers' technical logs: for security. The legal basis is legitimate interest (GDPR, art. 6(1)(f)).</li>
     </ul>
 
     <h2>Transfers outside Europe</h2>
-    <p>Some providers may process data outside the European Economic Area. OpenAI and Google may process the coach's data in the United States. Where data leaves the EEA, it relies on the safeguards the GDPR requires: the EU-US Data Privacy Framework or the EU standard contractual clauses.</p>
+    <p>Some providers may process data outside the European Economic Area. OpenAI may process the coach's data in the United States. Where data leaves the EEA, it relies on the safeguards the GDPR requires: the EU-US Data Privacy Framework or the EU standard contractual clauses.</p>
 
     <h2>How long we keep it</h2>
     <ul>
       <li>Account data: until you delete the account.</li>
       <li>An account is deleted automatically, with its synced progress, after 24 months without a sign-in and without any progress saved to it.</li>
-      <li>Data sent to the coach's providers: only as long as they need to answer, and at most as their agreement with us allows.</li>
+      <li>Data sent to OpenAI for the coach: only as long as it needs to answer, and at most as its agreement with us allows.</li>
+      <li>The sound of a lap sent for analysis: deleted from our storage as soon as the analysis ends; if the analysis never starts, usually within an hour or two.</li>
+      <li>The count of your use of the coach, and the results of your analyses: until the account is deleted.</li>
       <li>Sessions saved to improve GuitarZero, and their sound: until you ask us to delete them, or until the account is deleted. Their files are removed without undue delay, and within one month at most, after the account is deleted (GDPR, art. 12(3) and 17).</li>
       <li>Data in your browser: until you clear it. The sound is kept for the newest 10 sessions only.</li>
       <li>Usage statistics: for as long as PostHog keeps events under our plan, and at most 7 years.</li>
@@ -150,7 +157,7 @@
 
   <article class="part" id="it" lang="it">
     <h1>Informativa sulla privacy</h1>
-    <p class="date">In vigore dal 18 dicembre 2026</p>
+    <p class="date">In vigore dal 19 dicembre 2026</p>
 
     <h2>Chi siamo</h2>
     <p>GuitarZero è un’app per chitarra gratuita e open source che funziona nel browser. Il codice è su <a href="https://github.com/Andrealic/guitarzero-app">GitHub</a>.</p>
@@ -174,7 +181,7 @@
     </ul>
 
     <h2>Microfono e camera</h2>
-    <p>L’app usa il microfono per riconoscere gli accordi che suoni e la camera per mostrarti le mani. Entrambi sono elaborati nel tuo browser. Nessuna immagine viene registrata o inviata. Il suono viene registrato solo se attivi "Tieni anche il suono" o "Salva le mie sessioni e il loro suono", solo mentre suoni, e inviato solo quando usi il coach o scegli di salvarlo presso di noi (vedi "Il coach" e "Salvare le tue sessioni per migliorare GuitarZero").</p>
+    <p>L’app usa il microfono per riconoscere gli accordi che suoni e la camera per mostrarti le mani. Entrambi sono elaborati nel tuo browser. Nessuna immagine viene registrata o inviata. Il suono viene registrato solo se attivi "Tieni anche il suono" o "Salva le mie sessioni e il loro suono", solo mentre suoni. L’app tiene anche in memoria il suono degli ultimi due giri, finché non lasci la schermata di esercizio, così puoi chiederne l’analisi avanzata con AI. Il suono viene inviato solo quando chiedi questa analisi o scegli di salvarlo presso di noi (vedi "Il coach" e "Salvare le tue sessioni per migliorare GuitarZero").</p>
 
     <h2>Con un account</h2>
     <p>L’account è facoltativo. Accesso e archiviazione sono forniti da Supabase. Con un account conserviamo:</p>
@@ -183,7 +190,7 @@
       <li>I tuoi progressi, sincronizzati con l’account come un unico documento: i passi e le lezioni completati, il diario degli esercizi (giorno, ora, canzone, passo, durata, giri, giri puliti, velocità migliore), le canzoni preferite, il livello, l’obiettivo giornaliero, l’ultima canzone suonata e quando hai fatto queste scelte. Anche la versione di questa informativa che hai accettato per usare il coach, e quando, così l’app non te la chiede di nuovo in un altro browser.</li>
     </ul>
     <p>Supabase conserva nel tuo browser un token di sessione, per tenerti collegato.</p>
-    <p>I dispositivi che hai scelto e la camera non lasciano mai il tuo browser. Le registrazioni degli esercizi e il loro suono lo lasciano solo quando usi il coach o scegli di salvarle presso di noi.</p>
+    <p>I dispositivi che hai scelto e la camera non lasciano mai il tuo browser. Le registrazioni degli esercizi e il loro suono lo lasciano solo quando usi il coach (un riepilogo, o il suono di un giro) o scegli di salvarle presso di noi.</p>
 
     <h2>Salvare le tue sessioni per migliorare GuitarZero</h2>
     <p>Con un account puoi scegliere di salvare presso di noi le tue sessioni di esercizio, per migliorare il riconoscimento degli accordi: l’interruttore "Salva le mie sessioni e il loro suono per migliorare il riconoscimento degli accordi" nella pagina Progressi. È spento finché non lo attivi. È separato dal coach: usare il coach non salva le tue sessioni presso di noi.</p>
@@ -195,11 +202,15 @@
     </ul>
 
     <h2>Il coach</h2>
-    <p>Il coach risponde con modelli di intelligenza artificiale di OpenAI e Google (Gemini). Puoi vedere il coach senza accettare nulla. L’app ti chiede di accettare questa informativa la prima volta che scrivi al coach o che il coach deve commentare un giro, e di nuovo quando l’informativa cambia. Prima che tu accetti non viene inviato nulla.</p>
+    <p>Il coach risponde con modelli di intelligenza artificiale di OpenAI. Ha due parti: la chat con il coach e l’analisi avanzata con AI di un giro. Puoi vederle entrambe senza account, ma per usarle ne serve uno. L’app ti chiede di accettare questa informativa la prima volta che usi il coach, e di nuovo quando l’informativa cambia. Prima che tu accetti non viene inviato nulla.</p>
     <ul>
-      <li>Cosa inviamo: quello che scrivi al coach, e la sessione di cui parla: la canzone, il loop, i giri, le tue valutazioni e ciò che il microfono ha riconosciuto. Se la sessione ha tenuto il suono, anche il suono. Solo ciò che serve alla risposta.</li>
+      <li>La chat con il coach: inviamo il tuo messaggio, gli ultimi messaggi della conversazione e un riepilogo dei tuoi esercizi: i minuti suonati oggi e il tuo obiettivo giornaliero, la serie di giorni e il livello, le ultime sessioni (giorno, canzone, passo, minuti, giri, giri puliti, tempo migliore), le stelle di ogni canzone, i cambi di accordo che il microfono ha riconosciuto meno e il tuo ultimo giro. Nessun suono.</li>
+      <li>L’analisi avanzata con AI: inviamo il suono del giro che chiedi di analizzare (un giro, al massimo 90 secondi), la canzone, gli accordi e le note da suonare con il momento in cui ognuno dovrebbe suonare, il tempo e ciò che il microfono ha riconosciuto. Il suono può contenere voci e altri rumori della stanza.</li>
+      <li>Come: entrambi vanno dal tuo browser al nostro server (Supabase Edge Functions) e da lì a OpenAI. Il tuo browser non comunica mai con OpenAI. Il suono del giro resta in un’area di archiviazione privata del nostro progetto Supabase solo finché l’analisi non finisce, e viene cancellato subito dopo. Se l’analisi non parte, per esempio perché la pagina è stata chiusa, il suono viene cancellato da una pulizia periodica, di solito entro un’ora o due. Se nel frattempo cancelli l’account, va via con gli altri tuoi file, al massimo entro un mese.</li>
       <li>Perché: per darti la risposta che hai chiesto. Senza inviarli, il coach non può rispondere.</li>
-      <li>I fornitori trattano i dati per nostro conto, con un accordo sul trattamento dei dati. Non possono usarli per addestrare i loro modelli.</li>
+      <li>OpenAI tratta i dati per nostro conto, come nostro responsabile del trattamento, con un accordo sul trattamento dei dati. Le chiediamo di non conservare le richieste, e non può usarle per addestrare i suoi modelli.</li>
+      <li>Cosa conserviamo: per ogni account, il numero di messaggi e di analisi e quanto ci è costato ciascuno, per applicare i limiti (30 messaggi all’ora, 3 analisi avanzate al giorno e un budget totale per account); e il risultato di ogni analisi, il testo scritto dall’AI, così l’app può mostrartelo. Mai i tuoi messaggi né il suono.</li>
+      <li>Durante il lancio, fino al 2 gennaio 2027, il coach è gratuito.</li>
       <li>Usare il coach non salva le tue sessioni presso di noi. È una scelta separata (vedi sotto).</li>
     </ul>
 
@@ -208,7 +219,7 @@
       <li>GitHub Pages ospita il sito. Può registrare dati tecnici, come il tuo indirizzo IP.</li>
       <li>Supabase fornisce l’accesso e il database. Il nostro progetto si trova nell’Unione europea, in Irlanda (AWS eu-west-1).</li>
       <li>Google, per l’accesso. Il pulsante di accesso è caricato dai server di Google, solo nelle schermate che lo mostrano. Google riceve così dati tecnici, come il tuo indirizzo IP, anche se non accedi.</li>
-      <li>OpenAI e Google (Gemini), per le risposte del coach, solo quando usi il coach.</li>
+      <li>OpenAI, per le risposte del coach e l’analisi avanzata con AI, solo quando le usi. È il nostro server a inviarle i dati, non il tuo browser.</li>
       <li>PostHog, per le statistiche di utilizzo anonime. Usiamo il suo cloud europeo, nell’Unione europea (Francoforte, Germania).</li>
     </ul>
     <p>Non c’è pubblicità e nessun tracciamento tra siti diversi. Non vendiamo i tuoi dati. I caratteri e la libreria delle statistiche fanno parte del sito e non sono caricati da altri siti. Solo il pulsante di accesso con Google arriva da Google.</p>
@@ -216,20 +227,23 @@
     <h2>Perché usiamo i dati, e su quale base</h2>
     <ul>
       <li>Il tuo account e i suoi dati: per darti l’account e la sincronizzazione che hai chiesto. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
-      <li>Le risposte del coach: per darti il servizio che chiedi. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
+      <li>Le risposte e le analisi del coach: per darti il servizio che chiedi. La base giuridica è un contratto con te (GDPR, art. 6, par. 1, lett. b).</li>
+      <li>Il conteggio dell’uso del coach per ogni account: per tenere il coach gratuito entro i suoi limiti ed evitare abusi. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f).</li>
       <li>Le sessioni salvate per migliorare GuitarZero, e il loro suono: il tuo consenso (GDPR, art. 6, par. 1, lett. a). Puoi revocarlo quando vuoi spegnendo l’interruttore. L’uso dell’app e del coach non dipende mai da questo.</li>
       <li>Le statistiche di utilizzo anonime: per capire come si usa l’app e migliorarla. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f). Puoi opporti in qualsiasi momento attivando "Do Not Track" nel tuo browser.</li>
       <li>I registri tecnici dei fornitori: per la sicurezza. La base giuridica è il legittimo interesse (GDPR, art. 6, par. 1, lett. f).</li>
     </ul>
 
     <h2>Trasferimenti fuori dall’Europa</h2>
-    <p>Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. OpenAI e Google possono trattare i dati del coach negli Stati Uniti. Quando i dati escono dallo SEE, si basano sulle garanzie richieste dal GDPR: il Data Privacy Framework UE-USA o le clausole contrattuali tipo dell’Unione europea.</p>
+    <p>Alcuni fornitori possono trattare dati fuori dallo Spazio economico europeo. OpenAI può trattare i dati del coach negli Stati Uniti. Quando i dati escono dallo SEE, si basano sulle garanzie richieste dal GDPR: il Data Privacy Framework UE-USA o le clausole contrattuali tipo dell’Unione europea.</p>
 
     <h2>Per quanto tempo li conserviamo</h2>
     <ul>
       <li>Dati dell’account: finché non cancelli l’account.</li>
       <li>Un account viene cancellato automaticamente, insieme ai progressi sincronizzati, dopo 24 mesi senza accessi e senza progressi salvati.</li>
-      <li>Dati inviati ai fornitori del coach: solo per il tempo che serve a rispondere, e al massimo quanto consente il loro accordo con noi.</li>
+      <li>Dati inviati a OpenAI per il coach: solo per il tempo che serve a rispondere, e al massimo quanto consente il suo accordo con noi.</li>
+      <li>Il suono di un giro inviato per l’analisi: cancellato dal nostro archivio appena l’analisi finisce; se l’analisi non parte, di solito entro un’ora o due.</li>
+      <li>Il conteggio del tuo uso del coach e i risultati delle tue analisi: finché l’account non viene cancellato.</li>
       <li>Sessioni salvate per migliorare GuitarZero, e il loro suono: finché non ci chiedi di cancellarle, o finché l’account non viene cancellato. I loro file vengono rimossi senza ingiustificato ritardo, e al più tardi entro un mese, dopo la cancellazione dell’account (GDPR, artt. 12, par. 3, e 17).</li>
       <li>Dati nel browser: finché non li cancelli. Il suono resta solo per le 10 sessioni più recenti.</li>
       <li>Statistiche di utilizzo: per il tempo in cui PostHog conserva gli eventi secondo il nostro piano, e al massimo 7 anni.</li>

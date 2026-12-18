@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, goalMoment, nextFlame, nextTempo, shiftDay, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, goalMoment, nextFlame, nextTempo, shiftDay, songMastery, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -232,4 +232,12 @@ test('the goal moment comes once a day, for the session that crosses the goal, a
   const grew = (n: number) => goalMoment(days(n - 1), log(0, 10), 10, today, null)!.grew;
   assert.deepEqual([1, 2, 3, 4, 7, 8, 15, 30, 31].map(grew), [false, false, true, false, true, false, true, true, false]);
   assert.deepEqual(goalMoment([], log(0, 10), 10, today, null), { day, from: 0, to: 1, share: 0, grew: false });
+});
+
+test('the song ring counts listening and shapes once, and every other step by its stars', () => {
+  const piece = { id: 'p', steps: [{ id: 'l', kind: 'listen' }, { id: 's', kind: 'shapes' }, { id: 'a', kind: 'loop' }, { id: 'b', kind: 'full' }] } as unknown as Parameters<typeof songMastery>[0];
+  assert.equal(songMastery(piece, {}), 0);
+  assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 1 } } as never), 0.5);
+  assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 3 }, 'p/a': { stars: 3 }, 'p/b': { stars: 3 } } as never), 1);
+  assert.equal(songMastery(piece, { 'p/a': { stars: 3 }, 'p/b': { stars: 0 } } as never), 0.25);
 });

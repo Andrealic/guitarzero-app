@@ -3,6 +3,8 @@ import type { Genre, Level } from '@/music/types';
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const onOff = (on: boolean) => (on ? 'on' : 'off');
+/** A day as '2 January', in the given locale. `date`: YYYY-MM-DD. */
+export const dayMonth = (date: string, locale: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 const bars = (from: number, to: number) => (from === to ? `bar ${from}` : `bars ${from}–${to}`);
 
 const speeds: Record<SpeedId, string> = { slow: 'Slow', medium: 'Medium', full: 'Full' };
@@ -21,7 +23,6 @@ export const en = {
   speeds,
   levels,
   genres,
-  demo: 'Demo',
   coach: 'Coach',
   minutes: (n: number) => `${n} min`,
   openString: 'Open',
@@ -29,6 +30,7 @@ export const en = {
   hear: 'Hear it',
   tryAgain: 'Try again',
   stars: (n: number) => `${n} of 3 stars`,
+  songRing: (percent: number) => `Song ${percent}% learned`,
   addFavourite: 'Add to favourites',
   removeFavourite: 'Remove from favourites',
   capo: (fret: number) => `Capo on fret ${fret}`,
@@ -108,11 +110,43 @@ export const en = {
   },
 
   chat: {
-    demo: 'Demo: prepared answers',
     busy: 'Coach is writing…',
     label: 'Message to the coach',
     placeholder: 'Ask the coach…',
     send: 'Send',
+    noSongs: 'There are no songs yet. Add one to the songs folder to begin.',
+    first: (song: string) => `From what you told me, ${song} is a good one to start with.`,
+    startHere: 'Start here',
+    /** `left`: whole minutes missing to today's goal. */
+    resume: (left: number, song: string, trouble: string) => `${left > 0 ? `${count(left, 'more minute')} and today's goal is done.` : "Today's goal is done. Anything you play now is extra."} In ${song}, watch ${trouble}.`,
+    resumeSong: (left: number, song: string) => `${left > 0 ? `${count(left, 'more minute')} and today's goal is done.` : "Today's goal is done. Anything you play now is extra."} Pick up ${song} where you left it.`,
+    keepGoing: 'Keep going',
+    suggestions: ['Suggest a song', 'A string buzzes', 'How fast should I go?', 'Where does the capo go?'],
+    ai: 'AI',
+    aiNote: 'The coach answers with AI. It can be wrong.',
+    offTopic: "I'm the GuitarZero coach: I can help with your practice, songs, chords and technique, or with using the app. Ask me something about your guitar.",
+    invite: {
+      title: 'Create an account to talk with the coach',
+      body: 'Sign in with Google. The first time, it creates your free account. Your message waits here.',
+      later: 'Not now',
+    },
+    unavailable: 'The coach is not available in this version of the app.',
+    errors: {
+      signin: 'Sign in again to talk with the coach.',
+      consent: 'Accept the privacy policy to talk with the coach.',
+      ended: 'The free period of the coach has ended.',
+      spent: 'You have used all your free AI requests.',
+      daily: 'You have reached today’s limit. Try again tomorrow.',
+      hourly: 'You have sent many messages in the last hour. Try again in a little while.',
+      invalid: 'The coach could not read this message. Try writing it again.',
+      busy: 'The coach cannot be reached right now. Check your connection and try again.',
+      failed: 'Something went wrong with the coach. Try again.',
+    },
+  },
+
+  launch: {
+    /** `date`: YYYY-MM-DD, the last free day. */
+    freeUntil: (date: string) => `Free until ${dayMonth(date, 'en-GB')}`,
   },
 
   course: {
@@ -370,6 +404,14 @@ export const en = {
     next: 'Next',
     heard: (lap: number, hits: number, total: number) => `Lap ${lap}: I heard ${hits} of ${total}`,
     howWas: (lap: number) => `How was lap ${lap}?`,
+    summary: {
+      lap: (lap: number) => `Lap ${lap}`,
+      clean: 'Clean',
+      retry: 'Try again',
+      heard: (hits: number, total: number) => `${hits} of ${total} changes heard`,
+      tempo: (bpm: number) => `at ${bpm} BPM`,
+      tempoUp: (bpm: number) => `Tempo up: ${bpm} BPM`,
+    },
     clean: 'Clean',
     countdown: (suggestion: 'clean' | 'retry' | null, beats: number) =>
       `${suggestion ? `No need to answer: counts as ${suggestion === 'clean' ? 'clean' : 'try again'}.` : 'Keep playing to skip.'} Next lap in ${beats}`,
@@ -449,14 +491,48 @@ export const en = {
     keep: 'Keep it lit every day',
   },
 
-  review: {
-    loading: (lap: number) => `Looking back at lap ${lap}`,
-    place: (lap: number, bar: number) => `Lap ${lap} · bar ${bar}`,
-    title: (lap: number, total: number) => `Coach · lap ${lap}${Number.isFinite(total) ? ` of ${total}` : ''}`,
-    measured: 'The numbers are real. The advice is a sample.',
-    sample: 'Sample feedback: the mic was off for this lap.',
-    tryThis: 'Try this:',
+  aiReview: {
+    title: 'Advanced AI analysis',
+    badge: 'AI',
+    intro: 'An AI listens to the sound of this lap and compares it with what you should have played.',
+    sends: 'Only when you press the button, the sound of this lap and the chords of the loop go to our server and its AI provider. The sound is deleted after the analysis.',
+    analyze: 'Advanced AI analysis',
+    left: (left: number, of: number) => `${left} of ${of} left today`,
+    signIn: 'Create a free account with Google to get an advanced AI analysis of your laps.',
+    signInNote: 'Signing in leaves this page: play the lap again when you are back.',
+    cancel: 'Not now',
+    busy: 'Listening to your lap. This can take a minute.',
+    noSound: 'The advanced analysis needs the sound of the lap. Turn the microphone on and play a lap.',
+    silenced: 'Part of the lap is silent: the guide guitar played through the speakers.',
+    heard: 'What the AI heard',
+    nothing: 'The AI heard nothing to fix.',
+    tip: 'Try this:',
     goingWell: 'Going well:',
+    where: (bar: number | null, string: number | null) => [bar === null ? 'Whole lap' : `Bar ${bar}`, ...(string === null ? [] : [`${['low E', 'A', 'D', 'G', 'B', 'high E'][string]} string`])].join(' · '),
+    kinds: { 'wrong-chord': 'Wrong chord', 'wrong-note': 'Wrong note', 'missing-string': 'String missing', 'muted-string': 'Muted string', buzz: 'Buzz', timing: 'Timing', strumming: 'Strumming', tuning: 'Tuning or capo', other: 'Other' } as Record<string, string>,
+    confidence: { low: 'Not sure', medium: 'Fairly sure', high: 'Sure' },
+    caution: 'Made by an AI: it can be wrong. Trust your ears too.',
+    errors: {
+      signin: 'Sign in again to use the advanced analysis.',
+      consent: 'Your consent has not reached our server yet. Try again in a moment.',
+      ended: 'The free period of the advanced analysis has ended.',
+      spent: 'You have used all your free AI requests.',
+      daily: 'You have used today’s analyses. Come back tomorrow.',
+      hourly: 'Too many requests in the last hour. Try again later.',
+      invalid: 'This lap could not be sent. Play it again and retry.',
+      busy: 'The analysis is busy. Try again in a moment.',
+      failed: 'The analysis did not work. Try again.',
+    },
+  },
+
+  review: {
+    title: (lap: number, total: number) => `Lap ${lap}${Number.isFinite(total) ? ` of ${total}` : ''}`,
+    place: (bar: number) => `Bar ${bar}`,
+    heard: (hits: number, total: number) => `The app heard ${hits} of ${total} changes.`,
+    done: (lap: number) => `Lap ${lap} done.`,
+    noMic: 'The microphone was off, so there are no numbers for this lap.',
+    tryThis: 'Try this:',
+    stats: { heard: 'Heard', heardValue: (hits: number, total: number) => `${hits} of ${total}`, missed: 'Missed most', nothing: 'Nothing', speed: 'Speed' },
     results: 'See results',
     nextLap: (lap: number, speed: SpeedId) => `Lap ${lap} · ${speeds[speed]} speed`,
     onlyBar: (bar: number) => `Only bar ${bar}`,
@@ -482,12 +558,12 @@ export const en = {
     stack: { name: 'Numbers in a column', text: 'Play these strings together, in one stroke.' },
     neck: { name: 'The neck picture', text: 'The guitar as you see it when you look down at your hand. The thick low E is on top, the nut or capo on the left.' },
     ring: { name: 'Orange ring', text: 'Open string to play now. The numbered blue dots work as in the chord diagram.' },
-    red: { name: 'Red string', text: 'The coach points at this string after a lap that needs work. For now its advice is a demo.' },
     playhead: { name: 'White line', text: 'Now. Play each sign when it reaches this line. You can drag the score to move along the song.' },
     count: { name: 'Number in a circle', text: 'Get ready. The score waits while you hear wooden taps, different from the metronome. Start when they end.' },
     loop: { name: 'Orange edges', text: 'Start and end of the loop. Small numbers count the bars.' },
     beats: { name: 'Row of dots', text: 'The beats of the bar. Here you are on the third of four.' },
     hit: { name: 'Green card', text: 'The microphone recognised the chord or the note. A green check on a string means its note was heard.' },
+    songRing: { name: 'Ring around a record', text: 'How much of the song you know. It closes as the steps earn their stars, and turns gold once the song is yours.' },
     stars: { name: 'Stars', text: 'Three stars for a clean lap at the speed the step asks for. One less for each speed below it.' },
     flame: { name: 'Flame', text: 'Your streak: the days in a row you reached the daily goal. The ring fills as you play today, and the flame brightens once the goal is met. The longer the streak, the bigger the fire. After a month it burns blue.' },
     minor: { name: 'm', text: 'Minor. It sounds darker than the plain letter, which is major.' },
