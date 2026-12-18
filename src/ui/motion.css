@@ -74,6 +74,10 @@
 .notice-scrim { animation: fade 0.25s ease-out; }
 .notice { animation: rise 0.35s ease-out; }
 
+/* The lap summary comes in from above; a tempo rise lands with a little bounce. */
+.lap-summary { animation: fade var(--duration-base) var(--ease-out) backwards; }
+.lap-summary .tempo-up { animation: pop var(--duration-slow) var(--ease-bounce) backwards; animation-delay: var(--duration-fast); }
+
 /* A stop on the song path goes down onto its lip when pressed. */
 .song-path .ui-node { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard); }
 .song-path button:active .ui-node { transform: translateY(var(--lip-lg)); box-shadow: 0 0 0 var(--edge); }

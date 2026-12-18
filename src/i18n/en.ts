@@ -370,6 +370,14 @@ export const en = {
     next: 'Next',
     heard: (lap: number, hits: number, total: number) => `Lap ${lap}: I heard ${hits} of ${total}`,
     howWas: (lap: number) => `How was lap ${lap}?`,
+    summary: {
+      lap: (lap: number) => `Lap ${lap}`,
+      clean: 'Clean',
+      retry: 'Try again',
+      heard: (hits: number, total: number) => `${hits} of ${total} changes heard`,
+      tempo: (bpm: number) => `at ${bpm} BPM`,
+      tempoUp: (bpm: number) => `Tempo up: ${bpm} BPM`,
+    },
     clean: 'Clean',
     countdown: (suggestion: 'clean' | 'retry' | null, beats: number) =>
       `${suggestion ? `No need to answer: counts as ${suggestion === 'clean' ? 'clean' : 'try again'}.` : 'Keep playing to skip.'} Next lap in ${beats}`,

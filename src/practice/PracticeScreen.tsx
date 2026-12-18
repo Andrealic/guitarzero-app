@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { LapSummaryBar } from './LapSummary';
 import type { StringState } from '@/coach';
 import { Button, Callout, Card, IconButton, Kbd, Segmented } from '@/design/components';
 import { useText } from '@/i18n';
@@ -227,6 +228,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
           {piece.view === 'chords' && <div className="strings">{STRING_NAMES.map((n, i) => <span key={i} className={states?.[i]}>{n}{states?.[i] === 'ok' ? ' ✓' : states?.[i] === 'skip' ? ' –' : ''}</span>)}</div>}
         </div>
 
+        {p.lapSummary && !asking && <LapSummaryBar key={`${p.lapSummary.lap}/${p.lapSummary.rating}`} summary={p.lapSummary} bpm={piece.bpm} />}
         {advice && !asking && <Callout className="advice" role="alert" tone={p.advice?.kind === 'loud' ? 'danger' : 'info'} icon="alert" title={advice.title}>{advice.body}</Callout>}
         {countingIn && <div className="count"><span key={p.live.countBeat}>{p.live.countBeat}</span></div>}
         {question === 'cover' && (

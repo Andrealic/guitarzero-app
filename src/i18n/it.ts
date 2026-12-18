@@ -365,6 +365,14 @@ export const it: Text = {
     next: 'Poi',
     heard: (lap, hits, total) => `Giro ${lap}: ho sentito ${hits} su ${total}`,
     howWas: (lap) => `Com’è andato il giro ${lap}?`,
+    summary: {
+      lap: (lap) => `Giro ${lap}`,
+      clean: 'Pulito',
+      retry: 'Da rifare',
+      heard: (hits, total) => `${hits} cambi sentiti su ${total}`,
+      tempo: (bpm) => `a ${bpm} BPM`,
+      tempoUp: (bpm) => `Il tempo sale: ${bpm} BPM`,
+    },
     clean: 'Pulito',
     countdown: (suggestion, beats) =>
       `${suggestion ? `Non serve rispondere: vale come ${suggestion === 'clean' ? 'pulito' : 'da riprovare'}.` : 'Continua a suonare per saltare.'} Prossimo giro tra ${beats}`,
