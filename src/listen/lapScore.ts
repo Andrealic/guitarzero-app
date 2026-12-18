@@ -53,6 +53,27 @@ export class LapScore {
     return [...this.hits].sort((a, b) => a - b);
   }
 
+  /**
+   * Drops what was heard of the changes at or after a beat: they will be played
+   * again, and each change is judged on the last time it was played.
+   */
+  forgetFrom(beat: number) {
+    this.cues.forEach((c, i) => {
+      if (c.beat < beat - 1e-6) return;
+      this.hits.delete(i);
+      this.votes.delete(i);
+    });
+  }
+
+  /**
+   * The player moved from the beat where play stopped to another one. Going back
+   * forgets the changes that will be played again. A plain pause or a move forward
+   * keeps everything.
+   */
+  moved(stoppedAt: number, to: number) {
+    if (to < stoppedAt - 1e-6) this.forgetFrom(to);
+  }
+
   /** Summary of the lap. Clears the score for the next one. */
   finish(): LapHeard {
     const inLoop = this.cues.flatMap((c, i) => (c.beat >= this.startBeat - 1e-6 && c.beat < this.endBeat - 1e-6 ? [i] : []));

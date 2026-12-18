@@ -6,7 +6,7 @@ const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
 /**
  * The one Supabase client of the app. Null when the build has no Supabase
- * settings: the app then works as before, with progress kept on this Mac only.
+ * settings: the app then works as before, with progress kept on this computer only.
  */
 /** For the few public endpoints that the client does not wrap. */
 export const settings = url && key ? { url, key } : null;

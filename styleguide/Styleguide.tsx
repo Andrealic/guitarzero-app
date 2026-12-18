@@ -302,11 +302,11 @@ function Choices() {
 
 /** A select as a field, with a device that is gone, and as an entry of a menu. */
 function MicPicker() {
-  const [mic, setMic] = useState('mac');
+  const [mic, setMic] = useState('default');
   const [language, setLanguage] = useState('en');
   return (
     <>
-      <Select label="Microphone" value={mic} onChange={setMic} options={[{ value: 'mac', label: 'The default microphone' }, { value: 'gone', label: 'Not connected', disabled: true }, { value: 'iphone', label: 'iPhone microphone' }, { value: 'usb', label: 'USB audio interface' }]} />
+      <Select label="Microphone" value={mic} onChange={setMic} options={[{ value: 'default', label: 'The default microphone' }, { value: 'gone', label: 'Not connected', disabled: true }, { value: 'iphone', label: 'iPhone microphone' }, { value: 'usb', label: 'USB audio interface' }]} />
       <Select variant="row" icon="globe" label="Language" value={language} onChange={setLanguage} options={[{ value: 'en', label: 'English', lang: 'en' }, { value: 'it', label: 'Italiano', lang: 'it' }]} />
     </>
   );

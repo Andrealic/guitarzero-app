@@ -145,6 +145,10 @@ export interface Saved {
   lastPieceId: string | null;
   /** When each choice last changed, in ms. For each one, the side that changed it last wins. */
   choicesAt: ChoiceTimes;
+  /** Version of the privacy policy the player accepted to talk to the coach (see src/state/policy.ts), or null. */
+  policyAccepted: string | null;
+  /** When they accepted it, in ms. Null for a consent given before the date was kept. */
+  policyAcceptedAt: number | null;
 }
 
 /** Choices that follow the account. Each one is dated on its own: a new browser that never touched the favorites must not empty them. */
@@ -181,7 +185,25 @@ export function readSaved(v: unknown): Saved {
     goalMinutes: isNumber(o.goalMinutes) ? o.goalMinutes : 10,
     lastPieceId: typeof o.lastPieceId === 'string' ? o.lastPieceId : null,
     choicesAt: isObject(o.choicesAt) ? Object.fromEntries(CHOICES.flatMap((c) => (isObject(o.choicesAt) && isNumber(o.choicesAt[c]) ? [[c, o.choicesAt[c]]] : []))) : {},
+    policyAccepted: typeof o.policyAccepted === 'string' ? o.policyAccepted : null,
+    policyAcceptedAt: typeof o.policyAccepted === 'string' && isNumber(o.policyAcceptedAt) ? o.policyAcceptedAt : null,
   };
+}
+
+type Consent = Pick<Saved, 'policyAccepted' | 'policyAcceptedAt'>;
+
+/**
+ * The consent to the privacy policy from two sides: the newest version accepted wins,
+ * and a side that never accepted never takes it away. Versions are dates, YYYY-MM-DD,
+ * so they compare as text. For the same version, the first acceptance is kept.
+ */
+export function mergeConsent(a: Consent, b: Consent): Consent {
+  if (a.policyAccepted === b.policyAccepted) {
+    const times = [a.policyAcceptedAt, b.policyAcceptedAt].filter(isNumber);
+    return { policyAccepted: a.policyAccepted, policyAcceptedAt: a.policyAccepted !== null && times.length ? Math.min(...times) : null };
+  }
+  const newer = b.policyAccepted !== null && (a.policyAccepted === null || b.policyAccepted > a.policyAccepted) ? b : a;
+  return { policyAccepted: newer.policyAccepted, policyAcceptedAt: newer.policyAcceptedAt };
 }
 
 const sorted = <T>(record: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
@@ -190,7 +212,8 @@ const sessionKey = (s: SessionLog) => `${s.at}/${s.pieceId}/${s.stepId}`;
 /**
  * Joins two copies of the progress, so nothing done on either side is lost:
  * the best stars and speed of each step, every finished lesson, every session
- * once. Each choice comes from the side that changed it last.
+ * once. Each choice comes from the side that changed it last, and the consent
+ * to the privacy policy from the side with the newest version (`mergeConsent`).
  * The result does not depend on the order of the two, and has a fixed key order.
  */
 export function mergeSaved(a: Saved, b: Saved): Saved {
@@ -215,6 +238,7 @@ export function mergeSaved(a: Saved, b: Saved): Saved {
     goalMinutes: sides.goalMinutes.goalMinutes,
     lastPieceId: sides.lastPieceId.lastPieceId,
     choicesAt: sorted(choicesAt),
+    ...mergeConsent(a, b),
   };
 }
 

@@ -73,7 +73,7 @@ export const it: Text = {
     goals: { 5: 'Un loop, pochi giri', 10: 'Un passaggio fatto bene', 20: 'Una lezione e una canzone', 30: 'Una sessione completa' },
     goalMinutes: (n) => `${n} minuti`,
     devicesTitle: 'Prepara camera e microfono',
-    devicesBody: 'Usa quelli del Mac oppure il tuo iPhone. Puoi cambiarli in seguito.',
+    devicesBody: 'Usa quelli del computer oppure collegane altri. Puoi cambiarli in seguito.',
     done: 'Inizia a suonare',
     next: 'Continua',
     skip: 'Salta per ora',
@@ -99,6 +99,7 @@ export const it: Text = {
     body: 'Per parlare con il coach, leggi l’informativa sulla privacy e accettala.',
     accept: 'Accetto',
     skip: 'Continua senza il coach',
+    notNow: 'Non ora',
   },
 
   chat: {
@@ -186,7 +187,7 @@ export const it: Text = {
 
   data: {
     title: 'I tuoi dati',
-    body: 'GuitarZero può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Niente lascia questo Mac, a meno che tu non scelga di condividerlo.',
+    body: 'GuitarZero può tenere una registrazione di ogni sessione in questo browser: giri, valutazioni e che cosa ha riconosciuto il microfono, momento per momento. Niente lascia questo computer, a meno che tu non scelga di condividerlo.',
     keep: 'Registra ogni sessione',
     keepSound: 'Tieni anche il suono, solo mentre suoni',
     soundNote: (n) => `Il suono occupa circa 3 MB per ogni minuto in cui suoni. Lo tengono le ${count(n, 'sessione più recente', 'sessioni più recenti')}.`,
@@ -238,7 +239,7 @@ export const it: Text = {
     string: (n, note, tuned) => `Corda ${n}, ${note}${tuned ? ', accordata' : ''}`,
     hear: (note) => `Ascolta ${note}`,
     turnOn: 'Accendi il microfono',
-    denied: 'Il browser non può usare il microfono. Consentilo dall’icona accanto all’indirizzo. Il suono resta su questo Mac.',
+    denied: 'Il browser non può usare il microfono. Consentilo dall’icona accanto all’indirizzo. Il suono resta su questo computer.',
     failed: 'Il microfono non si è avviato. Scegline un altro in Camera e mic.',
     allTuned: 'Tutte e sei le corde sono accordate.',
   },
@@ -247,7 +248,7 @@ export const it: Text = {
     title: 'Camera e microfono',
     body: 'Scegli che cosa usa GuitarZero per vederti e sentirti.',
     camera: 'Camera',
-    cameraBody: 'Uno specchio per le tue mani mentre suoni. L’immagine resta su questo Mac.',
+    cameraBody: 'Uno specchio per le tue mani mentre suoni. L’immagine resta su questo computer.',
     cameraOn: 'Accendi la camera',
     useCamera: 'Usa questa camera',
     mirror: 'Rifletti l’immagine come uno specchio',
@@ -267,7 +268,7 @@ export const it: Text = {
     phone: 'Usa il tuo iPhone',
     phoneReady: (name) => `${name} è disponibile`,
     phoneReadyBody: 'Sceglilo dagli elenchi qui sopra. Mettilo su un supporto, con la fotocamera posteriore verso le mani.',
-    phoneBody: 'macOS può usare un iPhone come camera e microfono, senza altre app. Compare negli elenchi qui sopra quando:',
+    phoneBody: 'Su un Mac puoi usare il tuo iPhone come camera e microfono, senza altre app. Compare negli elenchi qui sopra quando:',
     phoneNeeds: [
       'il Mac ha macOS 13 o successivo e l’iPhone ha iOS 16 o successivo;',
       'entrambi usano lo stesso Apple Account, con Wi-Fi e Bluetooth attivi;',
@@ -279,14 +280,14 @@ export const it: Text = {
 
   signIn: {
     title: 'Tieni i tuoi progressi nel tuo account',
-    body: 'Accedi con Google per salvare i tuoi progressi e ritrovarli su un altro Mac o browser. È facoltativo: l’app funziona allo stesso modo senza account.',
+    body: 'Accedi con Google per salvare i tuoi progressi e ritrovarli su un altro computer o browser. È facoltativo: l’app funziona allo stesso modo senza account.',
     skip: 'Continua senza account',
     later: 'Puoi accedere più tardi dalla pagina dell’account.',
   },
 
   account: {
     title: 'Account',
-    body: 'L’account è facoltativo. Con un account i tuoi progressi ti seguono su un altro Mac o browser. Restano salvati anche su questo Mac.',
+    body: 'L’account è facoltativo. Con un account i tuoi progressi ti seguono su un altro computer o browser. Restano salvati anche su questo computer.',
     loading: 'Controllo il tuo account…',
     google: 'Continua con Google',
     googleBody: 'Accedi con il tuo account Google. La prima volta crea anche il tuo account GuitarZero.',
@@ -294,7 +295,7 @@ export const it: Text = {
     signInFailed: 'L’accesso non è andato a buon fine. Riprova.',
     unavailable: 'L’accesso non è disponibile in questo momento. L’app funziona allo stesso modo senza account.',
     signedIn: (email: string) => `Accesso fatto come ${email}`,
-    signedInBody: 'I tuoi progressi sono salvati nel tuo account e su questo Mac. Camera e microfono non escono mai da questo Mac.',
+    signedInBody: 'I tuoi progressi sono salvati nel tuo account e su questo computer. Camera e microfono non escono mai da questo computer.',
     signOut: 'Esci',
     deleteTitle: 'Elimina account',
     deleteBody: 'Elimina per sempre il tuo account e i progressi salvati lì. I progressi salvati in questo browser restano.',
@@ -310,7 +311,7 @@ export const it: Text = {
     starting: 'Avvio della camera…',
     denied: 'Il browser non può usare la camera. Consentila dall’icona accanto all’indirizzo, poi riprova.',
     failed: 'La camera non si è avviata. Forse la sta usando un’altra app.',
-    'no-picture': 'La camera è collegata ma non manda immagini. Con un iPhone: blocca lo schermo, tienilo fermo e vicino al Mac, poi riprova.',
+    'no-picture': 'La camera è collegata ma non manda immagini. Con un iPhone: blocca lo schermo, tienilo fermo e vicino al computer, poi riprova.',
   },
 
   micCheck: {
@@ -319,8 +320,8 @@ export const it: Text = {
     good: { title: 'Tutto a posto', body: 'La chitarra si distingue dalla stanza e non distorce.' },
     noisy: { title: 'La stanza è rumorosa', body: 'Il rumore di fondo è quasi forte quanto la chitarra. Spostati in un posto più silenzioso o avvicina il microfono.' },
     quiet: { title: 'La chitarra si sente poco', body: 'Avvicina il microfono, a circa mezzo metro, senza niente che lo copra.' },
-    loud: { title: 'Il suono è troppo forte', body: 'Il suono distorce, o sta per farlo, e un accordo distorto non viene riconosciuto. Allontana un po’ il microfono o abbassa il livello di ingresso nelle impostazioni audio del Mac.' },
-    silent: { title: 'Nessun suono', body: 'Questo microfono non manda nulla. Scegline un altro o controlla le impostazioni audio del Mac.' },
+    loud: { title: 'Il suono è troppo forte', body: 'Il suono distorce, o sta per farlo, e un accordo distorto non viene riconosciuto. Allontana un po’ il microfono o abbassa il livello di ingresso nelle impostazioni audio del computer.' },
+    silent: { title: 'Nessun suono', body: 'Questo microfono non manda nulla. Scegline un altro o controlla le impostazioni audio del computer.' },
     start: 'Inizia a suonare',
     anyway: 'Suona lo stesso',
     skip: 'Salta la prova',
@@ -377,7 +378,7 @@ export const it: Text = {
     listen: 'Ascolta',
     start: 'Inizia',
     advice: {
-      loud: { title: 'Il microfono distorce', body: 'Così gli accordi si riconoscono male. Allontana il microfono o abbassa il livello di ingresso nelle impostazioni audio del Mac.' },
+      loud: { title: 'Il microfono distorce', body: 'Così gli accordi si riconoscono male. Allontana il microfono o abbassa il livello di ingresso nelle impostazioni audio del computer.' },
       capo: (actual, wanted) => ({
         title: 'Controlla il capotasto',
         body: wanted === 0 ? `Sembra che ci sia un capotasto al tasto ${actual}. Questa canzone si suona senza.` : actual === 0 ? `Sembra che manchi il capotasto. Questa canzone lo vuole al tasto ${wanted}.` : `Sembra che il capotasto sia al tasto ${actual}. Questa canzone lo vuole al tasto ${wanted}.`,
@@ -415,7 +416,7 @@ export const it: Text = {
       score: { title: 'Lo spartito viene da te', body: 'Suona ogni segno quando arriva alla linea bianca. Puoi spostarti nella canzone quando vuoi.', tryIt: 'Trascina lo spartito, oppure premi ← e →' },
       speed: { title: 'Parti piano', body: 'Ci sono tre velocità. Dopo due giri puliti di fila si passa in automatico alla successiva.', tryIt: 'Scegli una velocità, oppure premi ↑ e ↓' },
       sounds: { title: 'Non suoni nel silenzio', body: 'Il metronomo tiene il tempo. La chitarra guida suona la parte al posto tuo, quando vuoi sentire come fa.' },
-      mic: { title: 'L’app ti ascolta', body: 'Riconosce gli accordi e le note che prendi e propone un voto per il giro. Il suono resta sul tuo Mac.' },
+      mic: { title: 'L’app ti ascolta', body: 'Riconosce gli accordi e le note che prendi e propone un voto per il giro. Il suono resta sul tuo computer.' },
       camera: { title: 'Uno specchio per le mani', body: 'La camera prende il posto del manico. Va bene anche il tuo iPhone. Non si registra niente.' },
       loop: { title: 'Ripeti le battute difficili', body: 'Scegli quali battute ripetere e quante volte. È così che un cambio difficile diventa facile.' },
       help: { title: 'Se hai un dubbio', body: 'Il punto interrogativo spiega ogni segno. Il pulsante accanto fa ripartire questo tutorial.' },

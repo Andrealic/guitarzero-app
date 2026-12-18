@@ -1,7 +1,7 @@
 {
   "name": "guitarzero",
   "version": "0.0.1",
-  "description": "Learn guitar one song at a time, on your Mac. Open source.",
+  "description": "Learn guitar one song at a time, on your computer. Open source.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -19,6 +19,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
+    "posthog-js": "^1.466.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
