@@ -1,14 +1,15 @@
 import { useState, type CSSProperties } from 'react';
-import { Button, Callout, Card, Chip, IconButton, Progress, SearchField, Select } from '@/design/components';
+import { Button, Callout, Card, Chip, IconButton, SearchField, Select } from '@/design/components';
 import { useText } from '@/i18n';
 import { SONG_ERRORS, SONGS } from '@/music/catalog';
 import { filterChoices, isFiltered, matches, NO_FILTER, type SongFilter } from '@/music/filters';
 import type { Genre, Level } from '@/music/types';
 import { go } from '@/router';
-import { pieceProgress } from '@/state/progress';
+import { songMastery } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
+import { SongRing } from '@/ui/SongRing';
 import { RightsLink } from '@/ui/RightsLink';
 
 const CHOICES = filterChoices(SONGS);
@@ -49,13 +50,12 @@ export function Songs() {
             // The song opens from anywhere on the card; the heart lies above.
             <Card key={s.id} className="song-card" data-interactive="" style={{ '--song': s.colors[0] } as CSSProperties}>
               <button type="button" className="row" style={{ gap: 16 }} onClick={() => go(`song/${s.id}`)}>
-                <SongDisc colors={s.colors} size={76} />
+                <SongRing value={songMastery(s, steps)} size={92}><SongDisc colors={s.colors} size={76} /></SongRing>
                 <span className="grow" style={{ paddingRight: 44 }}>
                   <h3>{say(s.title)}</h3>
                   <span className="ui-caption">{[s.artist, s.year, s.genre && t.genres[s.genre], t.levels[s.level]].filter(Boolean).join(' · ')}<br />{say(s.summary)}</span>
                 </span>
               </button>
-              <Progress value={pieceProgress(s, steps)} />
               <IconButton className="like" icon="heart" shape="circle" size="sm" label={liked ? t.removeFavourite : t.addFavourite} pressed={liked} fill={liked} onClick={(e) => { if (!liked) throwSparks(e.currentTarget, 'ember'); actions.toggleFavorite(s.id); }} />
             </Card>
           );

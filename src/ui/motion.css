@@ -78,6 +78,9 @@
 .lap-summary { animation: fade var(--duration-base) var(--ease-out) backwards; }
 .lap-summary .tempo-up { animation: pop var(--duration-slow) var(--ease-bounce) backwards; animation-delay: var(--duration-fast); }
 
+/* The song ring closes smoothly when stars come in. */
+.song-ring .arc { transition: stroke-dasharray var(--duration-slow) var(--ease-out), stroke var(--duration-base); }
+
 /* A stop on the song path goes down onto its lip when pressed. */
 .song-path .ui-node { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard); }
 .song-path button:active .ui-node { transform: translateY(var(--lip-lg)); box-shadow: 0 0 0 var(--edge); }

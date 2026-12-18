@@ -4,11 +4,12 @@ import { useText } from '@/i18n';
 import { findPiece } from '@/music/catalog';
 import type { Piece, Step } from '@/music/types';
 import { go } from '@/router';
-import { nextStep, stepKey } from '@/state/progress';
+import { nextStep, songMastery, stepKey } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Stars } from '@/ui/kit';
 import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
+import { SongRing } from '@/ui/SongRing';
 import { Missing } from './Missing';
 
 export const openStep = (piece: Piece, step: Step) => go(`${step.kind === 'shapes' ? 'shapes' : 'practice'}/${piece.id}/${step.id}`);
@@ -31,7 +32,7 @@ export function Song({ id }: { id: string }) {
   return (
     <div className="content">
       <div className="row song-head" style={{ '--song': piece.colors[0] } as CSSProperties}>
-        <SongDisc colors={piece.colors} size={140} spin />
+        <SongRing value={songMastery(piece, steps)} size={164}><SongDisc colors={piece.colors} size={140} spin /></SongRing>
         <div className="grow stack tight">
           <h1>{say(piece.title)}</h1>
           <p>{piece.artist} · {piece.bpm} BPM</p>
