@@ -3,6 +3,8 @@ import { POLICY_VERSION, policyAccepted } from '@/state/policy';
 import { getState, subscribe } from '@/state/store';
 import { getAccount, subscribeAccount } from './auth';
 import { supabase } from './supabase';
+import type { AiErrorCode } from '../../supabase/functions/_shared/aiRules.ts';
+import type { ChatReply, ChatRequest } from '../../supabase/functions/_shared/coachChat.ts';
 
 /**
  * The chat with the coach (issue #89). Every call to the AI provider goes
@@ -11,49 +13,20 @@ import { supabase } from './supabase';
  * provider and never sees which model answers.
  */
 
-// Same shape as supabase/functions/_shared (agent 1). The integrator switches this to an import.
+// The shapes the coach-chat function accepts and returns come from the function's shared files.
+export type { ChatRequest, ChatTurn, CoachSummary } from '../../supabase/functions/_shared/coachChat.ts';
 
 /** Why the server refused or failed. 'busy' also covers a network failure. */
-export type Code = 'signin' | 'consent' | 'ended' | 'spent' | 'daily' | 'hourly' | 'invalid' | 'busy' | 'failed';
+export type Code = AiErrorCode;
 
 export const CODES: readonly Code[] = ['signin', 'consent', 'ended', 'spent', 'daily', 'hourly', 'invalid', 'busy', 'failed'];
 
-/** What the coach knows about the player: built in the browser, about 4 KB at most. */
-export interface CoachSummary {
-  minutesToday: number;
-  goalMinutes: number;
-  streakDays: number;
-  level: number;
-  /** The last 10 sessions. */
-  recent: { day: string; piece: string; step: string; minutes: number; laps: number; clean: number; bestTempo: number }[];
-  /** Up to 10. */
-  pieces: { piece: string; stars: number; bestTempo: number }[];
-  /** Up to 8, least recognised first. */
-  hardChanges: { piece: string; chord: string; seen: number; recognised: number }[];
-  lastLap?: { piece: string; bars: string; tempo: number; heard?: { hits: number; total: number; missed: string[] } };
-}
-
-export interface ChatTurn {
-  role: 'player' | 'coach';
-  text: string;
-}
-
-export interface ChatRequest {
-  language: 'en' | 'it';
-  /** 1 to 1000 characters. */
-  message: string;
-  /** At most 10 turns, each at most 1000 characters. */
-  history: ChatTurn[];
-  summary: CoachSummary;
-}
-
-export type ChatResponse = { text: string } | { offTopic: true };
+export type ChatResponse = ChatReply;
 
 export type ChatAnswer = ChatResponse | { error: Code };
 
 /** Longest message and history the server accepts. */
-export const MAX_MESSAGE = 1000;
-export const MAX_HISTORY = 10;
+export { MAX_MESSAGE_CHARS as MAX_MESSAGE, MAX_HISTORY } from '../../supabase/functions/_shared/coachChat.ts';
 
 const isCode = (v: unknown): v is Code => typeof v === 'string' && (CODES as readonly string[]).includes(v);
 

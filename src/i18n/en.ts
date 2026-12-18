@@ -497,7 +497,7 @@ export const en = {
     nothing: 'The AI heard nothing to fix.',
     tip: 'Try this:',
     goingWell: 'Going well:',
-    where: (bar: number, string: number | null) => (string === null ? `Bar ${bar}` : `Bar ${bar} · ${['low E', 'A', 'D', 'G', 'B', 'high E'][string]} string`),
+    where: (bar: number | null, string: number | null) => [bar === null ? 'Whole lap' : `Bar ${bar}`, ...(string === null ? [] : [`${['low E', 'A', 'D', 'G', 'B', 'high E'][string]} string`])].join(' · '),
     kinds: { 'wrong-chord': 'Wrong chord', 'wrong-note': 'Wrong note', 'missing-string': 'String missing', 'muted-string': 'Muted string', buzz: 'Buzz', timing: 'Timing', strumming: 'Strumming', tuning: 'Tuning or capo', other: 'Other' } as Record<string, string>,
     confidence: { low: 'Not sure', medium: 'Fairly sure', high: 'Sure' },
     caution: 'Made by an AI: it can be wrong. Trust your ears too.',

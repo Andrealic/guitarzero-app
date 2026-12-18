@@ -488,7 +488,7 @@ export const it: Text = {
     nothing: 'L’AI non ha sentito niente da correggere.',
     tip: 'Prova così:',
     goingWell: 'Va bene:',
-    where: (bar, string) => (string === null ? `Battuta ${bar}` : `Battuta ${bar} · corda ${['E grave', 'A', 'D', 'G', 'B', 'E acuto'][string]}`),
+    where: (bar, string) => [bar === null ? 'Tutto il giro' : `Battuta ${bar}`, ...(string === null ? [] : [`corda ${['E grave', 'A', 'D', 'G', 'B', 'E acuto'][string]}`])].join(' · '),
     kinds: { 'wrong-chord': 'Accordo sbagliato', 'wrong-note': 'Nota sbagliata', 'missing-string': 'Corda che manca', 'muted-string': 'Corda muta', buzz: 'Ronzio', timing: 'Tempo', strumming: 'Pennata', tuning: 'Accordatura o capotasto', other: 'Altro' },
     confidence: { low: 'Non sicuro', medium: 'Abbastanza sicuro', high: 'Sicuro' },
     caution: 'Fatto da un’AI: può sbagliare. Fidati anche delle tue orecchie.',

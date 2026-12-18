@@ -12,7 +12,8 @@ import { supabase } from './supabase';
  */
 
 /** Why the server refused or failed. Same codes as the Edge Functions (supabase/functions/_shared). */
-export type Code = 'signin' | 'consent' | 'ended' | 'spent' | 'daily' | 'hourly' | 'invalid' | 'busy' | 'failed';
+export type { Code } from './coach';
+import type { Code } from './coach';
 const CODES: readonly Code[] = ['signin', 'consent', 'ended', 'spent', 'daily', 'hourly', 'invalid', 'busy', 'failed'];
 const isCode = (v: unknown): v is Code => CODES.includes(v as Code);
 

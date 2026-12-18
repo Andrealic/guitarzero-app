@@ -115,12 +115,13 @@ function Result({ review }: { review: AiReview }) {
           {review.findings.map((f, i) => (
             <li key={i} className="stack tight">
               <span className="row wrap" style={{ gap: 6 }}><b>{t.kinds[f.kind] ?? t.kinds.other}</b><span className="ui-caption">{t.where(f.bar, f.string)}</span><Badge tone={f.confidence === 'high' ? 'danger' : 'info'}>{t.confidence[f.confidence]}</Badge></span>
-              <span>{f.note}</span>
+              <span>{f.heard}</span>
+              {f.advice && <span>{f.advice}</span>}
             </li>
           ))}
         </ul>
       )}
-      {review.tip && <p><b className="accent">{t.tip}</b> {review.tip}</p>}
+      {review.tryNext && <p><b className="accent">{t.tip}</b> {review.tryNext}</p>}
       {review.goingWell && <p><b className="good">{t.goingWell}</b> {review.goingWell}</p>}
       <p className="ui-caption">{t.caution}</p>
     </div>
