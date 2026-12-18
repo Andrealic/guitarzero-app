@@ -70,6 +70,10 @@ html, body, #root { height: 100%; }
 .strings-canvas { display: block; width: 100%; cursor: pointer; touch-action: none; }
 .hero .strings-canvas { position: absolute; inset: 0; mask-image: linear-gradient(to right, transparent 25%, black 70%); }
 .welcome-strings { position: absolute; left: 0; right: 0; top: 50%; margin-top: -225px; }
+/* The offer to sign in when the app opens */
+.sign-in { height: 100%; padding: var(--space-8); gap: var(--space-5); }
+.sign-in > p { max-width: 480px; }
+.sign-in-choices { width: 100%; max-width: 360px; }
 .emblem { pointer-events: none; position: relative; }
 .emblem .comet { stroke-dasharray: 0.05 0.95; }
 

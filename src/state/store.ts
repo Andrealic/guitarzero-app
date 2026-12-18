@@ -39,6 +39,8 @@ export interface AppState {
   policyAcceptedAt: number | null;
   /** Version of the notice on song rights the player has seen. See src/state/rights.ts. */
   rightsSeen: string | null;
+  /** The screen that offers to sign in with Google was answered: signed in, or went on without an account. It is not offered again. */
+  signInOffered: boolean;
   /** When each choice that follows the account last changed: see `Saved`. */
   choicesAt: ChoiceTimes;
 }
@@ -46,7 +48,7 @@ export interface AppState {
 const initial: AppState = {
   language: null, theme: null,
   onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], celebrated: null, lastPieceId: null,
-  micId: null, cameraId: null, mirror: true, headphones: false, record: true, recordSound: false, policyAccepted: null, policyAcceptedAt: null, rightsSeen: null, choicesAt: {},
+  micId: null, cameraId: null, mirror: true, headphones: false, record: true, recordSound: false, policyAccepted: null, policyAcceptedAt: null, rightsSeen: null, signInOffered: false, choicesAt: {},
 };
 
 function load(): AppState {
@@ -86,7 +88,7 @@ export const getState = () => state;
 export const pickSaved = ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt }: AppState): Saved => ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt });
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'rightsSeen' | 'lastPieceId'>>) => set(patch),
+  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'rightsSeen' | 'signInOffered' | 'lastPieceId'>>) => set(patch),
   toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
   completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {
