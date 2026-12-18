@@ -1,5 +1,5 @@
 import type { SpeedId } from '@/music/speeds';
-import type { Text } from './en';
+import { dayMonth, type Text } from './en';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const bars = (from: number, to: number) => (from === to ? `battuta ${from}` : `battute ${from}–${to}`);
@@ -103,11 +103,39 @@ export const it: Text = {
   },
 
   chat: {
-    demo: 'Demo: risposte preparate',
     busy: 'Il coach sta scrivendo…',
     label: 'Messaggio per il coach',
     placeholder: 'Chiedi al coach…',
     send: 'Invia',
+    noSongs: 'Non ci sono ancora canzoni. Aggiungine una alla cartella songs per iniziare.',
+    first: (song) => `Da quello che mi hai detto, ${song} va bene per iniziare.`,
+    startHere: 'Inizia da qui',
+    resume: (left, song, trouble) => `${left > 0 ? `Ancora ${count(left, 'minuto', 'minuti')} e l’obiettivo di oggi è raggiunto.` : 'L’obiettivo di oggi è raggiunto. Quello che suoni adesso è in più.'} In ${song}, attenzione a questo punto: ${trouble}.`,
+    resumeSong: (left, song) => `${left > 0 ? `Ancora ${count(left, 'minuto', 'minuti')} e l’obiettivo di oggi è raggiunto.` : 'L’obiettivo di oggi è raggiunto. Quello che suoni adesso è in più.'} Riprendi ${song} da dove eri rimasto.`,
+    keepGoing: 'Continua',
+    suggestions: ['Consigliami una canzone', 'Una corda frigge', 'A che velocità vado?', 'Dove va il capotasto?'],
+    offTopic: 'Sono il coach di GuitarZero: posso aiutarti con l’esercizio, le canzoni, gli accordi e la tecnica, o a usare l’app. Chiedimi qualcosa sulla tua chitarra.',
+    invite: {
+      title: 'Crea un account per parlare con il coach',
+      body: 'Accedi con Google. La prima volta crea il tuo account gratuito. Il tuo messaggio ti aspetta qui.',
+      later: 'Non ora',
+    },
+    unavailable: 'Il coach non è disponibile in questa versione dell’app.',
+    errors: {
+      signin: 'Accedi di nuovo per parlare con il coach.',
+      consent: 'Accetta l’informativa sulla privacy per parlare con il coach.',
+      ended: 'Il periodo gratuito del coach è finito.',
+      spent: 'Hai usato tutte le tue richieste AI gratuite.',
+      daily: 'Hai raggiunto il limite di oggi. Riprova domani.',
+      hourly: 'Hai mandato molti messaggi nell’ultima ora. Riprova tra poco.',
+      invalid: 'Il coach non è riuscito a leggere questo messaggio. Prova a riscriverlo.',
+      busy: 'Il coach non è raggiungibile in questo momento. Controlla la connessione e riprova.',
+      failed: 'Qualcosa non ha funzionato con il coach. Riprova.',
+    },
+  },
+
+  launch: {
+    freeUntil: (date) => `Gratis fino al ${dayMonth(date, 'it')}`,
   },
 
   course: {

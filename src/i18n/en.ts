@@ -3,6 +3,8 @@ import type { Genre, Level } from '@/music/types';
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const onOff = (on: boolean) => (on ? 'on' : 'off');
+/** A day as '2 January', in the given locale. `date`: YYYY-MM-DD. */
+export const dayMonth = (date: string, locale: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 const bars = (from: number, to: number) => (from === to ? `bar ${from}` : `bars ${from}–${to}`);
 
 const speeds: Record<SpeedId, string> = { slow: 'Slow', medium: 'Medium', full: 'Full' };
@@ -108,11 +110,41 @@ export const en = {
   },
 
   chat: {
-    demo: 'Demo: prepared answers',
     busy: 'Coach is writing…',
     label: 'Message to the coach',
     placeholder: 'Ask the coach…',
     send: 'Send',
+    noSongs: 'There are no songs yet. Add one to the songs folder to begin.',
+    first: (song: string) => `From what you told me, ${song} is a good one to start with.`,
+    startHere: 'Start here',
+    /** `left`: whole minutes missing to today's goal. */
+    resume: (left: number, song: string, trouble: string) => `${left > 0 ? `${count(left, 'more minute')} and today's goal is done.` : "Today's goal is done. Anything you play now is extra."} In ${song}, watch ${trouble}.`,
+    resumeSong: (left: number, song: string) => `${left > 0 ? `${count(left, 'more minute')} and today's goal is done.` : "Today's goal is done. Anything you play now is extra."} Pick up ${song} where you left it.`,
+    keepGoing: 'Keep going',
+    suggestions: ['Suggest a song', 'A string buzzes', 'How fast should I go?', 'Where does the capo go?'],
+    offTopic: "I'm the GuitarZero coach: I can help with your practice, songs, chords and technique, or with using the app. Ask me something about your guitar.",
+    invite: {
+      title: 'Create an account to talk with the coach',
+      body: 'Sign in with Google. The first time, it creates your free account. Your message waits here.',
+      later: 'Not now',
+    },
+    unavailable: 'The coach is not available in this version of the app.',
+    errors: {
+      signin: 'Sign in again to talk with the coach.',
+      consent: 'Accept the privacy policy to talk with the coach.',
+      ended: 'The free period of the coach has ended.',
+      spent: 'You have used all your free AI requests.',
+      daily: 'You have reached today’s limit. Try again tomorrow.',
+      hourly: 'You have sent many messages in the last hour. Try again in a little while.',
+      invalid: 'The coach could not read this message. Try writing it again.',
+      busy: 'The coach cannot be reached right now. Check your connection and try again.',
+      failed: 'Something went wrong with the coach. Try again.',
+    },
+  },
+
+  launch: {
+    /** `date`: YYYY-MM-DD, the last free day. */
+    freeUntil: (date: string) => `Free until ${dayMonth(date, 'en-GB')}`,
   },
 
   course: {

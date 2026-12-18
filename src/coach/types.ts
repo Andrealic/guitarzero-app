@@ -46,15 +46,12 @@ export interface CoachReply {
 }
 
 /**
- * The only place where the AI coach plugs in. Screens depend on this interface,
- * so connecting the real model means writing one more implementation of it.
+ * The coach that looks back at a lap on the practice screen. Still the demo:
+ * the advanced AI analysis replaces it (issue #89, src/practice).
  */
 export interface CoachProvider {
   /** True while answers are scripted. Screens then show a "Demo" label. */
   readonly demo: boolean;
-  greeting(context: CoachContext): CoachReply;
-  suggestions(language: Language): string[];
-  reply(message: string, context: CoachContext): Promise<CoachReply>;
   /** Deeper look at a finished lap. */
   reviewLap(input: LapInput): Promise<LapReview>;
 }

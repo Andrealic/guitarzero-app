@@ -32,10 +32,6 @@ test('every language has the same texts', () => {
   }
 });
 
-test('every suggested question gets an answer from the demo coach', () => {
-  for (const id of LANGUAGE_IDS) for (const s of DEMO_TEXT[id].suggestions) assert.ok(DEMO_TEXT[id].answers.some((a) => a.match.test(s)), s);
-});
-
 test('every explained sign has a drawing', () => {
   assert.deepEqual(SYMBOLS.map((s) => s.id).sort(), Object.keys(TEXTS.en.symbols).sort());
 });

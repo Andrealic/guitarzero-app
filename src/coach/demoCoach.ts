@@ -6,29 +6,11 @@ import { STRING_NAMES } from '@/music/theory';
 import { DEMO_TEXT } from './demoText';
 import type { CoachProvider } from './types';
 
-const songHref = (id: string) => `song/${id}`;
-
 /** Deterministic, so the same lap always gives the same answer. */
 const wobble = (seed: number) => Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1;
 
 export const demoCoach: CoachProvider = {
   demo: true,
-
-  greeting({ language, resume, suggested, minutesToday, goalMinutes }) {
-    const d = DEMO_TEXT[language];
-    if (!resume && !suggested) return { text: d.noSongs };
-    if (!resume) return { text: d.first(suggested!.title[language]), action: { label: d.startHere, href: songHref(suggested!.id) } };
-    const left = Math.max(0, Math.ceil(goalMinutes - minutesToday));
-    return { text: `${d.goal(left)} ${d.resume(resume.title[language], resume.troubles[0].label[language])}`, action: { label: d.keepGoing, href: songHref(resume.id) } };
-  },
-
-  suggestions: (language) => DEMO_TEXT[language].suggestions,
-
-  async reply(message, { language }) {
-    await new Promise((r) => setTimeout(r, 600));
-    const d = DEMO_TEXT[language];
-    return d.answers.find((a) => a.match.test(message))?.reply ?? { text: d.noAnswer };
-  },
 
   async reviewLap({ language, piece, startBar, endBar, lap, tempo, rating, heard }) {
     await new Promise((r) => setTimeout(r, 700));
