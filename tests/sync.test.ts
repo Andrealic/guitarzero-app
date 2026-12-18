@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { mergeSaved, readSaved, type Saved, type SessionLog } from '../src/state/progress';
+import { mergeConsent, mergeSaved, readSaved, type Saved, type SessionLog } from '../src/state/progress';
 
 const session = (at: number, pieceId = 'wonderwall'): SessionLog => ({ day: '2026-12-17', at, pieceId, stepId: 'loop', seconds: 60, laps: 3, clean: 2, bestTempo: 70 });
-const saved = (patch: Partial<Saved>): Saved => ({ steps: {}, lessons: {}, sessions: [], favorites: [], level: 0, goalMinutes: 10, lastPieceId: null, choicesAt: {}, ...patch });
+const saved = (patch: Partial<Saved>): Saved => ({ steps: {}, lessons: {}, sessions: [], favorites: [], level: 0, goalMinutes: 10, lastPieceId: null, choicesAt: {}, policyAccepted: null, policyAcceptedAt: null, ...patch });
 
 test('merging keeps the best of each step, every lesson and every session once', () => {
   const a = saved({ steps: { 'x/1': { stars: 3, bestTempo: 70 }, 'x/2': { stars: 1, bestTempo: 50 } }, lessons: { a: true }, sessions: [session(1), session(2)] });
@@ -44,4 +44,29 @@ test('a saved document from elsewhere loses what does not fit', () => {
   });
   assert.deepEqual(read, saved({ steps: { ok: { stars: 2, bestTempo: 70 } }, lessons: { a: true }, sessions: [session(1)], favorites: ['a'], choicesAt: { level: 5 } }));
   assert.deepEqual(readSaved(null), saved({}));
+});
+
+test('the consent to the privacy policy follows the account, newest version first, never taken away', () => {
+  const none = { policyAccepted: null, policyAcceptedAt: null };
+  const old = { policyAccepted: '2026-01-01', policyAcceptedAt: 100 };
+  const now = { policyAccepted: '2026-12-18', policyAcceptedAt: 200 };
+  // A browser that never accepted does not take the consent away from the account.
+  assert.deepEqual(mergeConsent(none, now), now);
+  assert.deepEqual(mergeConsent(now, none), now);
+  // The newest version wins, whichever side it is on.
+  assert.deepEqual(mergeConsent(old, now), now);
+  assert.deepEqual(mergeConsent(now, old), now);
+  // The same version accepted twice keeps the first acceptance.
+  assert.deepEqual(mergeConsent(now, { policyAccepted: '2026-12-18', policyAcceptedAt: 300 }), now);
+  assert.deepEqual(mergeConsent({ policyAccepted: '2026-12-18', policyAcceptedAt: null }, now), now);
+  assert.deepEqual(mergeConsent(none, none), none);
+  // Through the whole document too.
+  const merged = mergeSaved(saved({ policyAccepted: '2026-12-18', policyAcceptedAt: 200 }), saved({}));
+  assert.equal(merged.policyAccepted, '2026-12-18');
+  assert.equal(merged.policyAcceptedAt, 200);
+});
+
+test('a consent read from elsewhere keeps its version and date, and a date alone means nothing', () => {
+  assert.deepEqual(readSaved({ policyAccepted: '2026-12-18', policyAcceptedAt: 5 }), saved({ policyAccepted: '2026-12-18', policyAcceptedAt: 5 }));
+  assert.deepEqual(readSaved({ policyAccepted: 3, policyAcceptedAt: 5 }), saved({}));
 });

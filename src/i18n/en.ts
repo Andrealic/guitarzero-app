@@ -103,6 +103,7 @@ export const en = {
     body: 'To talk with the coach, read the privacy policy and accept it.',
     accept: 'I accept',
     skip: 'Go on without the coach',
+    notNow: 'Not now',
   },
 
   chat: {

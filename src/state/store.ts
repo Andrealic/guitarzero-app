@@ -35,6 +35,8 @@ export interface AppState {
   recordSound: boolean;
   /** Version of the privacy policy the player accepted, to talk to the coach. See src/state/policy.ts. */
   policyAccepted: string | null;
+  /** When the player accepted it, in ms. Both follow the account: see `Saved`. */
+  policyAcceptedAt: number | null;
   /** Version of the notice on song rights the player has seen. See src/state/rights.ts. */
   rightsSeen: string | null;
   /** When each choice that follows the account last changed: see `Saved`. */
@@ -44,7 +46,7 @@ export interface AppState {
 const initial: AppState = {
   language: null, theme: null,
   onboarded: false, tourDone: false, level: 0, goalMinutes: 10, favorites: [], steps: {}, lessons: {}, sessions: [], celebrated: null, lastPieceId: null,
-  micId: null, cameraId: null, mirror: true, headphones: false, record: true, recordSound: false, policyAccepted: null, rightsSeen: null, choicesAt: {},
+  micId: null, cameraId: null, mirror: true, headphones: false, record: true, recordSound: false, policyAccepted: null, policyAcceptedAt: null, rightsSeen: null, choicesAt: {},
 };
 
 function load(): AppState {
@@ -81,10 +83,10 @@ export const useStore = (): AppState => useSyncExternalStore(subscribe, () => st
 export const getState = () => state;
 
 /** What follows the user to another browser when they sign in. */
-export const pickSaved = ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt }: AppState): Saved => ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt });
+export const pickSaved = ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt }: AppState): Saved => ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt });
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'policyAccepted' | 'rightsSeen' | 'lastPieceId'>>) => set(patch),
+  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'rightsSeen' | 'lastPieceId'>>) => set(patch),
   toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
   completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {
@@ -92,6 +94,8 @@ export const actions = {
     set({ steps: { ...state.steps, [key]: mergeStep(state.steps[key], { stars, bestTempo }) } });
   },
   logSession: (s: SessionLog) => set({ sessions: [...state.sessions, s] }),
+  /** The player accepted this version of the privacy policy, now. */
+  acceptPolicy: (version: string) => set({ policyAccepted: version, policyAcceptedAt: Date.now() }),
   /** Progress merged with the copy in the account. */
   receive: (saved: Saved) => set(saved),
   /** Today's goal had its moment in this browser. */
