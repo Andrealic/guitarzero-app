@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { test } from 'vitest';
-import { DEMO_TEXT } from '../src/coach/demoText';
 import { TEXTS } from '../src/i18n';
 import { LANGUAGE_IDS, pickLanguage } from '../src/i18n/language';
 import { parseSong } from '../src/music/parseSong';
@@ -28,12 +27,7 @@ test('the browser language decides, with English for the others', () => {
 test('every language has the same texts', () => {
   for (const id of LANGUAGE_IDS) {
     assert.deepEqual(shape(TEXTS[id]), shape(TEXTS.en), id);
-    assert.deepEqual(shape(DEMO_TEXT[id]), shape(DEMO_TEXT.en), id);
   }
-});
-
-test('every suggested question gets an answer from the demo coach', () => {
-  for (const id of LANGUAGE_IDS) for (const s of DEMO_TEXT[id].suggestions) assert.ok(DEMO_TEXT[id].answers.some((a) => a.match.test(s)), s);
 });
 
 test('every explained sign has a drawing', () => {

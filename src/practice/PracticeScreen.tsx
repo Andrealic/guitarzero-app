@@ -6,12 +6,11 @@ import { useText } from '@/i18n';
 import { cueLabel, cueStrings } from '@/i18n/cueText';
 import { findPiece } from '@/music/catalog';
 import { COURSE, lessonKey } from '@/music/course';
-import { cueIndexAt, troubleIn } from '@/music/cues';
+import { cueIndexAt } from '@/music/cues';
 import { SPEEDS } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import type { Piece, Step } from '@/music/types';
 import { go } from '@/router';
-import { skipCoach } from '@/state/policy';
 import { actions, getState } from '@/state/store';
 import { Camera } from '@/ui/Camera';
 import { ChordDiagram } from '@/ui/ChordDiagram';
@@ -29,7 +28,6 @@ import { MicCheckPanel } from './MicCheckPanel';
 import { PracticeTour } from './PracticeTour';
 import { ResultsPanel } from './ResultsPanel';
 import { ReviewPanel } from './ReviewPanel';
-import { PolicyGate } from '@/ui/PolicyGate';
 import { Scrubber } from './Scrubber';
 import { usePractice } from './usePractice';
 import { useShortcuts } from './useShortcuts';
@@ -88,7 +86,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   const playing = p.phase === 'playing';
   const waiting = p.phase === 'idle' || p.phase === 'paused';
   const { countingIn, asking, question } = stageLayers(p.phase, p.live.phase, p.pendingLap);
-  const reviewing = p.phase === 'reviewing' || p.phase === 'review';
+  const reviewing = p.phase === 'review';
 
   const passed = finished && clean.length > 0;
   useEffect(() => {
@@ -154,12 +152,9 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
   }
   if (p.check) return <main className="practice"><MicCheckPanel check={p.check} level={p.micLevel} onRetry={p.retryCheck} onContinue={p.closeCheck} onOff={p.playWithoutMic} /></main>;
 
-  if (reviewing) {
-    const bar = p.review?.focus.bar ?? p.settings.startBar;
-    const hard = troubleIn(piece, p.settings.startBar, p.settings.endBar);
-    const inBar = p.cues.filter((c) => c.beat >= bar * perBar && c.beat < (bar + 1) * perBar);
-    const cue = inBar.find((c) => c.chord && c.chord === hard.chord) ?? inBar[Math.floor(inBar.length / 2)] ?? p.cues[cueIndexAt(p.cues, bar * perBar)];
-    return <main className="practice"><PolicyGate onSkip={() => { skipCoach(); nextLap(); }}><ReviewPanel review={p.review} lap={p.laps.length} totalLaps={p.settings.laps} tempo={p.tempo} measured={!!p.heard} clean={p.laps.at(-1)?.rating === 'clean'} cue={cue} last={p.lastLapDone} onNext={nextLap} onFocus={() => p.applySettings({ ...p.settings, startBar: bar, endBar: bar, laps: 5 })} /></PolicyGate></main>;
+  if (reviewing && p.review) {
+    const bar = p.review.bar;
+    return <main className="practice"><ReviewPanel review={p.review} lap={p.laps.length} totalLaps={p.settings.laps} tempo={p.tempo} last={p.lastLapDone} onNext={nextLap} onFocus={() => p.applySettings({ ...p.settings, startBar: bar, endBar: bar, laps: 5 })} aiReviewLap={p.aiReviewLap} /></main>;
   }
 
   if (finished) return <main className="practice">{p.moment ? <GoalPanel moment={p.moment} onContinue={p.closeMoment} /> : <ResultsPanel piece={piece} step={step} practice={p} onLeave={leave} />}</main>;
