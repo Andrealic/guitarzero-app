@@ -74,4 +74,8 @@
 .notice-scrim { animation: fade 0.25s ease-out; }
 .notice { animation: rise 0.35s ease-out; }
 
+/* A stop on the song path goes down onto its lip when pressed. */
+.song-path .ui-node { transition: transform var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard); }
+.song-path button:active .ui-node { transform: translateY(var(--lip-lg)); box-shadow: 0 0 0 var(--edge); }
+
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

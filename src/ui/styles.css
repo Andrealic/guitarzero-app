@@ -97,6 +97,14 @@ html, body, #root { height: 100%; }
 .song-card, .song-head, .song-title { --song-tint: color-mix(in oklab, var(--song, transparent) var(--song-wash), transparent); }
 .song-card { --edge: color-mix(in oklab, var(--song, transparent) var(--song-edge), var(--color-border)); background: linear-gradient(105deg, var(--song-tint), transparent 60%), var(--fill); }
 .song-head { padding: var(--space-5); border-radius: var(--radius-xl); background: linear-gradient(105deg, var(--song-tint), transparent 70%); }
+/* The steps of a song, as a path of stops. The line under each stop leads to the next one. */
+.song-path { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.song-path > li { position: relative; }
+.song-path > li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--space-2) + 30px); top: calc(var(--space-2) + 68px); bottom: calc(-1 * var(--space-4) - var(--space-2)); width: 8px; border-radius: var(--radius-pill); background: var(--color-track); }
+.song-path > li[data-state='done']:not(:last-child)::after { background: var(--color-success); }
+.song-path button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.song-path button:hover { background: var(--color-surface-hover); }
+.song-path .ui-node { position: relative; z-index: 1; }
 .disc { position: relative; flex-shrink: 0; border-radius: 50%; box-shadow: 0 0 46px -10px var(--shine); }
 .disc > svg { display: block; }
 
