@@ -474,7 +474,6 @@ export const it: Text = {
   aiReview: {
     title: 'Analisi avanzata con AI',
     badge: 'AI',
-    free: (date) => `Gratis fino al ${new Date(`${date}T00:00:00Z`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`,
     intro: 'Un’AI ascolta il suono di questo giro e lo confronta con quello che dovevi suonare.',
     sends: 'Solo quando premi il pulsante, il suono di questo giro e gli accordi del loop vanno al nostro server e al suo fornitore di AI. Il suono viene cancellato dopo l’analisi.',
     analyze: 'Analisi avanzata con AI',
@@ -539,7 +538,6 @@ export const it: Text = {
     stack: { name: 'Numeri in colonna', text: 'Suona queste corde insieme, con una sola pennata.' },
     neck: { name: 'Il disegno del manico', text: 'La chitarra come la vedi guardando la tua mano. La E grave (Mi), la più spessa, è in alto. Il capotasto, fisso o mobile, è a sinistra.' },
     ring: { name: 'Anello arancione', text: 'Corda a vuoto da suonare ora. I punti blu numerati funzionano come nel diagramma dell’accordo.' },
-    red: { name: 'Corda rossa', text: 'Il coach indica questa corda dopo un giro da migliorare. Per ora i suoi consigli sono una demo.' },
     playhead: { name: 'Linea bianca', text: 'Adesso. Suona ogni segno quando arriva a questa linea. Puoi trascinare lo spartito per spostarti nella canzone.' },
     count: { name: 'Numero in un cerchio', text: 'Preparati. Lo spartito aspetta mentre senti dei colpi di legno, diversi dal metronomo. Parti quando finiscono.' },
     loop: { name: 'Bordi arancioni', text: 'Inizio e fine del loop. I numeri piccoli contano le battute.' },

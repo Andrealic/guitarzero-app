@@ -483,7 +483,6 @@ export const en = {
   aiReview: {
     title: 'Advanced AI analysis',
     badge: 'AI',
-    free: (date: string) => `Free until ${new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}`,
     intro: 'An AI listens to the sound of this lap and compares it with what you should have played.',
     sends: 'Only when you press the button, the sound of this lap and the chords of the loop go to our server and its AI provider. The sound is deleted after the analysis.',
     analyze: 'Advanced AI analysis',
@@ -548,7 +547,6 @@ export const en = {
     stack: { name: 'Numbers in a column', text: 'Play these strings together, in one stroke.' },
     neck: { name: 'The neck picture', text: 'The guitar as you see it when you look down at your hand. The thick low E is on top, the nut or capo on the left.' },
     ring: { name: 'Orange ring', text: 'Open string to play now. The numbered blue dots work as in the chord diagram.' },
-    red: { name: 'Red string', text: 'The coach points at this string after a lap that needs work. For now its advice is a demo.' },
     playhead: { name: 'White line', text: 'Now. Play each sign when it reaches this line. You can drag the score to move along the song.' },
     count: { name: 'Number in a circle', text: 'Get ready. The score waits while you hear wooden taps, different from the metronome. Start when they end.' },
     loop: { name: 'Orange edges', text: 'Start and end of the loop. Small numbers count the bars.' },

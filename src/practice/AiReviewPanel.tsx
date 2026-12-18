@@ -29,7 +29,8 @@ type State =
 export function AiReviewPanel({ getLap }: { getLap: () => AiReviewLap | null }) {
   // Taken once: the sound of the lap as it was when the review opened.
   const [lap] = useState(getLap);
-  const { t: { aiReview: t } } = useText();
+  const { t: text } = useText();
+  const t = text.aiReview;
   const account = useAccount();
   const { policyAccepted: accepted } = useStore();
   const [state, setState] = useState<State>({ kind: 'idle' });
@@ -97,7 +98,7 @@ export function AiReviewPanel({ getLap }: { getLap: () => AiReviewLap | null }) 
 
   return (
     <Card padding="md" className="stack ai-review" style={{ gap: 12 }}>
-      <div className="row between wrap"><h3>{t.title}</h3><span className="row" style={{ gap: 6 }}>{free && <Badge tone="reward">{t.free(FREE_UNTIL)}</Badge>}<Badge tone="coach">{t.badge}</Badge></span></div>
+      <div className="row between wrap"><h3>{t.title}</h3><span className="row" style={{ gap: 6 }}>{free && <Badge tone="reward">{text.launch.freeUntil(FREE_UNTIL)}</Badge>}<Badge tone="coach">{t.badge}</Badge></span></div>
       {body}
     </Card>
   );

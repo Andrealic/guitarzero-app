@@ -1,5 +1,8 @@
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import type { AiReview, LapRequest } from '@/practice/lapRequest';
+import { getState } from '@/state/store';
+import { policyAccepted } from '@/state/policy';
+import { acceptCoachPolicy } from './coach';
 import { supabase } from './supabase';
 
 /**
@@ -52,6 +55,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  */
 export async function analyseLap(request: LapRequest, wav: Uint8Array, seconds: number): Promise<AiReview> {
   if (!supabase) throw new AnalysisError('signin');
+  // The server checks the consent in the account: make sure the one given in this browser has reached it.
+  if (policyAccepted(getState().policyAccepted)) await acceptCoachPolicy();
   const start = await call<{ jobId: string; path: string; token: string; left: number }>({ action: 'start', seconds: Math.max(1, Math.ceil(seconds)) });
   const blob = new Blob([wav as BlobPart], { type: 'audio/wav' });
   const { error: uploadError } = await supabase.storage.from(BUCKET).uploadToSignedUrl(start.path, start.token, blob, { contentType: 'audio/wav', upsert: true });

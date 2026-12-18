@@ -9,7 +9,7 @@ import { PrivacyLink } from './PrivacyLink';
 /**
  * Asks the player to accept the privacy policy in force, when they turn to the coach.
  * Nothing reaches the coach's AI provider before they accept.
- * `onAccept` runs after the consent is saved in this browser; the account, when there is one, records it too.
+ * `onAccept` runs after the consent is saved in this browser and, when there is an account, in the account too.
  * `onDecline` goes on without the coach.
  */
 export function PolicyPrompt({ onAccept, onDecline, decline }: { onAccept?: () => void; onDecline?: () => void; decline?: string }) {
@@ -20,7 +20,7 @@ export function PolicyPrompt({ onAccept, onDecline, decline }: { onAccept?: () =
       <p>{t.policy.body}</p>
       <PrivacyLink />
       <div className="row wrap" style={{ gap: 8 }}>
-        <Button onClick={() => { actions.acceptPolicy(POLICY_VERSION); void acceptCoachPolicy(); onAccept?.(); }}>{t.policy.accept}</Button>
+        <Button onClick={async () => { actions.acceptPolicy(POLICY_VERSION); await acceptCoachPolicy(); onAccept?.(); }}>{t.policy.accept}</Button>
         {onDecline && <Button variant="ghost" onClick={onDecline}>{decline ?? t.policy.skip}</Button>}
       </div>
     </div>
