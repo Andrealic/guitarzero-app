@@ -21,7 +21,17 @@ Chrome opens at `http://localhost:5273`. Allow the microphone, and the camera if
 
 ### Put it online
 
-Every push to `main` publishes the app on GitHub Pages, through `.github/workflows/pages.yml`. To turn it on in your own copy, open the repository's Settings → Pages and set Source to "GitHub Actions". `npm run build` makes the same site in `dist/`, which any static host can serve: the landing page from `site/` at the root, and the app in `app/`. `npm run preview` serves it. The public copy is at [guitarzero.app](https://guitarzero.app). Progress is saved in the browser, so the online copy starts from zero.
+Every push to `main` publishes the app on GitHub Pages, through `.github/workflows/pages.yml`. To turn it on in your own copy, open the repository's Settings → Pages and set Source to "GitHub Actions". `npm run build` makes the same site in `dist/`, which any static host can serve: the landing page from `site/` at the root, and the app in `app/`. `npm run preview` serves it. The public copy is at [guitarzero.app](https://guitarzero.app). Without an account, progress is saved in the browser, so each copy starts from zero.
+
+### Accounts and the coach in your copy
+
+Accounts, saved sessions and the AI coach use [Supabase](https://supabase.com). Without it the app works as before, with progress on this computer only and no coach.
+
+1. Copy `.env.example` to `.env.local` and fill in your project's URL and publishable key. Never put the secret or `service_role` key there.
+2. Apply the schema in `supabase/migrations/` with `supabase db push`.
+3. Deploy the Edge Functions in `supabase/functions/` with `supabase functions deploy`, and give them the AI key with `supabase secrets set OPENAI_API_KEY=...`. The key stays on the server: the browser never sees it.
+
+Why there is no server of our own: `docs/adr/0001-supabase-without-own-backend.md`.
 
 ## Read the score
 
@@ -43,16 +53,18 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 
 ## What works today
 
-- Two songs, Smoke on the Water and Wonderwall, from first listen to full tempo
-- Loops on any bars, at three speeds that rise after clean laps
-- Chord and note recognition, with a short microphone check
+- 27 songs, each from first listen to full tempo, with filters by genre, level and decade
+- Loops on any bars, at three speeds that rise after clean laps, with a short summary after each lap
+- Chord and note recognition, with a short microphone check: the neck lights up green when a chord is right and in time
 - A six-unit course, a tuner, a metronome and a guide guitar
+- An AI coach, with an account: a chat about guitar and the app, and an advanced analysis of a lap, where the AI listens to its sound together with the score and says what went wrong, at which bar and on which string. Free until 2 January 2027, with three analyses a day
+- Sign in with Google to keep your progress in your account. Without an account everything else works, and progress stays in your browser
 - English and Italian: the app follows your browser, and you can change language at the bottom of the menu
 - A light and a dark theme: the app follows your system, and you can pick one at the bottom of the menu
-- Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
+- Stars, a ring around each song that closes as you learn it, a daily goal and a ball of fire that grows with your streak
 - A detailed record of each session, kept on your computer, to download and study with `npm run data`
 
-The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video never leaves your computer. Sound leaves it only if you sign in and choose to share your sessions.
+What the AI coach writes is labelled as made by an AI. The camera is only a mirror: video never leaves your computer. Sound leaves it only in two ways, each your choice: the coach gets what its answer needs once you accept the privacy policy, and your sessions are saved with us if you turn on sharing. On guitarzero.app the app also counts visits anonymously, without cookies and without your account.
 
 Made for classical guitar. Electric is coming later.
 
