@@ -43,7 +43,7 @@ export const en = {
     ok: 'Got it',
   },
 
-  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', tune: 'Tune guitar' },
+  nav: { label: 'Sections', home: 'Home', songs: 'Songs', course: 'Course', tuner: 'Tuner', progress: 'Progress', guide: 'Guide', setup: 'Camera & mic', account: 'Account', profile: 'Profile', signedIn: (who: string) => `Signed in as ${who}`, tune: 'Tune guitar' },
 
   missing: {
     lesson: 'This lesson does not exist',
@@ -85,7 +85,8 @@ export const en = {
 
   home: {
     title: 'What are we playing today?',
-    hello: (hour: number): string => (hour >= 5 && hour < 12 ? 'Good morning.' : hour >= 12 && hour < 18 ? 'Good afternoon.' : 'Good evening.'),
+    /** `name`: the player's first name, or '' without an account or a name. */
+    hello: (hour: number, name: string): string => `${hour >= 5 && hour < 12 ? 'Good morning' : hour >= 12 && hour < 18 ? 'Good afternoon' : 'Good evening'}${name ? `, ${name}` : ''}.`,
     strum: 'Press and strum',
     resume: 'Continue',
     startHere: 'Start here',

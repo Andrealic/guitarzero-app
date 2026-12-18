@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { type Profile, profileOf } from './profile';
 import { settings, supabase } from './supabase';
 
 export type Account =
@@ -7,7 +8,7 @@ export type Account =
   | { status: 'loading' }
   /** `failed`: the user came back from a sign-in that did not work: an old email link, or a cancelled provider page. */
   | { status: 'out'; failed: boolean }
-  | { status: 'in'; id: string; email: string };
+  | ({ status: 'in'; id: string; email: string } & Profile);
 
 /** Sign-in with another account, in the order the buttons show them. */
 export const PROVIDERS = ['apple', 'google', 'github'] as const;
@@ -41,7 +42,7 @@ if (supabase) {
   supabase.auth.onAuthStateChange((_event, session) => {
     const failed = first && !session && takeLinkError();
     first = false;
-    set(session ? { status: 'in', id: session.user.id, email: session.user.email ?? '' } : { status: 'out', failed });
+    set(session ? { status: 'in', id: session.user.id, email: session.user.email ?? '', ...profileOf(session.user.user_metadata) } : { status: 'out', failed });
   });
 }
 

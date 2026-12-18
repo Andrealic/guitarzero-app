@@ -39,7 +39,7 @@ export const it: Text = {
     ok: 'Ho capito',
   },
 
-  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', tune: 'Accorda la chitarra' },
+  nav: { label: 'Sezioni', home: 'Home', songs: 'Canzoni', course: 'Corso', tuner: 'Accordatore', progress: 'Progressi', guide: 'Guida', setup: 'Camera e mic', account: 'Account', profile: 'Profilo', signedIn: (who) => `Connesso come ${who}`, tune: 'Accorda la chitarra' },
 
   missing: {
     lesson: 'Questa lezione non esiste',
@@ -81,7 +81,7 @@ export const it: Text = {
 
   home: {
     title: 'Che cosa suoniamo oggi?',
-    hello: (hour) => (hour >= 5 && hour < 12 ? 'Buongiorno.' : hour >= 12 && hour < 18 ? 'Buon pomeriggio.' : 'Buonasera.'),
+    hello: (hour, name) => `${hour >= 5 && hour < 12 ? 'Buongiorno' : hour >= 12 && hour < 18 ? 'Buon pomeriggio' : 'Buonasera'}${name ? `, ${name}` : ''}.`,
     strum: 'Premi e pizzica le corde',
     resume: 'Continua',
     startHere: 'Inizia da qui',

@@ -1,3 +1,4 @@
+import { useAccount } from '@/account/auth';
 import { Button, Card, CardButton, Progress } from '@/design/components';
 import { useText } from '@/i18n';
 import { findPiece, suggestedSong } from '@/music/catalog';
@@ -15,6 +16,7 @@ import { openStep } from './Song';
 export function Home() {
   const { language, t, say } = useText();
   const s = useStore();
+  const account = useAccount();
   const today = useToday();
   const minutesToday = today.seconds / 60;
   const resume = findPiece(s.lastPieceId) ?? null;
@@ -25,7 +27,7 @@ export function Home() {
     <div className="content">
       <header className="hero">
         <Strings height={150} />
-        <div><p>{t.home.hello(new Date().getHours())}</p><h1>{t.home.title}</h1></div>
+        <div><p>{t.home.hello(new Date().getHours(), account.status === 'in' ? account.firstName : '')}</p><h1>{t.home.title}</h1></div>
         <span className="ui-caption">{t.home.strum}</span>
       </header>
       <div className="columns">
