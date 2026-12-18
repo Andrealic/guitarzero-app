@@ -46,6 +46,17 @@ export interface LapLog {
   heard: LapHeard | null;
 }
 
+/** What the player sees for a moment after a lap is rated. Every number comes from the lap itself. */
+export interface LapSummary {
+  lap: number;
+  rating: Rating;
+  /** The tempo of the lap, in percent of the song's tempo. */
+  tempo: number;
+  heard: LapHeard | null;
+  /** The new tempo when this lap made it go up, otherwise null. */
+  tempoUp: number | null;
+}
+
 const ENDLESS = 999;
 /** Clicks before the music picks up again after a pause. */
 const RESUME_LEAD = 2;
@@ -98,6 +109,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const [live, setLive] = useState(() => describe(settings.startBar * timeline.beatsPerBar, 'idle'));
   const [laps, setLaps] = useState<LapLog[]>([]);
   const [pendingLap, setPendingLap] = useState<number | null>(null);
+  const [lapSummary, setLapSummary] = useState<LapSummary | null>(null);
   const [review, setReview] = useState<LapReview | null>(null);
   const [error, setError] = useState<keyof Text['practice']['errors'] | null>(null);
 
@@ -351,7 +363,9 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const lap = next[pendingLap];
     const reachedTarget = rating === 'clean' && lap.tempo >= target;
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
-    if (settings.ramp && !last) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
+    const after = settings.ramp && !last ? nextTempo(lapsRef.current, tempoRef.current, target) : tempoRef.current;
+    if (after !== tempoRef.current) setTempo(after);
+    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard, tempoUp: after > lap.tempo ? after : null });
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
     // The player went on without the coach earlier and has not accepted the privacy policy since: no comment, no question.
     const withoutCoach = coachSkipped() && !policyAccepted(getState().policyAccepted);
@@ -375,7 +389,9 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (!rating) return;
     recorder.current?.rate(lap.lap, rating, 'heard');
     updateLaps(lapsRef.current.map((l) => (l === lap ? { ...l, rating } : l)));
-    if (settings.ramp) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
+    const after = settings.ramp ? nextTempo(lapsRef.current, tempoRef.current, target) : tempoRef.current;
+    if (after !== tempoRef.current) setTempo(after);
+    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard, tempoUp: after > lap.tempo ? after : null });
   }, [setTempo, settings.ramp, target, updateLaps]);
 
   /** New loop bars or lap count start a fresh set of laps. */
@@ -517,7 +533,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   }, [engine]);
 
   return {
-    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice,
+    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, lapSummary, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice,
     mic, check, micLevel,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
     start, pause: stopPlaying, toggle, seek, release, move: moveBy, previousBar, rate, finish, applySettings,

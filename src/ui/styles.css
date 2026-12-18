@@ -316,6 +316,10 @@ html, body, #root { height: 100%; }
 .level-meter[data-zone='loud'] .level-zone[data-for='loud'] { display: inline; color: var(--color-danger-text); }
 
 /* Advice about the setup, at the foot of the stage while playing: the chord name stays in view. */
+.lap-summary { position: absolute; top: var(--space-3); left: 50%; z-index: 2; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); max-width: calc(100% - 24px); padding: var(--space-2) var(--space-5); border: var(--border) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-raised); box-shadow: var(--shadow-float); color: var(--color-text); font: var(--type-caption); }
+.lap-summary[data-rating='clean'] > b { color: var(--color-success-text); }
+.lap-summary[data-rating='retry'] > b { color: var(--color-text-strong); }
+.lap-summary .tempo-up { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-reward); color: var(--color-on-fill); font-weight: var(--weight-black); }
 .advice { position: absolute; bottom: var(--space-4); left: 50%; z-index: 2; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); box-shadow: var(--shadow-float); }
 
 /* A phone on its side: the stage keeps a height, and the screen scrolls if it must. */
