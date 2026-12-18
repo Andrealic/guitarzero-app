@@ -32,8 +32,22 @@ export const cors = {
 export const reply = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json' } });
 
+/**
+ * The secret key of the project. Supabase now gives the functions their secret keys as JSON in
+ * SUPABASE_SECRET_KEYS; older projects have only the legacy SUPABASE_SERVICE_ROLE_KEY.
+ */
+function secretKey(): string {
+  try {
+    const key = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')?.default;
+    if (typeof key === 'string' && key) return key;
+  } catch {
+    // Not JSON: fall back to the legacy key.
+  }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+}
+
 export function admin(): SupabaseClient {
-  return createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  return createClient(Deno.env.get('SUPABASE_URL')!, secretKey(), { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 /** The signed-in user who called, or null. */

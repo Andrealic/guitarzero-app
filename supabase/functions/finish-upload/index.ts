@@ -4,9 +4,7 @@
 // file it names, with the size it declares and a WAV header. A session that does not add up is
 // deleted from Storage and its row marked rejected, with the reason.
 import { admin, BUCKET, caller, cors, folder, ID, readRecord, reply } from '../_shared/sharing.ts';
-
-const PCM_MONO_16 = (h: DataView) =>
-  h.byteLength >= 44 && h.getUint32(0, false) === 0x52494646 && h.getUint32(8, false) === 0x57415645 && h.getUint16(20, true) === 1 && h.getUint16(22, true) === 1 && h.getUint16(34, true) === 16;
+import { isPcmMono16 } from '../_shared/wav.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -59,7 +57,7 @@ Deno.serve(async (req) => {
     if (files.get(c.name) !== c.bytes) return reject(`${c.name} is not the size the record says`);
     const { data: signed } = await bucket.createSignedUrl(`${dir}/${c.name}`, 60);
     const head = signed && (await fetch(signed.signedUrl, { headers: { range: 'bytes=0-43' } }).then((r) => r.arrayBuffer()).catch(() => null));
-    if (!head || !PCM_MONO_16(new DataView(head))) return reject(`${c.name} is not 16-bit mono WAV`);
+    if (!head || !isPcmMono16(new DataView(head))) return reject(`${c.name} is not 16-bit mono WAV`);
   }
   const allowed = new Set(['record.json', ...expected.map((c) => c.name)]);
   const extra = [...files.keys()].filter((name) => !allowed.has(name));
