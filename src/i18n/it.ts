@@ -99,6 +99,7 @@ export const it: Text = {
     body: 'Per parlare con il coach, leggi l’informativa sulla privacy e accettala.',
     accept: 'Accetto',
     skip: 'Continua senza il coach',
+    notNow: 'Non ora',
   },
 
   chat: {

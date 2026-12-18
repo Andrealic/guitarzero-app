@@ -18,7 +18,7 @@ import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
 import { SPEEDS, speedIndex } from '@/music/speeds';
 import { dayKey, goalMoment, nextTempo, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
-import { policyAccepted } from '@/state/policy';
+import { coachSkipped, policyAccepted } from '@/state/policy';
 import { actions, getState, useStore } from '@/state/store';
 import { Signal } from './signal';
 
@@ -353,9 +353,13 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
     if (settings.ramp && !last) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
-    if (wantsReview) void openReview(lap, rating);
+    // The player went on without the coach earlier and has not accepted the privacy policy since: no comment, no question.
+    const withoutCoach = coachSkipped() && !policyAccepted(getState().policyAccepted);
+    if (wantsReview && !withoutCoach) void openReview(lap, rating);
     else if (last) finish();
-  }, [finish, openReview, pendingLap, setTempo, settings, target, updateLaps]);
+    // After each lap the coach would have stopped the song: it goes on to the next lap instead.
+    else if (wantsReview && settings.coachMode === 'lap') void start();
+  }, [finish, openReview, pendingLap, setTempo, settings, start, target, updateLaps]);
 
   const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean' && l.tempo >= target));
 
