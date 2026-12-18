@@ -37,6 +37,14 @@ html, body, #root { height: 100%; }
 .profile-button { width: 100%; }
 .profile-button[aria-expanded='true'] { background: var(--color-surface-hover); color: var(--color-text-strong); }
 .profile-button[data-here] { border-color: var(--color-info-border); background: var(--color-info-tint); color: var(--color-info-text); }
+.profile-button[data-here] .account-badge { border-color: var(--color-info-border); }
+/* Signed in: the account's initials, and the name. */
+.account-badge {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; overflow: hidden;
+  border: var(--border) solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-info-tint); color: var(--color-info-text); font: var(--type-micro);
+}
+.profile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-menu {
   position: absolute; left: 0; bottom: calc(100% + var(--space-2)); z-index: var(--layer-sticky); width: 100%;
   display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2);
@@ -273,7 +281,7 @@ html, body, #root { height: 100%; }
   /* Nothing to scroll in the rail, and the profile menu reaches over the page. */
   .side { padding: var(--space-5) var(--space-2); overflow: visible; }
   .profile-menu { width: 240px; }
-  .side > a > span:not(.ui-flame), .side-links a > span, .side-end > a > span, .profile-button > span { display: none; }
+  .side > a > span:not(.ui-flame), .side-links a > span, .side-end > a > span, .profile-button > span:not(.account-badge) { display: none; }
   .streak { padding: var(--space-2) 0; }
   .side .streak-ball { zoom: 0.46; }
   .hero > .ui-caption { display: none; }

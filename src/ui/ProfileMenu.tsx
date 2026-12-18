@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { accountsOn } from '@/account/auth';
+import { type Account, accountsOn, useAccount } from '@/account/auth';
+import { initialsOf } from '@/account/profile';
 import { useText } from '@/i18n';
 import { Icon, type IconName } from './Icon';
 import { LanguagePicker } from './LanguagePicker';
@@ -35,15 +36,19 @@ export function ProfileMenu({ current }: { current: string }) {
     };
   }, [open]);
 
+  const account = useAccount();
   const here = (PROFILE_PAGES as readonly string[]).includes(current);
+  const signedIn = account.status === 'in' ? account : null;
+  const who = signedIn ? signedIn.name || signedIn.email : '';
+  const label = signedIn ? t.nav.signedIn(who) : t.nav.profile;
   return (
     <div className="profile" ref={box}>
       <button
-        ref={button} type="button" className="ui-nav-item profile-button" title={t.nav.profile}
+        ref={button} type="button" className="ui-nav-item profile-button" title={label} aria-label={label}
         aria-expanded={open} aria-haspopup="true" aria-controls="profile-menu" data-here={here || undefined}
         onClick={() => setOpen(!open)}
       >
-        <Icon name="user" size={22} /><span>{t.nav.profile}</span>
+        {signedIn ? <><AccountBadge account={signedIn} /><span className="profile-name">{who}</span></> : <><Icon name="user" size={22} /><span>{t.nav.profile}</span></>}
       </button>
       {open && (
         <div id="profile-menu" className="ui-popover profile-menu">
@@ -59,4 +64,9 @@ export function ProfileMenu({ current }: { current: string }) {
       )}
     </div>
   );
+}
+
+/** The signed-in player's initials. */
+function AccountBadge({ account }: { account: Extract<Account, { status: 'in' }> }) {
+  return <span className="account-badge" aria-hidden="true">{initialsOf(account.name, account.email)}</span>;
 }
