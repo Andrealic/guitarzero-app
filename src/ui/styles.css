@@ -82,6 +82,10 @@ html, body, #root { height: 100%; }
 .sign-in { height: 100%; padding: var(--space-8); gap: var(--space-5); }
 .sign-in > p { max-width: 480px; }
 .sign-in-choices { width: 100%; max-width: 360px; }
+/* Google draws its own button inside, 40 to 44 pixels high: the space is kept while it loads. */
+.google-button { display: flex; justify-content: center; min-height: 44px; }
+/* Google's frame is a light page: in the dark theme the browser would paint it white behind the button. */
+.google-button, .google-button iframe { color-scheme: light; }
 .emblem { pointer-events: none; position: relative; }
 .emblem .comet { stroke-dasharray: 0.05 0.95; }
 

@@ -76,11 +76,22 @@ export function useGoogle(): boolean | null {
   return useSyncExternalStore(subscribeGoogle, () => google);
 }
 
-/** Leaves the app for Google's page. It comes back to this page signed in, or with an error. The first time it creates the account. */
+/** Without a Google client id: leaves the app for Google's page, through the Supabase project. It comes back to this page signed in, or with an error. The first time it creates the account. */
 export async function signInWithGoogle(): Promise<boolean> {
   if (!supabase) return false;
   const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: returnAddress() } });
   if (error) console.warn('Could not start sign-in with Google', error);
+  return !error;
+}
+
+/**
+ * Signs in with the ID token that Google's button gave this page, with no trip to another page.
+ * The first time it creates the account. False when Supabase refused the token.
+ */
+export async function signInWithGoogleToken(token: string, nonce: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token, nonce });
+  if (error) console.warn('Could not sign in with the Google token', error);
   return !error;
 }
 
