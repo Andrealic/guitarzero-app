@@ -12,6 +12,7 @@ import { Lesson } from './screens/Lesson';
 import { Progress } from './screens/Progress';
 import { Setup } from './screens/Setup';
 import { Shapes } from './screens/Shapes';
+import { SignInPrompt, useSignInPrompt } from './screens/SignInPrompt';
 import { Song } from './screens/Song';
 import { Songs } from './screens/Songs';
 import { Tuner } from './screens/Tuner';
@@ -62,11 +63,13 @@ function useTheme() {
 export function App() {
   useTheme();
   const [intro, setIntro] = useState<'playing' | 'leaving' | null>(() => (!calm() && opened() ? 'playing' : null));
+  const prompt = useSignInPrompt();
   // The page waits under the intro and comes in when it leaves.
+  // One thing at a time: the offer to sign in first, then the notice on song rights over the welcome or home.
   return (
     <div className={intro === 'playing' ? 'app waiting' : 'app'}>
-      <Pages />
-      {!intro && <RightsNotice />}
+      {prompt === 'show' ? <SignInPrompt /> : prompt === 'wait' ? <main className="page" /> : <Pages />}
+      {!intro && !prompt && <RightsNotice />}
       {intro && <Intro leaving={intro === 'leaving'} onLeave={() => setIntro('leaving')} onDone={() => setIntro(null)} />}
     </div>
   );
