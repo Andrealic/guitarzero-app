@@ -18,7 +18,8 @@ const CODES: readonly Code[] = ['signin', 'consent', 'ended', 'spent', 'daily', 
 const isCode = (v: unknown): v is Code => CODES.includes(v as Code);
 
 export class AnalysisError extends Error {
-  constructor(readonly code: Code) {
+  /** `jobId`: the job is still running on the server; wait for it again with `waitForAnalysis` instead of starting another. */
+  constructor(readonly code: Code, readonly jobId?: string) {
     super(`Lap analysis: ${code}`);
   }
 }
@@ -70,10 +71,19 @@ export async function analyseLap(request: LapRequest, wav: Uint8Array, seconds: 
     throw new AnalysisError('failed');
   }
   await call<{ jobId: string }>({ action: 'run', jobId: start.jobId, lap: request });
+  return waitForAnalysis(start.jobId);
+}
+
+/**
+ * Reads a job until it is done. After POLL_FOR_MS it throws 'busy' with the job's id: the job
+ * still runs and counts toward today's analyses, so a second try waits for the same job.
+ */
+export async function waitForAnalysis(jobId: string): Promise<AiReview> {
+  if (!supabase) throw new AnalysisError('signin');
   const until = Date.now() + POLL_FOR_MS;
   while (Date.now() < until) {
     await wait(POLL_MS);
-    const { data, error } = await supabase.from('ai_jobs').select('status,result,error').eq('id', start.jobId).maybeSingle<{ status: string; result: AiReview | null; error: string | null }>();
+    const { data, error } = await supabase.from('ai_jobs').select('status,result,error').eq('id', jobId).maybeSingle<{ status: string; result: AiReview | null; error: string | null }>();
     if (error) {
       console.warn('Could not read the lap analysis', error);
       continue;
@@ -81,5 +91,5 @@ export async function analyseLap(request: LapRequest, wav: Uint8Array, seconds: 
     if (data?.status === 'done' && data.result) return data.result;
     if (data?.status === 'failed') throw new AnalysisError(isCode(data.error) ? data.error : 'failed');
   }
-  throw new AnalysisError('busy');
+  throw new AnalysisError('busy', jobId);
 }
