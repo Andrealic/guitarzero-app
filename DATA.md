@@ -112,7 +112,7 @@ Add fields freely: readers ignore what they do not know. To rename, remove or ch
 
 ## Sharing sessions
 
-A signed-in player can save their sessions with the GuitarZero team to improve chord recognition, with the switch **Save my sessions and their sound to improve chord recognition** on the Progress page. It is off unless they turn it on. One switch covers the record and its sound: turning it on also keeps the sound in the browser. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/account/share.ts` is its date.
+A signed-in player can save their sessions with the GuitarZero team to improve chord recognition, with the switch **Save my sessions and their sound to improve chord recognition** on the Progress page. It is off unless they turn it on. One switch covers the record and its sound: turning it on also keeps the sound in the browser. It is a consent of its own, separate from the coach: using the coach never saves sessions here. Only sessions started after sharing was turned on are sent. The privacy policy (`public/privacy.html`) says what is sent and why; `POLICY_VERSION` in `src/state/policy.ts` is its date.
 
 | What | Where |
 | --- | --- |
@@ -139,10 +139,34 @@ supabase db push                                   # supabase/migrations: tables
 supabase functions deploy start-upload finish-upload
 ```
 
-The functions read `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from their environment, which Supabase provides. `supabase/tests/session_sharing.sql` checks the migration on a local Postgres.
+The functions read `SUPABASE_URL` and the secret key from their environment, which Supabase provides: `SUPABASE_SECRET_KEYS` (its `default`), or the legacy `SUPABASE_SERVICE_ROLE_KEY`. The service role has only the privileges the migrations grant it. `supabase/tests/session_sharing.sql` checks the migration on a local Postgres.
 
 ### Read the shared data
 
 Download a user's folder, or the whole bucket, once (`supabase storage cp -r ss:///sessions ./shared --experimental`), then use `npm run data` and the tools above on it. Above the plan's quota every download is paid egress, so avoid reading the whole bucket for each analysis: flatten it once into tables (sessions, laps, frames) for a notebook or a dashboard, with `src/data/analyze.ts` as the reference for the numbers.
 
 Account deletion removes the rows at once. The files in Storage are removed offline, without undue delay and within one month at most, as the privacy policy states.
+
+## The AI coach
+
+The coach chat and the advanced AI analysis of a lap go through two Edge Functions, `coach-chat` and `lap-analysis`. The browser never calls the AI provider, and holds no key. Both need an account and the coach consent: the version of the privacy policy the player accepted, in `public.coach_consent`, which must equal `POLICY_VERSION`. It is a consent of its own: it does not depend on sharing sessions, nor does sharing depend on it.
+
+| What | Where |
+| --- | --- |
+| The coach consent: `policy_version`, `accepted_at` (set by the database) | Postgres, `public.coach_consent`, one row per user |
+| What each request costs: a ledger of `reserve`, `settle` (tokens and cost from the provider's usage) and `release` rows, never changed | Postgres, `public.ai_usage`, service role only |
+| One row per lap analysis: status (`queued`, `running`, `done`, `failed`), the checked result, the error code, the model and prompt version | Postgres, `public.ai_jobs`, players read the status, result and error of their own |
+| The sound of a lap, from its upload until its analysis ends | Storage, private bucket `coach-audio`: `<user_id>/<job_id>.wav` |
+
+- **Chat**: the app sends the message, the last 10 turns and a summary of the practice (`CoachSummary`), never sound. A small model first checks that the message is about guitar or the app; if not, the answer model is not called and the app shows a fixed reply.
+- **Lap analysis**: `start` holds the budget and opens a job, the browser uploads the lap's WAV with a signed URL, `run` checks the header (16-bit mono PCM) and the length, and the model listens in the background. The sound is deleted when the job ends; leftovers of jobs that never ran are deleted the next time the player opens the analysis.
+- **Limits**, in `public.ai_reserve` and `supabase/functions/_shared/aiRules.ts`: 1 USD per player in all, computed from the provider's usage; 3 analyses per UTC day, failed ones not counted; 30 chat messages an hour. Free until the end of `FREE_UNTIL` (UTC), in `supabase/functions/_shared/ai.ts` and `src/coach/launch.ts`.
+- The words sent to the models are written by the server (`supabase/functions/_shared/coachChat.ts`, `lapReview.ts`). From the browser only the player's message and checked fields go in: numbers, and names cut to one plain line.
+
+```sh
+supabase db push
+supabase secrets set OPENAI_API_KEY=...
+supabase functions deploy coach-chat lap-analysis    # verify_jwt = false, from supabase/config.toml
+```
+
+`supabase/tests/ai_limits.sql` checks the migration on a local Postgres.
