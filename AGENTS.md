@@ -1,6 +1,6 @@
 # Working on GuitarZero
 
-A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
+A guitar learning app that runs in Chrome on a computer. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
 
 - Run `npm run check` before you finish. It runs the type check, the linter and the tests.
 - The landing page is `site/index.html`, a static page with no JavaScript, served at the root of the site. The app is built into `app/` next to it: see `scripts/site.mjs`.
