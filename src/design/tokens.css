@@ -136,6 +136,13 @@
   --color-flame-off: light-dark(var(--slate-200), var(--slate-700));
   --color-flame-off-inner: light-dark(var(--slate-100), var(--slate-600));
 
+  /*
+   * Song tint. Each song brings its own colour from its file (`colors`), set as --song on the element.
+   * It is mixed in as a light wash, never behind text at full strength, and never carries a meaning.
+   */
+  --song-wash: 18%;
+  --song-edge: 40%;
+
   /* Instrument */
   --color-wood: light-dark(var(--rosewood-light), var(--rosewood-dark));
   --color-nut: var(--bone);

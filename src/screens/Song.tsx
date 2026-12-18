@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Button, Card, IconButton, Option, StepNode } from '@/design/components';
 import { useText } from '@/i18n';
 import { findPiece } from '@/music/catalog';
@@ -30,7 +30,7 @@ export function Song({ id }: { id: string }) {
 
   return (
     <div className="content">
-      <div className="row song-head">
+      <div className="row song-head" style={{ '--song': piece.colors[0] } as CSSProperties}>
         <SongDisc colors={piece.colors} size={140} spin />
         <div className="grow stack tight">
           <h1>{say(piece.title)}</h1>

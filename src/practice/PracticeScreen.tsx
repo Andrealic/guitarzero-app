@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { StringState } from '@/coach';
 import { Button, Callout, Card, IconButton, Kbd, Segmented } from '@/design/components';
 import { useText } from '@/i18n';
@@ -193,7 +193,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     <main className="practice" ref={screen}>
       <div className="toolbar">
         <IconButton icon="close" label={t.practice.leave} onClick={leave} />
-        <div className="grow" style={{ paddingLeft: 8 }}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="ui-caption">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
+        <div className="grow song-title" style={{ '--song': piece.colors[0] } as CSSProperties}><h3>{step ? say(step.title) : t.freePlay}</h3><span className="ui-caption">{piece.kind === 'drill' ? t.exercise : say(piece.title)}</span></div>
         <Segmented data-tour="speed" title={t.practice.speedHint} label={t.practice.speed} value={p.tempo} onChange={p.setTempo}
           options={SPEEDS.map((x) => ({ value: x.percent, label: t.speeds[x.id], hint: `${Math.round((piece.bpm * x.percent) / 100)} BPM` }))} />
         <div className="group" data-tour="sounds">
