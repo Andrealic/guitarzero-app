@@ -147,7 +147,7 @@ GuitarZero's mascot is also its logo: a pick with two pill eyes, orange with dar
 | Size | Where | How it is drawn |
 | --- | --- | --- |
 | Under 24px | Favicons and other tiny marks | Bigger eyes |
-| 24 to 55px | The logo beside the name: 34px in the sidebar. The coach: 40px in the chat, 48px over a lap review | Plain eyes |
+| 24 to 55px | The logo beside the name: 34px in the sidebar. The coach, on its purple disc: 34px in the chat, 48px over a lap review | Plain eyes |
 | 56px and up | The welcome screen, celebrations (112px in the goal moment), the coach while it looks at a lap | A light in each eye |
 
 | Mood | When | Eyes | Moves |
@@ -170,7 +170,11 @@ The coach is the mascot. It shows once in a view, as the one that speaks.
 
 - In the chat on Home it sits beside the coach's latest words, and the older ones line up with them. While the coach answers, it moves down to the line that says so and is `listening`. The card's header holds only the name and the Demo badge. Here `idle` is off: the logo already blinks in the menu.
 - Over a lap review it is `listening` while the review loads, then `happy` after a clean lap or `encouraging` after a lap to try again. The mood follows how the lap was rated, by the player or from what the microphone heard, never the coach's numbers: in the demo they are made up.
-- The coach's purple is for its badges and callouts, such as Demo. The mascot itself stays orange.
+- The coach's purple is for its badges and callouts, such as Demo, and for the disc behind it (`CoachFace` in `src/ui/CoachFace.tsx`), which tells it apart from the logo. The mascot itself stays orange.
+
+### Empty states
+
+When a page has nothing to show yet, `EmptyState` in `src/ui/EmptyState.tsx` puts the mascot at 64px over soft shapes in the tints of the tones, never orange, with the sentence and what to do next under it. Its mood follows what happened: `listening` when a search or filter found nothing, `neutral` otherwise.
 
 ## Streak flame
 

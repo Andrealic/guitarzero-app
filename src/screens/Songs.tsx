@@ -10,6 +10,7 @@ import { actions, useStore } from '@/state/store';
 import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
 import { SongRing } from '@/ui/SongRing';
+import { EmptyState } from '@/ui/EmptyState';
 import { RightsLink } from '@/ui/RightsLink';
 
 const CHOICES = filterChoices(SONGS);
@@ -61,7 +62,7 @@ export function Songs() {
           );
         })}
       </div>
-      {list.length === 0 && <p>{q ? t.songs.noMatch(query.trim()) : onlyFavorites && !filtered ? t.songs.noFavourites : filtered ? t.songs.noFit : t.songs.empty}</p>}
+      {list.length === 0 && <EmptyState mood={q || filtered ? 'listening' : 'neutral'} action={filtered ? <Button variant="secondary" onClick={() => setFilter(NO_FILTER)}>{t.songs.clear}</Button> : undefined}>{q ? t.songs.noMatch(query.trim()) : onlyFavorites && !filtered ? t.songs.noFavourites : filtered ? t.songs.noFit : t.songs.empty}</EmptyState>}
       <p className="ui-caption">{t.songs.addYours}</p>
       <RightsLink />
     </div>

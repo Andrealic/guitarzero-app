@@ -5,7 +5,7 @@ import { useText } from '@/i18n';
 import { go } from '@/router';
 import { policyAccepted } from '@/state/policy';
 import { getState } from '@/state/store';
-import { Mascot } from '@/ui/Mascot';
+import { CoachFace } from '@/ui/CoachFace';
 import { PolicyPrompt } from '@/ui/PolicyGate';
 
 type Message = { from: 'me'; text: string } | ({ from: 'coach' } & CoachReply);
@@ -42,7 +42,7 @@ export function CoachChat({ context }: { context: CoachContext }) {
   // The coach shows once, beside its latest words. While it answers, it listens beside the line that says so.
   const speaking = busy ? -1 : all.findLastIndex((m) => m.from === 'coach');
   // The logo blinks in the menu, so the coach here stays still.
-  const mascot = <Mascot size={40} mood={busy ? 'listening' : 'neutral'} idle={false} />;
+  const mascot = <CoachFace size={34} mood={busy ? 'listening' : 'neutral'} idle={false} />;
   return (
     <section className="ui-card chat" aria-label={t.coach}>
       <div className="row between wrap"><h2>{t.coach}</h2>{coach.demo && <Badge tone="coach">{t.chat.demo}</Badge>}</div>
