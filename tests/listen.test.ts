@@ -128,6 +128,42 @@ test('lap score: grace around changes, summary and suggestion', () => {
   assert.equal(suggestRating(null), null);
 });
 
+test('lap score: a move back forgets what will be played again', () => {
+  const cues = buildCues(buildTimeline(wonderwall, 'simple'));
+  assert.deepEqual(cues.slice(0, 4).map((c) => c.beat), [0, 2, 4, 6]);
+  /** Changes 0, 1 and 2 recognised, change 3 halfway, play stopped at beat 7. */
+  const played = () => {
+    const lap = new LapScore(cues, 0, 8);
+    [0, 1, 2].forEach((i) => { for (let k = 0; k < 4; k++) lap.vote(i, 8); });
+    for (let k = 0; k < 2; k++) lap.vote(3, 8);
+    return lap;
+  };
+  const rest = (lap: LapScore, from: number) => { for (let i = from; i < 4; i++) for (let k = 0; k < 2; k++) lap.vote(i, 8); };
+
+  // A plain pause, resumed on the same beat: the half-heard change completes.
+  const paused = played();
+  paused.moved(7, 7);
+  rest(paused, 3);
+  assert.equal(paused.finish().hits, 4);
+
+  // Back to beat 2: changes 1, 2 and 3 are judged on the new attempt only.
+  const back = played();
+  back.moved(7, 2);
+  assert.deepEqual(back.recognised(), [0]);
+  rest(back, 1);
+  assert.deepEqual(back.recognised(), [0]);
+  const heard = back.finish();
+  assert.equal(heard.hits, 1);
+  assert.equal(heard.total, 4);
+
+  // Forward to beat 6: nothing is forgotten.
+  const forward = played();
+  forward.moved(5, 6);
+  assert.deepEqual(forward.recognised(), [0, 1, 2]);
+  rest(forward, 3);
+  assert.equal(forward.finish().hits, 4);
+});
+
 test('mic check tells a good setup from a bad one', () => {
   const run = (room: number, play: number, peak = 0.4) => {
     const check = new MicCheck();

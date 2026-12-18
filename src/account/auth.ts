@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { type Profile, profileOf } from './profile';
 import { settings, supabase } from './supabase';
 
@@ -6,15 +6,9 @@ export type Account =
   /** This build has no Supabase settings. */
   | { status: 'off' }
   | { status: 'loading' }
-  /** `failed`: the user came back from a sign-in that did not work: an old email link, or a cancelled provider page. */
+  /** `failed`: the user came back from a sign-in that did not work, such as a cancelled Google page. */
   | { status: 'out'; failed: boolean }
   | ({ status: 'in'; id: string; email: string } & Profile);
-
-/** Sign-in with another account, in the order the buttons show them. */
-export const PROVIDERS = ['apple', 'google', 'github'] as const;
-export type Provider = (typeof PROVIDERS)[number];
-
-export type SendResult = 'sent' | 'invalid' | 'wait' | 'failed';
 
 let account: Account = supabase ? { status: 'loading' } : { status: 'off' };
 const listeners = new Set<() => void>();
@@ -46,46 +40,51 @@ if (supabase) {
   });
 }
 
-/** Where the login link brings the user back: this page, without hash or query. */
+/** Where sign-in brings the user back: this page, without hash or query. */
 const returnAddress = () => `${window.location.origin}${window.location.pathname}`;
 
-/** Sends a login link. The same link creates the account the first time. */
-export async function sendLoginLink(email: string): Promise<SendResult> {
-  if (!supabase) return 'failed';
-  const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: returnAddress() } });
-  if (!error) return 'sent';
-  if (error.status === 429 || error.code === 'over_email_send_rate_limit') return 'wait';
-  if (error.code === 'email_address_invalid' || error.code === 'validation_failed') return 'invalid';
-  console.warn('Could not send the login link', error);
-  return 'failed';
-}
+/** Google is the only way to sign in. Null until the project has answered. */
+let google: boolean | null = settings ? null : false;
+let askedGoogle = false;
+const googleListeners = new Set<() => void>();
+const subscribeGoogle = (l: () => void) => {
+  googleListeners.add(l);
+  return () => googleListeners.delete(l);
+};
 
 /**
- * The providers turned on in the Supabase dashboard. Read from the project, so
- * a button appears as soon as its provider is set up, with no new build.
+ * Whether Google sign-in is turned on in the Supabase dashboard. Read from the
+ * project, so the button follows the dashboard with no new build. Asked once.
  */
-export async function enabledProviders(): Promise<Provider[]> {
-  if (!settings) return [];
+async function askGoogle() {
+  if (askedGoogle || !settings) return;
+  askedGoogle = true;
+  let on = false;
   try {
     const response = await fetch(`${settings.url}/auth/v1/settings`, { headers: { apikey: settings.key } });
-    if (!response.ok) return [];
-    const { external } = (await response.json()) as { external?: Partial<Record<string, boolean>> };
-    return PROVIDERS.filter((p) => external?.[p] === true);
+    if (response.ok) on = ((await response.json()) as { external?: Partial<Record<string, boolean>> }).external?.google === true;
   } catch (e) {
-    console.warn('Could not read the sign-in providers', e);
-    return [];
+    console.warn('Could not read the sign-in settings', e);
   }
+  google = on;
+  googleListeners.forEach((l) => l());
 }
 
-/** Leaves the app for the provider's page. It comes back to this page signed in, or with an error. */
-export async function signInWith(provider: Provider): Promise<boolean> {
+/** Whether the Google button can work: null while the project has not answered yet. */
+export function useGoogle(): boolean | null {
+  useEffect(() => void askGoogle(), []);
+  return useSyncExternalStore(subscribeGoogle, () => google);
+}
+
+/** Leaves the app for Google's page. It comes back to this page signed in, or with an error. The first time it creates the account. */
+export async function signInWithGoogle(): Promise<boolean> {
   if (!supabase) return false;
-  const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: returnAddress() } });
-  if (error) console.warn(`Could not start sign-in with ${provider}`, error);
+  const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: returnAddress() } });
+  if (error) console.warn('Could not start sign-in with Google', error);
   return !error;
 }
 
-/** Signs out on this Mac only. Progress saved here stays. */
+/** Signs out on this computer only. Progress saved here stays. */
 export async function signOut(): Promise<void> {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut({ scope: 'local' });

@@ -10,6 +10,7 @@ import { SPEEDS } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
 import type { Piece, Step } from '@/music/types';
 import { go } from '@/router';
+import { skipCoach } from '@/state/policy';
 import { actions, getState } from '@/state/store';
 import { Camera } from '@/ui/Camera';
 import { ChordDiagram } from '@/ui/ChordDiagram';
@@ -157,7 +158,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     const hard = troubleIn(piece, p.settings.startBar, p.settings.endBar);
     const inBar = p.cues.filter((c) => c.beat >= bar * perBar && c.beat < (bar + 1) * perBar);
     const cue = inBar.find((c) => c.chord && c.chord === hard.chord) ?? inBar[Math.floor(inBar.length / 2)] ?? p.cues[cueIndexAt(p.cues, bar * perBar)];
-    return <main className="practice"><PolicyGate onSkip={nextLap}><ReviewPanel review={p.review} lap={p.laps.length} totalLaps={p.settings.laps} tempo={p.tempo} measured={!!p.heard} clean={p.laps.at(-1)?.rating === 'clean'} cue={cue} last={p.lastLapDone} onNext={nextLap} onFocus={() => p.applySettings({ ...p.settings, startBar: bar, endBar: bar, laps: 5 })} /></PolicyGate></main>;
+    return <main className="practice"><PolicyGate onSkip={() => { skipCoach(); nextLap(); }}><ReviewPanel review={p.review} lap={p.laps.length} totalLaps={p.settings.laps} tempo={p.tempo} measured={!!p.heard} clean={p.laps.at(-1)?.rating === 'clean'} cue={cue} last={p.lastLapDone} onNext={nextLap} onFocus={() => p.applySettings({ ...p.settings, startBar: bar, endBar: bar, laps: 5 })} /></PolicyGate></main>;
   }
 
   if (finished) return <main className="practice">{p.moment ? <GoalPanel moment={p.moment} onContinue={p.closeMoment} /> : <ResultsPanel piece={piece} step={step} practice={p} onLeave={leave} />}</main>;

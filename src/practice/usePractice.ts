@@ -4,6 +4,7 @@ import { coach, type LapReview } from '@/coach';
 import { useText, type Text } from '@/i18n';
 import { SessionRecorder } from '@/data/recorder';
 import { savingSessions, shareNow } from '@/account/share';
+import { trackSession } from '@/analytics';
 import { keepSession } from '@/data/journal';
 import { CLEAN_SHARE, GRACE, LapScore, suggestRating, type LapHeard } from '@/listen/lapScore';
 import { ClipWatch } from '@/listen/level';
@@ -17,7 +18,7 @@ import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
 import { SPEEDS, speedIndex } from '@/music/speeds';
 import { dayKey, goalMoment, nextTempo, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
-import { policyAccepted } from '@/state/policy';
+import { coachSkipped, policyAccepted } from '@/state/policy';
 import { actions, getState, useStore } from '@/state/store';
 import { Signal } from './signal';
 
@@ -109,6 +110,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const saved = useRef(false);
   /** Song beat to pick up from. Null = start of the lap, with its count-in. */
   const pausedAt = useRef<number | null>(null);
+  /** Song beat where play last stopped, to tell a move back from a move forward. */
+  const stoppedAt = useRef<number | null>(null);
   /** Goes up on every pause, so a start still waiting for the microphone gives up. */
   const pauses = useRef(0);
   /** The detailed record of this session, when the player keeps one. */
@@ -141,6 +144,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(clock.seconds), laps: lapsRef.current.length, clean: clean.length, bestTempo };
     const before = getState();
     actions.logSession(session);
+    trackSession({ pieceId: piece.id, stepId: session.stepId, listen, seconds: session.seconds, laps: session.laps, clean: session.clean, bestTempo });
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
     const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
@@ -168,7 +172,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setReview(null);
     setPendingLap(null);
     setPhase('loading');
-    // Stopping or moving within a lap keeps the changes already recognised.
+    // Stopping or moving forward within a lap keeps the changes already recognised. A move back forgets them in `release`.
     score.current = withMic ? score.current ?? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
     if (!recorder.current && getState().record) {
       recorder.current = new SessionRecorder({
@@ -237,7 +241,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     pauses.current++;
     const at = engine.position();
     // Stopping during the clicks keeps the point they were leading to.
-    if (at?.phase === 'play') pausedAt.current = at.beat;
+    if (at?.phase === 'play') {
+      pausedAt.current = at.beat;
+      stoppedAt.current = at.beat;
+    }
     if (at) recorder.current?.event(Date.now(), { type: 'pause', beat: at.phase === 'play' ? at.beat : null });
     engine.stop();
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
@@ -270,8 +277,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   /** Ends a move: settles on the beat and plays on if the song was playing. */
   const release = useCallback(() => {
     window.clearTimeout(resumeTimer.current);
-    beat.set(pausedAt.current ?? settings.startBar * timeline.beatsPerBar);
-    recorder.current?.event(Date.now(), { type: 'seek', beat: pausedAt.current ?? settings.startBar * timeline.beatsPerBar });
+    const to = pausedAt.current ?? settings.startBar * timeline.beatsPerBar;
+    beat.set(to);
+    recorder.current?.event(Date.now(), { type: 'seek', beat: to });
+    // Changes after a move back will be played again: only the new attempt counts.
+    if (stoppedAt.current !== null) score.current?.moved(stoppedAt.current, to);
     if (!wasPlaying.current) return;
     resumeTimer.current = window.setTimeout(() => {
       wasPlaying.current = false;
@@ -343,9 +353,13 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
     if (settings.ramp && !last) setTempo(nextTempo(lapsRef.current, tempoRef.current, target));
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
-    if (wantsReview) void openReview(lap, rating);
+    // The player went on without the coach earlier and has not accepted the privacy policy since: no comment, no question.
+    const withoutCoach = coachSkipped() && !policyAccepted(getState().policyAccepted);
+    if (wantsReview && !withoutCoach) void openReview(lap, rating);
     else if (last) finish();
-  }, [finish, openReview, pendingLap, setTempo, settings, target, updateLaps]);
+    // After each lap the coach would have stopped the song: it goes on to the next lap instead.
+    else if (wantsReview && settings.coachMode === 'lap') void start();
+  }, [finish, openReview, pendingLap, setTempo, settings, start, target, updateLaps]);
 
   const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean' && l.tempo >= target));
 
@@ -375,6 +389,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       updateLaps([]);
     } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
     pausedAt.current = null;
+    stoppedAt.current = null;
     score.current = null;
     setSettings(next);
     setReview(null);

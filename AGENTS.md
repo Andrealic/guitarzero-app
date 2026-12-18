@@ -1,9 +1,9 @@
 # Working on GuitarZero
 
-A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
+A guitar learning app that runs in Chrome on a computer. React, TypeScript and Vite, with no server of our own. Login and user data use Supabase, called from the browser: see `docs/adr/0001-supabase-without-own-backend.md`.
 
 - Run `npm run check` before you finish. It runs the type check, the linter and the tests.
-- The landing page is `site/index.html`, a static page with no JavaScript, served at the root of the site. The app is built into `app/` next to it: see `scripts/site.mjs`.
+- The landing page is `site/index.html`, a static page whose only script counts visits (`site/analytics.js`), served at the root of the site. The app is built into `app/` next to it: see `scripts/site.mjs`.
 - To add or fix a song, edit only `songs/*.json`. The format is in `CUSTOMIZE.md`. Do not add lyrics or copy a published transcription.
 - `src/music`, `src/listen`, `src/data` (but `journal.ts`) and `src/state/progress.ts` are plain logic. Keep React and browser APIs out of them, so they stay testable.
 - `src/practice/usePractice.ts` runs a practice session. `PracticeScreen.tsx` only draws it.
@@ -17,6 +17,6 @@ A guitar learning app that runs in Chrome on a Mac. React, TypeScript and Vite, 
 - No words in components or in the logic. Interface text goes in `src/i18n/en.ts` and in every other language file; read it with `useText()`. Content (songs, course, exercises) keeps its text next to it as `{ en, it }`, shown with `say()`. A test fails on words written in a component.
 - A sentence with a number or a name is one function in the language file. Do not join pieces of sentences.
 - Text is plain and short, in sentence case. Errors about song files stay in English: they are for whoever edits the files.
-- Camera data stays on the user's computer. Microphone data (records and sound) leaves it only in two ways. The coach may send what its answer needs to its AI provider, after the player accepts the privacy policy (`PolicyGate`). Sessions and their sound are saved with us only when the player turns on "Save my sessions and their sound", one switch: see `DATA.md`. The two never depend on each other. Ask before adding anything else that sends data out.
+- Camera data stays on the user's computer. Microphone data (records and sound) leaves it only in two ways. The coach may send what its answer needs to its AI provider, after the player accepts the privacy policy (`PolicyGate`). Sessions and their sound are saved with us only when the player turns on "Save my sessions and their sound", one switch: see `DATA.md`. The two never depend on each other. Anonymous usage statistics go to PostHog through `src/analytics.ts` and `site/analytics.js`, as `public/privacy.html` describes: no cookies, no replay, no autocapture in the app, never sound, text or account data. Ask before adding anything else that sends data out.
 - Session records are described in `DATA.md`, and their report is for developers, in English. A change to the record's meaning raises `SCHEMA_VERSION`; the record carries everything needed to judge it again.
 - Supabase calls go in one module, `src/account/`. Only the anon key goes in the client, never `service_role`. Schema changes go in `supabase/migrations/`, and every user table has RLS and explicit grants. Code that needs a secret goes in an Edge Function.
