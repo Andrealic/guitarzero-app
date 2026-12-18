@@ -109,6 +109,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   const saved = useRef(false);
   /** Song beat to pick up from. Null = start of the lap, with its count-in. */
   const pausedAt = useRef<number | null>(null);
+  /** Song beat where play last stopped, to tell a move back from a move forward. */
+  const stoppedAt = useRef<number | null>(null);
   /** Goes up on every pause, so a start still waiting for the microphone gives up. */
   const pauses = useRef(0);
   /** The detailed record of this session, when the player keeps one. */
@@ -168,7 +170,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setReview(null);
     setPendingLap(null);
     setPhase('loading');
-    // Stopping or moving within a lap keeps the changes already recognised.
+    // Stopping or moving forward within a lap keeps the changes already recognised. A move back forgets them in `release`.
     score.current = withMic ? score.current ?? new LapScore(cues, spec.startBeat, spec.endBeat) : null;
     if (!recorder.current && getState().record) {
       recorder.current = new SessionRecorder({
@@ -237,7 +239,10 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     pauses.current++;
     const at = engine.position();
     // Stopping during the clicks keeps the point they were leading to.
-    if (at?.phase === 'play') pausedAt.current = at.beat;
+    if (at?.phase === 'play') {
+      pausedAt.current = at.beat;
+      stoppedAt.current = at.beat;
+    }
     if (at) recorder.current?.event(Date.now(), { type: 'pause', beat: at.phase === 'play' ? at.beat : null });
     engine.stop();
     setPhase((p) => (p === 'playing' || p === 'loading' ? 'paused' : p));
@@ -270,8 +275,11 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   /** Ends a move: settles on the beat and plays on if the song was playing. */
   const release = useCallback(() => {
     window.clearTimeout(resumeTimer.current);
-    beat.set(pausedAt.current ?? settings.startBar * timeline.beatsPerBar);
-    recorder.current?.event(Date.now(), { type: 'seek', beat: pausedAt.current ?? settings.startBar * timeline.beatsPerBar });
+    const to = pausedAt.current ?? settings.startBar * timeline.beatsPerBar;
+    beat.set(to);
+    recorder.current?.event(Date.now(), { type: 'seek', beat: to });
+    // Changes after a move back will be played again: only the new attempt counts.
+    if (stoppedAt.current !== null) score.current?.moved(stoppedAt.current, to);
     if (!wasPlaying.current) return;
     resumeTimer.current = window.setTimeout(() => {
       wasPlaying.current = false;
@@ -375,6 +383,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       updateLaps([]);
     } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
     pausedAt.current = null;
+    stoppedAt.current = null;
     score.current = null;
     setSettings(next);
     setReview(null);
