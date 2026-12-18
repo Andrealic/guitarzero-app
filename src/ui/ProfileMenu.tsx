@@ -66,14 +66,7 @@ export function ProfileMenu({ current }: { current: string }) {
   );
 }
 
-/** The signed-in player: their picture, or their initials when there is none or it does not load. */
+/** The signed-in player's initials. */
 function AccountBadge({ account }: { account: Extract<Account, { status: 'in' }> }) {
-  const [broken, setBroken] = useState(false);
-  return (
-    <span className="account-badge" aria-hidden="true">
-      {account.avatar && !broken
-        ? <img src={account.avatar} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
-        : initialsOf(account.name, account.email)}
-    </span>
-  );
+  return <span className="account-badge" aria-hidden="true">{initialsOf(account.name, account.email)}</span>;
 }

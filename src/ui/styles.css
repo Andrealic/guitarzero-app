@@ -38,13 +38,12 @@ html, body, #root { height: 100%; }
 .profile-button[aria-expanded='true'] { background: var(--color-surface-hover); color: var(--color-text-strong); }
 .profile-button[data-here] { border-color: var(--color-info-border); background: var(--color-info-tint); color: var(--color-info-text); }
 .profile-button[data-here] .account-badge { border-color: var(--color-info-border); }
-/* Signed in: the account's picture or initials, and the name. */
+/* Signed in: the account's initials, and the name. */
 .account-badge {
   display: grid; place-items: center; flex: none; width: 28px; height: 28px; overflow: hidden;
   border: var(--border) solid var(--color-border); border-radius: var(--radius-pill);
   background: var(--color-info-tint); color: var(--color-info-text); font: var(--type-micro);
 }
-.account-badge img { width: 100%; height: 100%; object-fit: cover; }
 .profile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-menu {
   position: absolute; left: 0; bottom: calc(100% + var(--space-2)); z-index: var(--layer-sticky); width: 100%;
