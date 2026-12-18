@@ -9,7 +9,7 @@ const KEY = 'plectrum/v1';
 export interface AppState {
   /** Null = the language of the browser. */
   language: Language | null;
-  /** Null = the theme of the Mac. */
+  /** Null = the theme of the system. */
   theme: Scheme | null;
   onboarded: boolean;
   /** The tour of the practice screen was seen or skipped. */
@@ -23,7 +23,7 @@ export interface AppState {
   /** The last day whose goal had its moment, YYYY-MM-DD. It comes once a day. */
   celebrated: string | null;
   lastPieceId: string | null;
-  /** Chosen devices. Null = whatever the Mac uses by default. */
+  /** Chosen devices. Null = whatever the system uses by default. */
   micId: string | null;
   cameraId: string | null;
   mirror: boolean;

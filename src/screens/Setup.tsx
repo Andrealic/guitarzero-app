@@ -24,6 +24,9 @@ function Picker({ label, devices, value, onChange }: { label: string; devices: D
   );
 }
 
+/** Continuity Camera, which turns an iPhone into a camera and microphone, exists only on a Mac. */
+const onMac = typeof navigator !== 'undefined' && /Macintosh|Mac OS X/.test(navigator.userAgent);
+
 /** Pickers with a live picture and a microphone check. Used in onboarding and in its own page. */
 export function DeviceSetup() {
   const { t } = useText();
@@ -74,7 +77,7 @@ export function DeviceSetup() {
         <Switch checked={headphones} onChange={(v) => actions.set({ headphones: v })}>{t.setup.headphones}</Switch>
       </Card>
 
-      <Card padding="lg">
+      {(phone || onMac) && <Card padding="lg">
         <div className="row"><Icon name="phone" /><h3>{phone ? t.setup.phoneReady(phone.label) : t.setup.phone}</h3></div>
         {phone ? <p>{t.setup.phoneReadyBody}</p> : (
           <>
@@ -85,7 +88,7 @@ export function DeviceSetup() {
           </>
         )}
         <p className="ui-caption">{t.setup.phoneMic}</p>
-      </Card>
+      </Card>}
     </div>
   );
 }

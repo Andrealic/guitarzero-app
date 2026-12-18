@@ -1,6 +1,6 @@
 # GuitarZero
 
-Learn guitar one song at a time, on your Mac. Pick a song, loop the hard bars, and let the tempo rise when they are clean. The app listens through the microphone and recognises the chords you play.
+Learn guitar one song at a time, on your computer, in Chrome. Pick a song, loop the hard bars, and let the tempo rise when they are clean. The app listens through the microphone and recognises the chords you play.
 
 Free, open source, and made to be changed: songs are text files, and everything runs on your computer.
 
@@ -31,7 +31,7 @@ The **Guide** page explains every symbol and key. While you practise, press **H*
 
 The keys you need most: **Space** plays and stops, **←** and **→** move along the song, **B** goes back one bar, **↑** and **↓** change speed.
 
-## Use your iPhone as camera and microphone
+## On a Mac: use your iPhone as camera and microphone
 
 macOS does this by itself with Continuity Camera. There is nothing to install.
 
@@ -48,11 +48,11 @@ If it does not show up, check that Continuity Camera is on in the iPhone setting
 - Chord and note recognition, with a short microphone check
 - A six-unit course, a tuner, a metronome and a guide guitar
 - English and Italian: the app follows your browser, and you can change language at the bottom of the menu
-- A light and a dark theme: the app follows your Mac, and you can pick one at the bottom of the menu
+- A light and a dark theme: the app follows your system, and you can pick one at the bottom of the menu
 - Stars, daily goal and a ball of fire that grows with your streak, saved in your browser
 - A detailed record of each session, kept on your computer, to download and study with `npm run data`
 
-The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video never leaves your Mac. Sound leaves it only if you sign in and choose to share your sessions.
+The coach is a demo: its advice and chat answers are prepared in advance. The camera is only a mirror. Video never leaves your computer. Sound leaves it only if you sign in and choose to share your sessions.
 
 Made for classical guitar. Electric is coming later.
 

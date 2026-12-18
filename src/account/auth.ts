@@ -84,7 +84,7 @@ export async function signInWith(provider: Provider): Promise<boolean> {
   return !error;
 }
 
-/** Signs out on this Mac only. Progress saved here stays. */
+/** Signs out on this computer only. Progress saved here stays. */
 export async function signOut(): Promise<void> {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut({ scope: 'local' });

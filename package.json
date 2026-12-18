@@ -1,7 +1,7 @@
 {
   "name": "guitarzero",
   "version": "0.0.1",
-  "description": "Learn guitar one song at a time, on your Mac. Open source.",
+  "description": "Learn guitar one song at a time, on your computer. Open source.",
   "license": "MIT",
   "private": true,
   "type": "module",
