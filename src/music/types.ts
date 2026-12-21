@@ -43,6 +43,9 @@ export interface Arrangement {
   label: Localized;
 }
 
+/** Every piece has one arrangement with this id. Free play always plays it. */
+export const FULL_ARRANGEMENT = 'full';
+
 export type StepKind = 'listen' | 'shapes' | 'loop' | 'full';
 
 export interface Step {

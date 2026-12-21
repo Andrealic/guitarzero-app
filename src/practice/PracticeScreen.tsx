@@ -9,7 +9,7 @@ import { COURSE, lessonKey } from '@/music/course';
 import { cueIndexAt } from '@/music/cues';
 import { SPEEDS } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
-import type { Piece, Step } from '@/music/types';
+import { FULL_ARRANGEMENT, type Piece, type Step } from '@/music/types';
 import { go } from '@/router';
 import { actions, getState } from '@/state/store';
 import { Camera } from '@/ui/Camera';
@@ -32,14 +32,13 @@ import { Scrubber } from './Scrubber';
 import { usePractice } from './usePractice';
 import { useShortcuts } from './useShortcuts';
 
-/** Address: practice/<piece>/<step>, or practice/<piece>/free/<version>. */
-export function PracticeScreen({ pieceId, stepId, arrangementId }: { pieceId: string; stepId?: string; arrangementId?: string }) {
+/** Address: practice/<piece>/<step>, or practice/<piece>/free for the full arrangement. */
+export function PracticeScreen({ pieceId, stepId }: { pieceId: string; stepId?: string }) {
   const piece = findPiece(pieceId);
   const free = !stepId || stepId === 'free';
   const step = piece?.steps.find((s) => s.id === stepId) ?? null;
   if (!piece || (!free && !step)) return <Missing what="exercise" back="songs" />;
-  const arrangement = step?.arrangement ?? piece.arrangements.find((a) => a.id === arrangementId)?.id ?? piece.arrangements[0].id;
-  return <Practice piece={piece} step={step} arrangement={arrangement} />;
+  return <Practice piece={piece} step={step} arrangement={step?.arrangement ?? FULL_ARRANGEMENT} />;
 }
 
 const noop = () => {};

@@ -89,7 +89,7 @@ function Pages() {
   }, [language]);
 
   if (!onboarded) return <Welcome />;
-  if (route[0] === 'practice') return <PracticeScreen key={path} pieceId={route[1]} stepId={route[2]} arrangementId={route[3]} />;
+  if (route[0] === 'practice') return <PracticeScreen key={path} pieceId={route[1]} stepId={route[2]} />;
   const current = PARENT[route[0]] ?? (route[0] || 'home');
   return (
     <div className="shell">

@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { Button, Card, IconButton, Segmented, StepNode } from '@/design/components';
+import { Button, Card, IconButton, StepNode } from '@/design/components';
 import { useText } from '@/i18n';
 import { findPiece } from '@/music/catalog';
 import { speedAt } from '@/music/speeds';
@@ -25,7 +25,6 @@ export const openStep = (piece: Piece, step: Step) => go(`${step.kind === 'shape
 export function Song({ id }: { id: string }) {
   const { t, say } = useText();
   const { favorites, steps } = useStore();
-  const [version, setVersion] = useState(0);
   // What the right column shows: the whole song, or one step. Nothing chosen yet means the next step.
   const [chosen, setChosen] = useState<string | null>(null);
   // On a narrow screen the detail opens under the chosen line, and a second tap closes it.
@@ -53,9 +52,8 @@ export function Song({ id }: { id: string }) {
     <>
       {!narrow && <h2>{t.freePlay}</h2>}
       {!narrow && <p className="ui-caption">{t.song.wholeSong(piece.bpm)}</p>}
-      {piece.arrangements.length > 1 && <Segmented label={t.song.version} value={version} onChange={setVersion} options={piece.arrangements.map((a, i) => ({ value: i, label: say(a.label) }))} />}
       <p className="ui-caption">{t.song.freeHint}</p>
-      <div><Button icon="play" onClick={() => go(`practice/${piece.id}/free/${piece.arrangements[version].id}`)}>{t.song.play}</Button></div>
+      <div><Button icon="play" onClick={() => go(`practice/${piece.id}/${FREE}`)}>{t.song.play}</Button></div>
     </>
   ) : frame(
     <>

@@ -190,7 +190,6 @@ export const en = {
     tempo: (from: SpeedId, to: SpeedId) => (from === to ? `${speeds[to]} speed` : `From ${speeds[from].toLowerCase()} to ${speeds[to].toLowerCase()} speed`),
     start: 'Start',
     again: 'Play it again',
-    version: 'Version',
     wholeSong: (bpm: number) => `${bpm} BPM, the whole song`,
     freeHint: 'Change speed, loop any bars or turn on the guide guitar while you play.',
     play: 'Play the song',
