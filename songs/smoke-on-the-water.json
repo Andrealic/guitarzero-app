@@ -58,69 +58,79 @@
       }
     }
   ],
-  "steps": [
+  "groups": [
     {
-      "id": "listen",
-      "kind": "listen",
-      "title": {"en": "Listen to the riff", "it": "Ascolta il riff"},
-      "subtitle": {"en": "Four bars, then they repeat", "it": "Quattro battute, poi si ripetono"},
-      "arrangement": "single",
-      "sections": ["riff"],
-      "speed": ["full", "full"]
+      "id": "prepare",
+      "title": {"en": "Prepare", "it": "Preparati"},
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {"en": "Listen to the riff", "it": "Ascolta il riff"},
+          "subtitle": {"en": "Four bars, then they repeat", "it": "Quattro battute, poi si ripetono"},
+          "arrangement": "single",
+          "sections": ["riff"]
+        }
+      ]
     },
     {
-      "id": "riff-slow",
-      "kind": "loop",
-      "title": {"en": "Riff on one string", "it": "Il riff su una corda"},
-      "subtitle": {"en": "G string only · frets 0, 3, 5, 6", "it": "Solo corda G · tasti 0, 3, 5, 6"},
-      "arrangement": "single",
-      "sections": ["riff"],
-      "speed": ["slow", "medium"]
+      "id": "riff",
+      "title": {"en": "Riff", "it": "Riff"},
+      "steps": [
+        {
+          "id": "riff-slow",
+          "kind": "loop",
+          "title": {"en": "Riff on one string", "it": "Il riff su una corda"},
+          "subtitle": {"en": "G string only · frets 0, 3, 5, 6", "it": "Solo corda G · tasti 0, 3, 5, 6"},
+          "arrangement": "single",
+          "sections": ["riff"]
+        },
+        {
+          "id": "riff-double",
+          "kind": "loop",
+          "title": {"en": "Riff on two strings", "it": "Il riff su due corde"},
+          "subtitle": {"en": "D and G strings together", "it": "Corde D e G insieme"},
+          "arrangement": "full",
+          "sections": ["riff"]
+        }
+      ]
     },
     {
-      "id": "riff-tempo",
-      "kind": "loop",
-      "title": {"en": "One string, full speed", "it": "Una corda, velocità piena"},
-      "subtitle": {"en": "The same notes at the original tempo", "it": "Le stesse note al tempo originale"},
-      "arrangement": "single",
-      "sections": ["riff"],
-      "speed": ["full", "full"]
-    },
-    {
-      "id": "riff-double",
-      "kind": "loop",
-      "title": {"en": "Riff on two strings", "it": "Il riff su due corde"},
-      "subtitle": {"en": "D and G strings together", "it": "Corde D e G insieme"},
-      "arrangement": "full",
-      "sections": ["riff"],
-      "speed": ["slow", "full"]
-    },
-    {
-      "id": "shapes",
-      "kind": "shapes",
-      "title": {"en": "Power chords", "it": "Power chord"},
-      "subtitle": "G5, F5, C5, Ab5",
-      "arrangement": "full",
-      "sections": ["verse"],
-      "speed": ["slow", "full"],
-      "shapes": ["G5", "F5", "C5", "Ab5"]
-    },
-    {
-      "id": "verse",
-      "kind": "loop",
+      "id": "verse-chorus",
       "title": {"en": "Verse and chorus", "it": "Strofa e ritornello"},
-      "subtitle": {"en": "One shape that moves along the neck", "it": "Una forma che si sposta sul manico"},
-      "arrangement": "full",
-      "sections": ["verse", "chorus"],
-      "speed": ["slow", "full"]
+      "steps": [
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {"en": "Power chords", "it": "Power chord"},
+          "subtitle": "G5, F5, C5, Ab5",
+          "arrangement": "full",
+          "sections": ["verse"],
+          "shapes": ["G5", "F5", "C5", "Ab5"]
+        },
+        {
+          "id": "verse",
+          "kind": "loop",
+          "title": {"en": "Verse and chorus", "it": "Strofa e ritornello"},
+          "subtitle": {"en": "One shape that moves along the neck", "it": "Una forma che si sposta sul manico"},
+          "new": {"en": "G5, F5, C5 and Ab5", "it": "G5, F5, C5 e Ab5"},
+          "arrangement": "full",
+          "sections": ["verse", "chorus"]
+        }
+      ]
     },
     {
-      "id": "full",
-      "kind": "full",
+      "id": "whole",
       "title": {"en": "The whole song", "it": "La canzone intera"},
-      "subtitle": {"en": "Riff, verse and chorus in one go", "it": "Riff, strofa e ritornello di seguito"},
-      "arrangement": "full",
-      "speed": ["medium", "full"]
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {"en": "The whole song", "it": "La canzone intera"},
+          "subtitle": {"en": "Riff, verse and chorus in one go", "it": "Riff, strofa e ritornello di seguito"},
+          "arrangement": "full"
+        }
+      ]
     }
   ],
   "hardSpots": [

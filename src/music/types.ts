@@ -53,14 +53,20 @@ export interface Step {
   kind: StepKind;
   title: Localized;
   subtitle: Localized;
+  /** What the step brings for the first time, like "Cadd9" or "sixteenths". Shown as "New: …". */
+  new?: Localized;
   arrangement: string;
   /** Section ids covered by the step. Empty means the whole piece. */
   sections: string[];
-  /** Percent of the original tempo, always one of SPEEDS. */
-  startTempo: number;
-  targetTempo: number;
   /** Chord names shown by a 'shapes' step. */
   shapes?: string[];
+}
+
+/** Steps that practise one part of the song, under its title: Prepare, Verse, Chorus, The whole song. */
+export interface StepGroup {
+  id: string;
+  title: Localized;
+  steps: Step[];
 }
 
 export interface Trouble {
@@ -97,7 +103,9 @@ export interface Piece {
   colors: [string, string];
   arrangements: Arrangement[];
   sections: SectionSpec[];
+  /** Every step in order, the same as the steps of `groups` one after the other. */
   steps: Step[];
+  groups: StepGroup[];
   /** Spots learners usually struggle with. The demo coach talks about them. */
   troubles: Trouble[];
 }

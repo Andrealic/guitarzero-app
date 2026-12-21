@@ -69,69 +69,79 @@
       }
     }
   ],
-  "steps": [
+  "groups": [
     {
-      "id": "listen",
-      "kind": "listen",
-      "title": {"en": "Listen to the first half", "it": "Ascolta la prima metà"},
-      "subtitle": {"en": "8 bars at full speed", "it": "8 battute a velocità piena"},
-      "arrangement": "full",
-      "sections": ["first"],
-      "speed": ["full", "full"]
+      "id": "prepare",
+      "title": {"en": "Prepare", "it": "Preparati"},
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {"en": "Listen to the first half", "it": "Ascolta la prima metà"},
+          "subtitle": {"en": "8 bars at full speed", "it": "8 battute a velocità piena"},
+          "arrangement": "full",
+          "sections": ["first"]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {"en": "The chords", "it": "Gli accordi"},
+          "subtitle": "Am, C, D, F, E",
+          "arrangement": "simple",
+          "sections": ["first"],
+          "shapes": ["Am", "C", "D", "F", "E"]
+        }
+      ]
     },
     {
-      "id": "shapes",
-      "kind": "shapes",
-      "title": {"en": "The chords", "it": "Gli accordi"},
-      "subtitle": "Am, C, D, F, E",
-      "arrangement": "simple",
-      "sections": ["first"],
-      "speed": ["slow", "full"],
-      "shapes": ["Am", "C", "D", "F", "E"]
+      "id": "first",
+      "title": {"en": "First half", "it": "Prima metà"},
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {"en": "First half, one strum per beat", "it": "Prima metà, una pennata per battito"},
+          "subtitle": {"en": "8 bars · Am, C, D, F, E", "it": "8 battute · Am, C, D, F, E"},
+          "arrangement": "simple",
+          "sections": ["first"]
+        }
+      ]
     },
     {
-      "id": "verse-slow",
-      "kind": "loop",
-      "title": {"en": "First half, one strum per beat", "it": "Prima metà, una pennata per battito"},
-      "subtitle": {"en": "8 bars · Am, C, D, F, E", "it": "8 battute · Am, C, D, F, E"},
-      "arrangement": "simple",
-      "sections": ["first"],
-      "speed": ["slow", "medium"]
+      "id": "second",
+      "title": {"en": "Second half", "it": "Seconda metà"},
+      "steps": [
+        {
+          "id": "second-slow",
+          "kind": "loop",
+          "title": {"en": "Second half, one strum per beat", "it": "Seconda metà, una pennata per battito"},
+          "subtitle": {"en": "8 bars · Am, C, D, F, E", "it": "8 battute · Am, C, D, F, E"},
+          "arrangement": "simple",
+          "sections": ["second"]
+        }
+      ]
     },
     {
-      "id": "first-tempo",
-      "kind": "loop",
-      "title": {"en": "First half, full speed", "it": "Prima metà, velocità piena"},
-      "subtitle": {"en": "Still downstrokes only", "it": "Ancora solo pennate in giù"},
-      "arrangement": "simple",
-      "sections": ["first"],
-      "speed": ["full", "full"]
-    },
-    {
-      "id": "second-slow",
-      "kind": "loop",
-      "title": {"en": "Second half, one strum per beat", "it": "Seconda metà, una pennata per battito"},
-      "subtitle": {"en": "8 bars · Am, C, D, F, E", "it": "8 battute · Am, C, D, F, E"},
-      "arrangement": "simple",
-      "sections": ["second"],
-      "speed": ["slow", "full"]
-    },
-    {
-      "id": "strum",
-      "kind": "loop",
-      "title": {"en": "First half and second half, full strumming", "it": "Prima metà e seconda metà, ritmica completa"},
-      "subtitle": {"en": "Down and up, slowly at first", "it": "Giù e su, prima piano"},
-      "arrangement": "full",
-      "sections": ["first", "second"],
-      "speed": ["slow", "full"]
-    },
-    {
-      "id": "full",
-      "kind": "full",
+      "id": "whole",
       "title": {"en": "The whole song", "it": "La canzone intera"},
-      "subtitle": {"en": "First half and second half", "it": "Prima metà e seconda metà"},
-      "arrangement": "full",
-      "speed": ["medium", "full"]
+      "steps": [
+        {
+          "id": "strum",
+          "kind": "loop",
+          "title": {"en": "First half and second half, full strumming", "it": "Prima metà e seconda metà, ritmica completa"},
+          "subtitle": {"en": "Down and up", "it": "Giù e su"},
+          "new": {"en": "sixteenths", "it": "sedicesimi"},
+          "arrangement": "full",
+          "sections": ["first", "second"]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {"en": "The whole song", "it": "La canzone intera"},
+          "subtitle": {"en": "First half and second half", "it": "Prima metà e seconda metà"},
+          "arrangement": "full"
+        }
+      ]
     }
   ],
   "hardSpots": [

@@ -1,5 +1,5 @@
-import { SPEEDS, speedIndex } from '@/music/speeds';
-import type { Piece, Step } from '@/music/types';
+import { speedIndex, speedPercent, type StepSpeed } from '@/music/speeds';
+import type { Piece, Step, StepGroup } from '@/music/types';
 
 export type Rating = 'clean' | 'retry';
 
@@ -24,21 +24,17 @@ export type StepMap = Record<string, StepProgress>;
 
 export const stepKey = (pieceId: string, stepId: string) => `${pieceId}/${stepId}`;
 
-/** Clean laps in a row, at the same speed, that move the player to the next one. */
-export const CLEAN_TO_SPEED_UP = 2;
-
-/** The speed for the next lap: one step up after enough clean laps, otherwise the same. */
-export function nextTempo(laps: { tempo: number; rating: Rating | null }[], current: number, target: number): number {
-  const recent = laps.slice(-CLEAN_TO_SPEED_UP);
-  const ready = recent.length === CLEAN_TO_SPEED_UP && recent.every((l) => l.rating === 'clean' && l.tempo === current);
-  return ready && current < target ? SPEEDS[speedIndex(current) + 1].percent : current;
-}
-
-/** Three stars for a clean lap at the target speed, one less for each speed below it. */
-export function starsFor(bestCleanTempo: number, target: number): number {
+/** Three stars for a clean lap at full speed, one less for each speed below it. */
+export function starsFor(bestCleanTempo: number): number {
   if (bestCleanTempo <= 0) return 0;
-  return Math.max(1, 3 - Math.max(0, speedIndex(target) - speedIndex(bestCleanTempo)));
+  return Math.max(1, 3 - Math.max(0, speedIndex(speedPercent('full')) - speedIndex(bestCleanTempo)));
 }
+
+/** A speed tab is done once a clean lap earned its stars: one for slow, three for full. Full done means slow done too. */
+export const speedDone = (stars: number, speed: StepSpeed): boolean => stars >= (speed === 'full' ? 3 : 1);
+
+/** The tab a step opens on: the first one not done yet, or full once both are. */
+export const firstSpeed = (stars: number): StepSpeed => (speedDone(stars, 'slow') ? 'full' : 'slow');
 
 export function mergeStep(previous: StepProgress | undefined, next: StepProgress): StepProgress {
   return { stars: Math.max(previous?.stars ?? 0, next.stars), bestTempo: Math.max(previous?.bestTempo ?? 0, next.bestTempo) };
@@ -63,6 +59,12 @@ export function songMastery(piece: Piece, steps: StepMap): number {
 
 export function nextStep(piece: Piece, steps: StepMap): Step {
   return piece.steps.find((s) => !steps[stepKey(piece.id, s.id)]?.stars) ?? piece.steps[piece.steps.length - 1];
+}
+
+/** A part of the song is done when each of its steps is, and next when it holds the next step. */
+export function groupState(piece: Piece, group: StepGroup, steps: StepMap): 'done' | 'next' | 'todo' {
+  if (group.steps.every((s) => (steps[stepKey(piece.id, s.id)]?.stars ?? 0) > 0)) return 'done';
+  return group.steps.includes(nextStep(piece, steps)) ? 'next' : 'todo';
 }
 
 export function dayKey(date: Date): string {

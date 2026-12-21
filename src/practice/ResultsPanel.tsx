@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Button, Stat, Stats } from '@/design/components';
 import { useText } from '@/i18n';
-import { speedAt } from '@/music/speeds';
+import { speedAt, speedPercent } from '@/music/speeds';
 import type { Piece, Step } from '@/music/types';
 import { starsFor, stepKey } from '@/state/progress';
 import { useStore } from '@/state/store';
@@ -19,9 +19,14 @@ export function ResultsPanel({ piece, step, practice: p, onLeave }: { piece: Pie
   const top = useRef<HTMLDivElement>(null);
   const clean = p.laps.filter((l) => l.rating === 'clean');
   const best = Math.max(0, ...clean.map((l) => l.tempo));
-  const stars = step && !p.listen ? starsFor(best, step.targetTempo) : 0;
+  const stars = step && !p.listen ? starsFor(best) : 0;
   const earlier = step ? steps[stepKey(piece.id, step.id)]?.stars ?? 0 : 0;
-  const { title, body } = p.listen ? r.listened : !step ? r.song : stars === 3 ? r.target : stars > 0 ? { ...r.close, body: r.close.body(speedAt(step.targetTempo)) } : r.keepGoing;
+  const { title, body } = p.listen ? r.listened : !step ? r.song : stars === 3 ? r.target : stars > 0 ? r.close : r.keepGoing;
+  // Clean, but not yet at full speed: the next try is offered at full speed. The speed never changes by itself.
+  const toFull = stars > 0 && stars < 3 ? () => {
+    p.setTempo(speedPercent('full'));
+    p.applySettings(p.settings);
+  } : null;
 
   // After the last star has landed.
   useEffect(() => {
@@ -42,7 +47,11 @@ export function ResultsPanel({ piece, step, practice: p, onLeave }: { piece: Pie
         <StreakBall today={today} size={78} />
         <div><h3>{today.justMet ? t.progress.goalMet : t.progress.streak(today.days)}</h3><span className="ui-caption">{today.justMet ? t.progress.streak(today.days) : t.progress.left(today.left)}</span></div>
       </div>
-      <div className="row wrap"><Button size="lg" variant="secondary" onClick={() => p.applySettings(p.settings)}>{r.again}</Button><Button size="lg" onClick={onLeave}>{r.next}</Button></div>
+      <div className="row wrap">
+        <Button size="lg" variant="secondary" onClick={() => p.applySettings(p.settings)}>{r.again}</Button>
+        {toFull && <Button size="lg" icon="play" onClick={toFull}>{r.toFull}</Button>}
+        <Button size="lg" variant={toFull ? 'secondary' : 'primary'} onClick={onLeave}>{r.next}</Button>
+      </div>
     </div>
   );
 }

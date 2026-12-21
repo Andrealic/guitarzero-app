@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, goalMoment, nextFlame, nextTempo, shiftDay, songMastery, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, dayKey, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -110,16 +110,11 @@ test('pitch detection measures a detuned string and ignores silence and noise', 
   assert.equal(detectPitch(noise, 22050), null);
 });
 
-test('two clean laps in a row raise the speed; stars follow the speed', () => {
-  const lap = (tempo: number, rating: 'clean' | 'retry' | null) => ({ tempo, rating });
-  assert.equal(nextTempo([lap(60, 'clean')], 60, 100), 60);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'clean')], 60, 100), 80);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'retry')], 60, 100), 60);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(80, 'clean')], 80, 100), 80);
-  assert.equal(nextTempo([lap(80, 'clean'), lap(80, 'clean')], 80, 80), 80);
-  assert.equal(nextTempo([lap(100, 'clean'), lap(100, 'clean')], 100, 100), 100);
-  assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
-  assert.deepEqual([60, 80, 100].map((t) => starsFor(t, 80)), [2, 3, 3]);
+test('stars follow the best clean speed; the slow tab is done with one star, the full tab with three', () => {
+  assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t)), [0, 1, 2, 3]);
+  assert.deepEqual([0, 1, 2, 3].map((n) => [speedDone(n, 'slow'), speedDone(n, 'full')]), [[false, false], [true, false], [true, false], [true, true]]);
+  // A step opens on the first tab not done, and on full once both are.
+  assert.deepEqual([0, 1, 2, 3].map(firstSpeed), ['slow', 'full', 'full', 'full']);
   // Progress saved before the three speeds.
   assert.equal(speedAt(65), 'slow');
   assert.equal(speedAt(95), 'medium');
@@ -232,6 +227,17 @@ test('the goal moment comes once a day, for the session that crosses the goal, a
   const grew = (n: number) => goalMoment(days(n - 1), log(0, 10), 10, today, null)!.grew;
   assert.deepEqual([1, 2, 3, 4, 7, 8, 15, 30, 31].map(grew), [false, false, true, false, true, false, true, true, false]);
   assert.deepEqual(goalMoment([], log(0, 10), 10, today, null), { day, from: 0, to: 1, share: 0, grew: false });
+});
+
+test('a part of the song is done when all its steps are, and next when it holds the next step', () => {
+  const step = (id: string) => ({ id, kind: 'loop' });
+  const groups = [{ id: 'g1', steps: [step('a'), step('b')] }, { id: 'g2', steps: [step('c')] }];
+  const piece = { id: 'p', steps: groups.flatMap((g) => g.steps), groups } as unknown as Parameters<typeof groupState>[0];
+  const states = (stars: Record<string, number>) => groups.map((g) => groupState(piece, g as never, Object.fromEntries(Object.entries(stars).map(([k, n]) => [`p/${k}`, { stars: n, bestTempo: 60 }]))));
+  assert.deepEqual(states({}), ['next', 'todo']);
+  assert.deepEqual(states({ a: 1 }), ['next', 'todo']);
+  assert.deepEqual(states({ a: 1, b: 1 }), ['done', 'next']);
+  assert.deepEqual(states({ a: 3, b: 1, c: 1 }), ['done', 'done']);
 });
 
 test('the song ring counts listening and shapes once, and every other step by its stars', () => {

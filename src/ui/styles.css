@@ -124,6 +124,10 @@ html, body, #root { height: 100%; }
 .song-path > li[data-open] > button { background: none; }
 .song-drawer { position: relative; z-index: 1; padding: 0 var(--space-4) var(--space-4) calc(var(--space-2) + 68px + var(--space-4)); }
 .song-detail { position: sticky; top: var(--space-4); }
+/* The steps of one part of the song: the open one is tinted, and on a narrow screen its drawer sits under it in the same tint. */
+.song-steps > button[aria-pressed='true'], .song-steps > .song-drawer { background: var(--color-info-tint); }
+.song-steps > .song-drawer { padding: 0 var(--space-5) var(--space-4); border-top: 0; }
+.speed-tabs svg { display: inline-block; margin-right: var(--space-1); vertical-align: -2px; }
 .song-path .ui-node { position: relative; z-index: 1; }
 .song-ring { position: relative; display: grid; place-items: center; flex-shrink: 0; }
 .song-ring > svg { position: absolute; inset: 0; }
@@ -345,7 +349,6 @@ html, body, #root { height: 100%; }
 .lap-summary { position: absolute; top: var(--space-3); left: 50%; z-index: 2; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); max-width: calc(100% - 24px); padding: var(--space-2) var(--space-5); border: var(--border) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-raised); box-shadow: var(--shadow-float); color: var(--color-text); font: var(--type-caption); }
 .lap-summary[data-rating='clean'] > b { color: var(--color-success-text); }
 .lap-summary[data-rating='retry'] > b { color: var(--color-text-strong); }
-.lap-summary .tempo-up { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-reward); color: var(--color-on-fill); font-weight: var(--weight-black); }
 .advice { position: absolute; bottom: var(--space-4); left: 50%; z-index: 2; width: min(560px, calc(100% - 24px)); transform: translateX(-50%); box-shadow: var(--shadow-float); }
 
 /* A phone on its side: the stage keeps a height, and the screen scrolls if it must. */
