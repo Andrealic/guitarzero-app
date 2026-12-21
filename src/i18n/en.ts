@@ -49,7 +49,6 @@ export const en = {
 
   missing: {
     lesson: 'This lesson does not exist',
-    shapes: 'This chord lesson does not exist',
     song: 'This song does not exist',
     exercise: 'This exercise does not exist',
     back: { songs: 'Back to songs', course: 'Back to the course' },
@@ -198,8 +197,11 @@ export const en = {
     fingers: '1 index · 2 middle · 3 ring · 4 little finger',
     marks: '○ open string · × do not play',
     allSymbols: 'all symbols',
-    done: 'Done',
-    next: 'Next chord',
+    hint: 'Try each chord: the step is done when I have heard them all.',
+    heard: (chord: string) => `${chord}, heard`,
+    knowThem: 'I know them',
+    allHeard: 'Step done: you played every chord',
+    nextStep: 'Next step',
   },
 
   chordTry: {

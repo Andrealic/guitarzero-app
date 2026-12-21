@@ -11,7 +11,6 @@ import { Home } from './screens/Home';
 import { Lesson } from './screens/Lesson';
 import { Progress } from './screens/Progress';
 import { Setup } from './screens/Setup';
-import { Shapes } from './screens/Shapes';
 import { SignInPrompt, useSignInPrompt } from './screens/SignInPrompt';
 import { Song } from './screens/Song';
 import { Songs } from './screens/Songs';
@@ -29,13 +28,12 @@ import { StreakLink } from './ui/Streak';
 /** The two things the app is for. Progress is the streak, the tuner a button, the rest is under the profile. */
 const MENU = [['songs', 'songs'], ['course', 'course']] as const;
 /** Screens without their own menu entry light up the one they belong to. */
-const PARENT: Record<string, string> = { song: 'songs', shapes: 'songs', lesson: 'course' };
+const PARENT: Record<string, string> = { song: 'songs', lesson: 'course' };
 
 function screen([name, a, b]: string[]) {
   switch (name) {
     case 'songs': return <Songs />;
-    case 'song': return <Song key={a} id={a} />;
-    case 'shapes': return <Shapes key={`${a}/${b}`} pieceId={a} stepId={b} />;
+    case 'song': return <Song key={a} id={a} stepId={b} />;
     case 'course': return <Course />;
     case 'lesson': return <Lesson unitId={a} lessonId={b} />;
     case 'tuner': return <Tuner />;
