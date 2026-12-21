@@ -1,0 +1,504 @@
+{
+  "id": "il-pescatore",
+  "title": "Il pescatore",
+  "artist": "Fabrizio De André",
+  "genre": "folk",
+  "year": 1970,
+  "summary": {
+    "en": "Four open chords · 4/4 · capo 3",
+    "it": "Quattro accordi aperti · 4/4 · capotasto mobile al 3"
+  },
+  "level": "Beginner",
+  "view": "chords",
+  "bpm": 99,
+  "beatsPerBar": 4,
+  "capo": 3,
+  "colors": [
+    "#F0D8A0",
+    "#4A3412"
+  ],
+  "shapes": {
+    "Gsus4": {
+      "frets": [
+        3,
+        -1,
+        0,
+        0,
+        1,
+        3
+      ],
+      "fingers": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "tip": {
+        "en": "Mute the A string with the middle finger.",
+        "it": "Smorza la corda A con il medio."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "Gsus4"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "Gsus4"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "G"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "interlude",
+      "name": {
+        "en": "Interlude",
+        "it": "Intermezzo"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "G"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "G, Gsus4, C, D",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "interlude"
+          ],
+          "shapes": [
+            "G",
+            "Gsus4",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · G, Gsus4, C, D",
+            "it": "8 battute · G, Gsus4, C, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interlude",
+      "title": {
+        "en": "Interlude",
+        "it": "Intermezzo"
+      },
+      "steps": [
+        {
+          "id": "interlude-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Interlude, one strum per beat",
+            "it": "Intermezzo, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · C, G, D",
+            "it": "8 battute · C, G, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "interlude"
+          ]
+        },
+        {
+          "id": "interlude-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Interlude, full strumming",
+            "it": "Intermezzo, ritmica completa"
+          },
+          "subtitle": {
+            "en": "The same strumming, a little louder",
+            "it": "La stessa ritmica, un po’ più forte"
+          },
+          "arrangement": "full",
+          "sections": [
+            "interlude"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into interlude",
+            "it": "Dalla strofa all’intermezzo"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "interlude"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Verse and interlude",
+            "it": "Strofa e intermezzo"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 1,
+      "string": "A",
+      "chord": "Gsus4",
+      "label": {
+        "en": "the change from G to Gsus4",
+        "it": "il cambio da G a Gsus4"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only G and Gsus4, slowly, until the hand moves as one",
+        "it": "prova solo G e Gsus4, piano, finché la mano si sposta tutta insieme"
+      }
+    },
+    {
+      "bar": 6,
+      "string": "D",
+      "chord": "D",
+      "label": {
+        "en": "the change from C to D",
+        "it": "il cambio da C a D"
+      },
+      "cause": {
+        "en": "the ring finger jumps from the A string to the B string",
+        "it": "l’anulare salta dalla corda A alla corda B"
+      },
+      "fix": {
+        "en": "place the index on the G string first, then the others",
+        "it": "metti per primo l’indice sulla corda G, poi le altre dita"
+      }
+    }
+  ]
+}

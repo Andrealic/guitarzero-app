@@ -1,0 +1,445 @@
+{
+  "id": "impressioni-di-settembre",
+  "title": "Impressioni di settembre",
+  "artist": "PFM",
+  "genre": "rock",
+  "year": 1972,
+  "summary": {
+    "en": "Five chords · 4/4 · no capo",
+    "it": "Cinque accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 71,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#E0B070",
+    "#3C2208"
+  ],
+  "shapes": {
+    "Bm7": {
+      "frets": [
+        -1,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "tip": {
+        "en": "Let the D and B strings ring open.",
+        "it": "Lascia suonare a vuoto le corde D e B."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am",
+              "Bm7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am",
+              "Bm7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "interlude",
+      "name": {
+        "en": "Interlude",
+        "it": "Intermezzo"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "drive",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Em"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Em, D, A, Am, Bm7",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "interlude"
+          ],
+          "shapes": [
+            "Em",
+            "D",
+            "A",
+            "Am",
+            "Bm7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Em, D, A, Am, Bm7",
+            "it": "8 battute · Em, D, A, Am, Bm7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interlude",
+      "title": {
+        "en": "Interlude",
+        "it": "Intermezzo"
+      },
+      "steps": [
+        {
+          "id": "interlude-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Interlude, one strum per beat",
+            "it": "Intermezzo, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "4 bars · Em, D, A",
+            "it": "4 battute · Em, D, A"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "interlude"
+          ]
+        },
+        {
+          "id": "interlude-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Interlude, full strumming",
+            "it": "Intermezzo, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths down and up, with more energy",
+            "it": "Ottavi giù e su, con più energia"
+          },
+          "arrangement": "full",
+          "sections": [
+            "interlude"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into interlude",
+            "it": "Dalla strofa all’intermezzo"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "interlude"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Verse and interlude",
+            "it": "Strofa e intermezzo"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "D",
+      "chord": "D",
+      "label": {
+        "en": "the change from Em to D",
+        "it": "il cambio da Em a D"
+      },
+      "cause": {
+        "en": "the hand moves from the low strings to the three high strings",
+        "it": "la mano passa dalle corde gravi alle tre corde acute"
+      },
+      "fix": {
+        "en": "move the index first: it goes to the G string",
+        "it": "sposta per primo l’indice: va sulla corda G"
+      }
+    },
+    {
+      "bar": 7,
+      "string": "A",
+      "chord": "Bm7",
+      "label": {
+        "en": "the change from Am to Bm7",
+        "it": "il cambio da Am a Bm7"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only Am and Bm7, slowly, until the hand moves as one",
+        "it": "prova solo Am e Bm7, piano, finché la mano si sposta tutta insieme"
+      }
+    }
+  ]
+}

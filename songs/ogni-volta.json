@@ -1,0 +1,371 @@
+{
+  "id": "ogni-volta",
+  "title": "Ogni volta",
+  "artist": "Vasco Rossi",
+  "genre": "pop",
+  "year": 1982,
+  "summary": {
+    "en": "Seven chords · 4/4 · no capo",
+    "it": "Sette accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 72,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#B8C8F0",
+    "#161E44"
+  ],
+  "shapes": {
+    "C#m": {
+      "frets": [
+        -1,
+        4,
+        6,
+        6,
+        5,
+        4
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "Index across the fourth fret, from the A string.",
+        "it": "Indice di traverso al quarto tasto, dalla corda A."
+      }
+    },
+    "F#7": {
+      "frets": [
+        2,
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The E7 shape, barred at the second fret.",
+        "it": "La forma di E7, con il barrè al secondo tasto."
+      }
+    },
+    "Asus4": {
+      "frets": [
+        -1,
+        0,
+        2,
+        2,
+        3,
+        0
+      ],
+      "fingers": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        0
+      ],
+      "tip": {
+        "en": "A with the ring finger one fret up on the B string.",
+        "it": "A con l’anulare un tasto più avanti sulla corda B."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "song",
+      "name": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "Asus4"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "Asus4"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the song",
+            "it": "Ascolta la canzone"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "A, C#m, F#7, D, Dm, Asus4, E",
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ],
+          "shapes": [
+            "A",
+            "C#m",
+            "F#7",
+            "D",
+            "Dm",
+            "Asus4",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "title": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "steps": [
+        {
+          "id": "song-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Song, one strum per beat",
+            "it": "Canzone, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · A, C#m, F#7, D, Dm, Asus4, E",
+            "it": "8 battute · A, C#m, F#7, D, Dm, Asus4, E"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "song-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Song, full strumming",
+            "it": "Canzone, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, one chord a bar",
+            "it": "Giù e su, un accordo per battuta"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "A",
+      "chord": "C#m",
+      "label": {
+        "en": "the change from A to C#m",
+        "it": "il cambio da A a C#m"
+      },
+      "cause": {
+        "en": "a barre chord on the fourth fret: the index lies across all strings",
+        "it": "un barrè al quarto tasto: l’indice si stende su tutte le corde"
+      },
+      "fix": {
+        "en": "slide the whole hand from the previous chord and press the barre first",
+        "it": "fai scivolare tutta la mano dall’accordo precedente e premi per prima la barretta"
+      }
+    },
+    {
+      "bar": 3,
+      "string": "E",
+      "chord": "F#7",
+      "label": {
+        "en": "the change from C#m to F#7",
+        "it": "il cambio da C#m a F#7"
+      },
+      "cause": {
+        "en": "another barre, two frets down the neck",
+        "it": "un altro barrè, due tasti più indietro"
+      },
+      "fix": {
+        "en": "keep the hand shape and slide it down two frets",
+        "it": "tieni la forma della mano e falla scivolare di due tasti"
+      }
+    }
+  ]
+}

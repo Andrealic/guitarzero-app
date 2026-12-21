@@ -4,7 +4,7 @@ A guitar learning app that runs in Chrome on a computer. React, TypeScript and V
 
 - Run `npm run check` before you finish. It runs the type check, the linter and the tests.
 - The landing page is `site/index.html`, a static page whose only script counts visits (`site/analytics.js`), served at the root of the site. The app is built into `app/` next to it: see `scripts/site.mjs`.
-- To add or fix a song, edit only `songs/*.json`. The format is in `CUSTOMIZE.md`. Do not add lyrics or copy a published transcription.
+- To add or fix a song, edit only `songs/*.json`. The format is in `CUSTOMIZE.md`. Do not add lyrics.
 - `src/music`, `src/listen`, `src/data` (but `journal.ts`) and `src/state/progress.ts` are plain logic. Keep React and browser APIs out of them, so they stay testable.
 - `src/practice/usePractice.ts` runs a practice session. `PracticeScreen.tsx` only draws it.
 - The song position lives in a `Signal`, updated every frame without a React render. Move it with `seek` and `release`, not directly.

@@ -1,0 +1,622 @@
+{
+  "id": "la-canzone-di-marinella",
+  "title": "La canzone di Marinella",
+  "artist": "Fabrizio De André",
+  "genre": "folk",
+  "year": 1964,
+  "summary": {
+    "en": "Thirteen chords · 4/4 · no capo",
+    "it": "Tredici accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 81,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#A8C8E0",
+    "#12304A"
+  ],
+  "shapes": {
+    "Dm6": {
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "fingers": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "tip": {
+        "en": "Dm with the B string open.",
+        "it": "Dm con la corda B a vuoto."
+      }
+    },
+    "Bb7": {
+      "frets": [
+        -1,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        1,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "The A7 shape, barred at the first fret.",
+        "it": "La forma di A7, con il barrè al primo tasto."
+      }
+    },
+    "Cm": {
+      "frets": [
+        -1,
+        3,
+        5,
+        5,
+        4,
+        3
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "The C shape of the barre, with the middle finger one fret back.",
+        "it": "La forma di Do col barré, con il medio un tasto indietro."
+      }
+    },
+    "Fm": {
+      "frets": [
+        1,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The F barre without the middle finger.",
+        "it": "Il barré di F senza il medio."
+      }
+    },
+    "Eb": {
+      "frets": [
+        -1,
+        6,
+        8,
+        8,
+        8,
+        6
+      ],
+      "fingers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "The B shape on the sixth fret.",
+        "it": "La forma di B al sesto tasto."
+      }
+    },
+    "C7": {
+      "frets": [
+        -1,
+        3,
+        2,
+        3,
+        1,
+        0
+      ],
+      "fingers": [
+        0,
+        3,
+        2,
+        4,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "C with the little finger on the G string.",
+        "it": "C con il mignolo sulla corda G."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm6",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E7",
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm6",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E7",
+              "Am"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "name": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Fm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bb7",
+              "Eb"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Fm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Fm",
+              "Cm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G7",
+              "Cm"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Fm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bb7",
+              "Eb"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Fm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Fm",
+              "Cm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G7",
+              "Cm"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Am, Dm, G, C, A7, Dm6, E7, Cm, Fm, Bb7, Eb, C7, G7",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "bridge"
+          ],
+          "shapes": [
+            "Am",
+            "Dm",
+            "G",
+            "C",
+            "A7",
+            "Dm6",
+            "E7",
+            "Cm",
+            "Fm",
+            "Bb7",
+            "Eb",
+            "C7",
+            "G7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Am, Dm, G, C, A7, Dm6, E7",
+            "it": "8 battute · Am, Dm, G, C, A7, Dm6, E7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "steps": [
+        {
+          "id": "bridge-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, one strum per beat",
+            "it": "Ponte, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Cm, Fm, Bb7, Eb, C7, G7",
+            "it": "8 battute · Cm, Fm, Bb7, Eb, C7, G7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "bridge"
+          ],
+          "new": "Cm, Fm, Bb7, Eb, C7, G7"
+        },
+        {
+          "id": "bridge-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, full strumming",
+            "it": "Ponte, ritmica completa"
+          },
+          "subtitle": {
+            "en": "The same strumming, a little louder",
+            "it": "La stessa ritmica, un po’ più forte"
+          },
+          "arrangement": "full",
+          "sections": [
+            "bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into bridge",
+            "it": "Dalla strofa al ponte"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "bridge"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Verse and bridge",
+            "it": "Strofa e ponte"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 9,
+      "string": "A",
+      "chord": "Cm",
+      "label": {
+        "en": "the jump from Am to Cm",
+        "it": "il salto da Am a Cm"
+      },
+      "cause": {
+        "en": "the key changes: Cm is a barre on the third fret",
+        "it": "la tonalità cambia: Cm è un barrè al terzo tasto"
+      },
+      "fix": {
+        "en": "slide the hand up the neck and land the index across the strings first",
+        "it": "fai scivolare la mano sul manico e appoggia per primo l’indice sulle corde"
+      }
+    },
+    {
+      "bar": 11,
+      "string": "A",
+      "chord": "Eb",
+      "label": {
+        "en": "the change from Bb7 to Eb",
+        "it": "il cambio da Bb7 a Eb"
+      },
+      "cause": {
+        "en": "Eb is a barre high on the neck, at the sixth fret",
+        "it": "Eb è un barrè in alto sul manico, al sesto tasto"
+      },
+      "fix": {
+        "en": "keep the barre shape and slide the whole hand up the neck",
+        "it": "tieni la forma del barrè e fai scivolare tutta la mano sul manico"
+      }
+    }
+  ]
+}

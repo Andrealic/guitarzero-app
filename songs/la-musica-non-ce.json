@@ -1,0 +1,323 @@
+{
+  "id": "la-musica-non-ce",
+  "title": "La musica non c’è",
+  "artist": "Coez",
+  "genre": "indie",
+  "year": 2017,
+  "summary": {
+    "en": "Five chords · 4/4 · no capo",
+    "it": "Cinque accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 68,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#E8C0A8",
+    "#40200E"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "song",
+      "name": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the song",
+            "it": "Ascolta la canzone"
+          },
+          "subtitle": {
+            "en": "10 bars at full speed",
+            "it": "10 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Am, G, F, C, Em",
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ],
+          "shapes": [
+            "Am",
+            "G",
+            "F",
+            "C",
+            "Em"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "title": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "steps": [
+        {
+          "id": "song-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Song, one strum per beat",
+            "it": "Canzone, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "10 bars · Am, G, F, C, Em",
+            "it": "10 battute · Am, G, F, C, Em"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "song-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Song, full strumming",
+            "it": "Canzone, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "The loop of five chords",
+            "it": "Il giro di cinque accordi"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 3,
+      "string": "E",
+      "chord": "F",
+      "label": {
+        "en": "the change from G to F",
+        "it": "il cambio da G a F"
+      },
+      "cause": {
+        "en": "F is a barre: the index presses all six strings",
+        "it": "F è un barrè: l’indice preme tutte e sei le corde"
+      },
+      "fix": {
+        "en": "roll the index slightly on its side and keep it close to the fret",
+        "it": "ruota un poco l’indice sul fianco e tienilo vicino alla barretta"
+      }
+    },
+    {
+      "bar": 5,
+      "string": "E",
+      "chord": "Em",
+      "label": {
+        "en": "the change from C to Em",
+        "it": "il cambio da C a Em"
+      },
+      "cause": {
+        "en": "the fingers move from the high strings to the low ones",
+        "it": "le dita passano dalle corde acute a quelle gravi"
+      },
+      "fix": {
+        "en": "put the middle finger on the A string first, then the ring finger",
+        "it": "metti per primo il medio sulla corda A, poi l’anulare"
+      }
+    }
+  ]
+}

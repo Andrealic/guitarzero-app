@@ -1,0 +1,606 @@
+{
+  "id": "the-sound-of-silence",
+  "title": "The Sound of Silence",
+  "artist": "Simon & Garfunkel",
+  "genre": "folk",
+  "year": 1964,
+  "summary": {
+    "en": "Four chords · 4/4 · capo 6",
+    "it": "Quattro accordi · 4/4 · capotasto mobile al 6"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 106,
+  "beatsPerBar": 4,
+  "capo": 6,
+  "colors": [
+    "#A8B8C8",
+    "#16202A"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Am"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "name": {
+        "en": "First half",
+        "it": "Prima metà"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "second",
+      "name": {
+        "en": "Second half",
+        "it": "Seconda metà"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the first half",
+            "it": "Ascolta la prima metà"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "first"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Am, G, C, F",
+          "arrangement": "simple",
+          "sections": [
+            "first",
+            "second"
+          ],
+          "shapes": [
+            "Am",
+            "G",
+            "C",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "title": {
+        "en": "First half",
+        "it": "Prima metà"
+      },
+      "steps": [
+        {
+          "id": "first-slow",
+          "kind": "loop",
+          "title": {
+            "en": "First half, one strum per beat",
+            "it": "Prima metà, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Am, G",
+            "it": "8 battute · Am, G"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "first"
+          ]
+        },
+        {
+          "id": "first-strum",
+          "kind": "loop",
+          "title": {
+            "en": "First half, full strumming",
+            "it": "Prima metà, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, quietly",
+            "it": "Giù e su, a voce bassa"
+          },
+          "arrangement": "full",
+          "sections": [
+            "first"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": {
+        "en": "Second half",
+        "it": "Seconda metà"
+      },
+      "steps": [
+        {
+          "id": "second-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Second half, one strum per beat",
+            "it": "Seconda metà, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "16 bars · C, F, Am, G",
+            "it": "16 battute · C, F, Am, G"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "second"
+          ],
+          "new": "C, F"
+        },
+        {
+          "id": "second-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Second half, full strumming",
+            "it": "Seconda metà, ritmica completa"
+          },
+          "subtitle": {
+            "en": "The same strumming, growing",
+            "it": "La stessa ritmica, in crescendo"
+          },
+          "arrangement": "full",
+          "sections": [
+            "second"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "First half into second half",
+            "it": "Dalla prima alla seconda metà"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "first",
+            "second"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro, first and second half",
+            "it": "Intro, prima e seconda metà"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 14,
+      "string": "E",
+      "chord": "F",
+      "label": {
+        "en": "the change from C to F",
+        "it": "il cambio da C a F"
+      },
+      "cause": {
+        "en": "F is a barre, and with the capo the frets are narrower",
+        "it": "F è un barrè, e con il capotasto i tasti sono più stretti"
+      },
+      "fix": {
+        "en": "keep the ring and middle fingers in the same shape and slide them up one string",
+        "it": "tieni anulare e medio nella stessa forma e spostali di una corda"
+      }
+    }
+  ]
+}

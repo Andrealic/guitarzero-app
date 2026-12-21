@@ -1,0 +1,613 @@
+{
+  "id": "perfect",
+  "title": "Perfect",
+  "artist": "Ed Sheeran",
+  "genre": "pop",
+  "year": 2017,
+  "summary": {
+    "en": "Five open chords · 12/8 · capo 1",
+    "it": "Cinque accordi aperti · 12/8 · capotasto mobile al 1"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 63,
+  "beatsPerBar": 4,
+  "capo": 1,
+  "colors": [
+    "#F0C8B0",
+    "#4A2414"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "G"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dsus4",
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dsus4",
+              "D"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dsus4",
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dsus4",
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "prechorus",
+      "name": {
+        "en": "Pre-chorus",
+        "it": "Pre-ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "Dsus4"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "Dsus4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dsus4"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dsus4"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "drive",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Dsus4"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Em7"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Cadd9"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "Dsus4"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "G, Em7, Cadd9, Dsus4, D",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "prechorus",
+            "chorus"
+          ],
+          "shapes": [
+            "G",
+            "Em7",
+            "Cadd9",
+            "Dsus4",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · G, Em7, Cadd9, Dsus4, D",
+            "it": "8 battute · G, Em7, Cadd9, Dsus4, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prechorus",
+      "title": {
+        "en": "Pre-chorus",
+        "it": "Pre-ritornello"
+      },
+      "steps": [
+        {
+          "id": "prechorus-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Pre-chorus, one strum per beat",
+            "it": "Pre-ritornello, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "4 bars · G, Em7, Cadd9, Dsus4",
+            "it": "4 battute · G, Em7, Cadd9, Dsus4"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "prechorus"
+          ]
+        },
+        {
+          "id": "prechorus-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Pre-chorus, full strumming",
+            "it": "Pre-ritornello, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "prechorus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "title": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "steps": [
+        {
+          "id": "chorus-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, one strum per beat",
+            "it": "Ritornello, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Em7, Cadd9, G, Dsus4",
+            "it": "8 battute · Em7, Cadd9, G, Dsus4"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "chorus"
+          ]
+        },
+        {
+          "id": "chorus-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, full strumming",
+            "it": "Ritornello, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths down and up, with more energy",
+            "it": "Ottavi giù e su, con più energia"
+          },
+          "arrangement": "full",
+          "sections": [
+            "chorus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into chorus",
+            "it": "Dalla strofa al ritornello"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "chorus"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro, verse, pre-chorus and chorus",
+            "it": "Intro, strofa, pre-ritornello e ritornello"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 5,
+      "string": "A",
+      "chord": "Cadd9",
+      "label": {
+        "en": "the change from Em7 to Cadd9",
+        "it": "il cambio da Em7 a Cadd9"
+      },
+      "cause": {
+        "en": "the ring finger moves from the D string to the A string",
+        "it": "l’anulare passa dalla corda D alla corda A"
+      },
+      "fix": {
+        "en": "keep the middle finger as a guide: it moves only one string",
+        "it": "tieni il medio come guida: si sposta di una sola corda"
+      }
+    },
+    {
+      "bar": 6,
+      "string": "D",
+      "chord": "Dsus4",
+      "label": {
+        "en": "the change from Cadd9 to Dsus4",
+        "it": "il cambio da Cadd9 a Dsus4"
+      },
+      "cause": {
+        "en": "the whole hand jumps from the low strings to the high strings",
+        "it": "tutta la mano salta dalle corde gravi alle acute"
+      },
+      "fix": {
+        "en": "practise the two chords alone, slowly, until the hand lands together",
+        "it": "prova solo i due accordi, piano, finché la mano arriva tutta insieme"
+      }
+    }
+  ]
+}

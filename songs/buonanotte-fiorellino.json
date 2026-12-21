@@ -1,0 +1,1049 @@
+{
+  "id": "buonanotte-fiorellino",
+  "title": "Buonanotte fiorellino",
+  "artist": "Francesco De Gregori",
+  "genre": "folk",
+  "year": 1975,
+  "summary": {
+    "en": "Fourteen chords · 3/4 · no capo",
+    "it": "Quattordici accordi · 3/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 177,
+  "beatsPerBar": 3,
+  "capo": 0,
+  "colors": [
+    "#B8D8E8",
+    "#122E40"
+  ],
+  "shapes": {
+    "Ebm": {
+      "frets": [
+        -1,
+        6,
+        8,
+        8,
+        7,
+        6
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "The Am shape, barred at the sixth fret.",
+        "it": "La forma di Am, con il barrè al sesto tasto."
+      }
+    },
+    "G#m": {
+      "frets": [
+        4,
+        6,
+        6,
+        4,
+        4,
+        4
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The Em shape, barred at the fourth fret.",
+        "it": "La forma di Em, con il barrè al quarto tasto."
+      }
+    },
+    "F#m": {
+      "frets": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The Gm shape, one fret down.",
+        "it": "La forma di Gm, un tasto più indietro."
+      }
+    },
+    "F#7": {
+      "frets": [
+        2,
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The E7 shape, barred at the second fret.",
+        "it": "La forma di E7, con il barrè al secondo tasto."
+      }
+    },
+    "B": {
+      "frets": [
+        -1,
+        2,
+        4,
+        4,
+        4,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "Index across the second fret, the other three in a row on the fourth.",
+        "it": "Indice di traverso al secondo tasto, le altre tre in fila al quarto."
+      }
+    },
+    "C#m": {
+      "frets": [
+        -1,
+        4,
+        6,
+        6,
+        5,
+        4
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "Index across the fourth fret, from the A string.",
+        "it": "Indice di traverso al quarto tasto, dalla corda A."
+      }
+    },
+    "F#": {
+      "frets": [
+        2,
+        4,
+        4,
+        3,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The F shape, one fret up.",
+        "it": "La forma di F, un tasto più avanti."
+      }
+    },
+    "Bbm": {
+      "frets": [
+        -1,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tip": {
+        "en": "The Am shape, barred at the first fret.",
+        "it": "La forma di Am, con il barrè al primo tasto."
+      }
+    },
+    "C#": {
+      "frets": [
+        -1,
+        4,
+        6,
+        6,
+        6,
+        4
+      ],
+      "fingers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "The A shape, barred at the fourth fret.",
+        "it": "La forma di A, con il barrè al quarto tasto."
+      }
+    },
+    "C#7": {
+      "frets": [
+        -1,
+        4,
+        6,
+        4,
+        6,
+        4
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        1,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "The A7 shape, barred at the fourth fret.",
+        "it": "La forma di A7, con il barrè al quarto tasto."
+      }
+    },
+    "G#7": {
+      "frets": [
+        4,
+        6,
+        4,
+        5,
+        4,
+        4
+      ],
+      "fingers": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The E7 shape, barred at the fourth fret.",
+        "it": "La forma di E7, con il barrè al quarto tasto."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...",
+    "soft": "D...........",
+    "full": "D...D.U.D.U."
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "name": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G#7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Ebm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G#7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bbm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Ebm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C#"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "21 bars at full speed",
+            "it": "21 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "E, G#m, F#m, A, B7, F#7, B, C#m, F#, Bbm, C#, C#7, G#7, Ebm",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "bridge"
+          ],
+          "shapes": [
+            "E",
+            "G#m",
+            "F#m",
+            "A",
+            "B7",
+            "F#7",
+            "B",
+            "C#m",
+            "F#",
+            "Bbm",
+            "C#",
+            "C#7",
+            "G#7",
+            "Ebm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "21 bars · E, G#m, F#m, A, B7, F#7, B, C#m",
+            "it": "21 battute · E, G#m, F#m, A, B7, F#7, B, C#m"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down, then down and up",
+            "it": "Giù, poi giù e su"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "steps": [
+        {
+          "id": "bridge-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, one strum per beat",
+            "it": "Ponte, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "21 bars · F#, Bbm, G#m, B, C#, C#7, G#7, Ebm",
+            "it": "21 battute · F#, Bbm, G#m, B, C#, C#7, G#7, Ebm"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "bridge"
+          ],
+          "new": "F#, Bbm, C#, C#7, G#7, Ebm"
+        },
+        {
+          "id": "bridge-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, full strumming",
+            "it": "Ponte, ritmica completa"
+          },
+          "subtitle": {
+            "en": "The same strumming, a little louder",
+            "it": "La stessa ritmica, un po’ più forte"
+          },
+          "arrangement": "full",
+          "sections": [
+            "bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into bridge",
+            "it": "Dalla strofa al ponte"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "bridge"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Verse and bridge",
+            "it": "Strofa e ponte"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 3,
+      "string": "E",
+      "chord": "F#m",
+      "label": {
+        "en": "the change from G#m to F#m",
+        "it": "il cambio da G#m a F#m"
+      },
+      "cause": {
+        "en": "both are barres, two frets apart",
+        "it": "sono entrambi barrè, a due tasti di distanza"
+      },
+      "fix": {
+        "en": "keep the barre shape and slide the whole hand down two frets",
+        "it": "tieni la forma del barrè e fai scivolare tutta la mano di due tasti"
+      }
+    },
+    {
+      "bar": 23,
+      "string": "A",
+      "chord": "Bbm",
+      "label": {
+        "en": "the change from F# to Bbm",
+        "it": "il cambio da F# a Bbm"
+      },
+      "cause": {
+        "en": "two barres, one fret apart, on different strings",
+        "it": "due barrè, a un tasto di distanza, su corde diverse"
+      },
+      "fix": {
+        "en": "lay the index across first, then add the other three fingers",
+        "it": "stendi prima l’indice, poi aggiungi le altre tre dita"
+      }
+    },
+    {
+      "bar": 38,
+      "string": "A",
+      "chord": "Ebm",
+      "label": {
+        "en": "the change from Bbm to Ebm",
+        "it": "il cambio da Bbm a Ebm"
+      },
+      "cause": {
+        "en": "the hand jumps from the first fret to the sixth",
+        "it": "la mano salta dal primo tasto al sesto"
+      },
+      "fix": {
+        "en": "move the whole arm, not only the fingers, and land the index first",
+        "it": "sposta tutto il braccio, non solo le dita, e appoggia per primo l’indice"
+      }
+    }
+  ]
+}

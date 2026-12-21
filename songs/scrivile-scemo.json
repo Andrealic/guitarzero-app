@@ -1,0 +1,736 @@
+{
+  "id": "scrivile-scemo",
+  "title": "Scrivile scemo",
+  "artist": "Pinguini Tattici Nucleari",
+  "genre": "indie",
+  "year": 2020,
+  "summary": {
+    "en": "Six chords · 4/4 · no capo",
+    "it": "Sei accordi · 4/4 · senza capotasto mobile"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 135,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#FFC857",
+    "#4A2A0A"
+  ],
+  "shapes": {
+    "F#m": {
+      "frets": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The Gm shape, one fret down.",
+        "it": "La forma di Gm, un tasto più indietro."
+      }
+    },
+    "Bm7": {
+      "frets": [
+        -1,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "tip": {
+        "en": "Let the D and B strings ring open.",
+        "it": "Lascia suonare a vuoto le corde D e B."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU",
+    "eighths": "D.D.D.DUD.D.D.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "E"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "D"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "eighths",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "F#m",
+              "E"
+            ]
+          },
+          {
+            "strum": "eighths",
+            "chords": [
+              "A",
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "E",
+              "F#m"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "name": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm7",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm7",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "F#m"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Bm7",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "F#m"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm7",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "F#m"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "F#m, E, A, D, Bm7",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "chorus",
+            "bridge"
+          ],
+          "shapes": [
+            "F#m",
+            "E",
+            "A",
+            "D",
+            "Bm7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · F#m, E, A, D",
+            "it": "8 battute · F#m, E, A, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths, with an up at the end of each half",
+            "it": "Ottavi, con una pennata in su alla fine di ogni metà"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "title": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "steps": [
+        {
+          "id": "chorus-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, one strum per beat",
+            "it": "Ritornello, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · D, A, E, F#m",
+            "it": "8 battute · D, A, E, F#m"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "chorus"
+          ]
+        },
+        {
+          "id": "chorus-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, full strumming",
+            "it": "Ritornello, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths down and up, with more energy",
+            "it": "Ottavi giù e su, con più energia"
+          },
+          "arrangement": "full",
+          "sections": [
+            "chorus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": {
+        "en": "Bridge",
+        "it": "Ponte"
+      },
+      "steps": [
+        {
+          "id": "bridge-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, one strum per beat",
+            "it": "Ponte, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "4 bars · Bm7, E, A, F#m",
+            "it": "4 battute · Bm7, E, A, F#m"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "bridge"
+          ],
+          "new": "Bm7"
+        },
+        {
+          "id": "bridge-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Bridge, full strumming",
+            "it": "Ponte, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, steady",
+            "it": "Giù e su, regolare"
+          },
+          "arrangement": "full",
+          "sections": [
+            "bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into chorus",
+            "it": "Dalla strofa al ritornello"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "chorus"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro, verse, chorus and bridge",
+            "it": "Intro, strofa, ritornello e ponte"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 5,
+      "string": "E",
+      "chord": "F#m",
+      "label": {
+        "en": "the change from E to F#m",
+        "it": "il cambio da E a F#m"
+      },
+      "cause": {
+        "en": "F#m is a barre at the second fret",
+        "it": "F#m è un barrè al secondo tasto"
+      },
+      "fix": {
+        "en": "press the barre first with the index, then add the other fingers",
+        "it": "premi prima il barrè con l’indice, poi aggiungi le altre dita"
+      }
+    },
+    {
+      "bar": 13,
+      "string": "A",
+      "chord": "A",
+      "label": {
+        "en": "the change from D to A",
+        "it": "il cambio da D ad A"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only D and A, slowly, until the hand moves as one",
+        "it": "prova solo D ed A, piano, finché la mano si sposta tutta insieme"
+      }
+    },
+    {
+      "bar": 21,
+      "string": "A",
+      "chord": "Bm7",
+      "label": {
+        "en": "the change from F#m to Bm7",
+        "it": "il cambio da F#m a Bm7"
+      },
+      "cause": {
+        "en": "the fingers jump from the second fret to the open strings",
+        "it": "le dita saltano dal secondo tasto alle corde a vuoto"
+      },
+      "fix": {
+        "en": "leave the D and B strings open and place the index on the A string first",
+        "it": "lascia a vuoto le corde D e B e metti per primo l’indice sulla corda A"
+      }
+    }
+  ]
+}
