@@ -2,7 +2,7 @@ import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_IDS, sameText, type Localized } 
 import { pulseBar, strumBar } from './build';
 import { SPEEDS, speedPercent } from './speeds';
 import { addChord, chordNotes, CHORDS } from './chords';
-import { GENRES } from './types';
+import { FULL_ARRANGEMENT, GENRES } from './types';
 import type { Arrangement, BarSpec, FrettedNote, Level, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
 
 /**
@@ -111,6 +111,9 @@ export function parseSong(input: unknown, file: string): Piece {
     return { id: text(a.id, `${where}, id`), label: words(a.label, `${where}, label`) };
   });
   const arrangementIds = arrangements.map((a) => a.id);
+  arrangementIds.forEach((id, i) => { if (arrangementIds.indexOf(id) < i) fail(`${file}, arrangement ${i + 1}, id`, `"${id}" is used twice`); });
+  // Free play always plays the full arrangement.
+  if (!arrangementIds.includes(FULL_ARRANGEMENT)) fail(`${file}, arrangements`, `every song needs an arrangement with id "${FULL_ARRANGEMENT}"`);
   const patterns = object(song.patterns ?? {}, `${file}, patterns`);
 
   const sections: SectionSpec[] = list(song.sections, `${file}, sections`).map((v, i) => {

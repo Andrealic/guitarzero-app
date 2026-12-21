@@ -19,17 +19,17 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
   "bpm": 80,
   "capo": 0,
   "patterns": { "easy": "D...D...D...D..." },
-  "arrangements": [{ "id": "main", "label": "Downstrokes" }],
+  "arrangements": [{ "id": "full", "label": "Downstrokes" }],
   "sections": [
-    { "id": "verse", "name": "Verse", "bars": { "main": [
+    { "id": "verse", "name": "Verse", "bars": { "full": [
       { "strum": "easy", "chords": ["Em"] },
       { "strum": "easy", "chords": ["G", "D"] }
     ] } }
   ],
   "steps": [
-    { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "main" },
-    { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "main", "shapes": ["Em", "G", "D"] },
-    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "main", "sections": ["verse"], "speed": ["slow", "full"] }
+    { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "full" },
+    { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "full", "shapes": ["Em", "G", "D"] },
+    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "full", "sections": ["verse"], "speed": ["slow", "full"] }
   ],
   "hardSpots": [
     { "bar": 2, "string": "D", "chord": "D", "label": "the change from G to D", "cause": "all the fingers move at once", "fix": "place the index finger first" }
@@ -50,6 +50,8 @@ Each bar is written in one of three ways.
 - **Strumming:** `{ "strum": "D.DU", "chords": ["Em7", "G"] }`. Four characters per beat, so 16 in a 4/4 bar. `D` is down, `U` is up, a dot is a miss. Use the pattern itself or a name from `patterns`. Several chords share the bar equally.
 - **Single notes:** `{ "notes": [[0, 1, "G0"], [1, 1.5, "D3 G3"]] }`. Each note is `[beat, length, where]`. The first beat is 0. `G3` is the third fret of the G string. Strings are `E A D G B e`, with the low E in capitals.
 - **Repeated chord:** `{ "pulse": "G5", "every": 0.5 }`. Add `"notes": "E3"` to play only some strings.
+
+Every song needs one arrangement with the id `full`: free play always plays it. Other arrangements, like `simple`, are optional, and each id is used once.
 
 Every arrangement needs the same number of bars in each section. Frets count from the capo.
 

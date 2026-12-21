@@ -19,7 +19,7 @@
   ],
   "arrangements": [
     {
-      "id": "single",
+      "id": "full",
       "label": {
         "en": "One string",
         "it": "Una corda"
@@ -31,7 +31,7 @@
       "id": "riff",
       "name": "Riff",
       "bars": {
-        "single": [
+        "full": [
           {
             "notes": [
               [
@@ -134,7 +134,7 @@
         "en": "All on the A string",
         "it": "Tutto sulla corda A"
       },
-      "arrangement": "single",
+      "arrangement": "full",
       "speed": [
         "full",
         "full"
@@ -151,7 +151,7 @@
         "en": "Two bars, twice",
         "it": "Due battute, due volte"
       },
-      "arrangement": "single",
+      "arrangement": "full",
       "sections": [
         "riff"
       ],
@@ -171,7 +171,7 @@
         "en": "Up to full speed",
         "it": "Fino alla velocità piena"
       },
-      "arrangement": "single",
+      "arrangement": "full",
       "speed": [
         "medium",
         "full"

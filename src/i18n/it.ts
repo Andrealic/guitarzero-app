@@ -181,7 +181,6 @@ export const it: Text = {
     tempo: (from, to) => (from === to ? `Velocità ${speeds[to].toLowerCase()}` : `Velocità da ${speeds[from].toLowerCase()} a ${speeds[to].toLowerCase()}`),
     start: 'Inizia',
     again: 'Rifai',
-    version: 'Versione',
     wholeSong: (bpm) => `${bpm} BPM, la canzone intera`,
     freeHint: 'Mentre suoni puoi cambiare velocità, ripetere alcune battute o accendere la chitarra guida.',
     play: 'Suona la canzone',
