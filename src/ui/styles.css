@@ -116,8 +116,14 @@ html, body, #root { height: 100%; }
 .song-path > li { position: relative; }
 .song-path > li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--space-2) + 30px); top: calc(var(--space-2) + 68px); bottom: calc(-1 * var(--space-4) - var(--space-2)); width: 8px; border-radius: var(--radius-pill); background: var(--color-track); }
 .song-path > li[data-state='done']:not(:last-child)::after { background: var(--color-success); }
-.song-path button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.song-path button:hover { background: var(--color-surface-hover); }
+.song-path > li > button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.song-path > li > button:hover { background: var(--color-surface-hover); }
+.song-path > li > button[aria-pressed='true'] { background: var(--color-info-tint); }
+/* Narrow screens: the open line and its drawer are one tinted block. */
+.song-path > li[data-open] { border-radius: var(--radius-lg); background: var(--color-info-tint); }
+.song-path > li[data-open] > button { background: none; }
+.song-drawer { position: relative; z-index: 1; padding: 0 var(--space-4) var(--space-4) calc(var(--space-2) + 68px + var(--space-4)); }
+.song-detail { position: sticky; top: var(--space-4); }
 .song-path .ui-node { position: relative; z-index: 1; }
 .song-ring { position: relative; display: grid; place-items: center; flex-shrink: 0; }
 .song-ring > svg { position: absolute; inset: 0; }
