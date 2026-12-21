@@ -4,7 +4,7 @@ import { useText } from '@/i18n';
 import { findPiece, suggestedSong } from '@/music/catalog';
 import { nextLesson } from '@/music/course';
 import { go } from '@/router';
-import { nextStep, pieceProgress } from '@/state/progress';
+import { firstSpeed, nextStep, pieceProgress, stepKey } from '@/state/progress';
 import { useStore } from '@/state/store';
 import { SongDisc } from '@/ui/SongDisc';
 import { PrivacyLink } from '@/ui/PrivacyLink';
@@ -22,6 +22,7 @@ export function Home() {
   const resume = findPiece(s.lastPieceId) ?? null;
   const song = resume ?? suggestedSong(s.level);
   const lesson = nextLesson(s.lessons);
+  const step = song ? nextStep(song, s.steps) : null;
 
   return (
     <div className="content">
@@ -39,11 +40,11 @@ export function Home() {
                 <div className="grow stack tight">
                   <span className="ui-eyebrow accent">{resume ? t.home.resume : t.home.startHere}</span>
                   <h2>{say(song.title)}</h2>
-                  <p>{t.home.next(say(nextStep(song, s.steps).title))}</p>
+                  {step && <p>{t.home.next(say(step.title))}</p>}
                 </div>
               </div>
               <Progress value={pieceProgress(song, s.steps)} />
-              <div className="row"><Button icon="play" onClick={() => openStep(song, nextStep(song, s.steps))}>{t.home.play}</Button><Button variant="ghost" onClick={() => go(`song/${song.id}`)}>{t.home.allSteps}</Button></div>
+              <div className="row"><Button icon="play" onClick={() => step && openStep(song, step, firstSpeed(s.steps[stepKey(song.id, step.id)]?.stars ?? 0))}>{t.home.play}</Button><Button variant="ghost" onClick={() => go(`song/${song.id}`)}>{t.home.allSteps}</Button></div>
             </Card>
           )}
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>

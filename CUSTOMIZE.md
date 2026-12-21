@@ -19,17 +19,21 @@ Create a file in `songs/`, for example `songs/my-song.json`. It appears in the a
   "bpm": 80,
   "capo": 0,
   "patterns": { "easy": "D...D...D...D..." },
-  "arrangements": [{ "id": "main", "label": "Downstrokes" }],
+  "arrangements": [{ "id": "full", "label": "Downstrokes" }],
   "sections": [
-    { "id": "verse", "name": "Verse", "bars": { "main": [
+    { "id": "verse", "name": "Verse", "bars": { "full": [
       { "strum": "easy", "chords": ["Em"] },
       { "strum": "easy", "chords": ["G", "D"] }
     ] } }
   ],
-  "steps": [
-    { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "main" },
-    { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "main", "shapes": ["Em", "G", "D"] },
-    { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Slowly at first", "arrangement": "main", "sections": ["verse"], "speed": ["slow", "full"] }
+  "groups": [
+    { "id": "prepare", "title": "Prepare", "steps": [
+      { "id": "listen", "kind": "listen", "title": "Listen", "subtitle": "Two bars", "arrangement": "full" },
+      { "id": "shapes", "kind": "shapes", "title": "The chords", "subtitle": "Em, G, D", "arrangement": "full", "shapes": ["Em", "G", "D"] }
+    ] },
+    { "id": "verse", "title": "Verse", "steps": [
+      { "id": "loop", "kind": "loop", "title": "Loop it", "subtitle": "Two bars, again and again", "arrangement": "full", "sections": ["verse"] }
+    ] }
   ],
   "hardSpots": [
     { "bar": 2, "string": "D", "chord": "D", "label": "the change from G to D", "cause": "all the fingers move at once", "fix": "place the index finger first" }
@@ -51,13 +55,19 @@ Each bar is written in one of three ways.
 - **Single notes:** `{ "notes": [[0, 1, "G0"], [1, 1.5, "D3 G3"]] }`. Each note is `[beat, length, where]`. The first beat is 0. `G3` is the third fret of the G string. Strings are `E A D G B e`, with the low E in capitals.
 - **Repeated chord:** `{ "pulse": "G5", "every": 0.5 }`. Add `"notes": "E3"` to play only some strings.
 
+Every song needs one arrangement with the id `full`: free play always plays it. Other arrangements, like `simple`, are optional, and each id is used once.
+
 Every arrangement needs the same number of bars in each section. Frets count from the capo.
 
 ### Steps
 
-- `kind` is `listen`, `shapes`, `loop` or `full`.
-- `speed` is where the step starts and where it aims: `slow`, `medium` or `full`. Without it, the step plays at full speed. The three speeds are 60%, 80% and 100% of the song's tempo, set in `src/music/speeds.ts`.
+Steps sit in `groups`, one for each part of the song, in the order they are played: usually Prepare (listen, the chords), then the verse, the chorus and the others, and last The whole song. Each group has an `id`, a `title` and its `steps`. A step that joins two parts, like the verse into the chorus, goes in the last group, before the whole song. The song page shows each group under its title, numbered.
+
+- One step for each thing to learn. Do not repeat a step only to play it faster: every step you play has two speeds, slow and full, and the player picks one on the song page.
+- `kind` is `listen`, `shapes`, `loop` or `full`. Listening plays at full speed; the chord shapes have no speed.
+- `new` is optional: what the step brings for the first time, like `"Cadd9"` or `{ "en": "sixteenths", "it": "sedicesimi" }`. The song page shows it as "New: Cadd9".
 - Without `sections`, the step covers the whole song.
+- A clean lap at slow speed gives one star and opens the next step. Medium, reachable while playing, gives two. Full speed gives three. The speeds are 60%, 80% and 100% of the song's tempo, set in `src/music/speeds.ts`.
 
 ### Languages
 
@@ -67,7 +77,7 @@ Any text the player reads can be one text for everyone, `"name": "Verse"`, or on
 "name": { "en": "Verse", "it": "Strofa" }
 ```
 
-A language you leave out shows the English text. This works for `title`, `summary`, `label`, `name`, `subtitle`, `cause`, `fix` and `tip`.
+A language you leave out shows the English text. This works for `title`, `summary`, `label`, `name`, `subtitle`, `new`, `cause`, `fix` and `tip`.
 
 ### New chords
 

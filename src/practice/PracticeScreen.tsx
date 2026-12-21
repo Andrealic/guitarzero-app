@@ -7,9 +7,9 @@ import { cueLabel, cueStrings } from '@/i18n/cueText';
 import { findPiece } from '@/music/catalog';
 import { COURSE, lessonKey } from '@/music/course';
 import { cueIndexAt } from '@/music/cues';
-import { SPEEDS } from '@/music/speeds';
+import { readStepSpeed, speedPercent, SPEEDS } from '@/music/speeds';
 import { STRING_NAMES } from '@/music/theory';
-import type { Piece, Step } from '@/music/types';
+import { FULL_ARRANGEMENT, type Piece, type Step } from '@/music/types';
 import { go } from '@/router';
 import { actions, getState } from '@/state/store';
 import { Camera } from '@/ui/Camera';
@@ -32,14 +32,17 @@ import { Scrubber } from './Scrubber';
 import { usePractice } from './usePractice';
 import { useShortcuts } from './useShortcuts';
 
-/** Address: practice/<piece>/<step>, or practice/<piece>/free/<version>. */
-export function PracticeScreen({ pieceId, stepId, arrangementId }: { pieceId: string; stepId?: string; arrangementId?: string }) {
+/**
+ * Address: practice/<piece>/<step> at slow speed, practice/<piece>/<step>/full at full speed,
+ * or practice/<piece>/free for the full arrangement at full speed. Listening is always at full speed.
+ */
+export function PracticeScreen({ pieceId, stepId, speed }: { pieceId: string; stepId?: string; speed?: string }) {
   const piece = findPiece(pieceId);
   const free = !stepId || stepId === 'free';
   const step = piece?.steps.find((s) => s.id === stepId) ?? null;
   if (!piece || (!free && !step)) return <Missing what="exercise" back="songs" />;
-  const arrangement = step?.arrangement ?? piece.arrangements.find((a) => a.id === arrangementId)?.id ?? piece.arrangements[0].id;
-  return <Practice piece={piece} step={step} arrangement={arrangement} />;
+  const tempo = speedPercent(step && step.kind !== 'listen' ? readStepSpeed(speed) : 'full');
+  return <Practice piece={piece} step={step} arrangement={step?.arrangement ?? FULL_ARRANGEMENT} tempo={tempo} />;
 }
 
 const noop = () => {};
@@ -69,10 +72,10 @@ function useWakeLock() {
   }, []);
 }
 
-function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | null; arrangement: string }) {
+function Practice({ piece, step, arrangement, tempo }: { piece: Piece; step: Step | null; arrangement: string; tempo: number }) {
   useWakeLock();
   const { t, say } = useText();
-  const p = usePractice(piece, step, arrangement);
+  const p = usePractice(piece, step, arrangement, tempo);
   const [camera, setCamera] = useState(false);
   const [showLoop, setShowLoop] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
@@ -139,7 +142,7 @@ function Practice({ piece, step, arrangement }: { piece: Piece; step: Step | nul
     '2': asking ? () => p.rate('retry') : undefined,
   });
 
-  if (showLoop) return <main className="practice"><LoopPanel piece={piece} timeline={p.timeline} settings={p.settings} target={p.target} onClose={() => setShowLoop(false)} onApply={(s) => { p.applySettings(s); setShowLoop(false); }} /></main>;
+  if (showLoop) return <main className="practice"><LoopPanel piece={piece} timeline={p.timeline} settings={p.settings} onClose={() => setShowLoop(false)} onApply={(s) => { p.applySettings(s); setShowLoop(false); }} /></main>;
   if (showLegend) {
     return (
       <main className="practice">

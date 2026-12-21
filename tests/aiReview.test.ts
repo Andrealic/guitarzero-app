@@ -5,6 +5,7 @@ import { barRange, buildTimeline } from '../src/music/build';
 import { DRILLS, SONGS } from '../src/music/catalog';
 import { buildCues } from '../src/music/cues';
 import type { Cue } from '../src/music/cues';
+import { speedPercent, STEP_SPEEDS } from '../src/music/speeds';
 import type { Trouble } from '../src/music/types';
 import { freeOn, lapRequest, loopCues, MAX_CUES, type LapForAnalysis } from '../src/practice/lapRequest';
 import { readLapRequest } from '../supabase/functions/_shared/lapReview';
@@ -88,7 +89,7 @@ test('the server accepts the lap request of every step of every song and drill',
     for (const step of piece.steps) {
       const timeline = buildTimeline(piece, step.arrangement);
       const [startBar, endBar] = barRange(timeline, step.sections);
-      for (const tempo of new Set([step.startTempo, step.targetTempo])) {
+      for (const tempo of STEP_SPEEDS.map(speedPercent)) {
         for (const language of ['en', 'it'] as const) {
           const sound = playedLap(startBar * timeline.beatsPerBar, (endBar + 1) * timeline.beatsPerBar, (piece.bpm * tempo) / 100);
           const request = lapRequest({

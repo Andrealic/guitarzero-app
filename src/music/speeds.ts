@@ -11,3 +11,12 @@ export type SpeedId = (typeof SPEEDS)[number]['id'];
 export const speedIndex = (percent: number): number => Math.max(0, SPEEDS.findLastIndex((s) => s.percent <= percent));
 export const speedAt = (percent: number): SpeedId => SPEEDS[speedIndex(percent)].id;
 export const speedPercent = (id: SpeedId): number => SPEEDS.find((s) => s.id === id)!.percent;
+
+/**
+ * The two speeds a step offers, as two tabs: the player picks one, the app never changes it by itself.
+ * Medium stays reachable with the slower and faster controls while playing.
+ */
+export const STEP_SPEEDS = ['slow', 'full'] as const satisfies readonly SpeedId[];
+export type StepSpeed = (typeof STEP_SPEEDS)[number];
+/** The speed in a practice address: practice/<piece>/<step>/full. Anything else is slow. */
+export const readStepSpeed = (part: string | undefined): StepSpeed => (part === 'full' ? 'full' : 'slow');

@@ -1,8 +1,7 @@
 import type { Localized } from '@/i18n/language';
 import { pulseBar, strumBar } from './build';
 import { chordNotes } from './chords';
-import { speedPercent } from './speeds';
-import type { BarSpec, Piece, StringIndex, Trouble } from './types';
+import { FULL_ARRANGEMENT, type BarSpec, type Piece, type Step, type StringIndex, type Trouble } from './types';
 
 interface DrillSpec {
   id: string;
@@ -17,12 +16,13 @@ interface DrillSpec {
 const EXERCISE: Localized = { en: 'Exercise', it: 'Esercizio' };
 
 function drill(d: DrillSpec): Piece {
+  const steps: Step[] = [{ id: 'main', kind: 'loop', title: d.title, subtitle: d.summary, arrangement: FULL_ARRANGEMENT, sections: [] }];
   return {
     id: d.id, kind: 'drill', title: d.title, artist: '', summary: d.summary, bpm: d.bpm, beatsPerBar: 4, capo: 0,
     view: d.view, level: 'Beginner', colors: ['#4FD1A5', '#12382C'],
-    arrangements: [{ id: 'main', label: EXERCISE }],
-    sections: [{ id: 'main', name: EXERCISE, bars: { main: d.bars } }],
-    steps: [{ id: 'main', kind: 'loop', title: d.title, subtitle: d.summary, arrangement: 'main', sections: [], startTempo: speedPercent('slow'), targetTempo: speedPercent('full') }],
+    arrangements: [{ id: FULL_ARRANGEMENT, label: EXERCISE }],
+    sections: [{ id: 'main', name: EXERCISE, bars: { [FULL_ARRANGEMENT]: d.bars } }],
+    steps, groups: [{ id: 'main', title: d.title, steps }],
     troubles: [d.trouble],
   };
 }

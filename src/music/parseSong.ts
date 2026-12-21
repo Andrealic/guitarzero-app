@@ -1,9 +1,8 @@
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_IDS, sameText, type Localized } from '@/i18n/language';
 import { pulseBar, strumBar } from './build';
-import { SPEEDS, speedPercent } from './speeds';
 import { addChord, chordNotes, CHORDS } from './chords';
-import { GENRES } from './types';
-import type { Arrangement, BarSpec, FrettedNote, Level, Piece, SectionSpec, Step, StepKind, StringIndex, Trouble } from './types';
+import { FULL_ARRANGEMENT, GENRES } from './types';
+import type { Arrangement, BarSpec, FrettedNote, Level, Piece, SectionSpec, Step, StepGroup, StepKind, StringIndex, Trouble } from './types';
 
 /**
  * Turns a song file into a Piece. Song files are written by hand or by an
@@ -111,6 +110,9 @@ export function parseSong(input: unknown, file: string): Piece {
     return { id: text(a.id, `${where}, id`), label: words(a.label, `${where}, label`) };
   });
   const arrangementIds = arrangements.map((a) => a.id);
+  arrangementIds.forEach((id, i) => { if (arrangementIds.indexOf(id) < i) fail(`${file}, arrangement ${i + 1}, id`, `"${id}" is used twice`); });
+  // Free play always plays the full arrangement.
+  if (!arrangementIds.includes(FULL_ARRANGEMENT)) fail(`${file}, arrangements`, `every song needs an arrangement with id "${FULL_ARRANGEMENT}"`);
   const patterns = object(song.patterns ?? {}, `${file}, patterns`);
 
   const sections: SectionSpec[] = list(song.sections, `${file}, sections`).map((v, i) => {
@@ -128,20 +130,28 @@ export function parseSong(input: unknown, file: string): Piece {
   const barCount = sections.reduce((n, s) => n + s.bars[arrangementIds[0]].length, 0);
   const sectionIds = sections.map((s) => s.id);
 
-  const steps: Step[] = list(song.steps, `${file}, steps`).map((v, i) => {
-    const where = `${file}, step ${i + 1}`;
-    const s = object(v, where);
-    const kind = oneOf(s.kind, STEP_KINDS, `${where}, kind`);
-    const [startTempo, targetTempo] = list(s.speed ?? ['full', 'full'], `${where}, speed`).map((v) => speedPercent(oneOf(v, SPEEDS.map((x) => x.id), `${where}, speed`)));
-    if (targetTempo === undefined || targetTempo < startTempo) fail(`${where}, speed`, 'expected [start, goal], like ["slow", "full"]');
-    return {
-      id: text(s.id, `${where}, id`), kind, title: words(s.title, `${where}, title`), subtitle: words(s.subtitle, `${where}, subtitle`),
-      arrangement: oneOf(s.arrangement, arrangementIds, `${where}, arrangement`),
-      sections: s.sections === undefined ? [] : list(s.sections, `${where}, sections`).map((x) => oneOf(x as string, sectionIds, `${where}, sections`)),
-      startTempo, targetTempo,
-      shapes: kind === 'shapes' ? list(s.shapes, `${where}, shapes`).map((c) => chordName(c, `${where}, shapes`)) : undefined,
-    };
+  if (song.steps !== undefined) fail(`${file}, steps`, 'steps now sit in "groups": a list of { "id", "title", "steps" }, one for each part of the song. See CUSTOMIZE.md');
+  let count = 0;
+  const groups: StepGroup[] = list(song.groups, `${file}, groups`).map((v, g) => {
+    const at = `${file}, group ${g + 1}`;
+    const group = object(v, at);
+    const steps = list(group.steps, `${at}, steps`).map((v): Step => {
+      const where = `${file}, step ${++count}`;
+      const s = object(v, where);
+      if (s.speed !== undefined) fail(`${where}, speed`, 'remove it: every step you play has two speeds, slow and full, and the player picks one');
+      const kind = oneOf(s.kind, STEP_KINDS, `${where}, kind`);
+      return {
+        id: text(s.id, `${where}, id`), kind, title: words(s.title, `${where}, title`), subtitle: words(s.subtitle, `${where}, subtitle`),
+        new: s.new === undefined ? undefined : words(s.new, `${where}, new`),
+        arrangement: oneOf(s.arrangement, arrangementIds, `${where}, arrangement`),
+        sections: s.sections === undefined ? [] : list(s.sections, `${where}, sections`).map((x) => oneOf(x as string, sectionIds, `${where}, sections`)),
+        shapes: kind === 'shapes' ? list(s.shapes, `${where}, shapes`).map((c) => chordName(c, `${where}, shapes`)) : undefined,
+      };
+    });
+    return { id: text(group.id, `${at}, id`), title: words(group.title, `${at}, title`), steps };
   });
+  groups.forEach((g, i) => { if (groups.findIndex((x) => x.id === g.id) < i) fail(`${file}, group ${i + 1}, id`, `"${g.id}" is used twice`); });
+  const steps = groups.flatMap((g) => g.steps);
   if (new Set(steps.map((s) => s.id)).size !== steps.length) fail(`${file}, steps`, 'two steps have the same id');
 
   const troubles: Trouble[] = list(song.hardSpots, `${file}, hardSpots`).map((v, i) => {
@@ -163,6 +173,6 @@ export function parseSong(input: unknown, file: string): Piece {
     view: oneOf(song.view, ['tab', 'chords'] as const, `${file}, view`), level: oneOf(song.level, LEVELS, `${file}, level`),
     genre: song.genre === undefined ? undefined : oneOf(song.genre, GENRES, `${file}, genre`),
     year: song.year === undefined ? undefined : number(song.year, `${file}, year`, 1000, 2100),
-    colors: [colors[0], colors[1] ?? colors[0]], arrangements, sections, steps, troubles,
+    colors: [colors[0], colors[1] ?? colors[0]], arrangements, sections, steps, groups, troubles,
   };
 }

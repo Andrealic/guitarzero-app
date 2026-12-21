@@ -4,15 +4,14 @@ import { buildTimeline, strumBar } from '../src/music/build';
 import { SONG_ERRORS, SONGS } from '../src/music/catalog';
 import { CHORDS } from '../src/music/chords';
 import { parseNotes, parseSong } from '../src/music/parseSong';
-import { speedPercent } from '../src/music/speeds';
-import { CLEAN_TO_SPEED_UP, nextTempo } from '../src/state/progress';
+import { readStepSpeed } from '../src/music/speeds';
 import { filterChoices, matches, NO_FILTER, usesBarre } from '../src/music/filters';
 
 const minimal = () => ({
   id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
-  arrangements: [{ id: 'main', label: 'Main' }],
-  sections: [{ id: 'a', name: 'A', bars: { main: [{ strum: 'D...D...D...D...', chords: ['Em', 'G'] }, { notes: [[0, 1, 'D0 G0'], [1.5, 2, 'e3']] }] as unknown[] } }],
-  steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'Both bars', arrangement: 'main', speed: ['slow', 'full'] }],
+  arrangements: [{ id: 'full', label: 'Full' }],
+  sections: [{ id: 'a', name: 'A', bars: { full: [{ strum: 'D...D...D...D...', chords: ['Em', 'G'] }, { notes: [[0, 1, 'D0 G0'], [1.5, 2, 'e3']] }] as unknown[] } }],
+  groups: [{ id: 'verse', title: 'Verse', steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'Both bars', arrangement: 'full' }] as Record<string, unknown>[] }],
   hardSpots: [{ bar: 1, string: 'G', label: 'the change', cause: 'slow fingers', fix: 'move earlier' }],
 });
 const errorOf = (change: (s: ReturnType<typeof minimal>) => void): string => {
@@ -32,7 +31,7 @@ test('every file in the songs folder loads', () => {
 });
 
 test('a small song file becomes a playable piece', () => {
-  const t = buildTimeline(parseSong(minimal(), 'songs/test.json'), 'main');
+  const t = buildTimeline(parseSong(minimal(), 'songs/test.json'), 'full');
   assert.equal(t.bars.length, 2);
   assert.deepEqual(t.events.map((e) => e.beat), [0, 1, 2, 3, 4, 5.5]);
   assert.deepEqual(t.events[5].notes, [{ s: 5, f: 3 }]);
@@ -43,53 +42,57 @@ test('notes: E is the low string, e the high one', () => {
 });
 
 test('mistakes are reported with their place', () => {
-  assert.equal(errorOf((s) => { s.sections[0].bars.main[0] = { strum: 'D...', chords: ['G'] }; }), 'songs/test.json, section 1, main, bar 1, strum: the pattern has 4 characters, it needs 16 (four per beat)');
-  assert.match(errorOf((s) => { s.sections[0].bars.main[0] = { pulse: 'Hm7' }; }), /bar 1, pulse: unknown chord "Hm7"/);
-  assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[0, 1, 'H2']] }; }), /bar 2, note 1: "H2" is not a note/);
-  assert.match(errorOf((s) => { s.sections[0].bars.main[1] = { notes: [[1, 1, 'G2'], [0, 1, 'G2']] }; }), /must be in order/);
-  assert.match(errorOf((s) => { s.steps[0].arrangement = 'other'; }), /step 1, arrangement: expected one of: main/);
-  assert.match(errorOf((s) => { s.steps[0].speed = ['full', 'slow']; }), /step 1, speed: expected \[start, goal\]/);
-  assert.match(errorOf((s) => { s.steps[0].speed = ['fast']; }), /speed: expected one of: slow, medium, full/);
+  assert.equal(errorOf((s) => { s.sections[0].bars.full[0] = { strum: 'D...', chords: ['G'] }; }), 'songs/test.json, section 1, full, bar 1, strum: the pattern has 4 characters, it needs 16 (four per beat)');
+  assert.match(errorOf((s) => { s.sections[0].bars.full[0] = { pulse: 'Hm7' }; }), /bar 1, pulse: unknown chord "Hm7"/);
+  assert.match(errorOf((s) => { s.sections[0].bars.full[1] = { notes: [[0, 1, 'H2']] }; }), /bar 2, note 1: "H2" is not a note/);
+  assert.match(errorOf((s) => { s.sections[0].bars.full[1] = { notes: [[1, 1, 'G2'], [0, 1, 'G2']] }; }), /must be in order/);
+  assert.match(errorOf((s) => { s.groups[0].steps[0].arrangement = 'other'; }), /step 1, arrangement: expected one of: full/);
   assert.match(errorOf((s) => { s.hardSpots[0].bar = 9; }), /hard spot 1, bar: expected a number from 1 to 2/);
   assert.match(errorOf((s) => { (s as { bpm: unknown }).bpm = 'fast'; }), /bpm: expected a number/);
+  assert.equal(errorOf((s) => { s.arrangements[0].id = 'simple'; (s.sections[0] as { bars: unknown }).bars = { simple: s.sections[0].bars.full }; s.groups[0].steps[0].arrangement = 'simple'; }), 'songs/test.json, arrangements: every song needs an arrangement with id "full"');
+  assert.match(errorOf((s) => { s.arrangements.push({ id: 'full', label: 'Again' }); }), /arrangement 2, id: "full" is used twice/);
 });
 
 test('a song can bring its own chord, but not redefine a known one', () => {
   const song = { ...minimal(), shapes: { Gmaj7: { frets: [3, 2, 0, 0, 0, 2], fingers: [3, 2, 0, 0, 0, 1] } } };
-  song.sections[0].bars.main[0] = { pulse: 'Gmaj7' };
+  song.sections[0].bars.full[0] = { pulse: 'Gmaj7' };
   parseSong(song, 'songs/test.json');
   assert.ok(CHORDS.Gmaj7);
   assert.throws(() => parseSong({ ...minimal(), shapes: { G: { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] } } }, 'songs/test.json'), /shapes, G: chord "G" already exists/);
 });
 
-test('a step starts at the first speed of its file, and at full speed without one', () => {
-  const step = (speed?: string[]) => {
-    const song = minimal();
-    if (speed) song.steps[0].speed = speed;
-    else delete (song.steps[0] as { speed?: string[] }).speed;
-    return parseSong(song, 'songs/test.json').steps[0];
-  };
-  assert.deepEqual([step(['full', 'full']).startTempo, step(['full', 'full']).targetTempo], [100, 100]);
-  assert.deepEqual([step(['medium', 'full']).startTempo, step(['medium', 'full']).targetTempo], [80, 100]);
-  assert.equal(step().startTempo, 100);
+test('steps sit in groups, one for each part of the song', () => {
+  const song = minimal();
+  song.groups.push({ id: 'end', title: { en: 'The end', it: 'La fine' } as never, steps: [{ id: 'full', kind: 'full', title: 'All', subtitle: 'Both bars', new: { en: 'sixteenths', it: 'sedicesimi' }, arrangement: 'full' }] });
+  const piece = parseSong(song, 'songs/test.json');
+  assert.deepEqual(piece.groups.map((g) => [g.id, g.steps.map((s) => s.id)]), [['verse', ['loop']], ['end', ['full']]]);
+  assert.deepEqual(piece.steps.map((s) => s.id), ['loop', 'full']);
+  assert.equal(piece.steps[1].new?.it, 'sedicesimi');
+  assert.equal(piece.steps[0].new, undefined);
+  assert.match(errorOf((s) => { s.groups.push({ ...s.groups[0], steps: [{ ...s.groups[0].steps[0], id: 'other' }] }); }), /group 2, id: "verse" is used twice/);
+  assert.match(errorOf((s) => { s.groups.push({ id: 'b', title: 'B', steps: [{ ...s.groups[0].steps[0] }] }); }), /steps: two steps have the same id/);
+  assert.match(errorOf((s) => { s.groups[0].steps = []; }), /group 1, steps: expected a list/);
 });
 
-// User test #10: "Verse, full speed" opened at the medium speed.
-test('a step called full speed starts at full speed', () => {
-  const steps = SONGS.flatMap((s) => s.steps).filter((s) => typeof s.title !== 'string' && /full speed/i.test(s.title.en));
-  assert.ok(steps.length >= 2);
-  for (const s of steps) assert.equal(s.startTempo, speedPercent('full'), s.id);
+test('song files from before the groups and the two speeds say what changed', () => {
+  assert.match(errorOf((s) => { (s as Record<string, unknown>).steps = s.groups[0].steps; }), /, steps: steps now sit in "groups"/);
+  assert.match(errorOf((s) => { s.groups[0].steps[0].speed = ['slow', 'full']; }), /step 1, speed: remove it: every step you play has two speeds/);
 });
 
-test('clean laps take every song step from its start to its goal', () => {
-  for (const s of SONGS.flatMap((p) => p.steps)) {
-    const laps: { tempo: number; rating: 'clean' }[] = [];
-    let tempo = s.startTempo;
-    for (let i = 0; i < 10 * CLEAN_TO_SPEED_UP; i++) {
-      laps.push({ tempo, rating: 'clean' });
-      tempo = nextTempo(laps, tempo, s.targetTempo);
+// User test #10: full speed opened at the medium speed. The speed now comes from the address, and only full or slow.
+test('a step opens at the speed of its address: full, or slow without one', () => {
+  assert.deepEqual([readStepSpeed('full'), readStepSpeed(undefined), readStepSpeed('slow'), readStepSpeed('medium')], ['full', 'slow', 'slow', 'slow']);
+});
+
+test('one step per thing to learn: no two steps play the same bars the same way', () => {
+  for (const song of SONGS) {
+    const seen = new Set<string>();
+    for (const s of song.steps.filter((x) => x.kind === 'loop')) {
+      const key = `${s.arrangement}/${[...s.sections].sort().join()}`;
+      assert.ok(!seen.has(key), `${song.id}/${s.id}`);
+      seen.add(key);
     }
-    assert.equal(tempo, s.targetTempo, s.id);
+    assert.deepEqual(song.groups.flatMap((g) => g.steps), song.steps, song.id);
   }
 });
 
@@ -98,7 +101,7 @@ test('songs can be filtered by genre, level, decade and barre chords', () => {
   const rock90 = song({ genre: 'rock', year: 1994 });
   const folk = song({ genre: 'folk', level: 'Beginner' });
   const barre = song({ year: 2007 });
-  barre.sections[0].bars.main[0] = strumBar('D...D...D...D...', ['F']);
+  barre.sections[0].bars.full[0] = strumBar('D...D...D...D...', ['F']);
   assert.ok(matches(rock90, { ...NO_FILTER, genre: 'rock', decade: 1990 }));
   assert.ok(!matches(folk, { ...NO_FILTER, genre: 'rock' }));
   assert.ok(!matches(folk, { ...NO_FILTER, decade: 1990 }), 'a song without a year fits no decade');

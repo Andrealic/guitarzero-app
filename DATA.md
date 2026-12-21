@@ -71,8 +71,11 @@ version       2 (1 is still read)
 id            random, also the file name
 app           version of GuitarZero that recorded it
 startedAt, endedAt, day, language
-piece         id, stepId ("free" outside the steps), stepKind, arrangement, capo, bpm, beatsPerBar, targetTempo
-loop          startBar, endBar, startBeat, endBeat, laps (null = until clean), ramp, coachMode
+piece         id, stepId ("free" outside the steps), stepKind, arrangement, capo, bpm, beatsPerBar,
+              targetTempo (the speed stars are counted against: always 100 since the app has a slow and a full tab)
+loop          startBar, endBar, startBeat, endBeat, laps (null = until clean), ramp, coachMode.
+              ramp says whether the app raised the speed by itself after clean laps. It no longer does:
+              always false in new records. The speed a session started at is the tempo of its first play event
 cues[]        every change of the arrangement: beat, label, notes (string and fret)
 tuning        match, margin, standOut, cleanShare, grace, latency in use
 audio         sampleRate, frameSize, hopSeconds; null if the microphone stayed off

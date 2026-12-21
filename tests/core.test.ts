@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, dayKey, FLAME_DAYS, flameLit, flameTier, goalMoment, nextFlame, nextTempo, shiftDay, songMastery, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, chordsLeft, dayKey, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, stepPath, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -110,16 +110,11 @@ test('pitch detection measures a detuned string and ignores silence and noise', 
   assert.equal(detectPitch(noise, 22050), null);
 });
 
-test('two clean laps in a row raise the speed; stars follow the speed', () => {
-  const lap = (tempo: number, rating: 'clean' | 'retry' | null) => ({ tempo, rating });
-  assert.equal(nextTempo([lap(60, 'clean')], 60, 100), 60);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'clean')], 60, 100), 80);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(60, 'retry')], 60, 100), 60);
-  assert.equal(nextTempo([lap(60, 'clean'), lap(80, 'clean')], 80, 100), 80);
-  assert.equal(nextTempo([lap(80, 'clean'), lap(80, 'clean')], 80, 80), 80);
-  assert.equal(nextTempo([lap(100, 'clean'), lap(100, 'clean')], 100, 100), 100);
-  assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t, 100)), [0, 1, 2, 3]);
-  assert.deepEqual([60, 80, 100].map((t) => starsFor(t, 80)), [2, 3, 3]);
+test('stars follow the best clean speed; the slow tab is done with one star, the full tab with three', () => {
+  assert.deepEqual([0, 60, 80, 100].map((t) => starsFor(t)), [0, 1, 2, 3]);
+  assert.deepEqual([0, 1, 2, 3].map((n) => [speedDone(n, 'slow'), speedDone(n, 'full')]), [[false, false], [true, false], [true, false], [true, true]]);
+  // A step opens on the first tab not done, and on full once both are.
+  assert.deepEqual([0, 1, 2, 3].map(firstSpeed), ['slow', 'full', 'full', 'full']);
   // Progress saved before the three speeds.
   assert.equal(speedAt(65), 'slow');
   assert.equal(speedAt(95), 'medium');
@@ -234,10 +229,36 @@ test('the goal moment comes once a day, for the session that crosses the goal, a
   assert.deepEqual(goalMoment([], log(0, 10), 10, today, null), { day, from: 0, to: 1, share: 0, grew: false });
 });
 
+test('a part of the song is done when all its steps are, and next when it holds the next step', () => {
+  const step = (id: string) => ({ id, kind: 'loop' });
+  const groups = [{ id: 'g1', steps: [step('a'), step('b')] }, { id: 'g2', steps: [step('c')] }];
+  const piece = { id: 'p', steps: groups.flatMap((g) => g.steps), groups } as unknown as Parameters<typeof groupState>[0];
+  const states = (stars: Record<string, number>) => groups.map((g) => groupState(piece, g as never, Object.fromEntries(Object.entries(stars).map(([k, n]) => [`p/${k}`, { stars: n, bestTempo: 60 }]))));
+  assert.deepEqual(states({}), ['next', 'todo']);
+  assert.deepEqual(states({ a: 1 }), ['next', 'todo']);
+  assert.deepEqual(states({ a: 1, b: 1 }), ['done', 'next']);
+  assert.deepEqual(states({ a: 3, b: 1, c: 1 }), ['done', 'done']);
+});
+
 test('the song ring counts listening and shapes once, and every other step by its stars', () => {
   const piece = { id: 'p', steps: [{ id: 'l', kind: 'listen' }, { id: 's', kind: 'shapes' }, { id: 'a', kind: 'loop' }, { id: 'b', kind: 'full' }] } as unknown as Parameters<typeof songMastery>[0];
   assert.equal(songMastery(piece, {}), 0);
   assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 1 } } as never), 0.5);
   assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 3 }, 'p/a': { stars: 3 }, 'p/b': { stars: 3 } } as never), 1);
   assert.equal(songMastery(piece, { 'p/a': { stars: 3 }, 'p/b': { stars: 0 } } as never), 0.25);
+});
+
+test('the chord shapes open on the song page, the other steps on the practice screen', () => {
+  const step = (kind: string) => ({ id: 's', kind }) as unknown as Parameters<typeof stepPath>[1];
+  assert.equal(stepPath('p', step('shapes')), 'song/p/s');
+  assert.equal(stepPath('p', step('shapes'), 'full'), 'song/p/s');
+  assert.equal(stepPath('p', step('listen'), 'full'), 'practice/p/s');
+  assert.equal(stepPath('p', step('loop')), 'practice/p/s');
+  assert.equal(stepPath('p', step('loop'), 'full'), 'practice/p/s/full');
+});
+
+test('the chords step is done when every chord was heard once', () => {
+  assert.deepEqual(chordsLeft(['G', 'C', 'D'], new Set()), ['G', 'C', 'D']);
+  assert.deepEqual(chordsLeft(['G', 'C', 'D'], new Set(['C', 'Em'])), ['G', 'D']);
+  assert.deepEqual(chordsLeft(['G', 'C'], new Set(['G', 'C'])), []);
 });

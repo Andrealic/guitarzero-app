@@ -19,7 +19,7 @@
   ],
   "arrangements": [
     {
-      "id": "single",
+      "id": "full",
       "label": {
         "en": "One string",
         "it": "Una corda"
@@ -31,7 +31,7 @@
       "id": "riff",
       "name": "Riff",
       "bars": {
-        "single": [
+        "full": [
           {
             "notes": [
               [
@@ -122,59 +122,45 @@
       }
     }
   ],
-  "steps": [
+  "groups": [
     {
-      "id": "listen",
-      "kind": "listen",
-      "title": {
-        "en": "Listen to the riff",
-        "it": "Ascolta il riff"
-      },
-      "subtitle": {
-        "en": "All on the A string",
-        "it": "Tutto sulla corda A"
-      },
-      "arrangement": "single",
-      "speed": [
-        "full",
-        "full"
+      "id": "prepare",
+      "title": {"en": "Prepare", "it": "Preparati"},
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {"en": "Listen to the riff", "it": "Ascolta il riff"},
+          "subtitle": {"en": "All on the A string", "it": "Tutto sulla corda A"},
+          "arrangement": "full"
+        }
       ]
     },
     {
-      "id": "riff-slow",
-      "kind": "loop",
-      "title": {
-        "en": "The riff, slowly",
-        "it": "Il riff, piano"
-      },
-      "subtitle": {
-        "en": "Two bars, twice",
-        "it": "Due battute, due volte"
-      },
-      "arrangement": "single",
-      "sections": [
-        "riff"
-      ],
-      "speed": [
-        "slow",
-        "medium"
+      "id": "riff",
+      "title": {"en": "Riff", "it": "Riff"},
+      "steps": [
+        {
+          "id": "riff-slow",
+          "kind": "loop",
+          "title": {"en": "The riff", "it": "Il riff"},
+          "subtitle": {"en": "Two bars, twice", "it": "Due battute, due volte"},
+          "arrangement": "full",
+          "sections": ["riff"]
+        }
       ]
     },
     {
-      "id": "full",
-      "kind": "full",
-      "title": {
-        "en": "The whole riff",
-        "it": "Il riff intero"
-      },
-      "subtitle": {
-        "en": "Up to full speed",
-        "it": "Fino alla velocità piena"
-      },
-      "arrangement": "single",
-      "speed": [
-        "medium",
-        "full"
+      "id": "whole",
+      "title": {"en": "The whole song", "it": "La canzone intera"},
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {"en": "The whole riff", "it": "Il riff intero"},
+          "subtitle": {"en": "From start to end", "it": "Dall’inizio alla fine"},
+          "arrangement": "full"
+        }
       ]
     }
   ],

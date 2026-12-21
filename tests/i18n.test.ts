@@ -43,8 +43,8 @@ test('every stop of the tour has its words and a place on the practice screen', 
 test('song texts: one for all languages, or one each', () => {
   const song = (title: unknown) => parseSong({
     id: 'x', title, artist: 'Nobody', summary: 'One bar', level: 'Easy', view: 'chords', bpm: 90,
-    arrangements: [{ id: 'main', label: 'Main' }], sections: [{ id: 'a', name: 'A', bars: { main: [{ pulse: 'Em' }] } }],
-    steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'One bar', arrangement: 'main' }],
+    arrangements: [{ id: 'full', label: 'Full' }], sections: [{ id: 'a', name: 'A', bars: { full: [{ pulse: 'Em' }] } }],
+    groups: [{ id: 'a', title: 'A', steps: [{ id: 'loop', kind: 'loop', title: 'Loop', subtitle: 'One bar', arrangement: 'full' }] }],
     hardSpots: [{ bar: 1, string: 'G', label: 'a', cause: 'b', fix: 'c' }],
   }, 'songs/x.json').title;
   assert.deepEqual(song('Ciao'), { en: 'Ciao', it: 'Ciao' });
