@@ -1,0 +1,359 @@
+{
+  "id": "ventanni",
+  "title": "Vent’anni",
+  "artist": "Måneskin",
+  "genre": "rock",
+  "year": 2020,
+  "summary": {
+    "en": "Four open chords · 4/4 · no capo",
+    "it": "Quattro accordi aperti · 4/4 · senza capotasto mobile"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 123,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#B8A0F0",
+    "#1C1236"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "D"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Em, Bm, Am, D",
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ],
+          "shapes": [
+            "Em",
+            "Bm",
+            "Am",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Em, Bm, Am, D",
+            "it": "8 battute · Em, Bm, Am, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, steady",
+            "it": "Giù e su, regolare"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro and verse",
+            "it": "Intro e strofa"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 6,
+      "string": "A",
+      "chord": "Bm",
+      "label": {
+        "en": "the change from Em to Bm",
+        "it": "il cambio da Em a Bm"
+      },
+      "cause": {
+        "en": "the index has to lie across five strings",
+        "it": "l’indice deve stendersi su cinque corde"
+      },
+      "fix": {
+        "en": "place the index on the A string first, then press the others",
+        "it": "metti per primo l’indice sulla corda A, poi premi le altre dita"
+      }
+    },
+    {
+      "bar": 8,
+      "string": "D",
+      "chord": "D",
+      "label": {
+        "en": "the change from Am to D",
+        "it": "il cambio da Am a D"
+      },
+      "cause": {
+        "en": "the fingers leave the A string for the three high strings",
+        "it": "le dita lasciano la corda A per le tre corde acute"
+      },
+      "fix": {
+        "en": "move the index first: from the B string to the G string",
+        "it": "sposta per primo l’indice: dalla corda B alla corda G"
+      }
+    }
+  ]
+}

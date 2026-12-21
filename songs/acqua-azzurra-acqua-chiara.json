@@ -1,0 +1,486 @@
+{
+  "id": "acqua-azzurra-acqua-chiara",
+  "title": "Acqua azzurra, acqua chiara",
+  "artist": "Lucio Battisti",
+  "genre": "pop",
+  "year": 1969,
+  "summary": {
+    "en": "Seven chords · 4/4 · capo 4",
+    "it": "Sette accordi · 4/4 · capotasto mobile al 4"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 91,
+  "beatsPerBar": 4,
+  "capo": 4,
+  "colors": [
+    "#8CD0E8",
+    "#10344A"
+  ],
+  "shapes": {
+    "Bm7": {
+      "frets": [
+        -1,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        3
+      ],
+      "tip": {
+        "en": "Let the D and B strings ring open.",
+        "it": "Lascia suonare a vuoto le corde D e B."
+      }
+    },
+    "F#7": {
+      "frets": [
+        2,
+        4,
+        2,
+        3,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The E7 shape, barred at the second fret.",
+        "it": "La forma di E7, con il barrè al secondo tasto."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E7",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F#7",
+              "Bm7"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E7",
+              "A"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F#7",
+              "Bm7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "F#7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "A"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G",
+              "F#7"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G",
+              "A"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "G",
+              "A"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "5 bars at full speed",
+            "it": "5 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "A, E, Bm7, E7, F#7, D, G",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "chorus"
+          ],
+          "shapes": [
+            "A",
+            "E",
+            "Bm7",
+            "E7",
+            "F#7",
+            "D",
+            "G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "5 bars · A, E, Bm7, E7, F#7",
+            "it": "5 battute · A, E, Bm7, E7, F#7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, steady",
+            "it": "Giù e su, regolare"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "title": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "steps": [
+        {
+          "id": "chorus-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, one strum per beat",
+            "it": "Ritornello, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "7 bars · D, A, G, F#7",
+            "it": "7 battute · D, A, G, F#7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "chorus"
+          ],
+          "new": "D, G"
+        },
+        {
+          "id": "chorus-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, full strumming",
+            "it": "Ritornello, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths down and up, with more energy",
+            "it": "Ottavi giù e su, con più energia"
+          },
+          "arrangement": "full",
+          "sections": [
+            "chorus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into chorus",
+            "it": "Dalla strofa al ritornello"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "chorus"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Verse and chorus",
+            "it": "Strofa e ritornello"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 5,
+      "string": "E",
+      "chord": "F#7",
+      "label": {
+        "en": "the change from E7 to F#7",
+        "it": "il cambio da E7 a F#7"
+      },
+      "cause": {
+        "en": "F#7 is a barre: the index presses several strings",
+        "it": "F#7 è un barrè: l’indice preme più corde"
+      },
+      "fix": {
+        "en": "roll the index slightly on its side and keep it close to the fret",
+        "it": "ruota un poco l’indice sul fianco e tienilo vicino alla barretta"
+      }
+    },
+    {
+      "bar": 7,
+      "string": "E",
+      "chord": "F#7",
+      "label": {
+        "en": "the change from G to F#7",
+        "it": "il cambio da G a F#7"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only G and F#7, slowly, until the hand moves as one",
+        "it": "prova solo G e F#7, piano, finché la mano si sposta tutta insieme"
+      }
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "id": "geordie",
+  "title": "Geordie",
+  "artist": "Fabrizio De André",
+  "genre": "folk",
+  "year": 1966,
+  "summary": {
+    "en": "Six chords · 4/4 · capo 3",
+    "it": "Sei accordi · 4/4 · capotasto mobile al 3"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 94,
+  "beatsPerBar": 4,
+  "capo": 3,
+  "colors": [
+    "#B8C8A8",
+    "#1E2E14"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F",
+              "E7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am",
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am",
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Am",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F",
+              "E7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am",
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am",
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Am, G, F, E7, C, Em",
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ],
+          "shapes": [
+            "Am",
+            "G",
+            "F",
+            "E7",
+            "C",
+            "Em"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · Am, G, F, E7, C, Em",
+            "it": "8 battute · Am, G, F, E7, C, Em"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, quietly",
+            "it": "Giù e su, a voce bassa"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "The verse, twice in a row",
+            "it": "La strofa, due volte di fila"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "E",
+      "chord": "F",
+      "label": {
+        "en": "the change from G to F",
+        "it": "il cambio da G a F"
+      },
+      "cause": {
+        "en": "F is a barre: the index presses all six strings",
+        "it": "F è un barrè: l’indice preme tutte e sei le corde"
+      },
+      "fix": {
+        "en": "roll the index slightly on its side and keep it close to the fret",
+        "it": "ruota un poco l’indice sul fianco e tienilo vicino alla barretta"
+      }
+    },
+    {
+      "bar": 6,
+      "string": "E",
+      "chord": "G",
+      "label": {
+        "en": "the change from C to G",
+        "it": "il cambio da C a G"
+      },
+      "cause": {
+        "en": "the hand has to stretch to the low E string",
+        "it": "la mano deve allungarsi fino alla corda E grave"
+      },
+      "fix": {
+        "en": "lead with the middle finger: it goes to the low E first",
+        "it": "parti dal medio: va per primo sulla E grave"
+      }
+    }
+  ]
+}

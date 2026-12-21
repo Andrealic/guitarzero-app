@@ -1,0 +1,362 @@
+{
+  "id": "bocca-di-rosa",
+  "title": "Bocca di Rosa",
+  "artist": "Fabrizio De André",
+  "genre": "folk",
+  "year": 1967,
+  "summary": {
+    "en": "Six open chords · 4/4 · no capo",
+    "it": "Sei accordi aperti · 4/4 · senza capotasto mobile"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 118,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#F4A6B8",
+    "#4A1426"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "full": "D.D.D.DUD.D.D.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A7",
+              "Dm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G7",
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm",
+              "Am"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A7",
+              "Dm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G7",
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm",
+              "Am"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E",
+              "Am"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "12 bars at full speed",
+            "it": "12 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Am, E, A7, Dm, G7, C",
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ],
+          "shapes": [
+            "Am",
+            "E",
+            "A7",
+            "Dm",
+            "G7",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "12 bars · Am, E, A7, Dm, G7, C",
+            "it": "12 battute · Am, E, A7, Dm, G7, C"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths, with an up at the end of each half",
+            "it": "Ottavi, con una pennata in su alla fine di ogni metà"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "The verse, twice in a row",
+            "it": "La strofa, due volte di fila"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 9,
+      "string": "e",
+      "chord": "Dm",
+      "label": {
+        "en": "the change from A7 to Dm",
+        "it": "il cambio da A7 a Dm"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only A7 and Dm, slowly, until the hand moves as one",
+        "it": "prova solo A7 e Dm, piano, finché la mano si sposta tutta insieme"
+      }
+    },
+    {
+      "bar": 10,
+      "string": "E",
+      "chord": "G7",
+      "label": {
+        "en": "the change from Dm to G7",
+        "it": "il cambio da Dm a G7"
+      },
+      "cause": {
+        "en": "the hand moves from the low E to the A string",
+        "it": "la mano passa dalla E grave alla corda A"
+      },
+      "fix": {
+        "en": "lead with the ring finger: it goes to the A string first",
+        "it": "parti dall’anulare: va per primo sulla corda A"
+      }
+    }
+  ]
+}

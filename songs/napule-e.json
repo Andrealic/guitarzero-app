@@ -1,0 +1,397 @@
+{
+  "id": "napule-e",
+  "title": "Napule è",
+  "artist": "Pino Daniele",
+  "genre": "folk",
+  "year": 1977,
+  "summary": {
+    "en": "Eight chords · 4/4 · capo 2",
+    "it": "Otto accordi · 4/4 · capotasto mobile al 2"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 65,
+  "beatsPerBar": 4,
+  "capo": 2,
+  "colors": [
+    "#8EC9E8",
+    "#0E2E48"
+  ],
+  "shapes": {
+    "Cmaj7": {
+      "frets": [
+        -1,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fingers": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "tip": {
+        "en": "The C shape without the index: let the B string ring.",
+        "it": "La forma di C senza l’indice: lascia suonare la corda B."
+      }
+    },
+    "Fmaj7": {
+      "frets": [
+        -1,
+        -1,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fingers": [
+        0,
+        0,
+        3,
+        2,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "Leave the high E open and the two low strings out.",
+        "it": "Lascia la E acuta a vuoto e fuori le due corde gravi."
+      }
+    },
+    "Am7": {
+      "frets": [
+        -1,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "fingers": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "The Am shape without the ring finger.",
+        "it": "La forma di Am senza l’anulare."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "E7",
+              "Am7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F",
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Cmaj7",
+              "Fmaj7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "E7",
+              "Am7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F",
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "6 bars at full speed",
+            "it": "6 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "Cmaj7, Fmaj7, G, Em, E7, Am7, F, C",
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ],
+          "shapes": [
+            "Cmaj7",
+            "Fmaj7",
+            "G",
+            "Em",
+            "E7",
+            "Am7",
+            "F",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "6 bars · Cmaj7, Fmaj7, G, Em, E7, Am7, F, C",
+            "it": "6 battute · Cmaj7, Fmaj7, G, Em, E7, Am7, F, C"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro and verse",
+            "it": "Intro e strofa"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 5,
+      "string": "E",
+      "chord": "G",
+      "label": {
+        "en": "the change from Fmaj7 to G",
+        "it": "il cambio da Fmaj7 a G"
+      },
+      "cause": {
+        "en": "the hand has to stretch to the low E string",
+        "it": "la mano deve allungarsi fino alla corda E grave"
+      },
+      "fix": {
+        "en": "lead with the middle finger: it goes to the low E first",
+        "it": "parti dal medio: va per primo sulla E grave"
+      }
+    },
+    {
+      "bar": 7,
+      "string": "E",
+      "chord": "F",
+      "label": {
+        "en": "the change from E7 to F",
+        "it": "il cambio da E7 a F"
+      },
+      "cause": {
+        "en": "F is a barre: the index presses all six strings",
+        "it": "F è un barrè: l’indice preme tutte e sei le corde"
+      },
+      "fix": {
+        "en": "roll the index slightly on its side and keep it close to the fret",
+        "it": "ruota un poco l’indice sul fianco e tienilo vicino alla barretta"
+      }
+    }
+  ]
+}

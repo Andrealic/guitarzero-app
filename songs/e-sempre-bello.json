@@ -1,0 +1,298 @@
+{
+  "id": "e-sempre-bello",
+  "title": "È sempre bello",
+  "artist": "Coez",
+  "genre": "indie",
+  "year": 2019,
+  "summary": {
+    "en": "Four chords · 4/4 · capo 1",
+    "it": "Quattro accordi · 4/4 · capotasto mobile al 1"
+  },
+  "level": "Easy",
+  "view": "chords",
+  "bpm": 83,
+  "beatsPerBar": 4,
+  "capo": 1,
+  "colors": [
+    "#F0A8B8",
+    "#481426"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "song",
+      "name": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Bm"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the song",
+            "it": "Ascolta la canzone"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "G, Bm, Em, C",
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ],
+          "shapes": [
+            "G",
+            "Bm",
+            "Em",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "title": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "steps": [
+        {
+          "id": "song-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Song, one strum per beat",
+            "it": "Canzone, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · G, Bm, Em, C",
+            "it": "8 battute · G, Bm, Em, C"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "song-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Song, full strumming",
+            "it": "Canzone, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, gently",
+            "it": "Giù e su, piano"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "The loop of four chords",
+            "it": "Il giro di quattro accordi"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 2,
+      "string": "A",
+      "chord": "Bm",
+      "label": {
+        "en": "the change from G to Bm",
+        "it": "il cambio da G a Bm"
+      },
+      "cause": {
+        "en": "the index has to lie across five strings",
+        "it": "l’indice deve stendersi su cinque corde"
+      },
+      "fix": {
+        "en": "place the index on the A string first, then press the others",
+        "it": "metti per primo l’indice sulla corda A, poi premi le altre dita"
+      }
+    },
+    {
+      "bar": 4,
+      "string": "A",
+      "chord": "C",
+      "label": {
+        "en": "the change from Em to C",
+        "it": "il cambio da Em a C"
+      },
+      "cause": {
+        "en": "the fingers move from the low strings to the high ones",
+        "it": "le dita passano dalle corde gravi a quelle acute"
+      },
+      "fix": {
+        "en": "put the ring finger on the A string first, then the others",
+        "it": "metti per primo l’anulare sulla corda A, poi le altre dita"
+      }
+    }
+  ]
+}
