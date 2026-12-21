@@ -43,7 +43,6 @@ export const it: Text = {
 
   missing: {
     lesson: 'Questa lezione non esiste',
-    shapes: 'Questa lezione sugli accordi non esiste',
     song: 'Questa canzone non esiste',
     exercise: 'Questo esercizio non esiste',
     back: { songs: 'Torna alle canzoni', course: 'Torna al corso' },
@@ -189,8 +188,11 @@ export const it: Text = {
     fingers: '1 indice · 2 medio · 3 anulare · 4 mignolo',
     marks: '○ corda a vuoto · × non suonare',
     allSymbols: 'tutti i simboli',
-    done: 'Fatto',
-    next: 'Prossimo accordo',
+    hint: 'Prova ogni accordo: il passo è fatto quando li ho sentiti tutti.',
+    heard: (chord) => `${chord}, sentito`,
+    knowThem: 'Li conosco',
+    allHeard: 'Passo fatto: hai suonato tutti gli accordi',
+    nextStep: 'Passo successivo',
   },
 
   chordTry: {

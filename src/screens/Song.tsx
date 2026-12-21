@@ -5,7 +5,7 @@ import { findPiece } from '@/music/catalog';
 import type { StepSpeed } from '@/music/speeds';
 import type { Piece, Step } from '@/music/types';
 import { go } from '@/router';
-import { firstSpeed, groupState, nextStep, songMastery, stepKey } from '@/state/progress';
+import { firstSpeed, groupState, nextStep, scored, songMastery, stepKey, stepPath } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { Icon } from '@/ui/Icon';
 import { SpeedTabs, Stars } from '@/ui/kit';
@@ -14,24 +14,22 @@ import { throwSparks } from '@/ui/sparks';
 import { SongDisc } from '@/ui/SongDisc';
 import { SongRing } from '@/ui/SongRing';
 import { Missing } from './Missing';
+import { SongChords } from './SongChords';
 
 /** The id that picks the whole song in the list, next to the step ids. */
 const FREE = 'free';
 /** Nothing open: only on a narrow screen, after closing the open line. */
 const NONE = 'none';
 
-/** Listening and the chord shapes have one speed: the rest is the slow or the full tab. */
-const scored = (step: Step) => step.kind !== 'listen' && step.kind !== 'shapes';
+/** Opens a step: the chord shapes in the panel of the song page, the rest on the practice screen. */
+export const openStep = (piece: Piece, step: Step, speed: StepSpeed = 'slow') => go(stepPath(piece.id, step, speed));
 
-/** Opens a step: practice/<song>/<step> at slow speed, with /full at the end at full speed. */
-export const openStep = (piece: Piece, step: Step, speed: StepSpeed = 'slow') =>
-  go(step.kind === 'shapes' ? `shapes/${piece.id}/${step.id}` : `practice/${piece.id}/${step.id}${scored(step) && speed === 'full' ? '/full' : ''}`);
-
-export function Song({ id }: { id: string }) {
+/** `stepId`, from song/<song>/<step>, opens that step in the panel. */
+export function Song({ id, stepId }: { id: string; stepId?: string }) {
   const { t, say } = useText();
   const { favorites, steps } = useStore();
   // What the right column shows: the whole song, or one step. Nothing chosen yet means the next step.
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(stepId || null);
   // The speed tab picked for the open step. Nothing picked means the first tab not done yet.
   const [speed, setSpeed] = useState<StepSpeed | null>(null);
   // On a narrow screen the detail opens under the chosen line, and a second tap closes it.
@@ -57,6 +55,8 @@ export function Song({ id }: { id: string }) {
   const stepStars = starsOf(step);
   const tab = speed ?? firstSpeed(stepStars);
   const group = piece.groups.find((g) => g.steps.includes(step));
+  // The step after the open one that is not done yet, for the button at the end of the chords.
+  const after = piece.steps.slice(piece.steps.indexOf(step) + 1).find((s) => starsOf(s) === 0);
 
   // The detail sits in a card beside the list, or in a drawer inside the open line.
   const frame = (children: ReactNode) => (narrow ? <div className="stack song-drawer">{children}</div> : <Card padding="lg" className="stack song-detail">{children}</Card>);
@@ -75,7 +75,22 @@ export function Song({ id }: { id: string }) {
       {!narrow && step.new && <p className="accent"><b>{t.song.fresh(say(step.new))}</b></p>}
       {scored(step) && <div className="row wrap"><SpeedTabs bpm={piece.bpm} stars={stepStars} value={tab} onChange={setSpeed} /><Stars n={stepStars} /></div>}
       {scored(step) && <p className="ui-caption">{t.song.speedHint}</p>}
-      <div><Button icon="play" onClick={() => openStep(piece, step, tab)}>{stepStars ? t.song.again : t.song.start}</Button></div>
+      {step.kind === 'shapes' ? (
+        <SongChords
+          key={step.id}
+          piece={piece}
+          step={step}
+          done={stepStars > 0}
+          // The panel stays on this step when it is done, instead of moving to the next one under the player's hands.
+          onDone={() => {
+            setChosen(step.id);
+            actions.completeStep(piece.id, step.id, 3, 0);
+          }}
+          onNext={after ? () => choose(after.id, false) : undefined}
+        />
+      ) : (
+        <div><Button icon="play" onClick={() => openStep(piece, step, tab)}>{stepStars ? t.song.again : t.song.start}</Button></div>
+      )}
     </>
   );
 

@@ -57,6 +57,19 @@ export function songMastery(piece: Piece, steps: StepMap): number {
   return piece.steps.length ? score / piece.steps.length : 0;
 }
 
+/** Listening and the chord shapes have one speed: the rest is the slow or the full tab. */
+export const scored = (step: Step) => step.kind !== 'listen' && step.kind !== 'shapes';
+
+/**
+ * Where a step opens. The chord shapes open on the song page, in its panel: song/<song>/<step>.
+ * The rest is practice/<song>/<step> at slow speed, with /full at the end at full speed.
+ */
+export const stepPath = (pieceId: string, step: Step, speed: StepSpeed = 'slow'): string =>
+  step.kind === 'shapes' ? `song/${pieceId}/${step.id}` : `practice/${pieceId}/${step.id}${scored(step) && speed === 'full' ? '/full' : ''}`;
+
+/** The chords of a shapes step not heard yet. The step is done when none is left. */
+export const chordsLeft = (shapes: readonly string[], heard: ReadonlySet<string>): string[] => shapes.filter((c) => !heard.has(c));
+
 export function nextStep(piece: Piece, steps: StepMap): Step {
   return piece.steps.find((s) => !steps[stepKey(piece.id, s.id)]?.stars) ?? piece.steps[piece.steps.length - 1];
 }

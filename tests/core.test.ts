@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, dayKey, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, chordsLeft, dayKey, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, stepPath, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -246,4 +246,19 @@ test('the song ring counts listening and shapes once, and every other step by it
   assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 1 } } as never), 0.5);
   assert.equal(songMastery(piece, { 'p/l': { stars: 3 }, 'p/s': { stars: 3 }, 'p/a': { stars: 3 }, 'p/b': { stars: 3 } } as never), 1);
   assert.equal(songMastery(piece, { 'p/a': { stars: 3 }, 'p/b': { stars: 0 } } as never), 0.25);
+});
+
+test('the chord shapes open on the song page, the other steps on the practice screen', () => {
+  const step = (kind: string) => ({ id: 's', kind }) as unknown as Parameters<typeof stepPath>[1];
+  assert.equal(stepPath('p', step('shapes')), 'song/p/s');
+  assert.equal(stepPath('p', step('shapes'), 'full'), 'song/p/s');
+  assert.equal(stepPath('p', step('listen'), 'full'), 'practice/p/s');
+  assert.equal(stepPath('p', step('loop')), 'practice/p/s');
+  assert.equal(stepPath('p', step('loop'), 'full'), 'practice/p/s/full');
+});
+
+test('the chords step is done when every chord was heard once', () => {
+  assert.deepEqual(chordsLeft(['G', 'C', 'D'], new Set()), ['G', 'C', 'D']);
+  assert.deepEqual(chordsLeft(['G', 'C', 'D'], new Set(['C', 'Em'])), ['G', 'D']);
+  assert.deepEqual(chordsLeft(['G', 'C'], new Set(['G', 'C'])), []);
 });
