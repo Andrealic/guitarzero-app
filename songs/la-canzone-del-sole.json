@@ -1,0 +1,538 @@
+{
+  "id": "la-canzone-del-sole",
+  "title": "La canzone del sole",
+  "artist": "Lucio Battisti",
+  "genre": "folk",
+  "year": 1971,
+  "summary": {
+    "en": "Three open chords · 4/4 · no capo",
+    "it": "Tre accordi aperti · 4/4 · senza capotasto mobile"
+  },
+  "level": "Beginner",
+  "view": "chords",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "capo": 0,
+  "colors": [
+    "#FFD36E",
+    "#5A3A06"
+  ],
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DUD...D.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chorus",
+      "name": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "drive",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "strum": "drive",
+            "chords": [
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "8 bars at full speed",
+            "it": "8 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "A, E, D",
+          "arrangement": "simple",
+          "sections": [
+            "verse",
+            "chorus"
+          ],
+          "shapes": [
+            "A",
+            "E",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · A, E, D",
+            "it": "8 battute · A, E, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down, then down and up, for each chord",
+            "it": "Giù, poi giù e su, per ogni accordo"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chorus",
+      "title": {
+        "en": "Chorus",
+        "it": "Ritornello"
+      },
+      "steps": [
+        {
+          "id": "chorus-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, one strum per beat",
+            "it": "Ritornello, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "8 bars · A, E, D",
+            "it": "8 battute · A, E, D"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "chorus"
+          ]
+        },
+        {
+          "id": "chorus-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Chorus, full strumming",
+            "it": "Ritornello, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Eighths down and up, with more energy",
+            "it": "Ottavi giù e su, con più energia"
+          },
+          "arrangement": "full",
+          "sections": [
+            "chorus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "join",
+          "kind": "loop",
+          "title": {
+            "en": "Verse into chorus",
+            "it": "Dalla strofa al ritornello"
+          },
+          "subtitle": {
+            "en": "Change part without stopping",
+            "it": "Cambia parte senza fermarti"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse",
+            "chorus"
+          ]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro, verse and chorus",
+            "it": "Intro, strofa e ritornello"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 3,
+      "string": "A",
+      "chord": "E",
+      "label": {
+        "en": "the change from A to E",
+        "it": "il cambio da A a E"
+      },
+      "cause": {
+        "en": "it comes in the middle of the bar, with little time",
+        "it": "arriva a metà battuta, con poco tempo"
+      },
+      "fix": {
+        "en": "practise only A and E, slowly, until the hand moves as one",
+        "it": "prova solo A ed E, piano, finché la mano si sposta tutta insieme"
+      }
+    },
+    {
+      "bar": 4,
+      "string": "D",
+      "chord": "D",
+      "label": {
+        "en": "the change from E to D",
+        "it": "il cambio da E a D"
+      },
+      "cause": {
+        "en": "the fingers leave the low strings for the three high strings",
+        "it": "le dita lasciano le corde gravi per le tre corde acute"
+      },
+      "fix": {
+        "en": "move the index first: it goes to the G string",
+        "it": "sposta per primo l’indice: va sulla corda G"
+      }
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "id": "notte-prima-degli-esami",
+  "title": "Notte prima degli esami",
+  "artist": "Antonello Venditti",
+  "genre": "pop",
+  "year": 1984,
+  "summary": {
+    "en": "Descending bass · 4/4 · capo 5",
+    "it": "Basso che scende · 4/4 · capotasto mobile al 5"
+  },
+  "level": "Intermediate",
+  "view": "chords",
+  "bpm": 76,
+  "beatsPerBar": 4,
+  "capo": 5,
+  "colors": [
+    "#C8B8F0",
+    "#241A44"
+  ],
+  "shapes": {
+    "Em/B": {
+      "frets": [
+        -1,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fingers": [
+        0,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "tip": {
+        "en": "The Em shape one string higher. Leave the low E out.",
+        "it": "La forma di Em spostata di una corda. Lascia fuori la E grave."
+      }
+    },
+    "Am7": {
+      "frets": [
+        -1,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "fingers": [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "The Am shape without the ring finger.",
+        "it": "La forma di Am senza l’anulare."
+      }
+    },
+    "C/G": {
+      "frets": [
+        3,
+        3,
+        2,
+        0,
+        1,
+        0
+      ],
+      "fingers": [
+        4,
+        3,
+        2,
+        0,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "The C shape with the little finger on the low E.",
+        "it": "La forma di C con il mignolo sulla E grave."
+      }
+    },
+    "Am/E": {
+      "frets": [
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "fingers": [
+        0,
+        0,
+        2,
+        3,
+        1,
+        0
+      ],
+      "tip": {
+        "en": "Am, with the low E ringing too.",
+        "it": "Am, con anche la E grave a vuoto."
+      }
+    },
+    "Dm7": {
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        1,
+        1
+      ],
+      "fingers": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      "tip": {
+        "en": "The index lies flat on the two high strings.",
+        "it": "L’indice si stende sulle due corde acute."
+      }
+    },
+    "Dm/C": {
+      "frets": [
+        -1,
+        3,
+        0,
+        2,
+        3,
+        1
+      ],
+      "fingers": [
+        0,
+        3,
+        0,
+        2,
+        4,
+        1
+      ],
+      "tip": {
+        "en": "Dm with the ring finger on the A string.",
+        "it": "Dm con l’anulare sulla corda A."
+      }
+    },
+    "G/F": {
+      "frets": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        3
+      ],
+      "fingers": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "tip": {
+        "en": "Mute the A string with the index.",
+        "it": "Smorza la corda A con l’indice."
+      }
+    }
+  },
+  "patterns": {
+    "simple": "D...D...D...D...",
+    "soft": "D.......D.......",
+    "full": "D...D.DU.UDUD.DU",
+    "drive": "D.DUD.DUD.DUD.DU"
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "name": {
+        "en": "Intro",
+        "it": "Intro"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm7",
+              "C/G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "soft",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "soft",
+            "chords": [
+              "Dm7",
+              "C/G"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verse",
+      "name": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm7",
+              "Dm/C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "G/F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7",
+              "G7"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Dm7",
+              "Dm/C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G",
+              "G/F"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "Em7",
+              "G7"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm7",
+              "Dm/C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "G/F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em7",
+              "G7"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C",
+              "Em/B"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Am7",
+              "C/G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "F",
+              "Am/E"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Dm7",
+              "Dm/C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G",
+              "G/F"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "Em7",
+              "G7"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the verse",
+            "it": "Ascolta la strofa"
+          },
+          "subtitle": {
+            "en": "12 bars at full speed",
+            "it": "12 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "C, Em/B, Am7, C/G, F, Am/E, Dm7, Dm/C, G, G/F, Em7, G7",
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ],
+          "shapes": [
+            "C",
+            "Em/B",
+            "Am7",
+            "C/G",
+            "F",
+            "Am/E",
+            "Dm7",
+            "Dm/C",
+            "G",
+            "G/F",
+            "Em7",
+            "G7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verse",
+      "title": {
+        "en": "Verse",
+        "it": "Strofa"
+      },
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, one strum per beat",
+            "it": "Strofa, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "12 bars · C, Em/B, Am7, C/G, F, Am/E, Dm7, Dm/C, G, G/F, Em7, G7",
+            "it": "12 battute · C, Em/B, Am7, C/G, F, Am/E, Dm7, Dm/C, G, G/F, Em7, G7"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "verse"
+          ]
+        },
+        {
+          "id": "verse-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Verse, full strumming",
+            "it": "Strofa, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down and up, two chords a bar",
+            "it": "Giù e su, due accordi per battuta"
+          },
+          "arrangement": "full",
+          "sections": [
+            "verse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Intro and verse",
+            "it": "Intro e strofa"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 5,
+      "string": "A",
+      "chord": "Em/B",
+      "label": {
+        "en": "the change from C to Em/B",
+        "it": "il cambio da C a Em/B"
+      },
+      "cause": {
+        "en": "the bass has to step down one note in the middle of the bar",
+        "it": "il basso deve scendere di una nota a metà battuta"
+      },
+      "fix": {
+        "en": "listen for the low note: it walks down one step at every chord",
+        "it": "ascolta la nota bassa: scende di un passo a ogni accordo"
+      }
+    },
+    {
+      "bar": 7,
+      "string": "E",
+      "chord": "F",
+      "label": {
+        "en": "the change from C/G to F",
+        "it": "il cambio da C/G a F"
+      },
+      "cause": {
+        "en": "F is a barre: the index presses all six strings",
+        "it": "F è un barrè: l’indice preme tutte e sei le corde"
+      },
+      "fix": {
+        "en": "roll the index slightly on its side and keep it close to the fret",
+        "it": "ruota un poco l’indice sul fianco e tienilo vicino alla barretta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "id": "happy-birthday",
+  "title": {
+    "en": "Happy Birthday",
+    "it": "Tanti auguri"
+  },
+  "artist": "Mildred and Patty Hill",
+  "genre": "folk",
+  "summary": {
+    "en": "Three open chords · 3/4 · no capo",
+    "it": "Tre accordi aperti · 3/4 · senza capotasto mobile"
+  },
+  "level": "Beginner",
+  "view": "chords",
+  "bpm": 100,
+  "beatsPerBar": 3,
+  "capo": 0,
+  "colors": [
+    "#FFC2D8",
+    "#5A1E36"
+  ],
+  "patterns": {
+    "simple": "D...D...D...",
+    "full": "D...D.U.D.U."
+  },
+  "arrangements": [
+    {
+      "id": "simple",
+      "label": {
+        "en": "Downstrokes",
+        "it": "Solo pennate in giù"
+      }
+    },
+    {
+      "id": "full",
+      "label": {
+        "en": "Full strumming",
+        "it": "Ritmica completa"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "song",
+      "name": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "bars": {
+        "simple": [
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "simple",
+            "chords": [
+              "G"
+            ]
+          }
+        ],
+        "full": [
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "C"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "D"
+            ]
+          },
+          {
+            "strum": "full",
+            "chords": [
+              "G"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Prepare",
+        "it": "Preparati"
+      },
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {
+            "en": "Listen to the song",
+            "it": "Ascolta la canzone"
+          },
+          "subtitle": {
+            "en": "9 bars at full speed",
+            "it": "9 battute a velocità piena"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {
+            "en": "The chords",
+            "it": "Gli accordi"
+          },
+          "subtitle": "G, D, C",
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ],
+          "shapes": [
+            "G",
+            "D",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "song",
+      "title": {
+        "en": "Song",
+        "it": "Canzone"
+      },
+      "steps": [
+        {
+          "id": "song-slow",
+          "kind": "loop",
+          "title": {
+            "en": "Song, one strum per beat",
+            "it": "Canzone, una pennata per battito"
+          },
+          "subtitle": {
+            "en": "9 bars · G, D, C",
+            "it": "9 battute · G, D, C"
+          },
+          "arrangement": "simple",
+          "sections": [
+            "song"
+          ]
+        },
+        {
+          "id": "song-strum",
+          "kind": "loop",
+          "title": {
+            "en": "Song, full strumming",
+            "it": "Canzone, ritmica completa"
+          },
+          "subtitle": {
+            "en": "Down, then down and up",
+            "it": "Giù, poi giù e su"
+          },
+          "arrangement": "full",
+          "sections": [
+            "song"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "title": {
+        "en": "The whole song",
+        "it": "La canzone intera"
+      },
+      "steps": [
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {
+            "en": "The whole song",
+            "it": "La canzone intera"
+          },
+          "subtitle": {
+            "en": "Twice in a row",
+            "it": "Due volte di fila"
+          },
+          "arrangement": "full"
+        }
+      ]
+    }
+  ],
+  "hardSpots": [
+    {
+      "bar": 6,
+      "string": "A",
+      "chord": "C",
+      "label": {
+        "en": "the change from G to C",
+        "it": "il cambio da G a C"
+      },
+      "cause": {
+        "en": "every finger moves to a new string",
+        "it": "ogni dito passa su una corda nuova"
+      },
+      "fix": {
+        "en": "lift the whole hand and land the ring finger on the A string first",
+        "it": "alza tutta la mano e appoggia per primo l’anulare sulla corda A"
+      }
+    }
+  ]
+}
