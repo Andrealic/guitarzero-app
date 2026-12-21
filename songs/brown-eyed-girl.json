@@ -118,106 +118,120 @@
       }
     }
   ],
-  "steps": [
+  "groups": [
     {
-      "id": "listen",
-      "kind": "listen",
-      "title": {"en": "Listen to the intro and verse", "it": "Ascolta l’intro e la strofa"},
-      "subtitle": {"en": "12 bars at full speed", "it": "12 battute a velocità piena"},
-      "arrangement": "full",
-      "sections": ["intro", "verse"],
-      "speed": ["full", "full"]
+      "id": "prepare",
+      "title": {"en": "Prepare", "it": "Preparati"},
+      "steps": [
+        {
+          "id": "listen",
+          "kind": "listen",
+          "title": {"en": "Listen to the intro and verse", "it": "Ascolta l’intro e la strofa"},
+          "subtitle": {"en": "12 bars at full speed", "it": "12 battute a velocità piena"},
+          "arrangement": "full",
+          "sections": ["intro", "verse"]
+        },
+        {
+          "id": "shapes",
+          "kind": "shapes",
+          "title": {"en": "The chords", "it": "Gli accordi"},
+          "subtitle": "G, C, D",
+          "arrangement": "simple",
+          "sections": ["verse"],
+          "shapes": ["G", "C", "D"]
+        }
+      ]
     },
     {
-      "id": "shapes",
-      "kind": "shapes",
-      "title": {"en": "The chords", "it": "Gli accordi"},
-      "subtitle": "G, C, D",
-      "arrangement": "simple",
-      "sections": ["verse"],
-      "speed": ["slow", "full"],
-      "shapes": ["G", "C", "D"]
+      "id": "verse",
+      "title": {"en": "Verse", "it": "Strofa"},
+      "steps": [
+        {
+          "id": "verse-slow",
+          "kind": "loop",
+          "title": {"en": "Verse, one strum per beat", "it": "Strofa, una pennata per battito"},
+          "subtitle": {"en": "8 bars · G, C, D", "it": "8 battute · G, C, D"},
+          "arrangement": "simple",
+          "sections": ["verse"]
+        },
+        {
+          "id": "strum",
+          "kind": "loop",
+          "title": {"en": "Verse, full strumming", "it": "Strofa, ritmica completa"},
+          "subtitle": {"en": "Down and up", "it": "Giù e su"},
+          "new": {"en": "sixteenths", "it": "sedicesimi"},
+          "arrangement": "full",
+          "sections": ["verse"]
+        }
+      ]
     },
     {
-      "id": "verse-slow",
-      "kind": "loop",
-      "title": {"en": "Verse, one strum per beat", "it": "Strofa, una pennata per battito"},
-      "subtitle": {"en": "8 bars · G, C, D", "it": "8 battute · G, C, D"},
-      "arrangement": "simple",
-      "sections": ["verse"],
-      "speed": ["slow", "medium"]
-    },
-    {
-      "id": "verse-tempo",
-      "kind": "loop",
-      "title": {"en": "Verse, full speed", "it": "Strofa, velocità piena"},
-      "subtitle": {"en": "Still downstrokes only", "it": "Ancora solo pennate in giù"},
-      "arrangement": "simple",
-      "sections": ["verse"],
-      "speed": ["full", "full"]
-    },
-    {
-      "id": "strum",
-      "kind": "loop",
-      "title": {"en": "Verse, full strumming", "it": "Strofa, ritmica completa"},
-      "subtitle": {"en": "Down and up, slowly at first", "it": "Giù e su, prima piano"},
-      "arrangement": "full",
-      "sections": ["verse"],
-      "speed": ["slow", "full"]
-    },
-    {
-      "id": "shapes-new",
-      "kind": "shapes",
-      "title": {"en": "New chords", "it": "Accordi nuovi"},
-      "subtitle": "Em, D7",
-      "arrangement": "simple",
-      "sections": ["pre"],
-      "speed": ["slow", "full"],
-      "shapes": ["Em", "D7"]
+      "id": "pre",
+      "title": {"en": "Pre-chorus", "it": "Pre-ritornello"},
+      "steps": [
+        {
+          "id": "shapes-new",
+          "kind": "shapes",
+          "title": {"en": "New chords", "it": "Accordi nuovi"},
+          "subtitle": "Em, D7",
+          "arrangement": "simple",
+          "sections": ["pre"],
+          "shapes": ["Em", "D7"]
+        },
+        {
+          "id": "chorus",
+          "kind": "loop",
+          "title": {"en": "Pre-chorus, one strum per beat", "it": "Pre-ritornello, una pennata per battito"},
+          "subtitle": {"en": "8 bars · C, D, G, Em", "it": "8 battute · C, D, G, Em"},
+          "new": {"en": "Em", "it": "Em"},
+          "arrangement": "simple",
+          "sections": ["pre"]
+        }
+      ]
     },
     {
       "id": "chorus",
-      "kind": "loop",
-      "title": {"en": "Pre-chorus, one strum per beat", "it": "Pre-ritornello, una pennata per battito"},
-      "subtitle": {"en": "8 bars · C, D, G, Em", "it": "8 battute · C, D, G, Em"},
-      "arrangement": "simple",
-      "sections": ["pre"],
-      "speed": ["slow", "full"]
+      "title": {"en": "Chorus", "it": "Ritornello"},
+      "steps": [
+        {
+          "id": "sing",
+          "kind": "loop",
+          "title": {"en": "Chorus, one strum per beat", "it": "Ritornello, una pennata per battito"},
+          "subtitle": {"en": "10 bars · D7, G, C, D", "it": "10 battute · D7, G, C, D"},
+          "new": {"en": "D7", "it": "D7"},
+          "arrangement": "simple",
+          "sections": ["chorus"]
+        }
+      ]
     },
     {
-      "id": "sing",
-      "kind": "loop",
-      "title": {"en": "Chorus, one strum per beat", "it": "Ritornello, una pennata per battito"},
-      "subtitle": {"en": "10 bars · D7, G, C, D", "it": "10 battute · D7, G, C, D"},
-      "arrangement": "simple",
-      "sections": ["chorus"],
-      "speed": ["slow", "full"]
-    },
-    {
-      "id": "pre-strum",
-      "kind": "loop",
-      "title": {"en": "Pre-chorus and chorus, full strumming", "it": "Pre-ritornello e ritornello, ritmica completa"},
-      "subtitle": {"en": "Down and up, slowly at first", "it": "Giù e su, prima piano"},
-      "arrangement": "full",
-      "sections": ["pre", "chorus"],
-      "speed": ["medium", "full"]
-    },
-    {
-      "id": "verse-pre",
-      "kind": "loop",
-      "title": {"en": "Verse into pre-chorus", "it": "Dalla strofa al pre-ritornello"},
-      "subtitle": {"en": "Change part without stopping", "it": "Cambia parte senza fermarti"},
-      "arrangement": "full",
-      "sections": ["verse", "pre"],
-      "speed": ["medium", "full"]
-    },
-    {
-      "id": "full",
-      "kind": "full",
+      "id": "whole",
       "title": {"en": "The whole song", "it": "La canzone intera"},
-      "subtitle": {"en": "Intro, verse, pre-chorus and chorus", "it": "Intro, strofa, pre-ritornello e ritornello"},
-      "arrangement": "full",
-      "speed": ["medium", "full"]
+      "steps": [
+        {
+          "id": "pre-strum",
+          "kind": "loop",
+          "title": {"en": "Pre-chorus and chorus, full strumming", "it": "Pre-ritornello e ritornello, ritmica completa"},
+          "subtitle": {"en": "Down and up", "it": "Giù e su"},
+          "arrangement": "full",
+          "sections": ["pre", "chorus"]
+        },
+        {
+          "id": "verse-pre",
+          "kind": "loop",
+          "title": {"en": "Verse into pre-chorus", "it": "Dalla strofa al pre-ritornello"},
+          "subtitle": {"en": "Change part without stopping", "it": "Cambia parte senza fermarti"},
+          "arrangement": "full",
+          "sections": ["verse", "pre"]
+        },
+        {
+          "id": "full",
+          "kind": "full",
+          "title": {"en": "The whole song", "it": "La canzone intera"},
+          "subtitle": {"en": "Intro, verse, pre-chorus and chorus", "it": "Intro, strofa, pre-ritornello e ritornello"},
+          "arrangement": "full"
+        }
+      ]
     }
   ],
   "hardSpots": [

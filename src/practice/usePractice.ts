@@ -16,8 +16,8 @@ import { barRange, buildTimeline } from '@/music/build';
 import { buildCues, cueIndexAt } from '@/music/cues';
 import { loopFromBars, transportBeat } from '@/music/transport';
 import type { Piece, Step } from '@/music/types';
-import { SPEEDS, speedIndex } from '@/music/speeds';
-import { dayKey, goalMoment, nextTempo, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
+import { SPEEDS, speedIndex, speedPercent } from '@/music/speeds';
+import { dayKey, goalMoment, starsFor, type GoalMoment, type Rating, type SessionLog } from '@/state/progress';
 import { actions, getState, useStore } from '@/state/store';
 import { lapRequest, lapSeconds, loopCues, type LapRequest } from './lapRequest';
 import { lapReview, type LapReview } from './lapReview';
@@ -37,9 +37,8 @@ export type Phase = 'idle' | 'loading' | 'playing' | 'paused' | 'rate' | 'review
 export interface LoopSettings {
   startBar: number;
   endBar: number;
-  /** Infinity = until clean at the target tempo. */
+  /** Infinity = until a clean lap. */
   laps: number;
-  ramp: boolean;
   coachMode: CoachMode;
 }
 
@@ -62,8 +61,6 @@ export interface LapSummary {
   /** The tempo of the lap, in percent of the song's tempo. */
   tempo: number;
   heard: LapHeard | null;
-  /** The new tempo when this lap made it go up, otherwise null. */
-  tempoUp: number | null;
 }
 
 const ENDLESS = 999;
@@ -76,19 +73,24 @@ const SEEK_SETTLE_MS = 350;
 
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
-/** Runs one practice session: transport, lap ratings, tempo ramp and coach. */
-export function usePractice(piece: Piece, step: Step | null, arrangement: string) {
+/** The speed stars are counted against, and the target of every session record. */
+const TARGET = speedPercent('full');
+
+/**
+ * Runs one practice session: transport, lap ratings and coach.
+ * It starts at `startTempo` and stays there: only the player changes the speed.
+ */
+export function usePractice(piece: Piece, step: Step | null, arrangement: string, startTempo: number) {
   const timeline = useMemo(() => buildTimeline(piece, arrangement), [piece, arrangement]);
   const cues = useMemo(() => buildCues(timeline), [timeline]);
   const listen = step?.kind === 'listen';
   const { language } = useText();
-  const target = step?.targetTempo ?? 100;
 
   const [settings, setSettings] = useState<LoopSettings>(() => {
     const [startBar, endBar] = barRange(timeline, step?.sections ?? []);
-    return { startBar, endBar, laps: !step || listen || step.kind === 'full' ? 1 : 5, ramp: !!step && !listen, coachMode: 'mistake' };
+    return { startBar, endBar, laps: !step || listen || step.kind === 'full' ? 1 : 5, coachMode: 'mistake' };
   });
-  const [tempo, setTempoState] = useState(step?.startTempo ?? 100);
+  const [tempo, setTempoState] = useState(startTempo);
   const [metronome, setMetronome] = useState(!listen);
   // The guide guitar comes out of the speaker, so the microphone would score it
   // instead of the player. Without headphones only one of the two is on at a time.
@@ -169,7 +171,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     actions.logSession(session);
     trackSession({ pieceId: piece.id, stepId: session.stepId, listen, seconds: session.seconds, laps: session.laps, clean: session.clean, bestTempo });
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;
-    const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo, step.targetTempo);
+    const stars = !step ? 0 : listen ? (lapsRef.current.length ? 3 : 0) : starsFor(bestTempo);
     if (step && stars > 0) actions.completeStep(piece.id, step.id, stars, listen ? 0 : bestTempo);
     if (record && getState().record) {
       const done = record.finish(Date.now(), clock.seconds, stars);
@@ -200,8 +202,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (!recorder.current && getState().record) {
       recorder.current = new SessionRecorder({
         id: newId(), app: __APP_VERSION__, day: dayKey(new Date()), language,
-        piece: { id: piece.id, stepId: step?.id ?? 'free', stepKind: step?.kind ?? null, arrangement, capo: piece.capo, bpm: piece.bpm, beatsPerBar: timeline.beatsPerBar, targetTempo: target },
-        loop: { startBar: settings.startBar, endBar: settings.endBar, startBeat: spec.startBeat, endBeat: spec.endBeat, laps: Number.isFinite(settings.laps) ? settings.laps : null, ramp: settings.ramp, coachMode: settings.coachMode },
+        piece: { id: piece.id, stepId: step?.id ?? 'free', stepKind: step?.kind ?? null, arrangement, capo: piece.capo, bpm: piece.bpm, beatsPerBar: timeline.beatsPerBar, targetTempo: TARGET },
+        loop: { startBar: settings.startBar, endBar: settings.endBar, startBeat: spec.startBeat, endBeat: spec.endBeat, laps: Number.isFinite(settings.laps) ? settings.laps : null, ramp: false, coachMode: settings.coachMode },
         cues,
         tuning: { ...MATCH_TUNING, cleanShare: CLEAN_SHARE, grace: GRACE, latency: MIC_LATENCY },
       }, Date.now(), { sound: getState().recordSound || savingSessions() });
@@ -232,7 +234,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       setError('sound');
       setPhase('idle');
     }
-  }, [arrangement, cues, engine, finish, guide, language, listen, metronome, piece, settings, step, target, timeline, updateLaps]);
+  }, [arrangement, cues, engine, finish, guide, language, listen, metronome, piece, settings, step, timeline, updateLaps]);
 
   /** Opens the microphone first, with a short check the first time. */
   const start = useCallback(async () => {
@@ -364,21 +366,18 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     setPendingLap(null);
     recorder.current?.rate(pendingLap, rating, 'player');
     const lap = next[pendingLap];
-    const reachedTarget = rating === 'clean' && lap.tempo >= target;
-    const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && reachedTarget);
-    const after = settings.ramp && !last ? nextTempo(lapsRef.current, tempoRef.current, target) : tempoRef.current;
-    if (after !== tempoRef.current) setTempo(after);
-    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard, tempoUp: after > lap.tempo ? after : null });
+    const last = next.length >= settings.laps || (!Number.isFinite(settings.laps) && rating === 'clean');
+    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard });
     const wantsReview = settings.coachMode === 'lap' || (settings.coachMode === 'mistake' && rating === 'retry') || (settings.coachMode === 'end' && last);
     if (wantsReview) openReview(lap, rating);
     else if (last) finish();
-  }, [finish, openReview, pendingLap, setTempo, settings, target, updateLaps]);
+  }, [finish, openReview, pendingLap, settings, updateLaps]);
 
-  const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean' && l.tempo >= target));
+  const lastLapDone = laps.length >= settings.laps || (!Number.isFinite(settings.laps) && laps.some((l) => l.rating === 'clean'));
 
   /**
    * No tap during the count-in: use what the microphone heard, if anything.
-   * A weak lap never interrupts the player here; it only keeps the tempo.
+   * A weak lap never interrupts the player here.
    */
   const settleRating = useCallback(() => {
     setPendingLap(null);
@@ -388,10 +387,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     if (!rating) return;
     recorder.current?.rate(lap.lap, rating, 'heard');
     updateLaps(lapsRef.current.map((l) => (l === lap ? { ...l, rating } : l)));
-    const after = settings.ramp ? nextTempo(lapsRef.current, tempoRef.current, target) : tempoRef.current;
-    if (after !== tempoRef.current) setTempo(after);
-    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard, tempoUp: after > lap.tempo ? after : null });
-  }, [setTempo, settings.ramp, target, updateLaps]);
+    setLapSummary({ lap: lap.lap, rating, tempo: lap.tempo, heard: lap.heard });
+  }, [updateLaps]);
 
   /** New loop bars or lap count start a fresh set of laps. */
   const applySettings = useCallback((next: LoopSettings) => {
@@ -403,7 +400,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
       clock.reset();
       updateLaps([]);
       lapTake.clear();
-    } else recorder.current?.event(Date.now(), { type: 'loop', ramp: next.ramp, coachMode: next.coachMode });
+    } else recorder.current?.event(Date.now(), { type: 'loop', ramp: false, coachMode: next.coachMode });
     pausedAt.current = null;
     stoppedAt.current = null;
     score.current = null;
@@ -534,7 +531,7 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
   }, [engine]);
 
   return {
-    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, lapSummary, review, error, beat, target, listen, lastLapDone, listening, strings, cueHit, advice, aiReviewLap,
+    timeline, cues, settings, tempo, metronome, guide, phase, live, laps, pendingLap, lapSummary, review, error, beat, listen, lastLapDone, listening, strings, cueHit, advice, aiReviewLap,
     mic, check, micLevel,
     suggestion: suggestRating(laps[laps.length - 1]?.heard ?? null), heard: laps[laps.length - 1]?.heard ?? null,
     start, pause: stopPlaying, toggle, seek, release, move: moveBy, previousBar, rate, finish, applySettings,

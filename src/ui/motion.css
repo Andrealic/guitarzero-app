@@ -77,7 +77,6 @@
 
 /* The lap summary comes in from above; a tempo rise lands with a little bounce. */
 .lap-summary { animation: fade var(--duration-base) var(--ease-out) backwards; }
-.lap-summary .tempo-up { animation: pop var(--duration-slow) var(--ease-bounce) backwards; animation-delay: var(--duration-fast); }
 
 /* A chord heard right and in time: the neck and the score light up green for a moment. Once per chord. */
 .neck.hit, .score.hit > .lane { animation: hit-glow var(--duration-slow) var(--ease-out); }

@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Button, Card, Chip, Switch } from '@/design/components';
+import { Button, Card, Chip } from '@/design/components';
 import { useText } from '@/i18n';
 import { troubleIn } from '@/music/cues';
 import type { Piece, Timeline } from '@/music/types';
-import { speedAt } from '@/music/speeds';
-import { CLEAN_TO_SPEED_UP } from '@/state/progress';
 import type { CoachMode, LoopSettings } from './usePractice';
 
 const LAPS = [3, 5, Infinity];
@@ -14,12 +12,11 @@ interface Props {
   piece: Piece;
   timeline: Timeline;
   settings: LoopSettings;
-  target: number;
   onClose: () => void;
   onApply: (s: LoopSettings) => void;
 }
 
-export function LoopPanel({ piece, timeline, settings, target, onClose, onApply }: Props) {
+export function LoopPanel({ piece, timeline, settings, onClose, onApply }: Props) {
   const { t: { loop: t }, say } = useText();
   const [draft, setDraft] = useState(settings);
   const [anchor, setAnchor] = useState<number | null>(null);
@@ -56,7 +53,6 @@ export function LoopPanel({ piece, timeline, settings, target, onClose, onApply 
         </div>
         <div className="stack" style={{ gap: 18 }}>
           <div className="stack"><h3>{t.repeats}</h3><div className="row wrap" style={{ gap: 8 }}>{LAPS.map((value) => <Chip key={value} selected={draft.laps === value} onClick={() => patch({ laps: value })}>{t.laps(value)}</Chip>)}</div></div>
-          <div className="stack tight"><Switch checked={draft.ramp} onChange={(ramp) => patch({ ramp })}><b>{t.ramp}</b></Switch><p className="ui-caption">{t.rampBody(CLEAN_TO_SPEED_UP, speedAt(target))}</p></div>
           <div className="stack"><h3>{t.coach}</h3><div className="row wrap" style={{ gap: 8 }}>{MODES.map((value) => <Chip key={value} selected={draft.coachMode === value} onClick={() => patch({ coachMode: value })}>{t.coachModes[value]}</Chip>)}</div></div>
         </div>
       </div>
