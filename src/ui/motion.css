@@ -82,6 +82,9 @@
 /* A chord heard right and in time: the neck and the score light up green for a moment. Once per chord. */
 .neck.hit, .score.hit > .lane { animation: hit-glow var(--duration-slow) var(--ease-out); }
 
+/* Each answer to a tried chord pops in, so a second "right" in a row is seen as new. */
+.chord-try-answer { animation: pop var(--duration-base) var(--ease-bounce) backwards; }
+
 /* The song ring closes smoothly when stars come in. */
 .song-ring .arc { transition: stroke-dasharray var(--duration-slow) var(--ease-out), stroke var(--duration-base); }
 

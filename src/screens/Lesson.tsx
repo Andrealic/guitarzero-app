@@ -5,6 +5,7 @@ import { COURSE, lessonKey } from '@/music/course';
 import { go } from '@/router';
 import { actions } from '@/state/store';
 import { ChordDiagram } from '@/ui/ChordDiagram';
+import { ChordTry } from '@/ui/ChordTry';
 import { Missing } from './Missing';
 
 export function Lesson({ unitId, lessonId }: { unitId: string; lessonId: string }) {
@@ -23,7 +24,7 @@ export function Lesson({ unitId, lessonId }: { unitId: string; lessonId: string 
     <div className="content narrow">
       <div className="stack tight"><span className="ui-eyebrow accent">{say(unit.title)}</span><h1>{say(lesson.title)}</h1>{lesson.kind !== 'read' && <p>{say(lesson.body)}</p>}</div>
       {lesson.kind === 'read' && lesson.cards.map((c) => <Card key={c.title.en}><h3>{say(c.title)}</h3><p>{say(c.body)}</p></Card>)}
-      {chords.length > 0 && <div className="row wrap" style={{ alignItems: 'stretch' }}>{chords.map((c) => <Card key={c} className="grow" style={{ alignItems: 'center' }}><h2>{c}</h2><ChordDiagram name={c} width={150} /></Card>)}</div>}
+      {chords.length > 0 && <div className="row wrap" style={{ alignItems: 'stretch' }}>{chords.map((c) => <Card key={c} className="grow" style={{ alignItems: 'center' }}><h2>{c}</h2><ChordDiagram name={c} width={150} /><ChordTry chord={c} capo={piece?.capo} /></Card>)}</div>}
       <div className="row wrap"><Button size="lg" onClick={start}>{t.course.start[lesson.kind]}</Button><Button variant="ghost" onClick={() => go('course')}>{t.missing.back.course}</Button></div>
     </div>
   );
