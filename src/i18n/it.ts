@@ -195,6 +195,23 @@ export const it: Text = {
     next: 'Prossimo accordo',
   },
 
+  chordTry: {
+    try: 'Prova',
+    stop: 'Basta',
+    starting: 'Avvio il microfono…',
+    listening: (chord) => `Suona ${chord}. Ti rispondo dopo ogni pennata.`,
+    private: 'Il suono resta su questo computer e non viene salvato.',
+    right: (chord) => `Giusto, ho sentito ${chord}`,
+    notYet: 'Non ancora',
+    again: 'Suona di nuovo, piano, e controlla la forma.',
+    missing: (string) => `Forse la corda ${['E grave', 'A', 'D', 'G', 'B', 'E acuto'][string]} non suona: controlla che nessun dito la tocchi.`,
+    nothing: 'Non sento niente',
+    nothingBody: 'Suona un po’ più forte, o avvicina il microfono.',
+    check: 'Controlla il microfono',
+    denied: 'Il browser non può usare il microfono. Consentilo dall’icona accanto all’indirizzo, poi riprova.',
+    failed: 'Il microfono non si è avviato. Scegline un altro in Camera e mic.',
+  },
+
   progress: {
     title: 'Progressi',
     streak: (days) => (days ? `${count(days, 'giorno', 'giorni')} di fila` : 'Ancora nessuna serie'),

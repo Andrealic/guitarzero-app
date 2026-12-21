@@ -204,6 +204,23 @@ export const en = {
     next: 'Next chord',
   },
 
+  chordTry: {
+    try: 'Try',
+    stop: 'Stop',
+    starting: 'Starting the microphone…',
+    listening: (chord: string) => `Strum ${chord}. I answer after every strum.`,
+    private: 'The sound stays on this computer and is not saved.',
+    right: (chord: string) => `Right, I heard ${chord}`,
+    notYet: 'Not yet',
+    again: 'Strum again, slowly, and check the shape.',
+    missing: (string: number) => `Maybe the ${['low E', 'A', 'D', 'G', 'B', 'high E'][string]} string does not ring: check that no finger touches it.`,
+    nothing: 'I hear nothing',
+    nothingBody: 'Strum a little harder, or bring the microphone closer.',
+    check: 'Check the microphone',
+    denied: 'The browser is not allowed to use the microphone. Allow it from the icon next to the address, then try again.',
+    failed: 'The microphone did not start. Pick another one in Camera & mic.',
+  },
+
   progress: {
     title: 'Progress',
     streak: (days: number) => (days ? `${count(days, 'day')} in a row` : 'No streak yet'),
