@@ -177,7 +177,10 @@ export const it: Text = {
   song: {
     capoNote: (fret) => `Metti il capotasto mobile al tasto ${fret}. I numeri dei tasti si contano da lì.`,
     steps: 'Passo dopo passo',
-    resume: (step) => `Continua: ${step}`,
+    stepOf: (n, total) => `Passo ${n} di ${total}`,
+    tempo: (from, to) => (from === to ? `Velocità ${speeds[to].toLowerCase()}` : `Velocità da ${speeds[from].toLowerCase()} a ${speeds[to].toLowerCase()}`),
+    start: 'Inizia',
+    again: 'Rifai',
     version: 'Versione',
     wholeSong: (bpm) => `${bpm} BPM, la canzone intera`,
     freeHint: 'Mentre suoni puoi cambiare velocità, ripetere alcune battute o accendere la chitarra guida.',

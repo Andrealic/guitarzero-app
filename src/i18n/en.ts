@@ -186,7 +186,10 @@ export const en = {
   song: {
     capoNote: (fret: number) => `Put your capo on fret ${fret}. Fret numbers count from the capo.`,
     steps: 'Step by step',
-    resume: (step: string) => `Continue: ${step}`,
+    stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
+    tempo: (from: SpeedId, to: SpeedId) => (from === to ? `${speeds[to]} speed` : `From ${speeds[from].toLowerCase()} to ${speeds[to].toLowerCase()} speed`),
+    start: 'Start',
+    again: 'Play it again',
     version: 'Version',
     wholeSong: (bpm: number) => `${bpm} BPM, the whole song`,
     freeHint: 'Change speed, loop any bars or turn on the guide guitar while you play.',
