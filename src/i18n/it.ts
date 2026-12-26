@@ -395,6 +395,7 @@ export const it: Text = {
   },
 
   practice: {
+    turn: { title: 'Gira il telefono', body: 'In orizzontale la canzone si legge meglio: le note hanno più spazio.', keep: 'Resta in verticale' },
     leave: 'Esci (Esc)',
     speed: 'Velocità',
     speedHint: 'Cambia con ↑ e ↓',
