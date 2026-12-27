@@ -29,6 +29,15 @@ export function matches(piece: Piece, f: SongFilter): boolean {
     && (!f.noBarre || !usesBarre(piece));
 }
 
+/** Letters only as a plain keyboard types them: no case, accents or apostrophes, straight or curly. */
+const plain = (text: string): string => text.normalize('NFD').replace(/[\p{M}'’‘`´]/gu, '').toLowerCase();
+
+/** Whether every word of the search is somewhere in the text, in any order. */
+export function found(query: string, text: string): boolean {
+  const inside = plain(text);
+  return plain(query).split(/\s+/).every((word) => inside.includes(word));
+}
+
 export const isFiltered = (f: SongFilter): boolean => f.genre !== null || f.level !== null || f.decade !== null || f.noBarre;
 
 /** The choices worth offering: only values that at least one song has. */

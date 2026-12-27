@@ -32,6 +32,14 @@ test('the order of the two sides does not matter, and merging again changes noth
   assert.equal(JSON.stringify(mergeSaved(ab, b)), JSON.stringify(ab));
 });
 
+test('a session keeps the goal it was played with, the lower one when two copies differ', () => {
+  const a = saved({ sessions: [session(1), { ...session(2), goal: 10 }] });
+  const b = saved({ sessions: [{ ...session(1), goal: 10 }, { ...session(2), goal: 5 }] });
+  assert.deepEqual(mergeSaved(a, b).sessions.map((s) => s.goal), [10, 5]);
+  assert.equal(JSON.stringify(mergeSaved(a, b)), JSON.stringify(mergeSaved(b, a)));
+  assert.deepEqual(readSaved({ sessions: [{ ...session(1), goal: 10 }, { ...session(2), goal: 'x' }] }).sessions, [{ ...session(1), goal: 10 }, session(2)]);
+});
+
 test('a saved document from elsewhere loses what does not fit', () => {
   const read = readSaved({
     steps: { ok: { stars: 2, bestTempo: 70 }, bad: { stars: '2' } },

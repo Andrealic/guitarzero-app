@@ -18,6 +18,8 @@ export interface SessionLog {
   laps: number;
   clean: number;
   bestTempo: number;
+  /** The daily goal when it was played, in minutes, so a new goal does not judge past days. Sessions logged before this was kept have none. */
+  goal?: number;
 }
 
 export type StepMap = Record<string, StepProgress>;
@@ -95,10 +97,35 @@ export function secondsByDay(sessions: SessionLog[]): Record<string, number> {
   return out;
 }
 
+/** The days whose goal was met. Today is judged by the goal of now, past days by the goal they were played with. */
+export function goalDays(sessions: SessionLog[], goalMinutes: number, today: Date): Set<string> {
+  const now = dayKey(today);
+  const seconds: Record<string, number> = {};
+  const met = new Set<string>();
+  for (const s of sessions) {
+    seconds[s.day] = (seconds[s.day] ?? 0) + s.seconds;
+    const goal = s.day === now ? goalMinutes : s.goal ?? goalMinutes;
+    if (seconds[s.day] >= goal * 60) met.add(s.day);
+  }
+  return met;
+}
+
+/**
+ * The sessions when the player changes the goal: the ones with no goal of their own keep the old one.
+ * A lower goal counts for today's sessions too, so a day it completes stays complete tomorrow.
+ */
+export function changeGoal(sessions: SessionLog[], from: number, to: number, today: Date): SessionLog[] {
+  const now = dayKey(today);
+  return sessions.map((s) => {
+    const goal = s.day === now ? Math.min(s.goal ?? from, to) : s.goal ?? from;
+    return goal === s.goal ? s : { ...s, goal };
+  });
+}
+
 /** Days in a row with the daily goal met. Today only counts once it is met. */
 export function streak(sessions: SessionLog[], goalMinutes: number, today: Date): number {
-  const days = secondsByDay(sessions);
-  const met = (d: Date) => (days[dayKey(d)] ?? 0) >= goalMinutes * 60;
+  const days = goalDays(sessions, goalMinutes, today);
+  const met = (d: Date) => days.has(dayKey(d));
   let count = 0;
   let cursor = met(today) ? today : shiftDay(today, -1);
   while (met(cursor)) {
@@ -188,10 +215,10 @@ const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.is
 
 function readSession(v: unknown): SessionLog | null {
   if (!isObject(v)) return null;
-  const { day, at, pieceId, stepId, seconds, laps, clean, bestTempo } = v;
+  const { day, at, pieceId, stepId, seconds, laps, clean, bestTempo, goal } = v;
   if (typeof day !== 'string' || typeof pieceId !== 'string' || typeof stepId !== 'string') return null;
   if (![at, seconds, laps, clean, bestTempo].every(isNumber)) return null;
-  return { day, at, pieceId, stepId, seconds, laps, clean, bestTempo } as SessionLog;
+  return { day, at, pieceId, stepId, seconds, laps, clean, bestTempo, ...(isNumber(goal) && goal > 0 ? { goal } : {}) } as SessionLog;
 }
 
 /** A saved document from elsewhere, with anything unexpected left out. */
@@ -236,6 +263,12 @@ export function mergeConsent(a: Consent, b: Consent): Consent {
 const sorted = <T>(record: Record<string, T>): Record<string, T> => Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 const sessionKey = (s: SessionLog) => `${s.at}/${s.pieceId}/${s.stepId}`;
 
+/** Two copies of one session differ only in the goal: the lower one wins, so a day once complete stays so. */
+function mergeSession(a: SessionLog | undefined, b: SessionLog): SessionLog {
+  if (!a || a.goal === b.goal) return a ?? b;
+  return { ...a, goal: Math.min(a.goal ?? Infinity, b.goal ?? Infinity) };
+}
+
 /**
  * Joins two copies of the progress, so nothing done on either side is lost:
  * the best stars and speed of each step, every finished lesson, every session
@@ -247,7 +280,7 @@ export function mergeSaved(a: Saved, b: Saved): Saved {
   const steps: StepMap = { ...a.steps };
   for (const [key, s] of Object.entries(b.steps)) steps[key] = mergeStep(steps[key], s);
   const sessions = new Map<string, SessionLog>();
-  for (const s of [...a.sessions, ...b.sessions]) if (!sessions.has(sessionKey(s))) sessions.set(sessionKey(s), s);
+  for (const s of [...a.sessions, ...b.sessions]) sessions.set(sessionKey(s), mergeSession(sessions.get(sessionKey(s)), s));
   const sides = { favorites: a, level: a, goalMinutes: a, lastPieceId: a } satisfies Record<Choice, Saved>;
   const choicesAt: ChoiceTimes = {};
   for (const c of CHOICES) {

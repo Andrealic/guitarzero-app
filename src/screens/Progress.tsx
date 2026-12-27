@@ -4,7 +4,7 @@ import { useText } from '@/i18n';
 import { findPiece, SONGS } from '@/music/catalog';
 import { speedAt } from '@/music/speeds';
 import { go } from '@/router';
-import { dayKey, FLAME_DAYS, flameTier, nextFlame, pieceProgress, secondsByDay, shiftDay } from '@/state/progress';
+import { dayKey, FLAME_DAYS, flameTier, goalDays, nextFlame, pieceProgress, secondsByDay, shiftDay } from '@/state/progress';
 import { actions, useStore } from '@/state/store';
 import { StreakBall, useToday } from '@/ui/Streak';
 import { GOALS } from './Welcome';
@@ -15,7 +15,7 @@ export function Progress() {
   const s = useStore();
   const today = new Date();
   const days = secondsByDay(s.sessions);
-  const goal = s.goalMinutes * 60;
+  const metDays = goalDays(s.sessions, s.goalMinutes, today);
   const status = useToday();
   const tier = flameTier(status.days);
   const next = nextFlame(status.days);
@@ -35,7 +35,7 @@ export function Progress() {
             <div className="row wrap" style={{ gap: 26 }}><StreakBall today={status} size={132} /><div className="stack tight" style={{ flex: '1 1 180px' }}><h2>{t.progress.streak(status.days)}</h2><p>{t.progress.left(status.left)}</p><span className="ui-caption">{tier === 0 ? fire.light : next ? fire.next(next.missing, next.blue) : fire.top}</span></div></div>
             <div className="row between week">
               {week.map((d) => {
-                const met = (days[dayKey(d)] ?? 0) >= goal;
+                const met = metDays.has(dayKey(d));
                 return <span key={d.getTime()} role="img" aria-label={t.progress.day(d.toLocaleDateString(language, { weekday: 'long' }), met)} className="day" data-met={met || undefined} aria-current={dayKey(d) === dayKey(today) ? 'date' : undefined}>{d.toLocaleDateString(language, { weekday: 'narrow' })}</span>;
               })}
             </div>
