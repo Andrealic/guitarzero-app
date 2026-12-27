@@ -166,8 +166,8 @@ export function usePractice(piece: Piece, step: Step | null, arrangement: string
     const clean = lapsRef.current.filter((l) => l.rating === 'clean');
     const bestTempo = Math.max(0, ...clean.map((l) => l.tempo));
     const now = new Date();
-    const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(clock.seconds), laps: lapsRef.current.length, clean: clean.length, bestTempo };
     const before = getState();
+    const session: SessionLog = { day: dayKey(now), at: now.getTime(), pieceId: piece.id, stepId: step?.id ?? 'free', seconds: Math.round(clock.seconds), laps: lapsRef.current.length, clean: clean.length, bestTempo, goal: before.goalMinutes };
     actions.logSession(session);
     trackSession({ pieceId: piece.id, stepId: session.stepId, listen, seconds: session.seconds, laps: session.laps, clean: session.clean, bestTempo });
     crossed.current = goalMoment(before.sessions, session, before.goalMinutes, now, before.celebrated) ?? crossed.current;

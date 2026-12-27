@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { Button, Callout, Card, Chip, IconButton, SearchField, Select } from '@/design/components';
 import { useText } from '@/i18n';
 import { SONG_ERRORS, SONGS } from '@/music/catalog';
-import { filterChoices, isFiltered, matches, NO_FILTER, type SongFilter } from '@/music/filters';
+import { filterChoices, found, isFiltered, matches, NO_FILTER, type SongFilter } from '@/music/filters';
 import type { Genre, Level } from '@/music/types';
 import { go } from '@/router';
 import { songMastery } from '@/state/progress';
@@ -24,8 +24,8 @@ export function Songs() {
   const [query, setQuery] = useState('');
   const [filter, setFilterState] = useState(lastFilter);
   const setFilter = (change: Partial<SongFilter>) => setFilterState((f) => (lastFilter = { ...f, ...change }));
-  const q = query.trim().toLowerCase();
-  const list = SONGS.filter((s) => (!onlyFavorites || favorites.includes(s.id)) && matches(s, filter) && `${say(s.title)} ${s.artist}`.toLowerCase().includes(q));
+  const q = query.trim();
+  const list = SONGS.filter((s) => (!onlyFavorites || favorites.includes(s.id)) && matches(s, filter) && found(q, `${say(s.title)} ${s.artist}`));
   const filtered = isFiltered(filter);
   return (
     <div className="content">
@@ -62,7 +62,7 @@ export function Songs() {
           );
         })}
       </div>
-      {list.length === 0 && <EmptyState mood={q || filtered ? 'listening' : 'neutral'} action={filtered ? <Button variant="secondary" onClick={() => setFilter(NO_FILTER)}>{t.songs.clear}</Button> : undefined}>{q ? t.songs.noMatch(query.trim()) : onlyFavorites && !filtered ? t.songs.noFavourites : filtered ? t.songs.noFit : t.songs.empty}</EmptyState>}
+      {list.length === 0 && <EmptyState mood={q || filtered ? 'listening' : 'neutral'} action={filtered ? <Button variant="secondary" onClick={() => setFilter(NO_FILTER)}>{t.songs.clear}</Button> : undefined}>{q ? t.songs.noMatch(q) : onlyFavorites && !filtered ? t.songs.noFavourites : filtered ? t.songs.noFit : t.songs.empty}</EmptyState>}
       <p className="ui-caption">{t.songs.addYours}</p>
       <RightsLink />
     </div>

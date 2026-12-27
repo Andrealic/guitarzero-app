@@ -5,7 +5,7 @@ import { SONG_ERRORS, SONGS } from '../src/music/catalog';
 import { CHORDS } from '../src/music/chords';
 import { parseNotes, parseSong } from '../src/music/parseSong';
 import { readStepSpeed } from '../src/music/speeds';
-import { filterChoices, matches, NO_FILTER, usesBarre } from '../src/music/filters';
+import { filterChoices, found, matches, NO_FILTER, usesBarre } from '../src/music/filters';
 
 const minimal = () => ({
   id: 'test-song', title: 'Test', artist: 'Nobody', summary: 'Two bars', level: 'Easy', view: 'chords', bpm: 90,
@@ -113,4 +113,16 @@ test('songs can be filtered by genre, level, decade and barre chords', () => {
 
 test('every song in the library has a genre', () => {
   for (const s of SONGS) assert.ok(s.genre, s.id);
+});
+
+test('the search finds a song typed on a plain keyboard, with its words in any order', () => {
+  assert.ok(found("l'anno che verra", 'L’anno che verrà Lucio Dalla'));
+  assert.ok(found('de andre', 'Bocca di Rosa Fabrizio De André'));
+  assert.ok(found('MANESKIN zitti', 'Zitti e buoni Måneskin'));
+  assert.ok(found('dont look', "Don't Look Back in Anger Oasis"));
+  assert.ok(found('verrà', 'L’anno che verrà Lucio Dalla'));
+  assert.ok(found('', 'Anything'));
+  assert.ok(!found('oasis zombie', 'Wonderwall Oasis'));
+  const typed = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'");
+  for (const s of SONGS) for (const title of Object.values(s.title)) assert.ok(found(typed(`${s.artist} ${title}`), `${title} ${s.artist}`), s.id);
 });

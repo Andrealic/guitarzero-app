@@ -10,7 +10,7 @@ import { baseFret, CHORDS } from '../src/music/chords';
 import { speedAt } from '../src/music/speeds';
 import { centsBetween, fretToMidi, midiToFreq, nearestString, TUNINGS } from '../src/music/theory';
 import { lapLength, leadClicks, leadStart, locate, locateWithLead, loopFromBars, scheduleWindow, transportBeat } from '../src/music/transport';
-import { BLUE_FIRE_DAYS, chordsLeft, dayKey, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, stepPath, streak, todayStatus, type SessionLog } from '../src/state/progress';
+import { BLUE_FIRE_DAYS, chordsLeft, dayKey, changeGoal, firstSpeed, FLAME_DAYS, flameLit, flameTier, goalMoment, groupState, nextFlame, shiftDay, speedDone, songMastery, starsFor, stepPath, streak, todayStatus, type SessionLog } from '../src/state/progress';
 
 const smoke = findPiece('smoke-on-the-water')!;
 const wonderwall = findPiece('wonderwall')!;
@@ -127,6 +127,22 @@ test('streak counts goal days and survives an unfinished today', () => {
   assert.equal(streak([log(1, 10), log(2, 10), log(4, 10)], 10, today), 2);
   assert.equal(streak([log(0, 10), log(1, 6), log(1, 4)], 10, today), 2);
   assert.equal(streak([log(0, 3)], 10, today), 0);
+});
+
+test('a new goal does not judge the days played with another one', () => {
+  const today = new Date(2026, 2, 30, 9);
+  const log = (back: number, minutes: number, goal?: number): SessionLog => ({ day: dayKey(shiftDay(today, -back)), at: 0, pieceId: 'x', stepId: 'y', seconds: minutes * 60, laps: 1, clean: 1, bestTempo: 60, ...(goal ? { goal } : {}) });
+  const tomorrow = shiftDay(today, 1);
+  // Raised from 10 to 15: the past days stay, also those logged with no goal. Today has to reach the new one.
+  const raised = changeGoal([log(3, 11), log(2, 11), log(1, 11, 10), log(0, 11, 10)], 10, 15, today);
+  assert.equal(streak(raised, 15, today), 3);
+  assert.equal(streak([...raised, log(0, 4, 15)], 15, today), 4);
+  // Today was complete before the goal went up: tomorrow it still is.
+  assert.equal(streak(raised, 15, tomorrow), 4);
+  // Lowered from 10 to 5: today is complete, and stays so. A past day that fell short does not become complete.
+  const lowered = changeGoal([log(2, 8, 10), log(1, 11, 10), log(0, 8, 10)], 10, 5, today);
+  assert.equal(streak(lowered, 5, today), 2);
+  assert.equal(streak(lowered, 5, tomorrow), 2);
 });
 
 test('cues follow the changes and hard spots sit inside the piece', () => {

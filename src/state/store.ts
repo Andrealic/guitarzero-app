@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Scheme } from '@/design/theme';
 import type { Language } from '@/i18n/language';
-import { CHOICES, mergeStep, stepKey, type ChoiceTimes, type Saved, type SessionLog, type StepMap } from './progress';
+import { changeGoal, CHOICES, mergeSaved, mergeStep, readSaved, stepKey, type ChoiceTimes, type Saved, type SessionLog, type StepMap } from './progress';
 
 // Named after the app's first name, Plectrum. Kept as it is: a new key would lose everyone's saved progress.
 const KEY = 'plectrum/v1';
@@ -51,9 +51,13 @@ const initial: AppState = {
   micId: null, cameraId: null, mirror: true, headphones: false, record: true, recordSound: false, policyAccepted: null, policyAcceptedAt: null, rightsSeen: null, signInOffered: false, choicesAt: {},
 };
 
+/** The saved text this tab last read or wrote. Another text in its place comes from another tab. */
+let seen: string | null = null;
+
 function load(): AppState {
   try {
-    return { ...initial, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    seen = localStorage.getItem(KEY);
+    return { ...initial, ...JSON.parse(seen ?? '{}') };
   } catch (e) {
     console.warn('Could not read saved progress', e);
     return initial;
@@ -63,17 +67,46 @@ function load(): AppState {
 let state = load();
 const listeners = new Set<() => void>();
 
-function set(patch: Partial<AppState>) {
+/**
+ * Takes in what another tab saved, so this one does not write over it. Progress is merged as with the account;
+ * devices, theme and the rest are as last saved. True when there was something new.
+ */
+function catchUp(): boolean {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved === null || saved === seen) return false;
+    seen = saved;
+    const other: AppState = { ...initial, ...JSON.parse(saved) };
+    state = { ...other, ...mergeSaved(pickSaved(state), readSaved(other)) };
+    return true;
+  } catch (e) {
+    console.warn('Could not read the progress of another tab', e);
+    return false;
+  }
+}
+
+function set(change: Partial<AppState> | ((state: AppState) => Partial<AppState>)) {
+  catchUp();
+  const patch = typeof change === 'function' ? change(state) : change;
   // Changing a choice dates it, so the newest wins when two browsers meet. Progress from the account brings its own dates.
   const chosen = 'choicesAt' in patch ? [] : CHOICES.filter((key) => key in patch && JSON.stringify(patch[key]) !== JSON.stringify(state[key]));
   const choicesAt = chosen.length ? { ...state.choicesAt, ...Object.fromEntries(chosen.map((key) => [key, Date.now()])) } : state.choicesAt;
   state = { ...state, ...patch, ...(chosen.length ? { choicesAt } : {}) };
   listeners.forEach((l) => l());
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const text = JSON.stringify(state);
+    localStorage.setItem(KEY, text);
+    seen = text;
   } catch (e) {
     console.warn('Could not save progress', e);
   }
+}
+
+// Fires only for changes made in other tabs.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY && catchUp()) listeners.forEach((l) => l());
+  });
 }
 
 export const subscribe = (l: () => void) => {
@@ -88,18 +121,21 @@ export const getState = () => state;
 export const pickSaved = ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt }: AppState): Saved => ({ steps, lessons, sessions, favorites, level, goalMinutes, lastPieceId, choicesAt, policyAccepted, policyAcceptedAt });
 
 export const actions = {
-  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'rightsSeen' | 'signInOffered' | 'lastPieceId'>>) => set(patch),
-  toggleFavorite: (id: string) => set({ favorites: state.favorites.includes(id) ? state.favorites.filter((f) => f !== id) : [...state.favorites, id] }),
-  completeLesson: (key: string) => set({ lessons: { ...state.lessons, [key]: true } }),
+  set: (patch: Partial<Pick<AppState, 'language' | 'theme' | 'level' | 'goalMinutes' | 'onboarded' | 'tourDone' | 'micId' | 'cameraId' | 'mirror' | 'headphones' | 'record' | 'recordSound' | 'rightsSeen' | 'signInOffered' | 'lastPieceId'>>) => set((s) => {
+    const goal = patch.goalMinutes;
+    return goal === undefined || goal === s.goalMinutes ? patch : { ...patch, sessions: changeGoal(s.sessions, s.goalMinutes, goal, new Date()) };
+  }),
+  toggleFavorite: (id: string) => set((s) => ({ favorites: s.favorites.includes(id) ? s.favorites.filter((f) => f !== id) : [...s.favorites, id] })),
+  completeLesson: (key: string) => set((s) => ({ lessons: { ...s.lessons, [key]: true } })),
   completeStep: (pieceId: string, stepId: string, stars: number, bestTempo: number) => {
     const key = stepKey(pieceId, stepId);
-    set({ steps: { ...state.steps, [key]: mergeStep(state.steps[key], { stars, bestTempo }) } });
+    set((s) => ({ steps: { ...s.steps, [key]: mergeStep(s.steps[key], { stars, bestTempo }) } }));
   },
-  logSession: (s: SessionLog) => set({ sessions: [...state.sessions, s] }),
+  logSession: (session: SessionLog) => set((s) => ({ sessions: [...s.sessions, session] })),
   /** The player accepted this version of the privacy policy, now. */
   acceptPolicy: (version: string) => set({ policyAccepted: version, policyAcceptedAt: Date.now() }),
   /** Progress merged with the copy in the account. */
-  receive: (saved: Saved) => set(saved),
+  receive: (saved: Saved) => set((s) => mergeSaved(pickSaved(s), saved)),
   /** Today's goal had its moment in this browser. */
   celebrate: (day: string) => set({ celebrated: day }),
 };
